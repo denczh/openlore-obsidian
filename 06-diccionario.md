@@ -1,0 +1,251 @@
+# Openlore — Diccionario de propiedades
+
+*Actualizado: 2026-12-13. Lo fija D-089; 04-decisiones.md prevalece sobre este documento.*
+
+Lista común a toda la bóveda de una saga: fija el nombre, el tipo y el formato de cada propiedad del frontmatter, sea cual sea el servidor (D-053), y los encabezados fijos del cuerpo de cada tipo de nota. Mythos escribe el diccionario efectivo (núcleo y extensiones) en `.obsidian/types.json` de cada bóveda.
+
+## Reglas (D-089)
+
+- **Núcleo y extensiones.** El núcleo lo fija Openlore. Las extensiones las declaran los paquetes de reglas para las hojas mecánicas de `codex/sheets/` (D-072). Una extensión no puede usar un nombre del núcleo; dos extensiones con el mismo nombre deben tener el mismo tipo.
+- **Nombres**: inglés, minúsculas ASCII, `snake_case`, sin prefijos; singular para un valor, plural para una lista (excepciones admitidas: `when`, `where`, `about`, `conceals`, `known_by`, `public_in`, `avoided`, `exalts`, `condemns`). Nunca `level` ni las claves reservadas de Obsidian para otro fin.
+- **Un nombre, un tipo, un sentido** en toda la bóveda, también en las columnas de las tablas del cuerpo.
+- **Valores de enumeración**: inglés, minúsculas, `snake_case`; nunca `true`, `false`, `yes`, `no` ni `null` como texto.
+- Una propiedad opcional vacía se omite.
+- El tipo de entidad no es una propiedad: se deduce de la ruta.
+- **Subcarpetas**: solo por tipo de entidad, nunca por propiedades editables, porque el `id` es la ruta. Nexus: `nexus/relations/` y `nexus/types/`. Pharos: `pharos/places/`, `pharos/connections/` y `pharos/areas/`. Semillas: `seminarium/<rama>/` y `seminarium/<rama>/<semilla>/` (D-110).
+
+## Tipos y formatos
+
+| Tipo | En `types.json` | Formato |
+|---|---|---|
+| texto | `text` | Cadena. |
+| lista | `multitext` | Lista de cadenas. |
+| número | `number` | Entero salvo indicación. |
+| casilla | `checkbox` | `true` o `false`. |
+| fecha | `date` | `AAAA-MM-DD`. Solo calendario real (`date` de la sesión). |
+| enlace | `text` | `"[[ruta/sin/extension]]"`, ruta desde la raíz de la bóveda, entre comillas; en el frontmatter, sin alias ni anclas (D-053). |
+| lista de enlaces | `multitext` | Lista de enlaces con el formato anterior. |
+| vectum | `number` | Entero, con negativos, sin separadores de miles (D-060). |
+| identificador | `text` | Ruta de la nota sin extensión y sin corchetes (D-017). |
+
+## Propiedades comunes
+
+| Propiedad | Tipo | Valores o formato | Dónde | Origen |
+|---|---|---|---|---|
+| `id` | identificador | Ruta de la nota. Obligatoria. | Toda nota | D-017, D-053 |
+| `aliases` | lista (`aliases`) | El primero es el nombre real, igual que el título. Obligatoria. | Toda nota | D-053 |
+| `detail` | texto | Pharos: `topological`, `schematic`, `cartographic`. Census: `basic`, `behavioral`, `agentive`. Inventarium: `singular`, `interactive` (el nivel 1 no es nota). Gens: `recognized`, `distinguished`, `immortal`. | Lugar, criatura, objeto, personaje | D-029, D-034, D-035 |
+| `label_detail` | texto | `identity`, `impressionist`, `realist` | Lugar, criatura, objeto, personaje, relación de Nexus | D-029, D-030 |
+| `labels` | lista | Etiquetas estáticas. Las dinámicas, en Labels y History. | Lugar, conexión y área de Pharos, criatura, objeto, personaje, relación de Nexus | D-030, D-093, D-094 |
+| `type` | texto | Vocabulario libre de subtipo, con sugerencia de los ya usados. | Relación de Nexus, lugar, área | D-014, D-040, D-093 |
+| `kind` | texto | Enumeración cerrada propia de cada tipo de entidad (ver más abajo). | Trama, relación de Nexus, agenda | D-039, D-080, D-082 |
+| `parent` | enlace | Entidad del mismo tipo de la que deriva. | Cultura, idioma, religión, rol | D-051 |
+| `container` | enlace | Contenedor del mismo tipo. | Lugar, escena, trama | D-065 |
+
+## Propiedades por servidor
+
+### Nota de saga (Mythos)
+
+| Propiedad | Tipo | Valores o formato | Entidad | Origen |
+|---|---|---|---|---|
+| `format_version` | texto | Versión del formato de la bóveda. | Nota de saga | D-096 |
+
+### Semillas (`seminarium/`)
+
+| Propiedad | Tipo | Valores o formato | Entidad | Origen |
+|---|---|---|---|---|
+| `seed` | texto | Código de la semilla, entre comillas (ilustrativo: `"345"`). | Nota de semilla | D-110 |
+| `discarded` | casilla | La semilla se ha descartado. | Nota de semilla | D-110 |
+
+En la zona de preparación, cada nota lleva las propiedades de su tipo de entidad y su `id` es la ruta de destino (D-053, D-110).
+
+### Pharos
+
+| Propiedad | Tipo | Valores o formato | Entidad | Origen |
+|---|---|---|---|---|
+| `container` | enlace | Lugar que lo contiene; solo la raíz, única, no lo tiene. Jerarquía solo geográfica física. | Lugar | D-028, D-065, D-093 |
+| `type` | texto | Vocabulario libre (ilustrativo: `town`, `forest`, `hall`; `kingdom`, `coast`). | Lugar, área | D-093 |
+| `ends` | lista de enlaces | Los dos lugares que une, nunca un lugar y uno de sus contenedores; el orden cuenta si `one_way`. | Conexión | D-094, D-095 |
+| `one_way` | casilla | Solo del primer extremo al segundo. | Conexión | D-094 |
+| `barriers` | lista de enlaces | Objetos de Inventarium (puertas, cierres). | Conexión | D-094 |
+| `default_modes` | lista | Modos de viaje por defecto del enrutador. | Ajustes de Pharos | D-095, D-096 |
+
+Lo que abarca un área no es una propiedad: es una relación estructural de Nexus con las posiciones `area` y `component` (D-093).
+
+### Gens
+
+Solo las comunes (`detail`, `label_detail`, `labels`).
+
+### Census
+
+| Propiedad | Tipo | Valores o formato | Entidad | Origen |
+|---|---|---|---|---|
+| `parent` | enlace | Rol superior. | Rol | D-051 |
+| `holder` | enlace | Titular: individuo, rol o lugar de Census, o personaje de Gens. | Agenda | D-082 |
+| `kind` | texto | `base`, `eventual` | Agenda | D-082 |
+
+### Inventarium
+
+| Propiedad | Tipo | Valores o formato | Entidad | Origen |
+|---|---|---|---|---|
+| `inventory` | enlace | Su único inventario. | Objeto de nivel 2 o 3 | D-034, D-065 |
+
+### Codex
+
+| Propiedad | Tipo | Valores o formato | Entidad | Origen |
+|---|---|---|---|---|
+| `rules_package` | texto | Identificador del paquete de reglas. | Nota de sistema | D-071, D-072 |
+| `rules_version` | texto | Versión fijada del paquete. | Nota de sistema | D-071, D-072 |
+| `scene` | enlace | Escena del tablero. | Tablero | D-067, D-072 |
+| *(extensión)* | según el paquete | Estadísticas planas. | Hoja mecánica | D-072 |
+
+### Chronicon
+
+| Propiedad | Tipo | Valores o formato | Entidad | Origen |
+|---|---|---|---|---|
+| `status` | texto | `planned`, `occurred`, `registered`, `cancelled` | Escena, evento | D-064, D-079 |
+| `scene` | enlace | Obligatoria. | Evento | D-064 |
+| `when` | vectum | Instante. | Escena, evento | D-060, D-064, D-079 |
+| `when_from`, `when_to` | vectum | Intervalo. | Escena, evento, sesión | D-060, D-079, D-086 |
+| `after`, `before` | lista de enlaces | Orden relativo. | Escena, evento | D-060, D-064 |
+| `where` | lista de enlaces | Lugares de Pharos. | Escena, evento | D-064, D-079 |
+| `plot` | enlace | Una sola trama; sin ella, el tronco principal. | Escena | D-079 |
+| `container` | enlace | Escena contenedora / trama madre. | Subescena, subtrama | D-079, D-080 |
+| `participants` | lista de enlaces | Previstos. | Escena | D-079 |
+| `attended` | lista de enlaces | Asistentes, una vez jugada. | Escena | D-079 |
+| `outcome` | texto | Nombre del resultado que se dio. | Escena | D-079 |
+| `phase` | texto | `setup`, `development`, `climax`, `resolution` | Escena | D-061, D-079 |
+| `session` | enlace | | Escena | D-079 |
+| `kind` | texto | `trunk`, `plot`, `challenge` | Trama | D-080 |
+| `conflict` | enlace | Relación de Nexus. | Trama | D-061, D-080 |
+| `cast` | lista de enlaces | Reparto. | Trama | D-080 |
+| `aborted` | casilla | Motivo en la sección Aborted. | Trama | D-080 |
+| `priority` | número | Gana la mayor. | Trama | D-081 |
+| `start` | vectum | Inicio en el eje de la saga; por defecto, 0. | Campaña | D-060, D-086 |
+| `now` | vectum | El «ahora». | Campaña | D-086 |
+| `current_scene` | enlace | Escena en curso del tronco principal. | Campaña | D-079, D-086 |
+| `branch` | texto | Código de la rama, entre comillas (ilustrativo: `"01"`); lo escribe Mythos. | Campaña | D-086, D-110 |
+| `number` | número | Número de sesión. | Sesión | D-086 |
+| `date` | fecha | Fecha real. | Sesión | D-086 |
+
+### Nexus
+
+| Propiedad | Tipo | Valores o formato | Entidad | Origen |
+|---|---|---|---|---|
+| `type` | texto | Vocabulario libre. | Relación | D-014, D-040 |
+| `kind` | texto | `structural`, `narrative` | Relación | D-039 |
+| `participants` | lista de enlaces | Participantes actuales; posición en la sección Participants. | Relación | D-039, D-040 |
+| `positions` | lista | Posiciones del tipo. | Plantilla de tipo | D-040 |
+| `suggested_labels` | lista | Etiquetas sugeridas. Los sinónimos van en `aliases`. | Plantilla de tipo | D-040 |
+
+### Vigil
+
+| Propiedad | Tipo | Valores o formato | Entidad | Origen |
+|---|---|---|---|---|
+| `accuracy` | texto | `accurate`, `partial`, `inaccurate` | Intel | D-052 |
+| `restricted` | casilla | | Intel | D-052 |
+| `about` | lista de enlaces | | Intel | D-052 |
+| `conceals` | lista de enlaces | | Intel | D-052 |
+| `public_in` | lista de enlaces | Lugares de Pharos. | Intel | D-052 |
+| `known_by` | lista de enlaces | Conocedores; detalle en Known by. | Intel | D-052 |
+
+### Cultus
+
+| Propiedad | Tipo | Valores o formato | Entidad | Origen |
+|---|---|---|---|---|
+| `endonym` | texto | | Cultura | D-042 |
+| `exonyms` | lista | | Cultura | D-042 |
+| `languages` | lista de enlaces | Función en la sección Languages. | Cultura | D-041, D-042 |
+| `religions` | lista de enlaces | Reconocimiento en la sección Religions. | Cultura | D-041, D-042 |
+| `invariants` | lista de enlaces | Adopción en la sección Invariants. | Cultura | D-042, D-043 |
+| `kinship`, `stratification` | lista de enlaces | Rasgos. | Cultura | D-042, D-046 |
+| `gender_roles`, `rites_of_passage`, `values`, `taboos`, `aesthetics`, `calendar` | lista de enlaces | Rasgos, opcionales. | Cultura | D-042, D-046 |
+| `sonority` | lista | Uno o dos adjetivos. | Idioma | D-049 |
+| `sounds`, `avoided` | lista | | Idioma | D-049 |
+| `syllables` | lista | Formas de sílaba. | Idioma | D-049 |
+| `naming` | texto | Estructura del nombre completo. | Idioma | D-049 |
+| `inspiration` | texto | Lengua real de referencia. | Idioma | D-049 |
+| `ethos` | lista | Uno o dos adjetivos. | Religión | D-050 |
+| `structure` | texto | `monotheistic`, `polytheistic`, `animistic`, `ancestral`, `godless`… (lista abierta) | Religión | D-050 |
+| `exalts`, `condemns`, `practices` | lista | | Religión | D-050 |
+| `symbol` | texto | | Religión | D-050 |
+| `liturgical_language` | enlace | | Religión | D-050 |
+
+## Valores de enumeración en el cuerpo
+
+| Columna | Valores | Sección | Origen |
+|---|---|---|---|
+| `attendance` | `required`, `optional` | Participants (escena) | D-079 |
+| `match` | `identity`, `role` | Participants (escena) | D-079 |
+| `if_missing` | `wait`, `substitute`, `branch` | Participants (escena) | D-079 |
+| `how` | `witnessed`, `told`, `rumor`, `document`, `deduced` | Known by | D-052 |
+| `function` | `primary`, `trade`… (lista abierta) | Languages | D-042 |
+| `recognition` | `official`, `majority`, `tolerated`, `persecuted` | Religions | D-042 |
+| `source` | `custom`, `law`, `religion` | Invariants | D-043 |
+| `prevalence` | `unheard_of` (0), `exceptional` (1/1000), `rare` (1/100), `uncommon` (1/20), `common` (1/5); escala cerrada | Invariants | D-043 |
+| `visibility` | `open`, `discreet`, `secret` | Invariants | D-043 |
+| `severity` | `none`, `mild`, `serious`, `severe` | Invariants | D-043 |
+| `placement` | `prefix`, `suffix`, `second_name` (este último solo en Name elements) | Name elements, Affixes | D-049, D-050 |
+| `name_kind` | `person`, `place` | Affixes | D-049 |
+| `lifecycle` (etiqueta reservada) | `latent`, `ongoing`, `ended` | Labels (relación de Nexus) | D-040 |
+| `access` (etiqueta reservada) | `open`, `blocked` | Labels (lugar y conexión de Pharos) | D-094, D-098 |
+| `condition` (etiqueta reservada) | `intact`, `damaged`, `ruined` | Labels (lugar y conexión de Pharos) | D-098 |
+
+## Cuerpo de la nota
+
+- `#` es el nombre real; la descripción es el texto entre el título y la primera sección.
+- Secciones `##` con encabezado fijo en inglés, en tipo oración, solo letras ASCII y espacios.
+- Columnas de tabla con nombres del diccionario; condiciones, efectos y resultados en listas, una línea por elemento (D-083).
+- Una celda con varios valores los separa con comas; los enlaces se escriben completos (ilustrativo: `applies_to` y `exemptions` de Invariants, D-043).
+
+### Secciones comunes
+
+| Sección | Contenido | Origen |
+|---|---|---|
+| **Labels** | Tabla `label` · `value`: valor vigente de las etiquetas dinámicas. | D-030 |
+| **History** | Tabla `event` · `change`, solo se añade; el momento es el del evento. Una por nota. | D-030, D-062, D-088 |
+| **Removed** | Tabla `field` · `key`: en una entidad derivada, lo heredado que se quita; `key` vacía anula el campo entero. | D-051 |
+
+### Secciones por tipo de entidad
+
+| Entidad | Secciones | Origen |
+|---|---|---|
+| Lugar | **Plane** (`image`, `size`: si es Schematic); **Shape** (`polygon`, `hole`, `point`, con coordenadas `x,y` en el plano de su contenedor; una línea por elemento); **Placement** (`anchor`, dos líneas: punto de su plano y punto correspondiente en el del contenedor; opcional); **Labels**; **History** | D-030, D-093, D-099, D-111 |
+| Conexión | **Travel** (`mode` · `duration` · `duration_back`; duración en vectums; `mode` es un vocabulario libre de la saga); **Path** (`line`, opcional); **Labels**; **History** | D-094, D-099 |
+| Área | **Labels**; **History** | D-093 |
+| Evento | **Declaration**, **Circumstances** (texto); **Effects** (lista); **Rolls** (por paso: tipo de acción, parámetros, modificadores y resultado; paquete y versión; origen de los dados: `codex`, `foundry` o `manual`, D-105) | D-064, D-070, D-071 |
+| Escena | **Participants** (`participant` · `attendance` · `match` · `condition` · `if_missing`); **Conditions**, **Outcomes**, **Mechanical effects** (listas) | D-079 |
+| Trama | **Aborted** (texto) | D-080 |
+| Nota de saga | **Epoch** (texto): qué representa el vectum 0 | D-060, D-096 |
+| Campaña | **Frame** (texto): el marco, tono, temas y sensaciones; **Acknowledged** (`member` · `invariant`): transgresiones marcadas como conocidas; la escribe Mythos | D-043, D-054, D-086 |
+| Sesión | **Summary**, **Journal** (texto) | D-086 |
+| Intel | **Known by** (`holder` · `how` · `by` · `via` · `event`); **History** | D-052, D-088 |
+| Relación de Nexus | **Participants** (`participant` · `position`); **Labels**; **History** | D-039, D-040 |
+| Plantilla de tipo de Nexus | **Chains** (lista): en un tipo derivado, una cadena de pasos por línea, alternativas entre sí | D-092 |
+| Cultura | **Languages** (`language` · `function`); **Religions** (`religion` · `recognition`); **Invariants** (`invariant` · `source` · `religion` · `prevalence` · `visibility` · `severity` · `applies_to` · `exemptions`) | D-042, D-043 |
+| Idioma | **Affixes** (`affix` · `placement` · `name_kind` · `sex` · `weight`; varias filas por caso, afijo vacío = sin afijo); **Lexicon** (`word` · `meaning` · `event` opcional, solo se añade) | D-049 |
+| Religión | **Figures** (`name` · `domain`); **Clergy** (texto); **Name elements** (`element` · `placement`) | D-050 |
+| Invariante | **Constrains** (lista, lenguaje común) | D-043, D-083 |
+| Registro de características del lugar (Census) | **Invariants** (`culture` · `invariant` · `prevalence`): cambio local de `prevalence` | D-043 |
+| Agenda | **Slots** (`from` · `to` · `place` · `activity` · `mode`, opcional: modos de viaje separados por comas); **History** | D-082, D-095 |
+| Inventario | **Items** (`name` · `quantity`); **History** | D-034 |
+| Objeto de nivel 3 | **States**, **Transitions**; **Labels**; **History** | D-034 |
+| Hoja mecánica | Secciones del paquete; **History** | D-072 |
+| Tablero | **Moves** (`seq` · `turn` · `character` · `x` · `y`) | D-067, D-072, D-106 |
+
+
+## Adjuntos (D-100)
+
+Carpeta común `attachments/` en la raíz; la ruta refleja el `id` del dueño y el uso (ilustrativo: `attachments/pharos/places/villa_del_puerto_plane.webp`). Solo imágenes `webp`: fondos de plano hasta 2048 px de lado largo; retratos e imágenes de entidad hasta 1024 px.
+
+## Pendiente
+
+- Formato de **States** y **Transitions**; columnas de **Rolls**.
+- Secciones de los personajes de Gens.
+- Insignias de Gens: sección de la nota del personaje o una nota por insignia.
+- Roles de una criatura: propiedad de Census o relación de Nexus.
+- Características de un individuo: frontmatter, como extensión de la saga, o cuerpo.
+- Tipo de `labels` si la jerarquía de etiquetas hace de ellas entidades.
+- Subcarpetas de Gens, Census, Inventarium y Vigil.
+- Plantilla de tipo de Nexus con nombre fijo para lo que abarca un área (D-093).
+- Marca de Inventarium para los estados que dejan pasar por una conexión (D-094), con el formato de States.

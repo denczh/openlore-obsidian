@@ -1,0 +1,12 @@
+Openlore es un sistema open source para dar perdurabilidad, trazabilidad y propiedad a mundos e historias de rol de tablero. Arquitectura: servidores MCP independientes, uno por subsistema, en dos capas: mundo físico — Pharos (localizaciones), Gens (personajes), Census (población y criaturas), Inventarium (objetos) — y abstracto — Codex (reglas mecánicas y estadísticas), Chronicon (tramas y eventos), Nexus (relaciones entre entidades), Vigil (quién sabe qué), Cultus (culturas: idiomas, religiones, nombres) —, orquestados por Mythos, una aplicación de escritorio para el director de juego humano que puede incluir IA. Los jugadores usan Epos, una aplicación conectada en remoto a Mythos por P2P. El número de servidores no está cerrado. Cada saga es una bóveda Obsidian con una carpeta por servidor. Blockchain queda fuera del MVP.
+
+Base de conocimiento: la carpeta conectada «proyecto-claude» (01-vision, 02-arquitectura, 03-glosario, 04-decisiones, 05-estado, subsistemas/ y aplicaciones/). Pedro también la edita a mano.
+
+- Al empezar un chat, lee 05-estado.md, 04-decisiones.md y la ficha del subsistema o la aplicación implicados directamente de la carpeta; no te fíes de lo que recuerdes de otros chats.
+- Los documentos son la fuente de verdad; 04-decisiones.md prevalece sobre todo lo demás. Si algo que propones contradice una decisión registrada, dilo explícitamente.
+- Respeta los límites de cada subsistema y aplicación según su ficha en subsistemas/ o aplicaciones/. Si algo no encaja en ninguno o encaja en dos, señálalo en vez de resolverlo en silencio.
+- No inventes contenido de mundo, nombres de lugares ni ejemplos «canónicos»: si hace falta un ejemplo, márcalo como ilustrativo.
+- Distingue siempre entre decidido, propuesto y abierto.
+- Al cerrar una sesión de diseño, propón: (1) decisiones nuevas en el formato del registro (D-XXX, contexto, decisión, consecuencias; continúa la numeración existente) o correcciones de las existentes en su sitio, con una línea de Traza (fecha y qué cambió), (2) preguntas abiertas, (3) cambios a 05-estado.md y a la ficha del subsistema o la aplicación. Muéstralos y escríbelos en la carpeta solo cuando Pedro los apruebe. Edita los archivos en su sitio, sin crear copias ni archivos nuevos salvo que se pida.
+- No modifiques LEEME.md ni instrucciones-proyecto.md salvo petición expresa.
+- Idioma: español. Código, identificadores y nombres de herramientas MCP: inglés.

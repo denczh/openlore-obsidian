@@ -1,0 +1,80 @@
+# Nexus — Relaciones entre entidades
+
+*Estado: modelo de relación y funcionamiento definidos (D-014, D-039, D-040); formato de nota (D-089); catálogo MCP (D-091). Nexus era antes el nombre del servidor de tramas, hoy Chronicon (D-013).*
+
+## Propósito
+
+Guardar **todas las relaciones** entre entidades de Openlore, sean del servidor que sean: posesión, ubicación de objetos, relaciones personales, organizaciones, criatura↔lugar, estadísticas de Codex↔entidad… Capa abstracta.
+
+## Modelo de relación (D-014, D-039)
+
+- `id`, como toda entidad.
+- **Tipo libre** (`type`): sin catálogo cerrado; pueden aparecer tipos nuevos y relaciones únicas.
+- **Participantes**, cada uno con su **posición**; en la nota, los participantes se enlazan en el frontmatter (`participants`) y la posición de cada uno va en la sección **Participants** del cuerpo (D-053, D-089). Dirigida: posiciones distintas (ilustrativo: `lord` / `vassal`). Mutua: la misma posición (`spouse` / `spouse`). Cada participante lee la relación desde su posición.
+- **Descripción**: cuenta el origen de la relación.
+- **Estado**: su conjunto de etiquetas dinámicas (D-030), en la sección **Labels**.
+- **Historial**: el de esas etiquetas y el de las altas y bajas de participantes, en el que solo se añade. Cada entrada recoge el cambio y el evento de Chronicon que lo causó, en la sección **History** (D-062).
+
+Reglas:
+- Solo participan entidades con `id` (D-017).
+- Las relaciones pueden ser **n-arias**. Una **organización** es una relación n-aria, desde un grupo pequeño (hermanos) hasta uno grande (un gremio, un reino). Por ahora, la forma de gobierno de una organización se marca con etiquetas (D-042).
+- Una relación vigente (`ongoing`) tiene **al menos un participante**; las de un solo participante son válidas (ilustrativo: un conflicto contra uno mismo, D-061). Una relación `latent` o `ended` puede no tener ninguno.
+- Una relación puede ser **participante de otra** (ilustrativo: dos gremios rivales). No se restringen los ciclos.
+- **Altas y bajas**: proceso sencillo; quedan en el historial. La lista de participantes muestra a los actuales.
+- Una relación no simétrica se modela con una o dos relaciones dirigidas.
+- Las relaciones **no tienen nivel de detalle**.
+
+## Clases de relación (D-039)
+
+- **Estructurales** (`kind: structural`): las crea el propio sistema (Census↔Gens, D-025; estadísticas de Codex, D-011; inventario↔dueño, D-034; características↔lugar, D-031). Pueden no tener descripción.
+- **Narrativas** (`kind: narrative`): forman parte de la historia.
+
+Las estructurales se pueden filtrar en las consultas y en el grafo.
+
+## Relaciones secretas (D-039)
+
+Existen relaciones secretas a las que los jugadores no tienen acceso. Su secreto es información restringida de Vigil, que registra quién la conoce (D-052); la protección técnica es de Epos y Mythos (D-044).
+
+## Etiquetas (D-030)
+
+Las relaciones llevan etiquetas del eje común Identity, Impressionist, Realist (D-029; nivel en `label_detail`, estáticas en `labels`, D-089); el nivel de una etiqueta es independiente del nivel de detalle de cualquier entidad. La entidad de la relación cuenta su origen; las etiquetas dinámicas, con su historial, recogen cómo evoluciona.
+
+## Funcionamiento (D-040)
+
+- **Vigencia**: una relación no se borra al terminar; se cierra. Su ciclo de vida es la etiqueta dinámica reservada `lifecycle`: `latent` (preparada en el guion), `ongoing` (vigente) y `ended` (terminada), con su historial. Solo las `ongoing` cuentan como vigentes.
+- **Plantillas de tipo opcionales** (`nexus/types/`): posiciones (`positions`), sinónimos (en `aliases`) y etiquetas sugeridas (`suggested_labels`) de un tipo. Una herramienta sugiere los tipos ya usados antes de crear uno nuevo.
+- **Una nota por relación** en `nexus/relations/` (D-089), con los participantes enlazados en el frontmatter para el grafo de Obsidian. El historial va en el cuerpo de la nota y solo se añade (D-053).
+- **Relaciones derivadas** (ilustrativo: primos): se calculan en la consulta; no se guardan ni son hechos canónicos (D-092).
+- **Herramientas**: ver el catálogo MCP (D-091).
+- **Ubicación de los PJ**: relación estructural `location` (`occupant`, `place`), plantilla de serie; en tránsito, `place` es la conexión (D-112).
+- **Avisos narrativos** (PNJs aislados, tensiones sin eventos, ocasiones para ofrecer insignias Partnership o Leadership, D-036): Nexus aporta las consultas; Mythos presenta los avisos al DJ.
+
+## Relaciones derivadas (D-092)
+
+- Se definen en una plantilla de tipo con la sección **Chains**: una cadena de pasos por línea (alternativas entre sí), cada paso de una posición a otra dentro de un tipo. Ilustrativo: `parentage(child → parent) · siblinghood(sibling → sibling) · parentage(parent → child)`.
+- Un tipo es guardado o derivado, nunca ambos. Un paso puede usar otro tipo derivado, sin ciclos entre definiciones.
+- Repetición con `+`, con tope opcional (`+3`). Solo cuentan las relaciones `ongoing`; extremos distintos; sin condiciones sobre los pasos intermedios.
+- Sin `id`, nota, `lifecycle`, etiquetas ni historial. Se usan en condiciones con `nexus.related` y en lectura con `get_relations(…, derived)`.
+- **Plantillas de parentesco de serie**, que Mythos copia al crear una saga y la saga puede cambiar: guardados `parentage`, `siblinghood`, `marriage`; derivados `grandparentage`, `ancestry`, `cousinhood`, `in_law` (nombres provisionales).
+
+## Catálogo MCP (D-091)
+
+Nombres provisionales.
+
+- **Consultas para condiciones** (D-083): `nexus.label(relation, name)` (por ahora solo `==` y `!=`), `nexus.labeled(relation, label)`, `nexus.active(relation)`, `nexus.related(a, b, type?)` (también tipos derivados), `nexus.member(entity, relation, position?)` (participación directa) y `nexus.count(entity, type, position)` (D-043).
+- **Escritura usable como efecto**: `nexus.set_label(relation, name, value)`, `nexus.add_participant(relation, entity, position)`, `nexus.remove_participant(relation, entity)`, `nexus.open(relation)` y `nexus.close(relation)`. Un efecto no crea relaciones: las del guion se escriben de antemano con `lifecycle: latent` y un efecto las abre.
+- **Operación** (Mythos y el DJ): `create_relation(type, kind, participants, description?, labels?)`, también para las estructurales; `edit_relation`; `create_type`, `edit_type`, `suggest_types(text)`; y las de escritura.
+- **Lectura** (Mythos y la IA): `get_relations(entity, type?, kind?, at?, derived?)`, `members(relation, at?, indirect?)`, `memberships(entity, indirect?)`, `path_between(a, b, max_depth?)`, `neighborhood(entity, depth, kind?)`, `history(relation)`; avisos `isolated(scope)`, `stale_labels(range)` y `new_bonds(since)`.
+- Toda escritura, incluida la creación, se aplica mediante un evento (D-062), que queda en History.
+
+## Qué NO hace
+
+- Describir las entidades en sí → Pharos, Gens, Census, Inventarium, Codex, Cultus.
+- Registrar eventos → **Chronicon** (Nexus solo los referencia).
+- Quién sabe qué → **Vigil** (D-052).
+- Jerarquía y conexiones entre lugares → **Pharos** (D-028).
+- Invariantes → **Cultus** (D-027).
+
+## Preguntas abiertas
+
+- Comparaciones ordinales de etiquetas en las condiciones: dependen de la jerarquía de etiquetas (D-029, D-030).

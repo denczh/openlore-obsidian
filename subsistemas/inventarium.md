@@ -1,0 +1,48 @@
+# Inventarium — Objetos
+
+*Estado: ficha de propósito; niveles de detalle definidos (D-034); referencias de pertenencia en la parte hija (D-065); nombres de propiedades (D-089).*
+
+## Propósito
+
+Los objetos del mundo, incluido el mobiliario (D-020), organizados en inventarios, y sus características. Capa de mundo físico, agnóstico de reglas (D-011).
+
+## Niveles de detalle (D-034)
+
+| Nivel | Qué es |
+|---|---|
+| 1 · Inventory | Línea de un inventario (nombre y, si hace falta, cantidad), sin identidad propia, en la sección **Items** del inventario. La entidad es el inventario: el equipo de un personaje, la mercancía de una tienda, lo que hay en una habitación (ilustrativo). |
+| 2 · Singular | Objeto con `id`, descripción, etiquetas y relaciones propias. Lo singulariza siempre el DJ. |
+| 3 · Interactive | Objeto con estados, transiciones, condiciones y efectos: puertas, cierres, cofres, mecanismos, objetos mágicos con varios poderes (ilustrativo). |
+
+El nivel se asigna objeto por objeto y puede subir durante el juego por un evento, como un encantamiento (D-029). En la nota, va en `detail` (`singular`, `interactive`; D-089). Además, el eje común de etiquetas: Identity, Impressionist, Realist (D-029, D-030).
+
+### Reglas (D-034)
+
+- Todo objeto está siempre en un único inventario. Los de nivel 1 son líneas del propio inventario; los de nivel 2 y 3 enlazan desde su nota a su inventario (`inventory`), y el contenido completo del inventario se calcula (D-065).
+- No todo lugar tiene inventario. Cuando el DJ pone el foco en un lugar sin inventario, genera uno si lo considera oportuno, con objetos de nivel 2 y 3 si hacen falta.
+- Al cambiar de manos, un objeto siempre cambia de inventario: una línea de nivel 1 se da de baja en uno y de alta en otro; un objeto de nivel 2 o 3 cambia su enlace. Al singularizar, la línea se da de baja y nace la nota del objeto, que enlaza al mismo inventario, en el mismo evento.
+- Los cambios tienen historial con referencia al evento de Chronicon (D-030). El historial está donde está el dato: líneas de nivel 1, en el inventario; cambios de inventario de un objeto de nivel 2 o 3, en el objeto (D-065).
+- El mobiliario es de nivel 1 mientras sea una lista sin descripción; con descripción, nivel 2; con estados, nivel 3.
+- Nivel 3: el estado actual es una etiqueta dinámica. La máquina de estados es una regla del mundo (D-024); las condiciones se resuelven en el servidor que corresponda (posesión en Nexus, tiradas en Codex).
+
+## Responsabilidades
+
+- Inventarios y objetos, con sus características.
+- Máquinas de estados de los objetos de nivel 3.
+- Etiquetas. Ejemplo ilustrativo: una barra con la etiqueta estática «hierro»; una espada que se rompe (etiqueta dinámica con historial).
+
+## Qué NO hace
+
+- Lugares → **Pharos**.
+- Con quién o dónde está un inventario, y quién posee un objeto → **Nexus** (D-014).
+- Estadísticas de objetos (armas, armaduras…) y resolución de tiradas → **Codex** (D-011, D-024).
+- Registrar los eventos que mueven objetos o cambian estados → **Chronicon**.
+
+## Preguntas abiertas
+
+- Cómo se ejecutan los efectos de una transición en otros servidores (una criatura que aparece, un objeto que queda a la vista).
+- Formato de la máquina de estados, en las secciones **States** y **Transitions** (D-089); sus condiciones y efectos usan el lenguaje común (D-083).
+
+## Fronteras
+
+- **Rasgos fijos de un lugar** (ilustrativo: una fuente, un altar tallado en la roca): son parte de la descripción del lugar de Pharos hasta que necesitan identidad (objeto de nivel 2) o estado (nivel 3), en el inventario del lugar (D-020, D-098).

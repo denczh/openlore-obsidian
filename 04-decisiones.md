@@ -1,0 +1,1670 @@
+# Openlore — Registro de decisiones
+
+Formato: **D-XXX · Título** — contexto, decisión, consecuencias. Este documento prevalece sobre cualquier otro.
+
+**Cada entrada refleja lo vigente.** Cuando una decisión cambia, se corrige en su sitio y se añade al final una línea de *Traza* con la fecha y lo que cambió. Una decisión que deja de aplicarse por completo se marca como *Sustituida* y remite a la que la reemplaza. Así el registro se lee sin contradicciones y conserva la historia.
+
+---
+
+### D-001 · Nombre del proyecto: Openlore
+**Decisión.** El proyecto se llama Openlore. EVUM queda descartado como nombre.
+*Traza (2026-10-17): el proyecto pasa a llamarse Openlore; antes se llamaba Everlore.*
+
+### D-002 · Software gratuito y open source; negocio en los derechos de las sagas
+**Decisión.** El software es gratuito y open source. Descargar y jugar una saga también es gratis. El negocio está en la contribución a las sagas, que se cobra como servicio, y en la licencia de los derechos de las sagas a terceros (D-054 a D-058).
+*Traza (2026-10-17): se abandona la venta de sagas empaquetadas en un marketplace; el negocio pasa a la contribución y a la licencia de derechos (D-058). Antes el título era «negocio en las sagas».*
+
+### D-003 · Un servidor MCP independiente por subsistema
+**Decisión.** Cada subsistema es un servidor MCP independiente, con su API de consulta y creación. La lista de servidores está en D-010, ampliada por D-014 y D-022.
+**Consecuencias.** Hace falta una convención de identificadores compartidos y referencias cruzadas (resuelta en D-017).
+*Traza (2026-10-12): la lista original (Pharos, Gens, Codex, Nexus, Vigil) se remite a D-010; la convención de identificadores se resolvió en D-017.*
+
+### D-004 · El LLM narra; el estado vive en los servidores
+**Contexto.** Los LLM fallan como almacén de estado y destacan traduciendo estado estructurado a prosa.
+**Decisión.** La IA nunca es fuente de verdad. Todo hecho establecido en juego pasa por una herramienta que lo registra como hecho canónico.
+
+### D-005 · Una bóveda Obsidian por servidor
+*Sustituida por D-016.*
+**Decisión original.** Cada servidor tenía su bóveda Obsidian.
+*Traza (2026-10-12): sustituida por D-016 (una bóveda por saga). Lo que dejaba abierto se resolvió en D-018.*
+
+### D-006 · Mythos: aplicación de escritorio para el DJ humano
+**Decisión.** Mythos es una aplicación de escritorio que orquesta todos los servidores para el director de juego humano. Puede incluir IA, pero no depende de ella. La IA vive en Mythos (D-066). Toda la información de la campaña, incluidos los secretos, está en Mythos (D-044). Mythos tiene un servidor que el DJ puede dejar encendido para que los jugadores jueguen entre sesiones de forma desatendida (D-045).
+*Traza (2026-10-28): la IA vive en Mythos (D-066); los secretos no salen de Mythos (D-044); Mythos tiene un servidor que el DJ deja encendido para el juego desatendido (D-045).*
+*Traza (2026-12-06): en el MVP, Mythos es un plugin de Obsidian de escritorio; después del MVP sigue siendo una aplicación de escritorio (D-109).*
+
+### D-007 · Codex es únicamente reglas mecánicas
+**Decisión.** Codex se ocupa solo de las reglas mecánicas de cada juego de rol: tiradas, estadísticas y su aplicación (D-011, D-024). Foundry VTT no forma parte de Codex: es el visor y tablero de Mythos en el MVP (D-099, D-101).
+*Traza (2026-10-12): precisada por D-011 (las estadísticas son reglas) y D-024 (las reglas del mundo no son de Codex).*
+*Traza (2026-12-06): el adaptador de Foundry VTT deja de ser una posibilidad aparte, no decidida: Foundry es el VTT del MVP, visor y tablero de Mythos, y no forma parte de Codex (D-101).*
+
+### D-008 · Blockchain fuera del MVP
+**Decisión.** Blockchain no entra en el MVP. Todo lo relativo a blockchain queda fuera, incluido el nivel Immortal de Gens (D-035). Fuera del MVP, es la base prevista de la arquitectura de derechos de las sagas (D-057) y de la propiedad de los personajes inmortalizados.
+*Traza (2026-10-13): se explicita que todo lo relativo a blockchain, incluido el nivel Immortal de Gens (D-035), queda fuera del MVP.*
+*Traza (2026-10-17): blockchain deja de ser solo una línea de exploración: es la base prevista de la arquitectura de derechos (D-057). Sigue fuera del MVP.*
+
+### D-009 · Pharos se diseña desde cero
+**Decisión.** Se descarta el diseño previo de Pharos. El diseño empieza de nuevo a partir de la ficha `subsistemas/pharos.md`.
+
+### D-010 · Gens se divide en Gens, Census e Inventarium
+**Contexto.** D-003 agrupaba en Gens personajes, criaturas y objetos.
+**Decisión.** Los servidores MCP son: Pharos (localizaciones), Gens (personajes), Census (población y criaturas), Inventarium (objetos), Codex (reglas), Chronicon (tramas) y Vigil (quién sabe qué), a los que se suman Nexus (relaciones, D-014) y Cultus (culturas, D-022). Gens no se limita a humanos: recoge los personajes principales, PJs y PNJs, con información rica y capacidad de establecer relaciones complejas. El número de servidores no está cerrado; si conviene, se añadirán más.
+**Consecuencias.** Census e Inventarium tienen su carpeta en la bóveda de la saga (D-016). Las relaciones entre entidades de servidores distintos viven en Nexus (D-014). Mythos es cliente de todos los servidores.
+*Traza (2026-10-12): Bestiarium pasó a llamarse Census (D-021) y el servidor de tramas, Chronicon (D-013). La bóveda propia por servidor pasó a carpeta (D-016). El sistema de relaciones, abierto aquí, se resolvió en D-014. Se añadieron Nexus y Cultus.*
+
+### D-011 · Mundo físico y mundo abstracto; el mundo físico es agnóstico de reglas
+**Decisión.** Los servidores se agrupan conceptualmente en dos capas: **mundo físico** (Pharos, Gens, Census, Inventarium) y **abstracto** (Codex, Chronicon, Nexus, Vigil, Cultus). Los servidores del mundo físico son agnósticos de las reglas. Las estadísticas, que varían de un juego a otro, viven en Codex. Precisa D-007: las estadísticas de cada sistema forman parte de las reglas.
+**Consecuencias.** Se resuelve la frontera Gens↔Codex sobre hojas de personaje: los atributos propios de un sistema van a Codex. Las estadísticas se vinculan a sus entidades mediante Nexus (D-014).
+*Traza (2026-10-12): nombres actualizados (D-013, D-021); Nexus y Cultus añadidos a la capa abstracta (D-014, D-023).*
+
+### D-012 · Los encuentros aleatorios son de Chronicon
+**Decisión.** Los encuentros se gestionan en Chronicon. Por ahora solo hay encuentros por agenda, sin azar (D-085).
+**Consecuencias.** Census aporta las criaturas; Chronicon decide cuándo y cómo se produce el encuentro.
+*Traza (2026-10-12): nombres actualizados (D-013, D-021).*
+*Traza (2026-11-08): por ahora solo hay encuentros por agenda; los encuentros por tabla con azar y la dificultad configurable quedan fuera (D-085).*
+
+### D-013 · El servidor de tramas pasa a llamarse Chronicon
+**Decisión.** El servidor de sagas, tramas y eventos se llama **Chronicon**. El nombre Nexus queda para el servidor de relaciones (D-014).
+**Consecuencias.** Las menciones al servidor de tramas en D-001 a D-012 se han corregido a Chronicon.
+
+### D-014 · Nexus: servidor de relaciones entre entidades
+**Contexto.** D-010 y D-011 dejaron abierto un sistema transversal de relaciones entre entidades de servidores distintos. Las relaciones contienen información rica (historial) y son dinámicas.
+**Decisión.** Toda relación entre entidades vive en **Nexus**, un servidor nuevo de la capa abstracta, salvo la jerarquía y las conexiones espaciales, que son de Pharos (D-028), las referencias que definen una cultura, que son de Cultus (D-041), y quién conoce qué, que es de Vigil (D-052). Cada relación es una entidad con:
+- `id`, como toda entidad de Openlore.
+- Un tipo **libre** (`type`), sin catálogo cerrado: pueden surgir tipos nuevos en cualquier momento y existir relaciones únicas.
+- **Participantes**, cada uno con su posición (D-039).
+- Descripción: cuenta el origen de la relación.
+- Estado: su conjunto de etiquetas dinámicas (D-030).
+- Historial: el de esas etiquetas y el de las altas y bajas de participantes, en el que solo se añade; cada entrada recoge el cambio y referencia el evento de Chronicon que lo causó (D-062).
+
+Chronicon registra el evento; Nexus guarda el cambio de la relación con una referencia a ese evento.
+**Consecuencias.** Pharos, Gens, Census e Inventarium dejan de guardar relaciones: posesión, ubicación de objetos, relaciones personales, criatura↔lugar, etc., pasan a Nexus. Las estadísticas de Codex se vinculan a sus entidades a través de Nexus (D-011). Los momentos del historial se expresan en vectums (D-060). Mythos es cliente de todos los servidores.
+*Traza (2026-10-12): excepción de la jerarquía espacial (D-028); el «estado actual» y el historial propios de la relación pasan a ser sus etiquetas dinámicas y el historial de estas (D-030); nombres actualizados (D-021).*
+*Traza (2026-10-14): los extremos dirigidos o mutuos pasan a ser participantes con posición (D-039); el historial recoge también las altas y bajas de participantes.*
+*Traza (2026-10-14): se añade la excepción de las referencias que definen una cultura, estructura propia de Cultus (D-041).*
+*Traza (2026-10-16): se añade la excepción de quién conoce qué, estructura propia de Vigil (D-052).*
+*Traza (2026-10-19): el historial usa el modelo de tiempo de juego de D-060.*
+*Traza (2026-11-09): toda entrada del historial referencia su evento (D-062); el tipo libre va en `type` (D-089).*
+
+### D-015 · Vigil es una especialización de Nexus
+*Sustituida por D-033.*
+**Decisión original.** Vigil guardaba un tipo de relación específico, el conocimiento (quién sabe qué), como especialización de Nexus.
+*Traza (2026-10-12): sustituida por D-033: Vigil no es una especialización de Nexus y está por definir.*
+
+### D-016 · Una bóveda por saga, con una carpeta por servidor
+**Contexto.** Los enlaces de Obsidian no cruzan bóvedas: con una bóveda por servidor (D-005), el grafo no muestra las relaciones de Nexus (D-014).
+**Decisión.** Cada saga es **una única bóveda Obsidian** con una carpeta por servidor (`pharos/`, `gens/`, `census/`, `inventarium/`, `codex/`, `chronicon/`, `nexus/`, `vigil/`, `cultus/`). Cada servidor solo escribe en su carpeta y lee las demás a través de los identificadores. Excepciones, en la raíz de la bóveda: la nota de saga, que escribe Mythos (D-096); la carpeta de adjuntos `attachments/` (D-100), y la carpeta de semillas `seminarium/`, que escriben el DJ y Mythos (D-110). Sustituye a D-005.
+**Consecuencias.** Los enlaces y el grafo de Obsidian funcionan entre todas las entidades. Mythos puede funcionar sin IA y la saga sigue siendo un repositorio empaquetable. La independencia de los servidores (D-003) pasa a depender de la convención de escritura por carpeta, que habrá que hacer cumplir (por convención o comprobándolo en el código). La bóveda de cada campaña es una rama de la bóveda de su saga (D-059).
+*Traza (2026-10-12): lista de carpetas actualizada (D-021, D-022).*
+*Traza (2026-10-19): la bóveda de una campaña es una rama de la bóveda de su saga (D-059).*
+*Traza (2026-12-05): se añade la excepción de la nota de saga en la raíz de la bóveda (D-096).*
+*Traza (2026-12-05): se añade la excepción de la carpeta de adjuntos (D-100).*
+*Traza (2026-12-13): se añade la excepción de la carpeta de semillas (D-110).*
+
+### D-017 · Identificador compartido en el frontmatter
+**Contexto.** D-003 dejó abierta la convención de identificadores compartidos para las referencias cruzadas entre servidores.
+**Decisión.** Toda entidad de Openlore, incluidas las relaciones de Nexus, tiene un campo `id` en el frontmatter de su nota. Ese `id` es el que se usa para referenciarla desde las carpetas de otros servidores.
+**Consecuencias.** El `id` es la ruta de la nota en la bóveda, sin extensión (ilustrativo: `gens/orrik_de_issardi`), y es único en la saga (D-053). Es texto, sin corchetes: no es un enlace (D-089).
+*Traza (2026-10-16): se resuelve el formato del `id`: la ruta de la nota en la bóveda (D-053).*
+*Traza (2026-11-09): el `id` es texto sin corchetes (D-089).*
+
+### D-018 · La bóveda es el almacenamiento canónico
+**Contexto.** D-005 dejó abierto si la bóveda es el almacenamiento canónico o una vista.
+**Decisión.** La bóveda es el almacenamiento canónico: es la infraestructura. Cada servidor la consulta y actualiza como una base de datos.
+**Consecuencias.** No hay un almacén paralelo que sincronizar. Lo que se edite a mano en la bóveda es tan canónico como lo que escriba un servidor. Lo que se lleva a blockchain (D-035) no es un almacén paralelo: es un registro de hechos e insignias en el que solo se añade. Como las insignias registran momentos de la historia del personaje (D-036), ninguna queda invalidada por cambios posteriores en la bóveda. Los cambios que surgen del juego individual entre sesiones son propuestas y solo pasan a ser canónicos cuando el DJ los acepta (D-037). Tampoco es un almacén paralelo el registro de autoría, derivación y licencias de las contribuciones (D-057): en la cadena va el registro, el contenido sigue en la bóveda. **Excepción temporal del MVP**: los muros, luces y puertas dibujados en Foundry VTT solo están en Foundry; la bóveda guarda solo la geometría que necesita Pharos (D-099).
+*Traza (2026-10-13): se añade la relación entre la bóveda y lo que se lleva a blockchain (D-035).*
+*Traza (2026-10-14): los cambios del juego individual entre sesiones solo son canónicos cuando el DJ los acepta (D-037).*
+*Traza (2026-10-17): el registro de autoría, derivación y licencias tampoco es un almacén paralelo (D-057).*
+*Traza (2026-12-05): excepción temporal del MVP para lo dibujado en Foundry que Pharos no necesita (D-099).*
+
+### D-019 · Imágenes bajo demanda como servicio común
+**Decisión.** La generación de imágenes bajo demanda (lugares, criaturas, personajes…) mediante API de IA es un servicio común, no una capacidad de cada servidor.
+**Consecuencias.** Los servidores no integran generación de imágenes; queda por decidir dónde vive ese servicio. Las imágenes se guardan en la carpeta de adjuntos (D-100).
+*Traza (2026-10-16): se concreta que falta fijar la carpeta de adjuntos (D-053).*
+*Traza (2026-12-05): la carpeta de adjuntos la fija D-100.*
+
+### D-020 · Todo objeto, incluido el mobiliario, es de Inventarium
+**Contexto.** Quedaba abierto si el mobiliario de un lugar era parte del lugar (Pharos) o un objeto (Inventarium).
+**Decisión.** El mobiliario y cualquier otro objeto son entidades de Inventarium. Pharos no tiene «objetos de lugar» propios.
+**Consecuencias.** Todo objeto está en un inventario, y el vínculo del inventario con su lugar o su dueño es una relación de Nexus (D-014, D-034). La ficha rápida de un lugar muestra sus objetos consultando Nexus e Inventarium; la lista de objetos de un inventario se calcula (D-065). Los objetos con estados, puertas y cierres incluidos, también son de Inventarium (nivel 3, D-034). Un **rasgo fijo** de un lugar (ilustrativo: una fuente, un altar tallado en la roca) es parte de la descripción del lugar hasta que necesita identidad (pasa a objeto de nivel 2) o estado (nivel 3), en el inventario del lugar (D-098).
+*Traza (2026-10-13): los objetos se organizan en inventarios y los objetos con estados, puertas incluidas, son de Inventarium (D-034).*
+*Traza (2026-10-20): la lista de objetos de un inventario se calcula (D-065).*
+*Traza (2026-12-05): se fija la frontera de los rasgos fijos (D-098).*
+
+### D-021 · Bestiarium pasa a llamarse Census
+**Decisión.** El servidor de criaturas se llama **Census**.
+**Consecuencias.** Las menciones a Bestiarium en D-010 a D-020 se han corregido a Census; su carpeta en la bóveda de la saga es `census/` (D-016).
+
+### D-022 · Cultus: servidor de culturas
+**Decisión.** Nuevo servidor MCP **Cultus**, dedicado a las culturas: idiomas, religiones y nombres (generados a partir del idioma y la religión). Su alcance y su capa se precisan en D-023.
+**Consecuencias.** Pasa a haber nueve servidores; Mythos es cliente de todos. Cultus tiene su carpeta `cultus/` en la bóveda de la saga (D-016). La pertenencia de una entidad a una cultura y la ciudad de origen son relaciones y, por D-014, viven en Nexus.
+*Traza (2026-10-12): la ciudad de origen, atribuida inicialmente a Cultus, pasó a Nexus (D-023).*
+
+### D-023 · Alcance de Cultus
+**Contexto.** D-022 creó Cultus y dejó pendientes su capa, sus reglas y su frontera con Nexus.
+**Decisión.**
+- Cultus pertenece a la capa **abstracta** (D-011).
+- Las reglas sencillas que rigen idiomas y religiones viven en **Cultus** (D-048): son reglas del mundo, no reglas mecánicas de juego (D-024).
+- Además de idiomas, religiones y nombres, Cultus recoge otros rasgos culturales (costumbres, arte…).
+- La ciudad de origen es una relación y vive en **Nexus** (D-014), no en Cultus.
+**Consecuencias.** Cultus no guarda la ciudad de origen. La pertenencia de una entidad a una cultura es igualmente una relación de Nexus (D-014). Las reglas de idiomas y religiones se codifican en D-049 y D-050.
+*Traza (2026-10-15): se quitan las leyes de los rasgos culturales; Cultus no modela sistemas jurídicos (D-047).*
+*Traza (2026-10-15): las reglas de idiomas y religiones son reglas sencillas que dan tono (D-048).*
+*Traza (2026-11-16): la codificación de las reglas, antes pendiente, la fijan D-049 y D-050.*
+
+### D-024 · Codex: reglas mecánicas de cada juego de rol
+**Decisión.** Codex se ocupa de las reglas **mecánicas** de cada juego de rol (tiradas, estadísticas, resolución). Las reglas que rigen el mundo (idiomas, religiones…) no son de Codex. Precisa D-007 y D-011.
+
+### D-025 · De Census a Gens: un PNJ en foco pasa a ser personaje
+**Contexto.** Quedaba abierto el criterio entre personaje (Gens) y criatura (Census), y si una entidad puede tener entrada en ambos.
+**Decisión.** Gens recoge los personajes con nombre que forman parte de una saga y a los que se hace seguimiento: los que forman parte de la historia desde el comienzo y los que han interactuado con los PJs. Cuando se pone el foco en un PNJ de Census:
+1. Se le asigna automáticamente un nombre.
+2. Se crea su entrada en Gens.
+3. Se crea en Nexus una relación entre la entrada de Census y la de Gens.
+**Consecuencias.** Census guarda también PNJs individuales. Una entidad no se mueve de servidor: la entrada de Census se conserva y queda vinculada a la de Gens. Concreta que Gens es una especialización de Census.
+
+### D-026 · Precisiones sobre el foco y las entradas en Census
+**Contexto.** D-025 dejó abiertos quién pone el foco, si los personajes presentes desde el comienzo tienen entrada en Census y quién genera el nombre.
+**Decisión.**
+- El foco lo pone el **DJ**, sea humano o IA.
+- Todo personaje de Gens tiene también entrada en Census, incluidos los que forman parte de la historia desde el comienzo.
+- El nombre que recibe un PNJ al ponerse en foco lo genera **Cultus** a partir de su cultura.
+- La entrada en Census es **obligatoria**: la herramienta que crea un personaje de Gens crea también su entrada en Census si no existe, y la validación avisa si un personaje no la tiene.
+- Si el personaje no existía en Census (ilustrativo: un PJ), su entrada se crea en nivel Basic con las características que fijen el jugador y el DJ. El DJ puede promocionarla a Behavioral y asignarle roles, como a cualquier criatura (D-031). Así conviven en Census individuos de distintos niveles.
+- El **`id` de Census es la identidad del personaje en las comprobaciones de Cultus** (D-043). Las consultas de Nexus siguen la relación Census↔Gens: una relación registrada con el `id` de Gens cuenta igual que si se hubiera registrado con el de Census.
+**Consecuencias.** Toda entrada de Gens tiene su relación Census↔Gens en Nexus. El foco no se dispara de forma automática por interacción con los PJs: es una acción explícita del DJ, que Mythos debe ofrecer como herramienta; en el juego desatendido, la usa la IA de Mythos (D-045).
+*Traza (2026-11-16): la entrada en Census es obligatoria y se crea con el personaje si no existe; los PJ entran en nivel Basic; el `id` de Census es la identidad del personaje en las comprobaciones de Cultus.*
+*Traza (2026-11-16): el modo solitario se resuelve con el juego desatendido: en él, el foco lo pone la IA de Mythos (D-045).*
+
+### D-027 · Las invariantes son de Cultus
+**Decisión.** Las **invariantes** son normas que impone una cultura. No son imposibilidades: pueden transgredirse, pero la transgresión es tan rara como indique la cultura y tiene consecuencias. Ejemplo ilustrativo: en una cultura monógama, una familia polígama es muy rara y probablemente oculta su relación, porque descubrirla le traería problemas con la justicia. Las invariantes viven en **Cultus**, no en Nexus. Su efecto se deja sentir sobre todo en Census: al crear un individuo a partir de sus características y su cultura, se aplican las invariantes.
+**Consecuencias.** Nexus no define ni comprueba invariantes. Las invariantes pueden restringir datos de otros servidores, incluidas relaciones de Nexus (en el ejemplo, las de matrimonio). Cómo se expresan, dónde se comprueban y cómo se aplican lo fija D-043.
+*Traza (2026-10-14): las invariantes las definen las culturas (Cultus), no las relaciones de Nexus; se aplican sobre todo en Census.*
+*Traza (2026-10-14): las invariantes dejan de ser condiciones que deben cumplirse y pasan a ser normas que se pueden transgredir, con frecuencia y consecuencias (D-043).*
+
+### D-028 · La jerarquía y las conexiones espaciales son estructura propia de Pharos
+**Contexto.** D-014 lleva toda relación entre entidades a Nexus, y quedaba abierto si la contención entre lugares y sus conexiones eran relaciones de Nexus o estructura de Pharos.
+**Decisión.** La jerarquía espacial (qué lugar está dentro de cuál), que es **solo geográfica física**, y las conexiones entre lugares son **estructura propia de Pharos**, no relaciones de Nexus. Una casa está siempre dentro de su pueblo: no puede trasladarse. En Nexus van las relaciones que pueden cambiar. Precisa D-014 con esta excepción.
+**Consecuencias.** El nivel Topological de Pharos (D-029) es enteramente de Pharos. En el nivel Cartographic, la contención puede deducirse de la geometría sin duplicarse en Nexus. El enrutador de Pharos trabaja sobre su propia estructura.
+*Traza (2026-10-20): la referencia de contención la guarda el lugar contenido, que enlaza al que lo contiene (D-065).*
+*Traza (2026-11-29): la jerarquía es solo geográfica física; las divisiones políticas y otras agrupaciones que cambian o se solapan son áreas (D-093). El modelo de la conexión lo fija D-094.*
+
+### D-029 · Niveles de detalle: un eje propio por servidor del mundo físico y un eje común de etiquetas
+**Contexto.** No todos crean y juegan igual (ver «Para quién» en la visión). Un mundo rico puede tener zonas muy desarrolladas junto a otras apenas esbozadas.
+**Decisión.** Cada servidor del mundo físico tiene un eje de detalle propio, y todos comparten un eje común de etiquetas. En todos los ejes, cada nivel se construye sobre el anterior: para tener un nivel hay que pasar por los anteriores (por ejemplo, no hay nivel Realist sin Impressionist).
+
+El nivel de detalle se asigna **entidad por entidad**: no es una configuración del sistema completo ni de un servidor. Se asigna a la **entidad principal** de cada servidor: el lugar en Pharos, la criatura en Census, el objeto en Inventarium. Las demás entidades de un servidor (características y roles de Census, inventarios de Inventarium) no tienen nivel propio. Ejemplo ilustrativo: en Pharos, una ciudad donde transcurre gran parte de una saga puede estar en nivel Cartographic mientras el resto del mundo sigue en Topological. Una entidad puede tener más nivel que la que la contiene (una ciudad Cartográfica dentro de una región Topológica). En todos los ejes, el nivel de una entidad puede subir durante el juego por un evento (ilustrativo: un encantamiento convierte un objeto simple en un objeto con estados).
+- **Pharos**: 1 Topological, 2 Schematic, 3 Cartographic.
+- **Census**: 1 Basic, 2 Behavioral, 3 Agentive.
+- **Inventarium**: 1 Inventory, 2 Singular, 3 Interactive (D-034).
+- **Gens**: 1 Recognized, 2 Distinguished, 3 Immortal (D-035). Gens no hereda el eje de Census. Gens es una excepción: su nivel 3 no mide detalle, sino perdurabilidad y propiedad, aunque exige haber pasado por los niveles 1 y 2.
+- **Etiquetas (común a Pharos, Gens, Census, Inventarium y las relaciones de Nexus; D-030)**: 1 Identity, 2 Impressionist, 3 Realist. Los nombres se inspiran en la pintura (un cuadro impresionista frente a uno realista).
+- En la nota, el nivel del eje propio va en `detail` y el del eje de etiquetas, en `label_detail`, con el nombre del nivel en minúsculas (D-089).
+**Consecuencias.** Modelar el nivel de detalle orienta a la IA sobre cuánto puede generar o improvisar; lo que se genere o improvise y se establezca en juego se registra como hecho canónico (D-004). Los niveles bajos no son un «modo improvisación»: permiten que un mundo rico tenga zonas todavía sin desarrollar.
+*Traza (2026-10-12): las relaciones de Nexus entran en el eje de etiquetas (D-030); se explicita que no se pueden saltar niveles.*
+*Traza (2026-10-13): Gens recibe su nivel 3, Immortal (D-035), como excepción a que los niveles midan detalle.*
+*Traza (2026-10-13): se explicita que el nivel de detalle es de cada entidad, no una configuración del sistema ni de un servidor, y que una entidad puede tener más nivel que la que la contiene. Se añaden el eje de Inventarium (D-034), la subida de nivel por un evento durante el juego y el concepto de entidad principal.*
+*Traza (2026-10-14): se recogen los niveles 1 y 2 de Gens, Recognized y Distinguished (D-035).*
+*Traza (2026-11-09): el nivel va en `detail` y el de etiquetas, en `label_detail` (D-089).*
+*Traza (2026-12-05): en el MVP, Pharos tiene Topological y Schematic, este solo como datos (D-097, D-099); entran los tres niveles de etiquetas (D-098).*
+
+### D-030 · Etiquetas: entidades del mundo físico y relaciones de Nexus; estáticas y dinámicas
+**Decisión.**
+- Se etiquetan las entidades de Pharos, Gens, Census e Inventarium y las relaciones de Nexus.
+- En una relación, la entidad de Nexus cuenta su origen y las etiquetas dinámicas con su historial recogen cómo evoluciona a lo largo del tiempo (ejemplo ilustrativo: la relación entre dos personajes).
+- Las **etiquetas estáticas** (nivel Impressionist) no cambian durante el juego.
+- Las **etiquetas dinámicas** (nivel Realist) llevan información adicional y pueden cambiar. Tienen historial en el que solo se añade, con referencia al evento de Chronicon que causó cada cambio.
+- En caso de conflicto, las etiquetas prevalecen sobre la descripción.
+- No son tags de Obsidian: las estáticas van en la propiedad `labels`, no en `tags`; las dinámicas van en el cuerpo, con su valor vigente en la sección **Labels** y sus cambios en **History** (D-053, D-089).
+**Consecuencias.** La trazabilidad alcanza al estado de las entidades físicas (un objeto que se rompe, un lugar que se quema) y a la evolución de las relaciones. Las etiquetas siguen sujetas a D-011: no contienen reglas mecánicas. El estado de una relación de Nexus es su conjunto de etiquetas dinámicas: no hay un mecanismo de estado aparte (D-014).
+*Traza (2026-10-12): la versión inicial excluía las relaciones de Nexus; se incluyen, y su estado pasa a ser su conjunto de etiquetas dinámicas.*
+*Traza (2026-10-16): las etiquetas no usan la clave reservada `tags` de Obsidian (D-053).*
+*Traza (2026-11-09): la clave de las etiquetas estáticas es `labels`; las dinámicas van en las secciones Labels y History (D-089).*
+
+### D-031 · Census: características, roles y criaturas
+**Contexto.** D-025 dejó abierto si Census guarda tipos además de individuos. Los niveles de detalle de Census (D-029) lo concretan.
+**Decisión.** Census guarda entidades de definición (características y roles) y su entidad principal, la criatura:
+- Un **registro de características por lugar**: información estadística agregada (edad, sexo, estructura del hogar, profesión, renta…), con características base y otras que pueden definirse. Cada característica se divide en grupos definidos arbitrariamente. El vínculo con el lugar de Pharos es una relación de Nexus.
+- **Roles**: entidades vinculadas a zonas de Pharos mediante Nexus. Cada combinación de grupos de características corresponde al menos a un rol, y varias combinaciones pueden apuntar al mismo. Un rol da rasgos comunes a quienes lo comparten, aunque tengan procedencias distintas, y permite al DJ pedir o interpretar rápidamente un personaje de ese tipo. Un individuo puede tener varios roles a la vez. Los roles pueden ser tan específicos como quiera el creador, cada uno con su definición, sus detalles y su agenda (ilustrativo: en lugar de un solo «aristócrata», «familia real», «alta nobleza», «príncipes», «infanzones»). Los roles pueden formar una **jerarquía**: un rol inferior se deriva de uno superior según la regla común de herencia (D-051). El rol viene dado por las características y por la cultura asociada. Las características mandan sobre el rol: un rol no puede contradecirlas (un esclavo no se vuelve aristócrata por encontrar un cofre de oro).
+- **Criaturas** (individuos o personajes): la entidad principal de Census, la que tiene nivel de detalle (D-029). Toda criatura forma parte siempre de una población. Las criaturas se crean bajo demanda a partir de la distribución de la población; existen al menos las que ya tienen entrada en Gens. El DJ puede generar todos los individuos de una zona si quiere simular su población entera, pero no es automático.
+
+Niveles de una criatura:
+- **1 · Basic**: solo tiene características, con valores posibles en la zona de Pharos donde vive (edad, profesión, cultura…).
+- **2 · Behavioral**: el DJ la promociona cuando quiere y le asigna uno o varios roles. Requiere que su zona tenga roles definidos; si no los tiene, el DJ los crea antes.
+- **3 · Agentive**: la criatura tiene una agenda base efectiva, propia o de su rol (D-032, D-082). Las agendas se crean de forma incremental: cuando un rol recibe una agenda base, los individuos de nivel 2 con ese rol pasan a nivel 3 y pueden entrar en una simulación.
+
+El nivel es siempre de cada criatura, nunca de una zona: que una zona tenga roles o agendas definidos no obliga a que sus habitantes suban de nivel, y el DJ puede mantener un individuo en nivel 1.
+
+La cultura aparece en Census de dos formas: como característica del registro por lugar, que recoge su distribución estadística (qué proporción de la población es de cada cultura), y, para cada individuo concreto, como relación de pertenencia en Nexus (D-023). Lo mismo vale para la religión (D-050). Afecta a Census: para una cultura dada habrá combinaciones de características posibles y otras no. Los roles no son invariantes (D-027): describen, no prescriben, y no llevan sanción.
+**Consecuencias.** Census pasa de «criaturas» a población y criaturas. Las combinaciones permitidas de características se expresan como invariantes de Cultus (D-043).
+*Traza (2026-10-13): el nivel de detalle es de cada criatura, no de la zona; los requisitos de promoción son roles (nivel 2) y agendas (nivel 3), que se crean de forma incremental; se elimina la pregeneración automática de todos los individuos de una zona; toda criatura forma parte siempre de una población; los roles pueden ser muy específicos y se menciona la jerarquía de roles como idea en estudio.*
+*Traza (2026-10-14): las invariantes pasan a ser de Cultus (D-027).*
+*Traza (2026-10-14): los roles se distinguen de las invariantes porque describen y no llevan sanción; las combinaciones permitidas de características se expresan como invariantes (D-043).*
+*Traza (2026-10-16): se precisa que la cultura es una característica estadística del registro por lugar y, para cada individuo, una relación de pertenencia en Nexus.*
+*Traza (2026-10-16): la religión se trata igual que la cultura (D-050).*
+*Traza (2026-10-16): la jerarquía de roles deja de estar en estudio y sigue la regla común de herencia (D-051).*
+*Traza (2026-11-08): una criatura es Agentive cuando tiene una agenda base efectiva, propia o de su rol (D-082).*
+
+### D-032 · Agendas de PNJs en Census; posiciones calculadas
+**Contexto.** La ficha de Gens dejaba abierto si las rutinas de PNJs eran de Gens o de Chronicon.
+**Decisión.** Las **agendas** (horas, lugares y actividades) son entidades de Census, vinculadas a un individuo, un rol, un lugar o un personaje de Gens, y se crean de forma incremental (D-082). Una criatura de nivel 2 con una agenda base efectiva, propia o de su rol, pasa a nivel 3 (Agentive, D-031). Si tiene varios roles con agenda, su agenda combina las de cada rol según reglas de prioridad. Las criaturas con agenda pueden entrar en un modelo basado en agentes (ABM) que represente la actividad de una zona; no hace falta que estén todos sus habitantes. La posición de un PNJ se **calcula** cuando hace falta (por ejemplo, al saltar a una escena); no es un hecho canónico. Los eventos de Chronicon afectan a las agendas activando agendas eventuales que se imponen a la vigente o la sustituyen (D-082).
+**Consecuencias.** Las rutinas no son de Gens ni de Chronicon. El efecto de los eventos sobre las agendas y la reubicación de los individuos al cambiar de agenda los fija D-082. Las horas de las agendas se expresan en vectums (D-060). Los agentes usan el enrutador de Pharos. La posición de los PJ sí es canónica y vive en Nexus (D-112).
+*Traza (2026-10-13): las agendas se definen por rol y de forma incremental; la simulación incluye solo a las criaturas con agenda.*
+*Traza (2026-10-19): los eventos declaran su efecto sobre las agendas (D-062); el tiempo de las agendas se expresa en vectums (D-060).*
+*Traza (2026-11-08): las agendas son entidades vinculadas a individuo, rol, lugar o personaje de Gens; los eventos activan agendas eventuales; la reubicación la fija D-082.*
+*Traza (2026-12-19): posición de los PJ en Nexus (D-112).*
+
+### D-033 · Vigil no es una especialización de Nexus
+**Contexto.** D-015 hacía de Vigil una especialización de Nexus.
+**Decisión.** Vigil no es una especialización de Nexus. Sustituye a D-015.
+**Consecuencias.** Se mantiene como servidor de la capa abstracta (quién sabe qué). Su modelo y su relación con Nexus y con Chronicon los fija D-052.
+*Traza (2026-10-16): el modelo de Vigil, antes por definir, lo fija D-052.*
+
+### D-034 · Niveles de detalle de Inventarium
+**Contexto.** D-029 dejó por definir el eje propio de Inventarium. La mayoría de los objetos se enriquecen bien con etiquetas, pero hay dos casos que no: los objetos en cantidad y los objetos con estados.
+**Decisión.**
+- **1 · Inventory**: el objeto es solo una línea de un inventario (nombre y, si hace falta, cantidad), sin identidad propia, en la sección **Items** del inventario (D-089). Ejemplos ilustrativos de inventarios: el equipo de un personaje, la mercancía de una tienda, lo que hay en una habitación, los libros de una biblioteca. El inventario sí es una entidad de Inventarium; su vínculo con un dueño o un lugar es una relación de Nexus (D-014).
+- **2 · Singular**: el objeto tiene `id` (D-017) y puede tener descripción, etiquetas y relaciones propias. Singularizar un objeto lo decide siempre el DJ.
+- **3 · Interactive**: el objeto tiene estados, transiciones, condiciones y efectos. Todo lo que tiene estados es un objeto de Inventarium de nivel 3, incluidas puertas, cierres y mecanismos. Ejemplos ilustrativos: un cofre o una caja fuerte que se abre con llave o combinación; un mecanismo de puzle; una varita que da un poder u otro según las palabras pronunciadas.
+
+Reglas:
+- Todo objeto está siempre en un único inventario. Los objetos de nivel 1 son líneas del propio inventario. Los de nivel 2 y 3 enlazan desde su nota al inventario en el que están (`inventory`), y el inventario no los lista: su contenido completo se calcula (D-065). Ilustrativo: un arma legendaria clavada en una roca enlaza al inventario de ese lugar.
+- No todo lugar de Pharos tiene inventario: crear el inventario del mundo entero no es factible. Cuando el DJ pone el foco en un lugar sin inventario (por ejemplo, cuando los personajes llegan a un sitio nuevo), genera uno si lo considera oportuno, con objetos de nivel 2 y 3 si hacen falta (una puerta cerrada, una llave).
+- Cuando un objeto cambia de manos, siempre cambia de inventario. Una línea de nivel 1 se da de baja en un inventario y de alta en otro. Un objeto de nivel 2 o 3 cambia el enlace a su inventario. Además, el DJ puede singularizarlo: la línea de nivel 1 se da de baja y nace la nota del objeto, que enlaza al mismo inventario, en el mismo evento.
+- Los cambios tienen historial con referencia al evento de Chronicon que los causó (D-030). El historial está donde está el dato: las altas y bajas de líneas de nivel 1, en el inventario; los cambios de inventario de un objeto de nivel 2 o 3, en el objeto. Qué ha entrado o salido de un inventario se calcula combinando ambos.
+- Nivel 3: el estado actual es una etiqueta dinámica (D-030). La máquina de estados es una regla del mundo, no una regla mecánica (D-024): Inventarium la guarda y delega las condiciones en el servidor que corresponda (una llave poseída en Nexus, una tirada en Codex).
+- Un objeto puede subir de nivel durante el juego por un evento (D-029).
+
+**Consecuencias.** El mobiliario (D-020) es de nivel 1 mientras sea una lista sin descripción; con descripción pasa a nivel 2, y con estados, a nivel 3. El enrutador de Pharos depende del estado de las puertas y cierres de Inventarium en sus conexiones (D-028). Los efectos de las transiciones sobre otros servidores (una criatura que aparece, un objeto que queda a la vista) siguen abiertos.
+*Traza (2026-10-20): los objetos de nivel 2 y 3 enlazan a su inventario en lugar de aparecer como línea en él; el historial de sus cambios de inventario pasa al objeto (D-065).*
+*Traza (2026-11-08): las condiciones y los efectos de las máquinas de estados usan el lenguaje común de D-083.*
+*Traza (2026-11-09): el enlace al inventario va en `inventory` y las líneas de nivel 1, en la sección Items (D-089).*
+
+### D-035 · Eje de Gens: Recognized, Distinguished, Immortal
+**Contexto.** D-029 dejó por definir el eje propio de Gens. Como servicio del modelo de negocio (visión, «Personajes inmortalizados»), se quiere dar perdurabilidad y propiedad a los personajes más allá de la campaña y de la cuenta del DJ.
+**Decisión.**
+- **1 · Recognized**: el personaje recibe un nombre. Los PJs y los PNJs de Census que reciben el foco (D-025, D-026) tienen nombre en Gens y se hace seguimiento de su historia: son susceptibles de recibir insignias.
+- **2 · Distinguished**: el personaje recibe insignias por su historia y sus logros (D-036).
+- **3 · Immortal**: el personaje y sus insignias se llevan a blockchain. El personaje es el NFT principal y sus insignias, *soulbound tokens* (SBT, intransferibles) vinculados a él. Es un servicio bajo demanda. Se puede inmortalizar un PJ, ligado a su jugador, o un PNJ, a iniciativa del DJ.
+- El nivel 3 es una excepción a D-029: no mide detalle, sino perdurabilidad y propiedad. Sí respeta que no se pueden saltar niveles: para inmortalizar un personaje, este tiene que haber pasado antes por los niveles 1 y 2 de Gens.
+- A la cadena se llevan **hechos e insignias** (D-036).
+- Pharos no se lleva a la cadena. Lo que perdura es el relato: los lugares existen porque los personajes hablaron de ellos y contaron historias sobre ellos.
+- Como las insignias registran momentos de la historia del personaje, ninguna queda invalidada por cambios posteriores en la bóveda (D-018).
+- Como todo lo relativo a blockchain, queda fuera del MVP (D-008).
+**Consecuencias.** Toda entrada de Gens empieza en nivel Recognized. Queda abierto qué hechos se llevan a la cadena. Los personajes inmortalizados quedan vinculados a su saga: forman su salón de la fama y son la única vía por la que los jugadores participan de los derechos de la saga (D-057).
+*Traza (2026-10-14): también se pueden inmortalizar PNJs; el personaje es el NFT principal y sus insignias, SBT vinculados a él; la definición de insignia pasa a D-036.*
+*Traza (2026-10-14): se recogen los niveles 1 y 2, Recognized y Distinguished.*
+*Traza (2026-10-17): se resuelve cómo conviven los personajes inmortalizados con las sagas: vinculados a ellas, salón de la fama y participación en sus derechos (D-057). Desaparece la referencia al marketplace (D-002).*
+
+### D-036 · Insignias
+**Contexto.** D-035 dejó la insignia por definir.
+**Decisión.**
+- La insignia es el instrumento de los jugadores para enriquecer a sus personajes. Muestra lo que no es estadística ni texto de trasfondo: el recorrido vital del personaje (batallas, lugares visitados, relaciones con otros personajes) y, en general, cualquier momento que el jugador decida registrar. La acompaña en adelante.
+- Las insignias de un personaje, en una línea de tiempo, cuentan su historia: para saber quién fue no hay que revisar las sesiones grabadas.
+- Una insignia tiene **nombre**, **nivel** (★, ★★ o ★★★) y **texto descriptivo**. Es **autocontenida**: no referencia eventos de Chronicon ni otras entidades.
+- Registra un **momento** de la historia del personaje, no un estado vigente. Ejemplo ilustrativo: «Nombrado capitán», no «Es capitán»; perder el rango sería otra insignia, que no anula la anterior.
+- Tipos, cada uno con su jerarquía:
+  - **Prowess** (meritorias): Experience y Achievement (★) → Merit (★★) → Champion (★★★).
+  - **Standing** (sociales): Community (★) → Cause o Partnership (★★); Cause → Leadership (★★★); Partnership → Legacy (★★★, D-038).
+- **Consumo**: una insignia de nivel superior se obtiene consumiendo insignias de nivel inferior, que ya no pueden volver a usarse para ese fin. La insignia consumida no cambia ni desaparece: Gens guarda aparte qué insignias se han consumido y para obtener cuál.
+- «A discreción» significa siempre negociación entre jugador y DJ: el jugador propone y el DJ concede, como en cualquier mesa de rol.
+- Todas las concesiones las ofrece el DJ: las reglas de concesión (incluidas las de fin de partida, capítulo o campaña) son reglas para el DJ, no automatismos del sistema. Si una insignia exige invertir recursos (Cause, Partnership), lo decide el DJ.
+- Partnership y Leadership dependen de relaciones de Nexus (un vínculo, un liderazgo). La insignia es el registro histórico del momento en que nació ese lazo, aunque luego se rompa: un personaje puede tener varias Partnership (ilustrativo: cinco matrimonios).
+- No hay catálogo: las insignias se crean ad hoc. El DJ las pone a disposición de los jugadores al inicio o al final de la partida.
+- Son **opcionales**: hay jugadores que querrán usarlas y otros que no.
+- Viven en **Gens**. Las pueden tener PJs y PNJs.
+- Son ligeras, lo que permite acuñarlas como SBT vinculados al NFT principal del personaje en el nivel Immortal (D-035).
+**Consecuencias.** El estado vigente que refleja una insignia vive donde corresponde (ilustrativo: un vínculo o un liderazgo como relación de Nexus; los recursos invertidos, en Inventarium o Codex); la insignia no es fuente de verdad (D-004). En la cadena, una insignia consumida tampoco cambia (D-035). La línea de tiempo se ordena en vectums (D-060). Las pruebas secretas de Achievement son información restringida de Vigil (D-052). El detalle de cada insignia está en la ficha de Gens.
+*Traza (2026-10-14): se suprimen las insignias de estado.*
+*Traza (2026-10-14): se definen el nivel (★ a ★★★), las jerarquías Prowess y Standing, el consumo y que las concesiones las ofrece siempre el DJ; «a discreción» significa que el jugador propone y el DJ concede.*
+*Traza (2026-10-16): las pruebas secretas de Achievement son información restringida de Vigil (D-052).*
+*Traza (2026-10-19): la línea de tiempo usa el modelo de tiempo de D-060.*
+
+### D-037 · Juego individual entre sesiones
+**Contexto.** Hay jugadores para los que el rol es un pasatiempo de mesa y otros que lo usan para crear historias fantásticas (visión, «Para quién»). Estos últimos necesitan seguir desarrollando a sus personajes sin esperar a la siguiente reunión.
+**Decisión.**
+- Entre sesiones, un jugador puede seguir desarrollando su personaje de forma individual con una **aplicación de jugador** (Epos, D-044) conectada a Mythos, cuya IA interactúa con el mundo declarativo (D-066), siempre bajo la supervisión del DJ.
+- El DJ puede dejar planteados **retos opcionales** (misiones secundarias, subtramas) que los jugadores aceptan o ignoran. Pueden contribuir a la trama principal o ser completamente individuales. Ejemplo ilustrativo: al llegar a un castillo, un personaje visita las caballerizas y otro el mercado intramuros.
+- Solo es viable donde el DJ ha creado el escenario con suficiente nivel de detalle (D-029).
+- Los jugadores no tienen los archivos de la saga: todo está en Mythos (D-044). Todo cambio de estado que surja del juego individual es una **propuesta**, como una PR en un repositorio: solo pasa a ser canónico cuando el DJ la acepta y comprueba que no choca con lo que hayan hecho otros jugadores (D-018).
+- Los retos tienen como resultado insignias (D-036).
+- La aplicación de jugador es independiente de Mythos (D-006). Podrá integrarse en Mythos para que el DJ juegue su propia aventura y la depure, pero no es prioritario.
+**Consecuencias.** Mythos necesita una herramienta para revisar y aceptar propuestas. Los secretos del DJ quedan protegidos porque no salen de Mythos (D-044). El juego individual se hace conectado al servidor de Mythos, que el DJ deja encendido (D-045). Por ahora no hay bloqueos: los conflictos entre propuestas se detectan al fusionar y los resuelve el DJ (D-087).
+*Traza (2026-10-15): el cifrado ligero y Git como mecanismo de propuestas, que eran propuestas, se sustituyen por lo decidido en D-044.*
+*Traza (2026-10-28): los jugadores dejan de tener los archivos de la saga y Epos deja de guardar la información de la campaña: todo está en Mythos, que aporta la IA (D-044, D-066).*
+*Traza (2026-11-08): sin sistema de bloqueos por ahora: los conflictos se resuelven al fusionar (D-087).*
+*Traza (2026-12-06): fuera del MVP, como Epos (D-101).*
+
+### D-038 · Legacy y herencia
+**Contexto.** La insignia Legacy (D-036) contempla que un PNJ herede al personaje cuando muere. Las insignias no se invalidan ni se transfieren (D-035, D-036).
+**Decisión.**
+- Cuando un personaje muere, sus insignias se conservan como registro de su historia y quedan cerradas: no recibe más.
+- Obtener Legacy significa disponer de un PNJ heredero (ilustrativo: un hijo del matrimonio del personaje u otro PNJ unido a él por un vínculo Partnership).
+- El heredero no recibe las insignias del fallecido: recibe **insignias nuevas** que recogen la herencia. Ningún token se mueve.
+- Las posesiones heredadas siguen las reglas de Inventarium y Nexus (cambio de inventario, D-034).
+- Todo queda a discreción del DJ: qué insignias nuevas recibe el heredero y qué posesiones hereda.
+**Consecuencias.** La herencia es compatible con los *soulbound tokens*. El heredero, si no lo era ya, pasa a tener entrada en Gens.
+
+### D-039 · Modelo de relación de Nexus: participantes, posiciones y organizaciones
+**Contexto.** D-014 definía extremos dirigidos o mutuos y dejaba abiertas las relaciones con más de dos extremos y los grupos.
+**Decisión.**
+- Una relación tiene una lista de **participantes**, cada uno con su **posición**. En la nota, el frontmatter enlaza a los participantes (`participants`) y la sección **Participants** del cuerpo recoge la posición de cada uno (D-053, D-089). En una relación dirigida, las posiciones son distintas (ilustrativo: `lord` / `vassal`); en una mutua, todos tienen la misma (`spouse` / `spouse`). Cada participante puede leer la relación desde su posición.
+- Las relaciones pueden ser **n-arias**. Una **organización** es una relación n-aria, desde un grupo pequeño (ser hermanos) hasta uno grande (un gremio, un reino).
+- Una relación vigente (`lifecycle: ongoing`, D-040) tiene **al menos un participante**. Una relación de un solo participante es válida (ilustrativo: un conflicto contra uno mismo, D-061, o una relación de hermanos en la que solo queda uno tras una baja). Una relación preparada (`latent`) o terminada (`ended`) puede no tener participantes (ilustrativo: una organización del guion todavía sin miembros, o un gremio que los ha perdido a todos).
+- Una relación puede ser **participante de otra relación**. Así se relacionan las organizaciones entre sí (ilustrativo: dos gremios rivales). No se restringen los ciclos.
+- **Altas y bajas.** Hay un proceso sencillo para dar de alta y de baja a los participantes. Cada alta o baja queda en el historial con referencia al evento de Chronicon que la causó (D-062). La lista de participantes muestra a los actuales.
+- Solo pueden participar en una relación las entidades con `id` (D-017).
+- Las relaciones **no tienen nivel de detalle**. Llevan etiquetas (D-030), y el nivel de una etiqueta es independiente del nivel de detalle de cualquier entidad.
+- Si una relación no es simétrica (ilustrativo: A ama a B y B solo lo tolera), se modela con una o dos relaciones dirigidas.
+- Hay dos clases de relación (`kind`): **estructurales** (`structural`), las que crea el propio sistema (Census↔Gens, D-025; estadísticas de Codex, D-011; inventario↔dueño, D-034; características↔lugar, D-031), y **narrativas** (`narrative`). Las estructurales pueden no tener descripción y se pueden filtrar en las consultas y en el grafo.
+- Existen **relaciones secretas**, a las que los jugadores no tienen acceso.
+**Consecuencias.** Quedan resueltos el nombre del campo para las relaciones mutuas y las relaciones con más de dos extremos. El historial de una relación recoge también las altas y bajas de participantes (D-014). Qué es secreto y quién lo conoce lo modela Vigil (D-052); la protección técnica consiste en que lo secreto no sale de Mythos (D-044).
+*Traza (2026-10-16): el modelo de los secretos pasa a Vigil (D-052).*
+*Traza (2026-10-16): las posiciones de los participantes van en el cuerpo de la nota (D-053).*
+*Traza (2026-10-28): la protección de lo secreto deja de ser criptográfica: no sale de Mythos (D-044).*
+*Traza (2026-11-09): toda alta o baja referencia su evento (D-062); la clase de relación va en `kind` y las posiciones, en la sección Participants (D-089).*
+*Traza (2026-11-28): mínimo de un participante solo en las relaciones vigentes; se admiten las relaciones de un solo participante (D-061).*
+
+### D-040 · Funcionamiento de Nexus
+**Decisión.**
+- **Vigencia.** Una relación no se borra al terminar: se cierra. Su ciclo de vida es la etiqueta dinámica reservada **`lifecycle`**: `latent` (preparada en el guion, todavía sin vigencia), `ongoing` (vigente) y `ended` (terminada). Su historial recoge cuándo y por qué se abrió y terminó. Solo las relaciones `ongoing` cuentan como vigentes.
+- **Plantillas de tipo opcionales** (`nexus/types/`): notas reutilizables con las posiciones (`positions`), los sinónimos (en `aliases`) y las etiquetas sugeridas (`suggested_labels`) de un tipo. El tipo sigue siendo libre (D-014) y nadie está obligado a usar una plantilla. Una herramienta sugiere los tipos ya usados antes de crear uno nuevo.
+- **Una nota por relación** en `nexus/relations/` (D-089), con los participantes enlazados en el frontmatter para que funcione el grafo de Obsidian. El historial va en el cuerpo de la nota y solo se añade (D-053).
+- **Relaciones derivadas** (ilustrativo: primos a partir de dos relaciones de parentesco): se calculan en la consulta. No se guardan y no son hechos canónicos, igual que las posiciones de D-032. Sus reglas las fija D-092.
+- **Herramientas de grafo**, además de las de creación y edición: `get_relations(entity, at?)`, `path_between(a, b)` y `neighborhood(entity, depth)`. El catálogo completo lo fija D-091.
+- **Avisos narrativos** (ilustrativo: PNJs aislados, tensiones sin eventos, ocasiones para ofrecer insignias Partnership o Leadership, D-036): Nexus aporta las consultas y Mythos presenta los avisos al DJ.
+**Consecuencias.** Con notas pequeñas y un historial que solo crece, se simplifica la fusión de propuestas (D-037). `get_relations` recibe con `at` un momento en vectums (D-060).
+*Traza (2026-10-16): enlaces en el frontmatter e historial en el cuerpo de la nota (D-053).*
+*Traza (2026-10-19): la consulta temporal de relaciones usa el modelo de tiempo de D-060.*
+*Traza (2026-11-09): se fijan los nombres de los campos de la plantilla (D-089).*
+*Traza (2026-11-28): la vigencia pasa a ser la etiqueta `lifecycle` (`latent`, `ongoing`, `ended`), porque D-089 no admite valores booleanos y las relaciones del guion necesitan un estado previo; la consulta temporal de relaciones se integra en `get_relations` con `at` (D-091).*
+*Traza (2026-11-28): las reglas de las relaciones derivadas las fija D-092.*
+*Traza (2026-11-28): las notas de relación van en `nexus/relations/` (D-089).*
+
+### D-041 · Entidades de Cultus y estructura propia de la cultura
+**Contexto.** D-023 dejó sin definir los tipos de entidad de Cultus. Según D-014, toda relación entre entidades vive en Nexus.
+**Decisión.**
+- Cultus tiene cinco tipos de entidad: **cultura** (la entidad principal), **idioma**, **religión**, **invariante** y **rasgo** (D-046), cada una con su carpeta: `cultus/cultures/`, `cultus/languages/`, `cultus/religions/`, `cultus/invariants/` y `cultus/traits/`.
+- Las referencias que *definen* una cultura son **estructura propia de Cultus**, no relaciones de Nexus: sus idiomas con su función, sus religiones con su reconocimiento (`recognition`), su cultura madre, las invariantes que adopta y sus rasgos. Es una excepción a D-014, como la de D-028.
+- La pertenencia de una entidad a una cultura sigue siendo una relación de Nexus (D-023).
+- Una cultura puede derivarse de otra indicando su cultura madre en `parent`, según la regla común de herencia (D-051).
+**Consecuencias.** Estos campos no tienen historial: las culturas no cambian durante el juego (D-047).
+*Traza (2026-10-15): se añade el rasgo como quinto tipo de entidad (D-046).*
+*Traza (2026-10-15): se cierra la pregunta sobre cómo cambia una cultura con el tiempo: no cambia (D-047).*
+*Traza (2026-10-16): la herencia de las subculturas sigue la regla común de D-051.*
+*Traza (2026-11-16): el estatus de cada religión se llama reconocimiento (`recognition`), como en D-042.*
+
+### D-042 · Campos de la cultura
+**Decisión.**
+- Campos del MVP: `id` y nombre real (título y `aliases`, D-053), `endonym` (cómo se llama a sí misma), `exonyms`, `parent`, `languages` (cada idioma con su función, `function`: `primary`, `trade`…; el idioma litúrgico es de la religión, D-050), `religions` (cada religión con su reconocimiento, `recognition`: `official`, `majority`, `tolerated`, `persecuted`), `kinship` (matrimonio, descendencia, residencia tras el matrimonio y herencia), `stratification` (estamentos, castas o sociedad igualitaria, y movilidad social) e `invariants` (D-043).
+- Campos opcionales: roles de género (`gender_roles`), ritos de paso (`rites_of_passage`), valores (`values`), tabúes (`taboos`), estética (`aesthetics`), y calendario y festividades (`calendar`).
+- El gobierno no es de Cultus: un reino es una organización de Nexus (D-039). Por ahora, su forma de gobierno se indica con etiquetas de esa organización (D-030).
+- Los campos descriptivos toman sus valores del catálogo de rasgos de la saga (D-046).
+- En la nota, el frontmatter enlaza los idiomas, las religiones y las invariantes; la función de cada idioma, el reconocimiento de cada religión y los parámetros de cada invariante adoptada van en las secciones **Languages**, **Religions** e **Invariants** del cuerpo (D-053, D-089).
+**Consecuencias.** La estructura del nombre completo (`naming`) es del idioma, no de la cultura (D-049). `stratification` alimenta los roles de Census (D-031). El modo de subsistencia no es de Cultus (D-047). El calendario y las festividades de una cultura son rasgos descriptivos (D-046); no hay calendario calculable (D-060).
+*Traza (2026-10-15): la forma de gobierno de una organización se indica, por ahora, con etiquetas (D-030).*
+*Traza (2026-10-15): los campos descriptivos toman sus valores del catálogo de rasgos (D-046).*
+*Traza (2026-10-15): se elimina el campo `law`, porque Cultus no modela sistemas jurídicos y la sanción se indica al adoptar cada invariante (D-043, D-047); el modo de subsistencia queda fuera de Cultus (D-047).*
+*Traza (2026-10-16): el idioma litúrgico pasa a la religión (D-050); se quita la función `liturgical`.*
+*Traza (2026-10-16): `naming` pasa al idioma (D-049).*
+*Traza (2026-10-19): el calendario de una cultura es una vista sobre el tiempo en vectums (D-060).*
+*Traza (2026-11-08): el calendario de una cultura es un rasgo descriptivo; no hay calendario calculable (D-060).*
+*Traza (2026-11-09): se fijan los nombres de los campos según el diccionario; el nombre real es el título y va en `aliases`; valores y tabúes pasan a ser dos campos; idiomas, religiones e invariantes se reparten entre frontmatter y cuerpo (D-089).*
+
+### D-043 · Modelo de las invariantes
+**Contexto.** D-027 dejó abierto cómo se expresan, se comprueban y se aplican las invariantes.
+**Decisión.**
+- La **norma** es una entidad reutilizable con un enunciado (`statement`, la descripción de su nota) y lo que restringe (`constrains`, en la sección **Constrains** del cuerpo; ilustrativo: como máximo un participante vigente en posición `spouse` en relaciones de tipo `marriage`).
+- Cada cultura la **adopta** con sus propios parámetros, en la sección **Invariants** del cuerpo de su nota (D-089):
+  - `source`: costumbre (`custom`), ley (`law`) o religión (`religion`). Si es religión, la columna opcional **`religion`** enlaza la religión concreta (D-050): la norma solo se aplica a los miembros de la cultura que también pertenecen a esa religión (relación de Nexus). Si se omite, la norma religiosa se aplica a todos los miembros.
+  - `prevalence`: probabilidad de que un individuo generado transgreda la norma, en una escala cerrada: `unheard_of` (0: Census nunca genera transgresores, solo los crea el DJ), `exceptional` (1 de cada 1000), `rare` (1 de cada 100), `uncommon` (1 de cada 20) y `common` (1 de cada 5). Las probabilidades son fijas y comunes a todas las sagas. La actitud ante la transgresión no es una frecuencia: la expresan `severity` y `visibility`.
+  - `visibility`: abierta (`open`), discreta (`discreet`) o secreta (`secret`).
+  - `severity`: gravedad de la sanción si se descubre la transgresión, en una escala cerrada: `none`, `mild` (reproche, multa, penitencia), `serious` (exclusión, cárcel, expulsión) y `severe` (castigo extremo). El tipo de sanción se deduce de `source` (social, legal o religiosa); el castigo concreto lo narra el DJ.
+  - `exemptions`: excepciones por rol, como lista de enlaces a roles separados por comas en la celda.
+- Una **excepción legítima** (`exemptions`; ilustrativo: la familia real puede ser polígama) no es una **transgresión**.
+- La invariante actúa en tres momentos:
+  1. Al generar individuos en Census, se cumple salvo con la frecuencia que marque `prevalence`. Si sale una transgresión, se generan también sus consecuencias (ilustrativo: una relación secreta, D-039).
+  2. Al editar, `check_invariants` avisa al DJ y nunca bloquea (D-004).
+  3. En la narración, Mythos presenta las transgresiones como avisos narrativos (D-040).
+- Las combinaciones de características no posibles en una cultura (D-031) también se expresan como invariantes.
+- Cultus da por defecto la frecuencia de transgresión (`prevalence`); Census puede cambiarla para un lugar concreto, en la sección **Invariants** del registro de características del lugar (`culture` · `invariant` · `prevalence`). Solo se cambia `prevalence`. El cambio vale para el lugar y los que contiene (D-028), salvo que alguno tenga el suyo. Es distinto de derivar una cultura (D-051): derivar dice que una gente es distinta; el cambio local, que en un sitio se comporta distinto (ilustrativo: un puerto de paso donde se relaja la norma para todas las culturas presentes).
+- **`constrains`** son condiciones del lenguaje común (D-083), una por línea, que deben cumplirse todas. La referencia de contexto **`member`** representa a cada miembro del ámbito de la norma; el sistema la evalúa para cada uno, con el `id` de su entrada en Census (D-026). Ilustrativo: `nexus.count(member, type: marriage, position: spouse) <= 1`.
+- Una línea que el servidor no sabe leer es una nota para el DJ (D-083): se admiten **invariantes solo narrativas**, que dan tono sin comprobarse.
+- **Ámbito**: la adopción lleva una columna opcional **`applies_to`** con los roles o grupos de características a los que se limita la norma. Si se omite, la norma se aplica a todos los miembros de la cultura. Es una lista separada por comas en la celda: los roles, como enlaces; los grupos, como `característica: grupo` (ilustrativo: `sex: female`). Basta con cumplir uno de los elementos; un ámbito más complejo se escribe en `constrains`.
+- A un individuo sin roles (nivel Basic) no le alcanzan `applies_to` ni `exemptions` expresados por rol: queda fuera de las normas limitadas a un rol y no puede acogerse a una excepción por rol. Sí le alcanzan los expresados por grupos de características.
+- **Generación**: Census genera al individuo y comprueba la norma; si no la cumple y el sorteo de `prevalence` no le da la transgresión, lo genera de nuevo. El sorteo solo se aplica a los individuos que genera Census: una entrada creada a mano (ilustrativo: la de un PJ) solo pasa por `check_invariants`, que avisa sin bloquear.
+- En una relación entre miembros de culturas distintas, cada uno se comprueba contra las normas de su propia cultura; si chocan, resuelve el DJ (D-047).
+- **Transgresiones existentes**: se calculan y no se guardan; no son hechos canónicos (como las relaciones derivadas, D-040, o las posiciones, D-032). El hecho canónico es el dato que incumple la norma. La consulta `transgressions(scope)` de Cultus evalúa las normas sobre los individuos existentes de un ámbito (cultura, lugar o individuo) y devuelve **siempre todas**, con su norma, gravedad y visibilidad. `check_invariants` es la misma evaluación para un individuo al editarlo.
+- El DJ puede marcar una transgresión como **conocida** para que deje de aparecer en los avisos narrativos, y volver a marcarla como desconocida. La marca es de la campaña: se guarda en la sección **Acknowledged** de la nota de campaña (D-086) y la gestiona Mythos con `acknowledge_transgression(member, invariant)` y `unacknowledge_transgression(member, invariant)`. Mythos cruza la lista de Cultus con esas marcas; al consultar puede mostrarlas todas, indicando cuáles son conocidas. Una marca cuya transgresión ya no existe la señala la validación.
+- Usa dos consultas nuevas, que pasan a los catálogos de sus servidores: `nexus.count(entity, type, position)`, que cuenta las relaciones vigentes (D-040) de ese tipo en las que la entidad participa con esa posición, y `census.characteristic(entity, name)`, el grupo de la entidad en una característica.
+**Consecuencias.** Una transgresión secreta genera información restringida en Vigil (D-052) y conecta con Chronicon. Los conflictos entre costumbre y ley, o entre culturas distintas, los resuelve el DJ (D-047).
+*Traza (2026-10-15): Census puede cambiar la frecuencia por defecto para un lugar concreto; los conflictos entre costumbre y ley o entre culturas los resuelve el DJ (D-047).*
+*Traza (2026-10-16): un `source` religioso puede apuntar a la religión concreta (D-050).*
+*Traza (2026-10-16): las transgresiones secretas se registran en Vigil (D-052).*
+*Traza (2026-11-09): los valores de `source`, `prevalence` y `visibility` van en inglés; la adopción va en la sección Invariants de la cultura, y lo que restringe, en Constrains (D-089).*
+*Traza (2026-11-16): se fija el formato de `constrains` con la referencia `member`, el ámbito `applies_to`, las invariantes solo narrativas, la regla para individuos sin roles, la generación por sorteo solo en lo que genera Census y las consultas `nexus.count` y `census.characteristic`.*
+*Traza (2026-11-16): `prevalence` pasa a ser una escala cerrada con probabilidades fijas; se quita `tolerated` y `minority` pasa a `uncommon`.*
+*Traza (2026-11-16): `sanction` pasa a `severity`, una escala cerrada; el tipo de sanción se deduce de `source`; se fija el formato de las listas de `applies_to` y `exemptions`.*
+*Traza (2026-11-16): la religión concreta de una norma religiosa va en la columna opcional `religion`, que limita la norma a los fieles de esa religión.*
+*Traza (2026-11-16): el cambio local de `prevalence` se guarda en el registro de características del lugar y vale también para los lugares contenidos.*
+*Traza (2026-11-16): las transgresiones se calculan con `transgressions(scope)`; el DJ puede marcarlas como conocidas en la nota de campaña (D-086).*
+
+### D-044 · Epos: aplicación de jugador conectada a Mythos por P2P
+**Contexto.** D-037 define una aplicación de jugador independiente de Mythos, pero no dice cómo se juega con ella durante la sesión, cómo llegan las propuestas al DJ ni cómo se protegen los secretos.
+**Decisión.**
+- La aplicación de jugador se llama **Epos**.
+- Epos es una interfaz para interactuar con la **hoja de personaje**, no con el tablero: declarar acciones, con captura de la voz del jugador (D-066, D-074), tirar (D-068), consultar el personaje y sus insignias, y los retos (D-045).
+- Durante la sesión, Epos se conecta **en remoto a Mythos por P2P**. La topología es en **estrella**: Mythos es el nodo central y dirige la sesión; los Epos no se conectan entre sí (D-069).
+- Por ahora solo hay partida **remota**: Epos no se usa en partidas presenciales.
+- El DJ tiene su **panel de control**, con la información oculta, en un monitor, y comparte su **pantalla principal** con los jugadores mediante un software de terceros (ilustrativo: Zoom). Lo que se ve en la pantalla compartida es la vista de jugadores.
+- **Los secretos no salen de Mythos.** Epos solo guarda la información de su personaje (hoja mecánica, insignias y cuaderno), para consultarla sin conexión; nada de lo que su PJ no conoce sale de Mythos (D-075). Los secretos sí pueden llegar al proveedor de IA que configura el DJ (D-077).
+- Epos solo funciona **conectado** a Mythos. Para jugar entre sesiones, el DJ deja encendido el servidor de Mythos (D-006, D-045). No hay juego offline: sin conexión, el jugador solo puede consultar la información de su personaje (D-075).
+- Las **propuestas** del juego entre sesiones llegan a Mythos por P2P. No se descartan otros medios.
+- El DJ propone los **retos** desde Mythos y el jugador los acepta en Epos (D-045).
+- La tecnología P2P es libp2p, sin servidores externos (D-069).
+**Consecuencias.** Mythos necesita una capa de red P2P, gestionar una sesión con varios jugadores conectados y distinguir el panel de control de la pantalla compartida. Mythos no transmite la pantalla: lo hace el software de terceros. Epos sigue siendo independiente de Mythos (D-037), pero actúa como cliente suyo. Git no es el transporte de las propuestas, que viajan por P2P; Mythos sí usa Git como motor interno para guardar las ramas (D-087). Mythos y Epos son aplicaciones, no servidores: sus fichas están en la carpeta `aplicaciones/`.
+*Traza (2026-10-15): se añade que Mythos debe estar conectado para comunicarse con Epos y que los retos se proponen en Mythos y se aceptan en Epos. D-045 introduce una excepción a la topología en estrella para los retos colaborativos offline.*
+*Traza (2026-10-18): la ficha de Epos pasa a `aplicaciones/epos.md` y la de Mythos, a `aplicaciones/mythos.md`.*
+*Traza (2026-10-28): Epos pasa a ser una interfaz de la hoja de personaje y no muestra el tablero; la vista de jugadores se ve en la pantalla que el DJ comparte con software de terceros; Epos deja de guardar la información de la campaña, cifrada o en binario: los secretos no salen de Mythos y no hay juego offline; desaparece la excepción a la topología en estrella de D-045.*
+*Traza (2026-11-01): la tecnología P2P es libp2p, sin servidores externos (D-069); Epos captura la voz del jugador (D-074); Epos guarda la información de su personaje para consultarla sin conexión (D-075); los secretos pueden llegar al proveedor de IA del DJ (D-077).*
+*Traza (2026-11-08): Git no es el transporte de las propuestas, pero sí el motor interno con el que Mythos guarda las ramas (D-087).*
+*Traza (2026-12-06): fuera del MVP (D-101). En el MVP, la vista de jugadores es Foundry VTT, que sustituye a la pantalla compartida, y la voz va por StreamYard (D-103).*
+
+### D-045 · Retos opcionales en Epos
+**Contexto.** D-037 introduce los retos opcionales y D-044 define cómo se conectan Mythos y Epos, pero ninguna dice cómo descubre el jugador los retos, cómo los acepta ni cómo se juegan.
+**Decisión.**
+- Cada jugador tiene en Epos una **lista de retos opcionales**, distinta para cada jugador.
+- La lista **depende del lugar** donde está el personaje y se acumula por niveles (ilustrativo: al entrar en una ciudad aparecen los retos de la ciudad; si el personaje entra en su mercado, se suman los del mercado). Además de la ubicación podrán influir otros criterios, como lo que sabe el personaje, su cultura o su nivel; por definir.
+- La lista **se actualiza con eventos**: el movimiento de una zona a otra es el primero, pero puede haber otros. La mantiene Mythos, también en el juego desatendido, aunque el movimiento que la provoca sea todavía una propuesta.
+- Cada reto tiene una **breve descripción narrativa** con información pública a la que el personaje tiene acceso (ilustrativo: una historia oída en el mercado sobre una desaparición, un rumor sobre la corte, la leyenda de un lago encantado).
+- Los retos se **aceptan** estando conectado a Mythos, normalmente durante una sesión de juego. El jugador marca el reto y los demás jugadores lo ven. Varios jugadores pueden aceptar el mismo reto y **colaborar**.
+- Un reto se juega con el DJ humano o de forma **desatendida**, con la IA de Mythos como DJ (D-066). En los dos casos, Epos está conectado a Mythos, cuyo servidor el DJ deja encendido (D-006, D-044).
+- Un reto colaborativo puede jugarse de forma desatendida: **dos o más Epos conectados a Mythos** con la IA como DJ. Se mantiene la topología en estrella (D-044, D-069).
+- Tras un reto jugado de forma desatendida, los cambios de estado son una **propuesta** que el DJ revisa en Mythos, como una *pull request*: el jugador resuelve el reto en su propia rama y el DJ hace *merge* o corrige lo necesario para evitar conflictos (D-037).
+- Los retos dan **insignias** (D-036).
+- Reparto entre subsistemas: el reto es una subtrama y pertenece a **Chronicon**; su asociación a lugares es una relación y vive en **Nexus** (D-014); los lugares son de **Pharos** (D-028); la información pública de la descripción toca a **Vigil** (D-033).
+**Consecuencias.** Mythos necesita herramientas para crear retos, asociarlos a lugares y eventos, y revisar las ramas de los jugadores. Mythos necesita dirigir retos desatendidos con su IA, también en grupo. Epos necesita mostrar la lista y marcar aceptaciones. Vigil tiene un primer caso de uso concreto: qué información pública conoce cada personaje, resuelto con `public_intel` y `what_knows` (D-052).
+*Traza (2026-10-16): la información pública de los retos se consulta en Vigil (D-052).*
+*Traza (2026-10-28): el juego offline pasa a ser desatendido, siempre conectado a Mythos, que mantiene la lista de retos y aporta la IA; los retos colaborativos se juegan con varios Epos conectados a Mythos y desaparece la excepción a la topología en estrella (D-044).*
+*Traza (2026-11-08): los retos son tramas con `kind: challenge` (D-080).*
+*Traza (2026-12-06): fuera del MVP (D-101).*
+
+### D-046 · Catálogo de rasgos culturales de la saga
+**Contexto.** Los campos descriptivos de una cultura (D-042) eran texto libre: dos culturas vecinas podían describir lo mismo de forma distinta y no había manera de ver qué compartían.
+**Decisión.**
+- Los campos descriptivos de la cultura toman sus valores de un **catálogo común a toda la saga**: tanto los del MVP (`kinship`, `stratification`) como los opcionales (`gender_roles`, `rites_of_passage`, `values`, `taboos`, `aesthetics`, `calendar`). Quedan fuera los nombres (título y `aliases`, `endonym`, `exonyms`) y las referencias a entidades (`parent`, `languages`, `religions` e `invariants`).
+- Cada valor es un **rasgo** con `id` y descripción, guardado en `cultus/traits/<campo>/`. La cultura enlaza sus rasgos, así que el grafo de Obsidian muestra qué culturas comparten cuáles.
+- El catálogo es **abierto**, como los tipos de Nexus (D-040): una herramienta sugiere los rasgos que ya existen antes de crear uno nuevo.
+- Una cultura derivada hereda los rasgos de su cultura madre y puede añadir, quitar o sustituir rasgos (D-051).
+**Consecuencias.** El rasgo es el quinto tipo de entidad de Cultus (D-041). Que varias culturas vecinas compartan rasgos refuerza la coherencia del mundo. Los rasgos no llevan parámetros propios de cada cultura (D-047).
+*Traza (2026-10-15): los rasgos no llevan parámetros (D-047); se quita `law` de la lista de campos (D-042).*
+*Traza (2026-10-16): la herencia de rasgos sigue la regla común (D-051).*
+*Traza (2026-11-09): los campos opcionales reciben su nombre en el diccionario (D-089).*
+
+### D-047 · Cultus se mantiene simple
+**Contexto.** Openlore modela partidas de rol, no simulaciones a largo plazo. Varias preguntas abiertas de D-041 a D-046 llevaban a modelar sistemas jurídicos y la evolución de las culturas.
+**Decisión.**
+- Cultus **no modela sistemas jurídicos**. Si chocan la costumbre de una cultura y la ley de un territorio, o los cónyuges son de culturas distintas, el DJ lo resuelve improvisando.
+- Las culturas **no cambian** durante el juego: no tienen historial ni reglas de evolución. Sí se pueden **derivar** (D-051); ilustrativo: al dar detalle a una zona nueva del mapa, se deriva su cultura de otra existente. Derivar no es evolucionar.
+- Las culturas **no tienen nivel de detalle** (D-029).
+- Los rasgos **no llevan parámetros** propios de cada cultura (D-046).
+- El **modo de subsistencia** no es de Cultus.
+- Criterio general: si Cultus se complica, se recorta.
+**Consecuencias.** Se cierran las preguntas abiertas de D-041, D-042 y D-046, y la de costumbre frente a ley de D-043. Se elimina el campo `law` de la cultura (D-042): la sanción se indica al adoptar cada invariante (D-043).
+*Traza (2026-10-16): se distingue derivación (admitida, D-051) de evolución en el tiempo (no admitida).*
+
+### D-048 · Cultus da tonos, no profundidad
+**Contexto.** La cultura de los personajes es una ayuda para el DJ. D-047 ya establece que Cultus se mantiene simple.
+**Decisión.**
+- Las entidades de Cultus no se desarrollan en profundidad. Idiomas, religiones y rasgos aportan **tonos básicos** que se combinan entre sí.
+- Cada idioma y cada religión se describe con **pocas variables**.
+- A partir de ellas, una **IA crea combinaciones creíbles**: nombres de personajes y de lugares, o texto inventado que suene a ese idioma.
+- El DJ que quiera más puede diseñar por su cuenta, más allá de las reglas sencillas de Openlore. Cultus no lo impide, pero tampoco lo modela.
+- Lo que genere la IA y quede establecido en juego se registra como hecho canónico (D-004; ilustrativo: el nombre de un PNJ). El texto de ambientación no es canónico salvo que se registre.
+- Cultus también propone nombres de lugares a partir de la cultura de la zona, igual que con los PNJ (D-026). El lugar sigue siendo de Pharos. La consulta `place_culture(place)` da la cultura y el idioma de un lugar: la cultura con mayor proporción en el registro de características de Census del lugar o, si no lo tiene, del primer lugar que lo contiene y lo tiene (D-028); el idioma es el primero `primary` de esa cultura. Si no hay registro, no devuelve nada. El DJ puede indicar siempre otra cultura o idioma.
+**Consecuencias.** Las reglas de idiomas y religiones de D-023 son reglas sencillas. Las variables del idioma y de la religión se fijan en D-049 y D-050.
+*Traza (2026-10-16): se fijan las variables del idioma (D-049) y de la religión (D-050).*
+*Traza (2026-11-16): se añade `place_culture` para obtener la cultura y el idioma con que se nombra un lugar.*
+
+### D-049 · Idioma
+**Contexto.** D-048 deja el idioma en unas pocas variables que dan tono.
+**Decisión.**
+- El idioma da un tono sonoro, no una gramática. Sirve para generar nombres de PNJ (D-026), nombres de lugares (D-048) y texto de ambientación.
+- Campos:
+  - `id` y nombre real (título y `aliases`, D-053).
+  - `sonority`: uno o dos adjetivos (ilustrativo: áspero, melódico).
+  - `sounds`: sonidos frecuentes.
+  - `avoided`: sonidos que evita.
+  - `syllables`: forma de las sílabas.
+  - `affixes`: prefijos y terminaciones por tipo de nombre y sexo, en la sección **Affixes** del cuerpo: tabla `affix` · `placement` (`prefix`, `suffix`) · `name_kind` (`person`, `place`) · `sex` (opcional: un grupo de la característica `sex` de Census, D-031; vacío vale para todos) · `weight` (opcional, entero, por defecto 1). Puede haber varias filas para el mismo caso: el generador elige entre ellas según su peso. Una fila con el afijo vacío permite nombres sin afijo. Los afijos son tendencias, no reglas: el generador sin IA respeta los pesos; con IA, la tabla es una guía de estilo.
+  - `naming`: estructura del nombre completo de una persona (ilustrativo: nombre de pila y patronímico).
+  - `inspiration`: opcional, una lengua real de referencia.
+  - `lexicon`: palabras establecidas en juego con su significado. Solo se añade. Va en la sección **Lexicon** del cuerpo (`word` · `meaning` · `event`, este último opcional: el evento que la estableció, D-090).
+- `generate_names(language, name_kind, sex, religion)` devuelve varias candidatas y el DJ elige. `sex` se toma de la entrada en Census del individuo; si no hay afijos para su grupo, se usan los comunes. La religión aporta elementos al nombre (D-050). El generador tiene en cuenta el `lexicon` del idioma y los nombres ya registrados de las culturas que lo hablan como idioma principal (`primary`): los personajes de Gens que pertenecen a ellas y los lugares de sus zonas. No recibe la cultura: dos culturas que comparten idioma comparten estilo; para diferenciarlas está el dialecto. El nombre elegido se registra en Gens o en Pharos y pasa a ser canónico (D-004).
+- `generate_text(language, length)` produce ambientación, que no es canónica salvo que se registre.
+- Cuando una palabra recibe significado en juego, se añade al `lexicon`.
+- Sin IA, un generador sencillo combina sílabas y afijos a partir de las mismas variables (D-016).
+- No modela gramática ni la evolución de la lengua (D-047). Sí admite **dialectos**: un idioma puede derivarse de otro (D-051). El dialecto hereda el `lexicon` de la madre; las palabras establecidas jugando en el dialecto se añaden solo al dialecto.
+**Consecuencias.** El `lexicon` es la fuente de coherencia entre nombres generados en momentos distintos. Varias culturas pueden compartir un idioma y, con él, su `naming`.
+*Traza (2026-10-16): se añade `naming`, que antes era de la cultura (D-042).*
+*Traza (2026-10-16): se admiten dialectos como idiomas derivados (D-051).*
+*Traza (2026-11-09): el nombre real es el título y va en `aliases`; los afijos y el léxico van en el cuerpo (D-089).*
+*Traza (2026-11-16): la muestra de estilo de `generate_names` son los nombres de las culturas que hablan el idioma como principal; el generador no recibe la cultura.*
+*Traza (2026-11-16): se fija el formato de Affixes, con varias filas por caso, peso y fila vacía para nombres sin afijo; el sexo sale de la característica `sex` de Census; el parámetro `gender` pasa a `sex` y `kind` a `name_kind`.*
+*Traza (2026-11-16): la tabla Lexicon recibe la columna opcional `event` (D-090).*
+
+### D-050 · Religión
+**Contexto.** D-048 deja la religión en unas pocas variables que dan tono.
+**Decisión.**
+- La religión da un tono de creencia: qué se venera, qué se exalta, qué se condena y cómo se nota en la vida diaria. No es teología. Influye en los nombres, en las invariantes de origen religioso, en los roles de Census (clero y devotos) y en el texto de ambientación.
+- Campos:
+  - `id` y nombre real (título y `aliases`, D-053).
+  - `ethos`: uno o dos adjetivos (ilustrativo: austera, extática).
+  - `structure`: `monotheistic`, `polytheistic`, `animistic`, `ancestral`, `godless`…
+  - `figures`: pocas figuras principales, cada una con su nombre (generado con el idioma) y su dominio. Van en la sección **Figures** del cuerpo.
+  - `exalts` y `condemns`: lo que exalta y lo que condena.
+  - `clergy`: si tiene clero, cómo se llama y su papel. Va en la sección **Clergy** del cuerpo.
+  - `practices`: dos o tres prácticas visibles.
+  - `symbol`: su símbolo principal (útil para descripciones e imágenes, D-019).
+  - `liturgical_language`: idioma litúrgico, opcional.
+  - `name_elements`: lo que aporta a los nombres y cómo (prefijo, sufijo o segundo nombre: `prefix`, `suffix`, `second_name`). Va en la sección **Name elements** del cuerpo.
+- Mecánica:
+  - `generate_names` añade los `name_elements` a una parte de los nombres generados (D-049).
+  - Una invariante con `source` religioso puede apuntar a la religión (D-043). `condemns` inspira invariantes, pero no las genera.
+  - `clergy` sugiere un rol de Census.
+  - `generate_text` puede usar el idioma litúrgico y las figuras.
+- La religión de un individuo se trata como la cultura: característica estadística del registro por lugar y, para cada individuo, relación de pertenencia en Nexus (D-031).
+- El idioma litúrgico es de la religión, no de la cultura (D-042).
+- Las figuras solo dan tono. Si una figura llega a actuar en la historia, es un personaje de Gens enlazado a su religión mediante Nexus.
+- No hace teología ni cosmología detallada (D-048). La magia o los poderes divinos con efecto mecánico son de Codex (D-024); las intervenciones divinas como sucesos de la historia, de Chronicon.
+**Consecuencias.** Las religiones minoritarias de un lugar se expresan en la distribución de Census, igual que las culturas.
+*Traza (2026-11-09): se fijan los nombres de los campos y los valores de `structure` según el diccionario; las figuras, el clero y los elementos de nombre van en el cuerpo (D-089).*
+
+### D-051 · Herencia por derivación
+**Contexto.** Las culturas podían derivarse de una cultura madre (D-041), pero la regla de herencia no estaba definida. Los idiomas y las religiones necesitan lo mismo (dialectos, sectas, herejías), y la jerarquía de roles de Census (D-031) plantea las mismas preguntas.
+**Decisión.** Una regla común de herencia para culturas, idiomas, religiones y roles de Census:
+- Una entidad puede tener un `parent` del mismo tipo (cultura de cultura, idioma de idioma, religión de religión, rol de rol). Solo uno.
+- Se hereda todo salvo `id`, el nombre real (título y `aliases`) y `endonym`, que son siempre propios.
+- **Campos de un solo valor**: se heredan; si la hija pone otro valor, lo sustituye.
+- **Listas de valores simples** (ilustrativo: `sounds`, `avoided`, `practices`): si la hija la define, sustituye la lista entera.
+- **Listas de elementos con identidad** (ilustrativo: `invariants`, `figures`, entradas del `lexicon`, `languages`, `religions`): se combinan por clave; la hija puede añadir, quitar o modificar un elemento concreto (ilustrativo: la misma invariante con otra `prevalence`).
+- **Quitar**: la nota derivada lleva una sección **Removed** (`field` · `key`). `field` es la propiedad o sección de la que se quita (ilustrativo: `invariants`, `kinship`, `Figures`, `Lexicon`); `key`, el elemento (un enlace, el nombre de una figura, una palabra del léxico). Con `key` vacía se anula el campo entero heredado. Añadir es poner solo lo nuevo; modificar, poner una fila con la misma clave.
+- La tabla **Affixes** del idioma es una lista simple: si la hija la define, sustituye la tabla entera.
+- La cadena puede tener varios niveles y no admite ciclos.
+- La **versión efectiva** se calcula y no se guarda: `resolve(id)` devuelve la entidad con todo lo heredado: toma lo de la madre, quita lo que indica Removed, añade lo de la hija y sustituye lo que coincide en la clave. Census, el generador de nombres y Mythos trabajan siempre con ella. Mythos muestra al DJ la versión efectiva y marca qué viene de la madre.
+- Derivar es una relación fija, no una evolución en el tiempo (D-047).
+**Consecuencias.** La nota de una entidad derivada solo contiene lo que la distingue de su madre. Las palabras establecidas en un dialecto se añaden solo al dialecto (D-049). La jerarquía de roles de Census deja de estar en estudio (D-031).
+*Traza (2026-11-09): lo que no se hereda incluye el nombre real, que es el título y va en `aliases` (D-053, D-089).*
+*Traza (2026-11-16): se añade la sección Removed para quitar elementos heredados o anular un campo; Affixes se sustituye entera.*
+
+### D-052 · Modelo de Vigil: información y quién la conoce
+**Contexto.** D-033 dejó abierta la naturaleza de Vigil. Varias decisiones le encargan trabajo: relaciones secretas (D-039), transgresiones secretas (D-043), pruebas secretas de Achievement (D-036) e información pública de los retos (D-045).
+**Decisión.**
+- Vigil **no guarda hechos canónicos**: guarda **información** (`intel`) tal como se conoce en el mundo, y quién la conoce. Los hechos viven en su servidor: los eventos en Chronicon (programados de antemano o añadidos por el DJ a su conveniencia), las relaciones en Nexus, los lugares en Pharos…
+- Campos de una `intel`:
+  - `id` (D-017) y `statement`: el enunciado, que es la descripción de la nota (D-089).
+  - `about`: opcional, las entidades a las que se refiere. Si no hay entrada en Chronicon ni en otro servidor, el `statement` tiene que bastar.
+  - `accuracy`: `accurate`, `partial` o `inaccurate`. Se admite información falsa (rumores equivocados, engaños).
+  - `restricted`: la información solo la ven los jugadores cuyo PJ la conoce.
+  - `conceals`: opcional, las entidades cuya existencia es secreta (ilustrativo: un pasadizo, una relación secreta). Quedan ocultas en la vista de jugadores salvo para quien conozca una información que las revela. Una información sobre una entidad (`about`) no la oculta (ilustrativo: «X es un espía» no oculta a X). Si `conceals` no está vacío, la información debe estar restringida; la validación avisa (D-053).
+  - `public_in`: lugares de Pharos donde es de dominio público; se acumula por la jerarquía de Pharos (D-028).
+  - `known_by`: lista en la que solo se añade; cada entrada con `holder`, `how` (`witnessed`, `told`, `rumor`, `document`, `deduced`), `event` (el evento de Chronicon mediante el que se registró) y, si los hay, `by` (quién lo contó) y `via` (un objeto de Inventarium). El momento es el del evento (D-064): no hay campo de tiempo propio.
+- **Quién puede conocer**: personajes de Gens y organizaciones de Nexus (D-039). Lo que sabe una organización lo sabe quien es o ha sido miembro desde que la organización lo supo: quien entra después lo hereda y quien sale no lo olvida. Se calcula en la consulta. Una criatura de Census sin entrada en Gens no tiene conocimiento propio: si debe saber algo, el DJ le pone el foco (D-025).
+- **Registro**: siempre explícito, también el de los testigos; Vigil no deduce quién estaba presente. Hay tres vías: el DJ, los efectos que declara el autor en el guion (D-063) y las sugerencias de la IA que el DJ acepta (D-075). Es selectivo: solo se registra lo que importa. Cuando un secreto se revela, el DJ registra a los nuevos conocedores (ilustrativo: un jugador revela a sus compañeros un rumor oído en el mercado que conduce a una prueba de Achievement; se registra como `told`).
+- **Visibilidad**: todo es visible para los jugadores salvo lo restringido. La vista de jugadores es **por jugador**: ve lo restringido solo si lo conoce su PJ. Se reparte entre la pantalla compartida, que solo muestra lo no restringido, y el cuaderno del personaje en Epos (D-075). Un jugador puede revelar información a sus compañeros dentro de la ficción, en voz alta, y el DJ lo registra. Los mensajes entre jugadores no cuentan como conocimiento de los personajes (D-069).
+- El DJ siempre puede recuperar todo lo que sabe un personaje (`what_knows`) e interpretarlo.
+- Aplicaciones:
+  - Relación secreta (D-039): `intel` restringida que oculta la relación (`conceals`).
+  - Secreto de un lugar: los datos son de Pharos; quién los conoce, de Vigil. Si lo secreto es la existencia de un lugar o una conexión, va en `conceals`.
+  - Transgresión secreta (D-043): Census genera una `intel` restringida que conocen los implicados.
+  - Prueba secreta de Achievement (D-036): `intel` restringida que nadie conoce hasta que se supera o un personaje la descubre y la revela a otros personajes.
+  - Retos (D-045): `public_intel(place)` y `what_knows(pj)`.
+  - PNJs narrados por IA: Mythos pasa a la IA lo que sabe el PNJ (D-004).
+- Quién conoce qué es **estructura propia de Vigil**, no relaciones de Nexus: excepción a D-014, como D-028 y D-041.
+- Sin nivel de detalle (D-029) y sin olvido.
+- Herramientas: catálogo en D-088.
+**Consecuencias.** Lo restringido no sale de Mythos (D-044). `event` referencia un evento de la crónica de Chronicon (D-059), con su momento en vectums (D-060). Una nota por `intel` en `vigil/`, con historial que solo crece, simplifica la fusión de propuestas (D-037). La nota sigue el formato común (D-053): `known_by` va como lista plana de enlaces en el frontmatter y su detalle, en la sección **Known by** del cuerpo, con las columnas `holder`, `how`, `by`, `via` y `event` (D-089).
+*Traza (2026-10-16): el formato de la nota lo fija D-053.*
+*Traza (2026-10-19): `event` referencia la crónica (D-059) y usa el modelo de tiempo de D-060.*
+*Traza (2026-10-28): la protección de lo restringido deja de ser cifrado en Epos: no sale de Mythos (D-044).*
+*Traza (2026-11-01): revelar información a los compañeros es dentro de la ficción, en voz alta; los mensajes entre jugadores no cuentan (D-069).*
+*Traza (2026-11-01): la vista por jugador se reparte entre la pantalla compartida y el cuaderno del personaje (D-075).*
+*Traza (2026-11-08): `restricted` se limita a la información y se añade `conceals` para las entidades secretas; el momento de cada entrada de `known_by` es el de su evento; lo que sabe una organización lo sabe quien es o ha sido miembro desde que lo supo (antes, solo los miembros actuales); el registro tiene tres vías explícitas (D-063, D-075); las herramientas pasan a D-088.*
+*Traza (2026-11-09): los valores de `accuracy` son `accurate`, `partial` e `inaccurate`; el enunciado es la descripción de la nota; columnas de Known by según el diccionario (D-089).*
+*Traza (2026-12-06): en el MVP, la vista por jugador se reparte entre Foundry VTT, para lo no restringido, y Telegram, para lo restringido (D-103).*
+
+### D-053 · Formato de nota común: markdown compatible con Obsidian
+**Contexto.** D-016 y D-018 hacen de la bóveda Obsidian el almacenamiento canónico, pero no fijan el formato de las notas. Obsidian solo maneja bien propiedades planas: con listas de objetos, el panel de propiedades no las edita bien y los enlaces que contienen no cuentan para el grafo ni los backlinks. Openlore debe facilitar la vida a los DJs, y que una saga sea un repositorio de archivos legible y navegable, en un formato abierto y no cerrado, es una prioridad del proyecto. Obsidian y markdown se consideran el estándar.
+**Decisión.**
+- Toda entidad de todos los servidores es una **nota `.md` compatible con Obsidian**, con **frontmatter** (propiedades de Obsidian) y **cuerpo** en markdown. No hay archivos de datos aparte.
+- **Frontmatter**: solo propiedades planas (texto, número, lista, casilla, enlace). Incluye `id` (D-017) y los enlaces a las entidades referenciadas, como `"[[...]]"`, para que funcionen el grafo y los backlinks.
+- **Cuerpo**: lo estructurado (listas de elementos con varios campos) y los historiales, en secciones con encabezados fijos en inglés, como listas o tablas que el servidor sabe leer.
+- Los campos que enumeran las decisiones de cada servidor son el **modelo lógico**; la nota los reparte entre frontmatter y cuerpo según esta regla.
+- **Nombre de archivo legible**: el nombre de la entidad en minúsculas, en ASCII y con guiones bajos (ilustrativo: un personaje «Orrik de Issardi» → `orrik_de_issardi.md`). Las tildes y diacríticos se quitan; los nombres en otros alfabetos (cirílico, cuneiforme…) se transcriben con una transcripción internacional (ilustrativo: Ж → `zh`). El nombre es único dentro de su carpeta: una saga es una obra de autor, no una base de datos, y se evita repetir nombres.
+- **Nombre real**: el nombre de la entidad tal cual, con tildes o en su alfabeto original, es el título de la nota y va en la propiedad `aliases` de Obsidian, para que la búsqueda y las sugerencias de enlaces lo encuentren (ilustrativo: «Orrik de Issardi» en `orrik_de_issardi.md`).
+- **Enlaces con ruta**: los servidores escriben siempre los enlaces con la ruta desde la raíz de la bóveda (ilustrativo: `[[cultus/cultures/issardi]]`), así que una región, su cultura y su idioma pueden llamarse igual. El `id` es esa ruta sin extensión y es único en la saga. Si el nombre de la entidad cambia, se renombra el archivo y Obsidian actualiza los enlaces; el `id` del frontmatter se corrige también, y la validación avisa si no coincide con la ruta.
+- **Diccionario común de propiedades**: cada propiedad tiene un único tipo en toda la bóveda de la saga, sea cual sea el servidor. Lo fija D-089, con la tabla completa en `06-diccionario.md`.
+- No se usan las **claves reservadas** de Obsidian (`tags`, `aliases`, `cssclasses`) para otros fines. Las etiquetas estáticas de Openlore (D-030) van en `labels` (D-089).
+- Las **fechas del tiempo de juego** no usan el tipo fecha de Obsidian, que es del calendario real.
+- Los servidores **validan** las notas al leerlas y avisan, sin bloquear (D-004). Obsidian no puede impedir que se edite a mano un historial en el que solo se añade: se asume esta limitación (D-018).
+- **Excepción**: los paquetes de reglas de Codex son datos en YAML, fuera de la bóveda (D-071). El estado mecánico de una campaña sí son notas en `codex/`.
+- **Excepciones en `seminarium/`** (D-110): los códigos de rama y de semilla pueden salir del ASCII en los alfabetos posteriores al latino, y en la zona de preparación de una semilla el `id` es la ruta de destino, no la ruta de la nota.
+**Consecuencias.** Se resuelve el formato del `id` de D-017. Conviene configurar la bóveda para que Obsidian cree los enlaces con ruta absoluta y los actualice al renombrar, de modo que lo que el DJ enlace a mano siga la misma convención. Queda por definir el estándar de transcripción de cada alfabeto. La carpeta de adjuntos la fija D-100. La bóveda del DJ tiene todo en texto plano, incluido lo restringido en Vigil, que no sale de Mythos (D-044). El tiempo de juego es un entero en vectums (D-060).
+*Traza (2026-10-16): nombres de archivo en ASCII con transcripción de otros alfabetos; enlaces con ruta desde la raíz de la bóveda, y el `id` es esa ruta.*
+*Traza (2026-10-16): el nombre real va como título de la nota y en `aliases`; al renombrar se corrige el `id`.*
+*Traza (2026-10-19): se resuelve el formato del tiempo de juego: un entero en vectums (D-060).*
+*Traza (2026-10-28): lo restringido no llega cifrado a Epos: no sale de Mythos (D-044).*
+*Traza (2026-11-01): se añade la excepción de los paquetes de reglas de Codex (D-071).*
+*Traza (2026-11-09): el diccionario de propiedades y la clave de las etiquetas los fija D-089.*
+*Traza (2026-12-05): la carpeta de adjuntos la fija D-100.*
+*Traza (2026-12-06): los actores de Foundry VTT no forman parte de la bóveda: son copias, y su único vínculo es el `id` de la hoja de Codex que guardan en sus datos internos (D-104, D-107).*
+*Traza (2026-12-13): excepciones de nombre y de `id` en la carpeta de semillas (D-110).*
+
+### D-054 · Sagas colaborativas y jerárquicas
+**Contexto.** El modelo de negocio se centra en la creación de mundos complejos (D-002). Openlore quiere que sus sagas estén abiertas a la colaboración y a la extensión, para crear riqueza narrativa sin fin.
+**Decisión.**
+- Toda saga tiene un **creador de la saga**, que define el mundo o los mundos de la saga de forma jerárquica, por zonas (ilustrativo: planetas, continentes, regiones, ciudades), y una **trama central** con ramificaciones que siguen el mismo principio jerárquico.
+- El **marco** (tono, temas, sensaciones) no es de la saga sino de cada **campaña**: una misma saga puede acoger una campaña de misterio, otra de terror y otra de ciencia ficción (D-059). Se guarda en la nota de campaña (D-086).
+- Otros creadores amplían la saga con **contribuciones** (D-055).
+- Las tramas pueden cruzar todo el mapa disponible, sea cual sea el detalle de cada zona.
+- Todo el diseño de Openlore se orienta a la colaboración y a la extensión de los mundos.
+**Consecuencias.** La autoría de una saga es colectiva: hay que registrarla y repartir sus derechos (D-057). Hace falta curar qué forma parte de la saga (D-056).
+*Traza (2026-12-05): el marco deja de ser de la saga y pasa a cada campaña (D-086); el creador de la saga define el mundo y la trama central. Antes, el creador definía el marco de la saga.*
+
+### D-055 · Encargo de zona y contribución transversal
+**Contexto.** Una zona sin desarrollar puede tener muy poco detalle (ilustrativo: una ciudad que es un punto en el mapa y una descripción). Desarrollar una zona no atañe solo a Pharos: implica también a Cultus, Census, Chronicon, Vigil y otros servidores.
+**Decisión.**
+- Toda zona tiene unos **parámetros generales**, su **encargo** (nombre provisional), que sirven a la vez al DJ que juega en esa zona con poco detalle y al creador que decide desarrollarla a partir de ellos.
+- La **unidad de contribución** es un **paquete transversal** a todos los servidores, normalmente con foco en una zona: el desarrollo jugable de esa zona (lugares, población, culturas, tramas, información…). No es una nota suelta ni el contenido de un solo servidor.
+- Una contribución desarrolla el encargo de su zona sin contradecirlo.
+- La autoría sigue la **derivación** (la contribución deriva del encargo de su zona y de la saga), no la contención espacial de Pharos (D-028).
+- Una **zona** es un área de Pharos con encargo, no necesariamente política; el encargo va en la nota del área (D-093).
+**Consecuencias.** El encargo corresponde al nivel bajo de detalle de las entidades de la zona en cada servidor (D-029); la contribución lo sube. Quedan abiertos qué campos tiene el encargo, cómo se delimita y empaqueta una contribución dentro de la bóveda de la saga (D-016) y qué ocurre cuando dos creadores quieren desarrollar la misma zona.
+*Traza (2026-11-29): una zona es un área de Pharos con encargo; el encargo va en la nota del área (D-093).*
+*Traza (2026-12-05): la contribución deriva del encargo y de la saga; el marco ya no es de la saga (D-054).*
+
+### D-056 · Canon y derivados libres
+**Contexto.** Abrir las sagas a la colaboración (D-054) no puede comprometer su coherencia ni su calidad.
+**Decisión.**
+- Cualquiera puede derivar de una saga: es un **derivado libre**.
+- El **canon** es una capa de curación sobre los derivados: una contribución pasa a ser canónica cuando la acepta el autor de aquello de lo que deriva, igual que el DJ acepta las propuestas del juego individual (D-037).
+- Que algo exista como derivado no lo hace canónico.
+**Consecuencias.** Elegir qué entra en el canon decide también quién participa de los derechos de la saga (D-057). Quedan abiertos quién cura el canon en cada nivel de la jerarquía y si los derivados libres participan de una licencia de la saga.
+
+### D-057 · Arquitectura de derechos por derivación
+**Contexto.** Los derechos de autor de una saga deben repartirse entre todos los que la han hecho posible (D-054).
+**Decisión.**
+- Los derechos se reparten de forma jerárquica siguiendo el grafo de derivación entre la saga, los encargos y las contribuciones (D-055).
+- Participan el creador de la saga, los contribuidores y los jugadores cuyos personajes se han inmortalizado (D-035). Los jugadores participan **únicamente** a través de esos personajes.
+- Los personajes inmortalizados quedan vinculados a la saga y forman su **salón de la fama**, que les da prestigio.
+- La autoría, la derivación y las licencias se registran con blockchain y web3, que también reparten los ingresos. **Story Protocol** es el candidato, no decidido.
+- En la cadena va el registro, no el contenido: el contenido sigue en la bóveda (D-018).
+- Como todo lo relativo a blockchain, queda fuera del MVP (D-008).
+**Consecuencias.** Para licenciar una saga sin negociar con cada contribuidor, cada uno tiene que conceder de antemano, al contribuir o al inmortalizar un personaje, el derecho a licenciar bajo condiciones fijadas, como el acuerdo de contribución de los proyectos open source; requiere asesoramiento legal. Quedan abiertos: la política de reparto (un porcentaje fijo para cada ancestro o solo para el padre directo); cómo se pondera cada parte cuando se licencia solo una parte de la saga; si un personaje inmortalizado paga hacia la saga cuando se licencia por separado; qué pasa con los derechos cuando el NFT de un personaje cambia de manos; si habrá criptomoneda propia (probablemente no); y qué servidor o aplicación lleva la autoría y la derivación, que no encaja claramente en ninguno.
+*Traza (2026-12-05): el grafo de derivación parte de la saga, no del marco, que es de cada campaña (D-054).*
+
+### D-058 · Jugar gratis, contribuir pagando; ingresos por licencia de derechos
+**Contexto.** D-002 vendía sagas empaquetadas en un marketplace. Pero la saga es un repositorio de archivos en formato abierto (D-053): una vez descargada se puede copiar, así que su valor no puede depender de que los archivos sean secretos.
+**Decisión.**
+- Descargar una saga en Mythos y jugarla es **gratis**.
+- **Contribuir** a una saga se cobra como servicio. Da derecho a royalties (D-057) y pone una barrera de entrada a las contribuciones de baja calidad: quien contribuye lo hace por el disfrute del proceso creativo y por el orgullo de formar parte de la historia.
+- El negocio principal es **licenciar los derechos de las sagas** a terceros para libros, videojuegos, cine o series, pagando a todos los implicados (D-057).
+- Cuanto más se juega una saga y más lore se le añade, más interesante resulta para quien quiera explotarla. Es un incentivo para cuidar la calidad de las historias.
+**Consecuencias.** La protección de las sagas es jurídica, no técnica: cada saga necesita una licencia de uso (propuesto: libre para jugar, sin explotación comercial). Las cuotas de contribución sostienen la plataforma mientras una saga no se licencia. La editorial Openlore deja de ser el negocio: puede existir como un licenciatario más. Quedan abiertos el importe de la cuota de contribución y cómo entra en el canon el lore que nace jugando gratis.
+
+### D-059 · Saga y campaña: la campaña es una rama de la saga
+**Contexto.** Una saga se descarga y la juegan muchos grupos (D-058), y cada grupo vive su propia historia. Durante una campaña se pone el foco en PNJs de Census, que pasan a Gens; ocurren eventos; nacen tramas y subtramas, e incluso aparecen lugares nuevos en Pharos. Openlore no quiere un juego dirigista: los jugadores eligen cómo es su campaña, sin tirones hacia una secuencia lineal de eventos y lugares.
+**Decisión.**
+- La **saga** es la rama principal o canónica: su mundo, su estado inicial, sus tramas y su historia previa, sujetos al canon (D-056).
+- La **campaña** es la partida de un grupo con su DJ y es una **rama** de la saga, al estilo de Git. En ella se pueden crear o cambiar entidades de cualquier servidor.
+- Dos ramas pueden **divergir** tanto como dicten las acciones de los jugadores.
+- Chronicon distingue dos registros:
+  - el **guion**: lo que puede ocurrir (tramas, escenas y eventos programados). No es canónico.
+  - la **crónica**: lo que ha ocurrido. Es canónica y solo se añade.
+- Cuando un elemento del guion ocurre, pasa a la crónica, y puede cambiar al ocurrir; si no ocurre, se cancela. Los historiales de los demás servidores solo referencian eventos de la crónica.
+- Guion y crónica existen en todas las ramas: la saga guarda en la crónica su historia previa, y una campaña escribe guion nuevo cuando surgen tramas.
+- El reloj de juego es de la campaña (D-060).
+**Consecuencias.** Precisa D-016: la bóveda de una campaña es una rama de la bóveda de su saga, con la misma estructura de carpetas. Las ramas de los jugadores en el juego individual (D-037, D-045) son ramas de la campaña. Lo que nace en una campaña puede volver a la saga como contribución y entrar en el canon (D-056, D-058). El mecanismo de las ramas lo fija D-087: Mythos las gestiona con Git como motor interno, la campaña puede recibir las novedades de su saga y lo que nace en ella vuelve como contribución.
+*Traza (2026-11-08): el mecanismo de las ramas lo fija D-087.*
+
+### D-060 · Modelo de tiempo de juego: el vectum
+**Contexto.** Necesitan un modelo de tiempo de juego los historiales de Nexus, las etiquetas dinámicas e Inventarium, las agendas de Census, `known_by` de Vigil, la línea de tiempo de las insignias y los calendarios de Cultus. El tiempo y las horas de un mundo de ficción pueden no coincidir con los reales.
+**Decisión.**
+- El tiempo de juego es un **número entero**, al estilo del tiempo Unix, agnóstico del calendario de ficción. Hay **un único eje por saga**; el reloj, el «ahora», es de cada campaña (D-059).
+- El **0** lo fija el creador de la saga, normalmente en el momento en que empiezan las campañas. Los valores negativos son la historia previa.
+- Cada campaña registra su inicio (`start`) en vectums sobre el eje de la saga; por defecto, 0. Todo se guarda en el eje de la saga, así que al ramificar una campaña o devolver contenido a la saga no hay que convertir nada (D-056, D-059). Mythos puede mostrar también los vectums relativos al inicio de la campaña (`t − start`).
+- La unidad es el **vectum**. Un día tiene **1000 vectums**, de modo que se ve de un vistazo cuántos días han pasado (ilustrativo: 12 500 es el mediodía del día 12). Momentos de referencia del día:
+
+| Vectum | Momento |
+|---|---|
+| 0 | Medianoche |
+| 250 | Amanecer (~6:00) |
+| 333 | Desayuno (~8:00) |
+| 500 | Mediodía, almuerzo |
+| 750 | Atardecer (~18:00) |
+| 792 | Cena (~19:00) |
+| 1000 | Medianoche siguiente |
+
+- En los mundos cuyos días duran distinto que los terrestres (fantasía, otros planetas), el día sigue teniendo 1000 vectums: el vectum homogeneiza el paso del tiempo. En una saga con varios planetas se usa un **tiempo universal**: el vectum no depende del día de ningún planeta.
+- **Precisión variable**: se puede indicar cualquier precisión, desde un vectum exacto hasta un intervalo o solo el orden respecto a otro evento.
+- **Por ahora no hay calendario**: el tiempo se guarda y se muestra en **vectums crudos**. Los calendarios y festividades de las culturas son rasgos descriptivos de Cultus (D-042, D-046).
+- Un momento impreciso se escribe como un intervalo (`when_from`, `when_to`), cuyo ancho expresa la precisión, o como un orden relativo (`after`, `before`) (D-064, D-079).
+- **Sesiones reales**: cada sesión registra el intervalo de vectums que se jugó en ella.
+- El tiempo **salta entre escenas** y el reloj avanza a esos saltos.
+**Consecuencias.** Se resuelve el formato del tiempo de juego de D-053: un entero en vectums, no el tipo fecha de Obsidian. El `start`, el «ahora» y las sesiones reales los fija D-086.
+*Traza (2026-10-19): en una saga con varios planetas se usa un tiempo universal; se cierra la pregunta de qué día define el vectum.*
+*Traza (2026-11-08): un único eje por saga, con el 0 fijado por su creador; cada campaña registra su inicio en vectums y puede mostrar el tiempo relativo a él. Antes, el 0 era el inicio de la primera sesión de cada campaña.*
+*Traza (2026-11-08): el `start`, el «ahora» y las sesiones reales se guardan en las notas de campaña y de sesión (D-086).*
+*Traza (2026-11-08): por ahora no hay calendario: el tiempo se guarda y se muestra en vectums crudos; se elimina el calendario de referencia de Chronicon; un momento impreciso se escribe con un intervalo o un orden relativo.*
+
+### D-061 · Trama y conflicto
+**Contexto.** En el rol tradicional hay un puñado de personajes y una secuencia de eventos sencilla. Openlore enriquece los lugares con culturas y multiplica los personajes, las subtramas, los testigos y los secretos. El DJ es humano y necesita un orquestador que ponga orden en la línea temporal, como un guion para un director de cine: qué viene a continuación, quién y dónde. Una IA que dirija de forma autónoma lo necesita todavía más (D-063).
+**Decisión.**
+- La **trama** es una entidad de Chronicon. Las tramas son **jerárquicas**: la trama central de la saga (D-054) se ramifica en subtramas. Puede haber tantas en paralelo como se quiera, largas o cortas, cada una con su conflicto. Los retos opcionales (D-045) y los planes de los antagonistas son tramas.
+- Ciclo de vida: `latent`, `active`, `resolved` o abortada. Se calcula a partir de sus escenas; solo abortarla es una decisión del DJ que se guarda (D-080).
+- **Reparto**: la trama enlaza los personajes, lugares, objetos, relaciones e `intel` implicados. Las entidades siguen en su servidor.
+- La trama es un **grafo**: los nodos son escenas, que contienen los eventos (D-062, D-079); las aristas, transiciones con condiciones; las bifurcaciones dependen de las acciones de los personajes. Las fases dan forma al grafo:
+  - **Planteamiento**: estado inicial de las entidades del reparto y conflicto que desequilibra el sistema. Son una o varias escenas con `phase: setup`; sus condiciones activan la trama y sus eventos llevan los efectos (ilustrativo: conceder a un personaje la `intel` secreta, preparada de antemano, que causa el desequilibrio; D-080, D-088).
+  - **Desarrollo**: la sucesión de escenas y eventos, condicionados por las acciones de los PJs. Aparece el conflicto central y se complican los acontecimientos.
+  - **Clímax**: uno o varios nodos marcados como punto de no retorno (`phase`, D-079), uno por rama si hace falta.
+  - **Desenlace**: nodos finales, uno por cada final posible, con sus efectos. El conflicto se resuelve y el sistema, en especial los personajes, queda en un nuevo equilibrio.
+- El **conflicto** es una **relación de Nexus** entre las partes enfrentadas (D-014, D-039). Su estado son sus etiquetas dinámicas (ilustrativo: `tension`), con su historial (D-030). La trama lo referencia; el desenlace lo cierra (`lifecycle: ended`, D-040) o cambia sus etiquetas.
+  - Si la fuerza contraria es una entidad (ilustrativo: un desierto de Pharos, una bestia de Census), es un participante más.
+  - Si no lo es (una fuerza sin entidad, como una plaga o el hambre, o un conflicto contra uno mismo, como la culpa o una adicción), el conflicto tiene **un solo participante** (D-039) y la fuerza contraria se describe en su descripción y sus etiquetas. Si más tarde aparece un antagonista con entidad, se da de alta en el mismo conflicto (D-091).
+- Las tramas se desarrollan como hilos paralelos a las acciones de los PJs, que pueden influir en ellas.
+**Consecuencias.** Los hilos abiertos son las tramas sin resolver. Los avisos narrativos de Nexus sobre tensiones sin eventos (D-040) se aplican a los conflictos.
+*Traza (2026-10-20): las aristas del grafo viven en las condiciones de cada nodo y el grafo se calcula (D-065).*
+*Traza (2026-11-08): los nodos del grafo son escenas, que contienen los eventos; el clímax se marca con `phase` (D-079).*
+*Traza (2026-11-08): el estado de la trama se calcula a partir de sus escenas y solo se guarda que se aborta; el planteamiento son escenas `setup` y ya no hay efectos al activarse la trama (D-080).*
+*Traza (2026-11-28): el conflicto se cierra con la etiqueta `lifecycle` (D-040).*
+*Traza (2026-11-28): se resuelven los conflictos de una sola parte con relaciones de un solo participante (D-039).*
+
+### D-062 · Escena y evento
+**Contexto.** D-061 hace de la trama un grafo de escenas, que contienen los eventos, y hay que definirlos.
+**Decisión.**
+- La **escena** es una entidad de Chronicon y la unidad de juego, con lugar, momento y participantes.
+  - Toda escena pertenece a una trama y puede contener subescenas (D-079). Las escenas de juego libre pertenecen al **tronco principal**, la trama raíz de la saga, que la campaña hereda (D-080). Si de una escena surge un conflicto, nace una trama nueva que se ramifica desde ella.
+  - **Participantes**, como en una reunión: `required` u `optional`, por identidad (un personaje de Gens) o por rol (ilustrativo: «un guardia de la puerta», de Census). Cada uno con su condición de asistencia: posición calculada por su agenda, estado, disponibilidad.
+  - Si falta un participante `required`, la escena declara qué ocurre: espera (`blocked`), un sustituto o una rama alternativa del grafo. Si falta uno `optional`, la escena sigue sin él: no es testigo ni le afectan sus efectos.
+  - **En cámara / fuera de cámara**: con PJs presentes, el resultado se resuelve jugando; sin PJs, la escena tiene un resultado por defecto declarado, salvo que los PJs intervengan antes.
+  - Asistir a una escena convierte en hecho canónico una presencia que hasta entonces era una posición calculada (D-032).
+  - Toda **batalla** es una escena. Como no se puede prever cuándo ocurrirá, Mythos facilita crear escenas sobre la marcha.
+- El **evento** es una entidad de Chronicon: el registro atómico de un hecho, con una descripción como contenido principal.
+  - Ocurre siempre dentro de una escena. Lo que sucede «fuera de escena» ocurre en una escena fuera de cámara (ilustrativo: el rey muere de una larga enfermedad).
+  - **Programado**: viene del guion; ocurre si se da el resultado de su escena que lo incluye (D-079). **Registrado**: lo añade el DJ, también los triviales (ilustrativo: la llegada de los PJs a una ciudad).
+- **El estado del sistema solo cambia a través de eventos.** Escenas y eventos tienen como resultado un cambio de estado (nuevas `intel` en Vigil, relaciones de Nexus, etiquetas dinámicas, objetos que cambian de inventario…), pero los cambios de una escena son los de sus eventos. Chronicon registra el evento y cada servidor guarda el cambio con referencia a él (D-014, D-030, D-034). Excepción: el historial de posiciones en el tablero virtual referencia la escena y el turno o, sin turnos, la escena y el orden, no un evento (D-067, D-106).
+- **Condiciones y efectos** de tramas, escenas y eventos se expresan sobre las etiquetas dinámicas (D-030) y el estado de los demás servidores (ilustrativo: la condición es la `tension` de un conflicto; el efecto, cambiarla). Es el mismo patrón que la máquina de estados de Inventarium (D-034). Los efectos en otros servidores de un resultado mecánico de Codex los declara la escena, condicionados a ese resultado; con DJ humano, siempre los aprueba él (D-068, D-071).
+- Un evento puede activar **agendas eventuales** de Census (D-032), que se imponen a la vigente (`insert`) o la sustituyen (`replace`) durante un tiempo (D-082).
+**Consecuencias.** Los historiales de los demás servidores siguen referenciando solo eventos. Los campos del evento los fija D-064, y los de la escena y las subescenas, D-079. El efecto sobre las agendas lo fija D-082 y el lenguaje común de condiciones y efectos, D-083.
+*Traza (2026-10-20): los campos del evento los fija D-064; las referencias a escena y trama las guarda la parte hija (D-065).*
+*Traza (2026-10-28): toda batalla es una escena; las escenas se crean sobre la marcha.*
+*Traza (2026-10-31): se añade la excepción del historial de posiciones del tablero virtual (D-067).*
+*Traza (2026-11-01): la escena declara los efectos en otros servidores de los resultados mecánicos de Codex (D-071).*
+*Traza (2026-11-08): todo evento ocurre dentro de una escena; las escenas pueden tener subescenas; un evento programado ocurre según el resultado de su escena; los campos de la escena los fija D-079.*
+*Traza (2026-11-08): el tronco principal es la trama raíz de la saga, que la campaña hereda (D-080).*
+*Traza (2026-11-08): el efecto de los eventos sobre las agendas lo fija D-082.*
+*Traza (2026-11-08): el lenguaje común de condiciones y efectos lo fija D-083.*
+*Traza (2026-12-06): sin turnos, el historial de posiciones referencia la escena y el orden (D-106).*
+
+### D-063 · Determinismo narrativo
+**Contexto.** El diseño de Chronicon es central para que una IA pueda actuar de DJ y narrar de forma autónoma. Las tramas tienen que estar bien definidas; los personajes deben actuar según su agenda (Census), pero adaptándola de forma coherente a la secuencia de eventos; y Vigil debe registrar lo que presencian y los secretos que van conociendo. La historia debe contarse de la forma más determinista posible, y el sistema debe cambiar de forma previsible según las acciones de los personajes.
+**Decisión.**
+1. Las condiciones son evaluables, no prosa: la IA no juzga si se cumplen (D-083).
+2. Los efectos de lo que está en el guion se declaran de antemano: la IA narra, no decide qué cambia (D-004). Los efectos de las acciones libres o no previstas los decide el DJ, con los mecánicos de Codex; en el juego desatendido los decide la IA y se revisan como propuesta (D-037, D-068).
+3. Si una escena o un evento declara como efecto `grant_knowledge` para sus presentes, el registro en Vigil es explícito porque lo decidió el autor. Vigil sigue sin deducir quién estaba presente (D-052).
+4. El azar es explícito: lo resuelve Codex con tiradas que quedan registradas en el evento. Los dados pueden venir de fuera de Codex (en el MVP, de Foundry VTT, D-105); Codex aplica los modificadores y resuelve.
+5. Una regla de prioridad decide entre tramas que se disputan a un mismo personaje en el mismo momento (D-081).
+6. Tras cada evento se reevalúan las condiciones de las tramas activas. De ahí salen las sugerencias al DJ, la **hoja del director** (`what_next`): qué viene a continuación, quién y dónde. Chronicon hace las consultas y Mythos la presenta.
+7. Lo imprevisto se registra como eventos libres y las tramas se reevalúan. Determinista no significa dirigista: ante las mismas acciones, el mundo responde igual.
+8. **Un programa no garantiza su ejecución.** Si una trama se interrumpe o cambia (ilustrativo: el espía no puede huir con la copa y la conspiración se descubre), las escenas que dependían de ella dejan de cumplir sus condiciones. Lo ideal es que los caminos posibles estén previstos como condiciones de las escenas. Si surge un camino no previsto, decide el DJ. Chronicon le señala las escenas del guion que ya no pueden activarse; cancelarlas o cambiarlas lo decide él.
+
+Chronicon **no fuerza nada, sugiere**: el DJ, humano o IA, decide.
+**Consecuencias.** La regla de prioridad entre tramas la fija D-081. La forma de mostrar la hoja del director en Mythos se definirá más adelante.
+*Traza (2026-10-31): los efectos de las acciones no previstas los propone la IA y los aprueba el DJ, o se revisan como propuesta (D-068).*
+*Traza (2026-11-01): los efectos de las acciones no previstas los decide el DJ; la IA solo los decide en el juego desatendido (D-068).*
+*Traza (2026-11-08): se añade el punto 8: un programa no garantiza su ejecución; si surge un camino no previsto, decide el DJ.*
+*Traza (2026-11-08): la regla de prioridad entre tramas la fija D-081.*
+*Traza (2026-12-06): los dados de una tirada pueden venir de fuera de Codex; Codex aplica los modificadores y resuelve (D-105).*
+
+### D-064 · Campos del evento
+**Contexto.** D-062 define el evento y deja abiertos sus campos.
+**Decisión.** Modelo lógico del evento. La nota sigue el formato común (D-053), y los nombres de las propiedades son los del diccionario (D-089).
+- **Mínimo** (basta para un evento que registra el DJ):
+  - `id` y nombre real (título y `aliases`, D-053).
+  - **Descripción**: el cuerpo de la nota y su contenido principal (D-062). En una acción resuelta en sesión, es la narración del resultado, si el DJ la ha registrado (D-068).
+  - `status`:
+    - `planned`: en el guion.
+    - `occurred`: un evento programado que ha ocurrido.
+    - `registered`: añadido directamente por el DJ, ya ocurrido.
+    - `cancelled`: estaba en el guion y no ocurrió.
+    `occurred` y `registered` forman la crónica (D-059).
+  - `scene`: la escena en la que ocurre. Obligatorio: todo evento ocurre dentro de una escena (D-079).
+- El evento **hereda de su escena** el momento, el lugar, la sesión y la trama.
+- **Opcionales**, para sobrescribir lo heredado:
+  - `when`: en vectums, con cualquier precisión (D-060): un instante (`when`), un intervalo (`when_from`, `when_to`) o un orden relativo respecto a otros eventos (`after`, `before`). Cae dentro del intervalo de la escena (ilustrativo: un momento posterior a su inicio); si no, la validación avisa, sin bloquear (D-053).
+  - `where`: uno o varios lugares de Pharos, dentro del espacio de la escena o fuera de él (ilustrativo: una habitación contigua).
+- **Secciones del cuerpo**, con encabezados fijos en inglés:
+  - **Declaration**: la narración del jugador, transcrita, cuando el evento resuelve una acción declarada (D-068). En el modo manual no hay transcripción (D-066): esta sección y la narración del resultado solo se rellenan si el DJ las escribe.
+  - **Circumstances**: las circunstancias relevantes de la resolución (D-068).
+  - **Effects**: los efectos declarados, incluidos `grant_knowledge` y los efectos sobre agendas (D-062, D-063).
+  - **Rolls**: las tiradas de Codex que lo resolvieron (D-063): por cada paso de la acción estructurada, el tipo de acción, los parámetros, los modificadores aplicados y el resultado (D-070), con el paquete de reglas y su versión (D-071), y el origen de los dados: `codex`, `foundry` o `manual` (D-105).
+- Un evento programado no tiene condiciones propias: ocurre si se da el resultado de su escena que lo incluye (D-079). Cuando ocurre, `status` pasa a `occurred`. **Effects** se queda como registro de lo que estaba previsto; los cambios aplicados viven en cada servidor, que referencia el evento (D-062).
+- **Sin participantes ni tramas propios**: quién estaba lo dice la escena (`attended`) y a quién afecta, sus **Effects**. Sus tramas se calculan (D-079).
+- **Sin causalidad**: el evento no tiene un campo de causas. Si se quiere indicar una causa, se cuenta en la descripción.
+- **Sin `status` de propuesta**: lo jugado de forma desatendida está `occurred` o `registered` en la rama del jugador; la propuesta es la rama misma (D-037, D-059).
+**Consecuencias.** La referencia a la escena va solo en el evento (D-065).
+*Traza (2026-10-28): el juego offline pasa a ser desatendido (D-045).*
+*Traza (2026-10-31): se añaden las secciones Declaration y Circumstances; la descripción de una acción resuelta en sesión es la narración de la respuesta (D-068).*
+*Traza (2026-11-01): la narración del resultado solo forma la descripción si el DJ la registra (D-068); Rolls recoge el tipo de acción, los parámetros, los modificadores y el resultado de cada paso (D-070); en el modo manual no hay transcripción (D-066); Rolls registra el paquete de reglas y su versión (D-071).*
+*Traza (2026-11-08): el evento hereda de su escena momento, lugar, sesión y trama, y puede sobrescribir `when` y `where`; `scene` pasa a obligatorio; se quitan `plots`, `participants`, `session` y las secciones Participants y Conditions (D-079).*
+*Traza (2026-11-09): los nombres de las propiedades dejan de ser provisionales: los fija el diccionario (D-089).*
+*Traza (2026-12-06): Rolls registra el origen de los dados (D-105).*
+
+### D-065 · Las referencias de pertenencia las guarda la parte hija
+**Contexto.** Varios servidores tienen entidades propias que pertenecen a otras del mismo servidor: lugares dentro de lugares en Pharos (D-028); eventos dentro de escenas y de tramas, y escenas dentro de tramas, en Chronicon (D-061, D-062). Una doble referencia (de la hija al contenedor y del contenedor a la hija) puede contradecirse.
+**Decisión.**
+- La referencia de pertenencia la guarda **siempre la parte hija** y apunta a su contenedor. La dirección inversa no se guarda.
+- **Pharos**: cada lugar enlaza al lugar que lo contiene (`container`). Un lugar está dentro de un único lugar; solo el de más arriba de la jerarquía no tiene contenedor.
+- **Chronicon**: el evento enlaza su escena (`scene`); la subescena, su escena contenedora (`container`); la escena, su trama (`plot`); la subtrama, su trama madre (`container`, D-080). Las tramas de una escena contenedora y las de un evento se calculan (D-079).
+- **Inventarium**: cada objeto de nivel 2 o 3 enlaza a su único inventario (`inventory`, D-034).
+- **Census**: cada agenda enlaza a su titular (`holder`, D-082).
+- La propiedad se llama `container` cuando el contenedor es del mismo tipo; si no, lleva el nombre del contenedor (D-089).
+- La dirección inversa la muestran los *backlinks* y el grafo de Obsidian, y el servidor la calcula al consultar (ilustrativo: `events_of(scene)`, `plot_graph(plot)`), como las relaciones derivadas de Nexus (D-040).
+- Las **aristas del grafo de una trama** viven en las condiciones de cada nodo (ilustrativo: «puede ocurrir si la escena X terminó con el resultado Y»). La trama no guarda la lista de sus nodos: su grafo se calcula. No es causalidad (D-064): es una condición del guion.
+- Es el mismo criterio que `parent` en la herencia por derivación (D-051).
+- No afecta a las referencias que **definen** una entidad, que no son de pertenencia: los participantes de una relación de Nexus (D-039), las referencias que definen una cultura (D-041) y `known_by` de Vigil (D-052).
+**Consecuencias.** Hay una sola fuente de verdad. Las notas de los contenedores no crecen al añadir hijos, lo que simplifica la fusión de ramas (D-037, D-059). Inventarium sigue la misma regla: los objetos de nivel 2 y 3 enlazan a su inventario; las líneas de nivel 1, sin identidad, son contenido del propio inventario (D-034).
+*Traza (2026-10-20): un lugar está dentro de un único lugar.*
+*Traza (2026-10-20): Inventarium sigue la misma regla (D-034).*
+*Traza (2026-11-08): se añaden las subescenas; el evento ya no enlaza sus tramas, que se calculan (D-079).*
+*Traza (2026-11-08): se añaden las agendas de Census, que enlazan a su titular (D-082).*
+*Traza (2026-11-09): se fijan los nombres de las referencias de pertenencia (D-089).*
+
+### D-066 · Acción declarada: la IA traduce, Codex resuelve
+**Contexto.** Mythos puede usar IA para resolver las acciones de los jugadores, no solo para apoyar al DJ (D-006). La IA no puede ser fuente de verdad (D-004) y el azar solo entra por Codex (D-063).
+**Decisión.**
+- El jugador narra lo que hace su personaje: es la **acción declarada**. Mythos la transcribe de voz a texto para el registro (D-068).
+- La IA de Mythos la traduce a una **acción estructurada**: el tipo de acción del catálogo de Codex, el actor, los objetivos y los objetos, referenciados por su `id` (D-017), en uno o varios pasos (ilustrativo: desenvainar y atacar).
+- La IA no calcula modificadores ni decide si una acción es válida: eso es de Codex (D-067).
+- La IA vive en Mythos. Epos no tiene IA.
+- El mismo mecanismo funciona en el juego desatendido (D-045), con la IA como DJ. Con DJ humano, este recibe la acción estructurada en pantalla, de forma visual, para aprobarla.
+- Hay un **modo manual**: sin IA, el DJ compone la acción estructurada en Mythos, con el formulario que genera el esquema de cada tipo de acción (D-070). Mythos no depende de la IA (D-006). El modo manual solo existe con DJ humano: en el juego desatendido siempre hay IA. En el modo manual no hay transcripción de voz a texto (D-068).
+- Las ambigüedades y aclaraciones se resuelven siempre en Mythos, nunca en Epos: decide el DJ.
+- Una acción que no está en el catálogo es una **acción libre** y la resuelve el DJ; en el juego desatendido, la IA.
+
+**Consecuencias.** La acción estructurada es el contrato entre Mythos y Codex, haya IA o no. Su formato lo fija D-070.
+*Traza (2026-10-31): la acción declarada se narra y se transcribe; el mismo mecanismo sirve para el juego desatendido; con DJ humano, la acción estructurada se le presenta para aprobarla.*
+*Traza (2026-11-01): el formato de la acción estructurada lo fija D-070; en el modo manual, la compone el DJ en Mythos y no hay transcripción.*
+*Traza (2026-12-06): en el MVP, el jugador declara en la llamada y el DJ la transcribe en Mythos (D-105).*
+
+### D-067 · Codex ejecutable
+**Contexto.** Para resolver acciones declaradas (D-066), Codex no puede ser solo texto de reglas.
+**Decisión.**
+- Codex es **ejecutable**. Por cada sistema de juego tiene un **catálogo de tipos de acción**, cada uno con sus parámetros (declarados con JSON Schema, D-070), precondiciones, fórmula de tirada, fuentes de modificadores y efectos.
+- Herramientas (nombres provisionales): `list_action_types(system)`; `propose(action)`, que valida la acción y devuelve la tirada con sus modificadores sin tirar; `resolve(action, proposal)`, que tira; y `turn_order(scene)`.
+- **Validación por escena**: si la acción implica un personaje o un objeto que no pertenece a la escena, la respuesta es negativa. Un personaje pertenece a la escena si es participante (D-062); un objeto, si está en el inventario de un participante o del lugar de la escena, lo que se calcula con Inventarium y Nexus (D-034).
+- **Tablero virtual**: bajo demanda, Mythos muestra el lugar en un tablero con la posición de los personajes, sobre todo en batallas. El tablero es de Codex: sus reglas pueden ser comunes o propias de cada sistema, con distintas modalidades (ilustrativo: cuadrícula, hexágonos). Se construye consultando el plano del lugar en Pharos. Las posiciones son estado mecánico de Codex. Su historial solo se añade y cada entrada referencia la escena y el turno, no un evento: es una excepción a D-062, porque un movimiento en el tablero es un detalle mecánico de la escena, no un hecho narrativo. Junto con los eventos de Chronicon, permite reproducir la escena paso a paso.
+- Los modificadores de un objeto o de un personaje son estadísticas de Codex vinculadas por Nexus (D-011).
+- Codex guarda el **estado mecánico mutable** (ilustrativo: puntos de vida, recursos), con historial en el que solo se añade y referencia al evento que causó cada cambio (D-062).
+- Las reglas son deterministas; el azar queda registrado en el evento, en la sección **Rolls** (D-063, D-064).
+- Los **turnos y la iniciativa** son de Codex, porque cada sistema los maneja de forma distinta y el juego desatendido los necesita. Con DJ humano, Codex los propone y el DJ puede alterarlos o ignorarlos. Codex informa también de las reacciones que las reglas permiten a un personaje; el DJ decide si se usan.
+
+**Consecuencias.** Precisa D-007 y D-024. El formato del catálogo lo fija D-071 y los primeros sistemas, D-073. Quedan abiertos las modalidades del tablero y si sus reglas son comunes o de cada sistema y cómo se construye el tablero cuando el lugar no tiene plano.
+*Traza (2026-10-31): se añade el tablero virtual, con las posiciones como estado mecánico de Codex; los turnos y la iniciativa pasan a ser de Codex; `validate` y `preview` se funden en `propose` y se añade `turn_order`; el historial de posiciones referencia la escena y el turno, como excepción a D-062.*
+*Traza (2026-11-01): el catálogo se compone de tipos de acción, con los parámetros en JSON Schema (D-070); `list_actions` pasa a `list_action_types`; el formato del catálogo lo fija D-071; los primeros sistemas, D-073.*
+*Traza (2026-11-08): con subescenas, un personaje pertenece a la subescena si es su participante o se ha incorporado a ella (D-079).*
+*Traza (2026-12-06): en el MVP, el tablero es Foundry VTT: el puente lee los movimientos de los tokens y Mythos los registra como posiciones `x`, `y` en píxeles del plano; no hay turnos ni iniciativa formales y Codex no usa las posiciones para resolver (D-106).*
+
+### D-068 · Resolución de acciones en sesión
+**Contexto.** D-066 y D-067 reparten el trabajo entre la IA y Codex, pero falta el flujo de la sesión y el control del DJ sobre él.
+**Decisión.** Flujo:
+1. **Intención y habilitación**: el jugador manifiesta lo que quiere hacer (ilustrativo: «¿Creo que está diciendo la verdad?»). El DJ valora si la dificultad merece una tirada. Si no, responde y el flujo termina. Si sí, indica la circunstancia al jugador y lo habilita en Mythos (ilustrativo: clic en su avatar).
+2. **Declaración**: el jugador narra lo que hace su personaje (ilustrativo: «Orrik desconfía de la respuesta del ladrón y clava ojos inquisidores en los suyos, intentando detectar la mentira en sus gestos»).
+3. **Interpretación**: Mythos transcribe la narración de voz a texto para el registro y deduce las llamadas a Codex, consultando lo que necesite (Vigil, Pharos…) para componer la acción estructurada (D-066). Si hay ambigüedad, plantea una pregunta de aclaración al DJ, que la traslada al jugador o la contesta él mismo. Si la acción no está en el catálogo, es una acción libre.
+4. **Validación**: Codex valida la acción y responde con la tirada que debe hacer el personaje y los modificadores que correspondan por los implicados y el entorno (D-067).
+5. **Interrupción**: en su panel de control, el DJ recibe:
+   - la tirada con sus modificadores, que puede modificar a su criterio, o
+   - una acción o un evento que toma preferencia sobre la acción del personaje: una reacción por regla (Codex) o narrativa (la IA, a partir de lo que sabe el PNJ en Vigil, `what_knows`). Esa acción sigue este mismo flujo.
+6. **Propuesta de resolución**: cuando el DJ acepta la tirada, con sus cambios si los hay, se presenta en la pantalla compartida con los jugadores (D-044).
+7. **Tiempo de descuento**: el jugador puede manifestar que quiere ajustar algo; el DJ lo rechaza, o lo aprueba y lo introduce él.
+8. **Tirada**: el Epos del jugador implicado muestra un botón para tirar; la tirada la ejecuta Codex y la pantalla compartida puede mostrar una animación de los dados.
+9. **Narración**: según la situación, narra el resultado de la acción el DJ o el jugador. Los efectos de juego los decide el DJ; Chronicon le sugiere los efectos en otros servidores que la escena declara para el resultado mecánico (D-071). A su discreción, el DJ registra la narración con el botón correspondiente y se transcribe de voz a texto. En el juego desatendido, narra y decide la IA.
+10. **Registro**: Chronicon registra el evento con la narración del jugador, la del resultado si el DJ la ha registrado, las tiradas y las circunstancias relevantes (D-064); cada servidor guarda su cambio (D-062).
+
+Si la acción estructurada tiene varios pasos (D-070), los puntos 4 a 8 se repiten para cada paso que exija tirada, con un punto de interrupción entre pasos. Los pasos sin tirada los aplica Codex directamente. En el punto 5, el DJ puede aceptar la acción estructurada tal cual, eliminar pasos (ilustrativo: con un botón en cada paso) o fusionarlos en una sola tirada.
+
+En el juego desatendido (D-045), el flujo es el mismo con la IA como DJ, y el resultado es una propuesta (D-037).
+
+**Consecuencias.** La propuesta de resolución no es una propuesta del juego entre sesiones (D-037). Mythos necesita transcripción de voz a texto, salvo en el modo manual, que no la tiene (D-066), el panel de control para la tirada propuesta y las interrupciones, y una ventana de tirada en la pantalla compartida; Epos, un botón de tirada. Los efectos de las acciones no previstas los decide el DJ; en el juego desatendido, la IA (D-063). El **registro de la sesión** no es un almacén aparte (D-018): se compone con los eventos de la sesión en Chronicon (D-060) y la historia mecánica de Codex, que referencian los mismos eventos o, en el caso de las posiciones, la escena y el turno (D-067). La voz se captura en la aplicación de cada persona (D-074).
+*Traza (2026-10-31): el flujo empieza con la intención del jugador y la valoración del DJ; la narración se transcribe de voz a texto; Codex propone la tirada y el DJ la acepta o modifica antes de presentarla; la IA propone narración y efectos; el evento registra ambas narraciones y las circunstancias; el juego desatendido sigue el mismo flujo; el registro de la sesión se compone con Chronicon y Codex, sin almacén aparte.*
+*Traza (2026-11-01): la narración del resultado la hace el DJ o el jugador, según la situación, y el DJ decide los efectos y si se registra la narración; la IA ya no propone narración ni efectos, salvo en el juego desatendido, donde narra y decide.*
+*Traza (2026-11-01): con varios pasos, el flujo se repite para cada paso con tirada; el DJ puede aceptar la acción estructurada tal cual, eliminar pasos o fusionarlos (D-070); Chronicon sugiere los efectos en otros servidores declarados en la escena (D-071); la captura de la voz la fija D-074.*
+*Traza (2026-12-06): en el MVP, sin Epos, el flujo es el de D-105; este sigue siendo el de después del MVP.*
+
+### D-069 · Red: estrella P2P con libp2p, sin servidores externos
+**Contexto.** D-044 define la conexión remota entre Epos y Mythos y dejaba la tecnología por decidir. Los jugadores quieren poder enviarse mensajes sin que el DJ los lea, y Openlore no quiere depender de servidores externos: el DJ y los jugadores deben estar conectados directamente.
+**Decisión.**
+- La topología es en **estrella**: cada Epos se conecta al nodo de Mythos, que dirige la sesión; los Epos no se conectan entre sí. Todo lo que cambia el estado del juego pasa por Mythos (D-044, D-068).
+- Los jugadores pueden enviarse **mensajes** desde Epos. Son mensajes entre jugadores, no entre personajes, y el DJ no los ve: Mythos los reenvía **cifrados de extremo a extremo** entre los Epos, sin poder leerlos.
+- Lo que un personaje dice a otro dentro de la ficción, aunque sea en voz baja, se dice en voz alta en la sesión y lo oyen todos los jugadores. Cada jugador interpreta que su personaje no sabe lo que sí sabe el jugador. Lo que aprende un personaje lo registra el DJ en Vigil (D-052); los mensajes entre jugadores no cuentan.
+- Tecnología: **libp2p**.
+- **Sin servidores externos**:
+  - Los jugadores se conectan con una invitación del DJ, que lleva la dirección de su nodo.
+  - El nodo de Mythos debe ser accesible desde internet: UPnP, puerto abierto en el router o IPv6.
+  - Si no lo es (ilustrativo: el DJ tras CGNAT y sin IPv6), se puede configurar un **retransmisor externo opcional**, desactivado por defecto.
+- La estrella no es irreversible: libp2p permite añadir más adelante conexiones directas entre jugadores si un caso de uso lo justifica.
+
+**Consecuencias.** No hace falta perforación de NAT entre jugadores: basta con que el nodo de Mythos sea accesible. Los jugadores no conocen las direcciones de los demás. El servidor que queda encendido para el juego desatendido es el ordenador del DJ; el servidor en la nube sigue siendo una opción, no una necesidad (D-006, D-045). Quedan abiertos el esquema de cifrado de extremo a extremo de los mensajes y cómo se configura el retransmisor externo opcional.
+*Traza (2026-12-06): fuera del MVP, como Epos (D-101).*
+
+### D-070 · Formato de la acción estructurada
+**Contexto.** D-066 hace de la acción estructurada el contrato entre Mythos y Codex y deja abierto su formato.
+**Decisión.**
+- La acción estructurada es un **mensaje**, no una entidad de la bóveda. Su formato de transporte es **JSON**.
+- El catálogo de Codex se compone de **tipos de acción** (D-067). Cada tipo declara el esquema de sus parámetros con **JSON Schema** e indica si exige tirada. La IA de Mythos recibe esos esquemas como herramientas y rellena sus argumentos; en el modo manual, el mismo esquema genera un formulario. El resultado es el mismo en los dos casos (D-066).
+- La interpretación devuelve un **sobre** con `kind`:
+  - `structured_action`: una acción estructurada válida.
+  - `clarification`: una pregunta para el DJ (D-068).
+  - `free_action`: la acción no está en el catálogo, con su descripción, para que la resuelva el DJ (D-066).
+- Una `structured_action` es **una sola acción declarada** que se resuelve en uno o varios **pasos**, en orden. Cada paso aplica un tipo de acción (`action_type`) con sus parámetros (`params`). Entre un paso y el siguiente hay un punto de interrupción. Cada paso con tirada pasa por el flujo de resolución; los pasos sin tirada los aplica Codex directamente. El DJ puede eliminar pasos o fusionarlos (D-068). Si un paso depende del resultado de otro, lo resuelven las reglas del catálogo; la acción solo dice qué se intenta y en qué orden.
+- Campos de la `structured_action`:
+  - `schema_version`: versión del formato.
+  - `system`: sistema de juego.
+  - `scene`: `id` de la escena de Chronicon; Codex valida contra ella (D-067).
+  - `actor`: `id` del personaje (Gens o Census).
+  - `steps`: lista ordenada de pasos, cada uno con `action_type` y `params`. Los parámetros los define el catálogo para cada tipo; las referencias a entidades van siempre por `id` (D-017).
+  - `declared_adjustments`: ajustes que el jugador anuncia al declarar la acción (ilustrativo: gastar un recurso; D-068).
+  - `source`: `ai` o `manual`.
+  - `confidence`: confianza de la IA en la traducción; solo con `source: ai`.
+- Ejemplo ilustrativo (nombres inventados; los tipos de acción los fija el catálogo de cada sistema). El jugador declara: «Orrik golpea la mesa con el puño para intimidar al ladrón y, mientras este se sobresalta, le clava los ojos buscando la mentira en sus gestos».
+
+```json
+{
+  "kind": "structured_action",
+  "structured_action": {
+    "schema_version": 1,
+    "system": "daggerheart",
+    "scene": "chronicon/scenes/interrogatorio_en_la_posada",
+    "actor": "gens/orrik_de_issardi",
+    "steps": [
+      { "action_type": "presence_check",
+        "params": { "target": "gens/ladron_de_la_posada", "intent": "intimidate" } },
+      { "action_type": "instinct_check",
+        "params": { "target": "gens/ladron_de_la_posada", "intent": "detect_lie" } }
+    ],
+    "declared_adjustments": [],
+    "source": "ai",
+    "confidence": 0.87
+  }
+}
+```
+
+- La acción no se guarda como nota. Lo que queda en la bóveda es el evento (D-064): la sección **Rolls** recoge, por cada paso, el tipo de acción, los parámetros, los modificadores aplicados y el resultado, de modo que la resolución es reproducible.
+
+**Consecuencias.** Se resuelve el formato que dejaba abierto D-066. Precisa D-067: el catálogo se compone de tipos de acción y sus parámetros se declaran con JSON Schema; el formato de las fórmulas y de los efectos lo fija D-071. JSON encaja con JSON Schema, con serde en Rust, con MCP y con el uso de herramientas de los modelos de IA.
+
+### D-071 · Catálogo declarativo en paquetes de reglas
+**Contexto.** D-067 dejó abierto el formato de las fórmulas y los efectos del catálogo de Codex; D-070 fijó que los parámetros se declaran con JSON Schema.
+**Decisión.**
+- El catálogo es **declarativo**. Las fórmulas usan un **lenguaje de expresiones limitado**: notación de dados, aritmética, comparaciones y referencias a estadísticas y parámetros. Sin bucles ni código arbitrario: es seguro de evaluar y siempre termina.
+- Las mecánicas especiales (ilustrativo: dados de Esperanza y Miedo, dados que explotan) son **primitivas** versionadas del núcleo de Codex, que el catálogo combina. Una primitiva nueva es una contribución al código de Codex, no a una saga.
+- Cada tipo de acción define sus **resultados graduados**.
+- Los **efectos** del catálogo son solo **mecánicos**, sobre el estado de Codex. Los efectos de un resultado mecánico en otros servidores los declara la **escena de Chronicon** (D-062) y, cuando hay DJ humano, siempre los aprueba él (D-068).
+- Cada **modificador** declara su fuente: estadística, objeto (D-011), condición mecánica o entorno. Para el entorno, Codex traduce etiquetas de Pharos a modificadores (ilustrativo: `dark` da desventaja); la regla vive en Codex y la etiqueta en Pharos (D-011).
+- El catálogo de un sistema es un **paquete de reglas** reutilizable que Codex instala y que cada campaña referencia en su nota de sistema (D-072): campañas de una misma saga pueden jugarse con reglas distintas. Es un conjunto de **datos en YAML**, no de notas: excepción a D-053. El estado mecánico de una campaña (estadísticas de los personajes, estado mutable, posiciones) sigue como notas en `codex/` dentro de la bóveda (D-016, D-053).
+- Cada campaña fija la **versión** del paquete. La sección **Rolls** del evento registra el paquete y su versión, para que la resolución sea reproducible (D-064, D-070).
+- Openlore incluye mecánicas de juego como cualquier VTT; cada paquete se ajusta a la licencia de su sistema.
+- Mientras Openlore funcione con Foundry VTT, el paquete puede declarar la **correspondencia** entre sus estadísticas y estado y los campos del actor de un sistema de Foundry concreto, con su versión (D-107).
+
+**Consecuencias.** Precisa D-067 y D-070 y añade una excepción a D-053. Codex guarda dos cosas distintas: las reglas, como paquetes de datos fuera de la bóveda, y el estado mecánico de la campaña, como notas dentro de ella. El formato de transporte sigue siendo JSON (D-070). Quedan pendientes la revisión legal de las licencias de cada sistema y cómo añade una campaña sus reglas propias sobre un paquete.
+*Traza (2026-11-08): su lenguaje de expresiones se extiende a las condiciones de todos los servidores (D-083).*
+*Traza (2026-12-05): el paquete lo referencia la campaña, no la saga (D-072); las reglas propias se añaden por campaña, no por saga.*
+*Traza (2026-12-06): el paquete puede declarar la correspondencia con los campos del actor de un sistema de Foundry (D-107).*
+
+### D-072 · Estado mecánico de la campaña en `codex/`
+**Contexto.** D-071 saca de la bóveda las reglas de Codex, pero el estado mecánico de una campaña sigue como notas en `codex/` (D-016, D-053). Falta fijar su estructura.
+**Decisión.**
+- **Nota de sistema**, una por campaña (ilustrativo: `codex/system.md`): el paquete de reglas (`rules_package`) y su versión fijada (`rules_version`) (D-071). Es el único sitio donde la campaña dice qué reglas usa.
+- **Hoja mecánica**, una nota por personaje (ilustrativo: `codex/sheets/orrik_de_issardi.md`):
+  - las estadísticas, como propiedades planas del frontmatter (D-053), cuyos nombres y tipos declara el paquete como extensión del diccionario (D-089); lo que no sea plano (ilustrativo: una lista de capacidades con sus usos) va en el cuerpo;
+  - en la sección **History** del cuerpo, el historial del estado mecánico mutable (puntos de vida, recursos, condiciones), en el que solo se añade y cada entrada referencia su evento (D-067);
+  - el vínculo con el personaje de Gens o la criatura de Census es una relación estructural de Nexus (D-011, D-039).
+- **Tablero**, una nota por escena (ilustrativo: `codex/boards/<escena>.md`): enlaza su escena (`scene`) y guarda en la sección **Moves** la tabla de movimientos con orden, turno, personaje y posición (`seq`, `turn`, `character`, `x`, `y`). La posición está en píxeles del plano del lugar (D-099); `turn` queda vacío mientras no haya turnos (D-106). Las entradas referencian la escena y el turno o el orden, no un evento (D-067).
+
+**Consecuencias.** La hoja mecánica es la parte de Codex de la hoja de personaje que muestra Epos (D-044); en el MVP, se muestra como copia en un actor de Foundry VTT (D-103, D-107). Las notas siguen el formato común (D-053); los nombres de las propiedades dependen de cada paquete de reglas.
+*Traza (2026-11-09): se fijan los nombres de la nota de sistema, el enlace del tablero a su escena y las secciones History y Moves; las estadísticas son una extensión del diccionario (D-089).*
+*Traza (2026-12-06): las columnas de Moves pasan a ser `seq`, `turn`, `character`, `x` e `y`, con la posición en píxeles del plano en lugar de la casilla (D-106); en el MVP, la hoja se muestra como copia en Foundry (D-103).*
+
+### D-073 · Primeros sistemas: Daggerheart y Year Zero Engine
+**Contexto.** D-067 dejó abierto qué sistema soporta Codex primero. El sistema elegido condiciona el primer paquete de reglas y las primitivas del núcleo (D-071).
+**Decisión.**
+- El **primer** paquete de reglas es **Daggerheart**. Pone a prueba el diseño: los dados de Esperanza y Miedo como primitiva, los resultados graduados, los movimientos del DJ tras una tirada con Miedo como reacciones (D-068) y un orden de turnos sin iniciativa clásica (D-067).
+- El **segundo** es el **Year Zero Engine**, probado con una aventura de **Tales from the Loop**. Es un sistema muy distinto de Daggerheart: reserva de d6 en la que se cuentan los seises, forzar la tirada con un coste, estados en lugar de puntos de vida y un DJ que no tira. Sirve para validar que el formato de los paquetes es general antes de darlo por estable.
+- Los dos quedan sujetos a la revisión de sus licencias (D-071).
+
+**Consecuencias.** El Year Zero Engine plantea casos que el diseño todavía no cubre: forzar la tirada es una decisión del jugador después de tirar, con un coste mecánico (D-068); la ayuda de otros personajes añade dados a la tirada de un actor, y la acción estructurada solo tiene un `actor` (D-070). La mecánica del Year Zero Engine tiene su propia licencia; el contenido propio de Tales from the Loop (ambientación, aventuras) no forma parte de ella.
+
+### D-074 · Captura de la voz
+**Contexto.** D-068 transcribe de voz a texto las narraciones del jugador y del DJ, y dejaba abierto desde dónde se captura la voz: el software de terceros, Epos o Mythos.
+**Decisión.**
+- La voz de cada persona se captura en **su propia aplicación**, y la transcripción se hace siempre en **Mythos**, donde vive la IA (D-066).
+- **Declaración del jugador** (D-068): al habilitar el DJ al jugador, su Epos activa el micrófono, automáticamente o con un botón de pulsar para hablar, y graba solo esa declaración. Epos envía el audio a Mythos por libp2p (D-069).
+- **Narración del resultado** (D-068): la registra el DJ con su botón. Si narra el DJ, la captura Mythos desde su micrófono; si narra el jugador, el botón activa la captura en el Epos de ese jugador.
+- El software de terceros (ilustrativo: Zoom) queda solo para la conversación: no se usa su API ni su grabación (D-069).
+- Solo se graba cuando el DJ lo activa. El audio se **descarta** tras transcribirlo; solo se guarda el texto en el evento (D-064).
+
+**Consecuencias.** Cada voz llega limpia y con su autor asegurado, sin separar voces de una mezcla. El jugador tiene el micrófono abierto a la vez en el software de terceros y en Epos. En el modo manual no hay transcripción (D-066), así que no se captura la voz. La transcripción se hace con un modelo local en el ordenador del DJ (D-077).
+*Traza (2026-12-06): en el MVP solo se captura la voz del DJ en Mythos; la declaración del jugador la transcribe el DJ (D-105).*
+
+### D-075 · El cuaderno del personaje
+**Contexto.** La pantalla compartida es común para todos los jugadores (D-044), pero D-052 prevé una vista por jugador: cada uno ve lo restringido que conoce su PJ. Además, los jugadores no suelen tomar notas mientras juegan y pierden información entre sesiones.
+**Decisión.**
+- Epos muestra en la hoja de personaje un **cuaderno del personaje** con las `intel` que conoce su PJ según Vigil (`what_knows`, D-052), restringidas o no.
+- El cuaderno se **actualiza solo** cuando el DJ registra conocimiento en Vigil (`grant_knowledge`), y Epos muestra un **aviso**. Lo que un jugador revela en voz alta y el DJ registra aparece también en los cuadernos de los demás (D-052, D-069).
+- El campo `accuracy` **nunca llega a Epos**: un rumor falso se ve como cualquier otra información. El origen (`how`) sí puede mostrarse.
+- La **pantalla compartida** solo muestra lo no restringido. La vista por jugador de D-052 se reparte entre la pantalla compartida y el cuaderno de cada Epos.
+- **Ayuda al DJ**: Mythos le ayuda a registrar las `intel`, sobre todo en escenas improvisadas. Con IA, le sugiere las `intel` que se desprenden de un evento, a partir de la transcripción y de los presentes en la escena; el DJ las acepta con un clic, las edita o las descarta. En modo manual, le ofrece un formulario rápido con los presentes ya marcados. El registro sigue siendo explícito del DJ (D-052).
+- **Consulta sin conexión**: Epos guarda la información de su personaje (hoja mecánica, insignias y cuaderno) para que el jugador la consulte sin conexión. Es solo de lectura: jugar exige conexión con Mythos (D-044). Nada que su PJ no conozca sale de Mythos, tampoco `accuracy`. La copia de Mythos prevalece: al reconectar, Epos se sincroniza con ella.
+
+**Consecuencias.** Corrige D-044: Epos ya no está vacío de información de la campaña, pero solo guarda la de su personaje. Los jugadores conservan entre sesiones lo que sabe su personaje sin tomar notas.
+*Traza (2026-12-06): fuera del MVP (D-101); en el MVP, el cuaderno del personaje lo sustituye Telegram (D-103).*
+
+### D-076 · Papel de la IA con DJ humano
+**Contexto.** Con DJ humano, la IA de Mythos interpreta las acciones declaradas (D-066), sugiere reacciones de los PNJ (D-068), da voz a los PNJ a partir de lo que saben (D-052) y sugiere `intel` (D-075). Faltaba fijar el principio que rige su papel y qué más hace.
+**Decisión.**
+- **Principio**: la IA sugiere y el DJ decide. Nada de lo que produce la IA llega a los jugadores sin pasar por el panel de control del DJ. Cada función de la IA se puede activar o desactivar en Mythos.
+- **Hechos canónicos**: la IA no los detecta; los registra el DJ con la ayuda visual de Mythos. Ilustrativo: un nombre se pide a Cultus, cuyo generador usa la IA de Mythos mediante el *sampling* de MCP o, sin IA, el generador sencillo (D-048, D-049, D-090); una promesa entre personajes la registra el DJ en Nexus. Solo se transcriben momentos concretos, como la declaración de una acción y la narración de su resultado (D-068, D-074), no toda la partida.
+- **Objetos que cambian de manos**: los registra el DJ en Mythos o los proponen los jugadores implicados desde Epos; la propuesta llega al panel del DJ, que la confirma con un clic (D-034, D-037).
+- **Consultas del DJ**: es la función principal. El DJ pregunta por micrófono o por teclado; la IA consulta los servidores y responde en su panel, nunca en la pantalla compartida. Mythos captura la voz del DJ como en D-074.
+- **Preparación de lo que se crea sobre la marcha**: la IA propone escenas y batallas (D-062), PNJ que reciben el foco (D-025) e inventarios de lugares (D-034).
+- **Narración bajo demanda**: el DJ la pide con un botón (ilustrativo: la descripción de un lugar, una réplica de un PNJ). La IA no narra de forma automática (D-068).
+- **Lo aceptado se materializa**: cuando el DJ acepta una sugerencia, su contenido pasa automáticamente al estado del sistema mediante las herramientas de cada servidor (ilustrativo: los objetos de una habitación descrita entran en Inventarium). Por eso la IA entrega cada sugerencia con su contenido estructurado, no solo en prosa. Los cambios de estado pasan por un evento (D-062). Al aceptarse, una descripción deja de ser ambientación y pasa a ser canónica (D-004, D-048).
+- **Resumen de la sesión** (secundario): al terminar, la IA resume los eventos de la sesión en una versión completa para el DJ, que se guarda en la nota de sesión (D-086), y otra para cada jugador en su Epos, con lo que sabe su personaje (D-075).
+
+**Consecuencias.** Mythos necesita activar y desactivar cada función de la IA, un panel de consultas con voz y teclado, y convertir cada sugerencia aceptada en llamadas a las herramientas de los servidores. Epos necesita proponer cambios de manos de objetos.
+*Traza (2026-11-08): la versión del resumen para el DJ se guarda en la nota de sesión (D-086).*
+*Traza (2026-11-16): el generador de Cultus usa la IA de Mythos mediante el sampling de MCP (D-090).*
+*Traza (2026-12-06): en el MVP, los cambios de manos de objetos los registra solo el DJ y el resumen de cada jugador le llega por Telegram (D-103).*
+
+### D-077 · Modelo de IA
+**Contexto.** La IA de Mythos (D-066, D-076) necesita un modelo, y la transcripción de voz a texto (D-074) también. Mythos no depende de la IA (D-006).
+**Decisión.**
+- La IA de Mythos usa un **modelo en la nube**, para tener la máxima potencia, con la **clave de API del propio DJ**. Una suscripción de consumo (ilustrativo: Claude Pro o Max) no sirve: no se puede usar desde aplicaciones de terceros.
+- Mythos **no se ata a un proveedor**: Claude es la referencia, pero el proveedor se puede cambiar.
+- La **transcripción** se hace con un **modelo local** en el ordenador del DJ, el nodo de Mythos (D-074; ilustrativo: Whisper). El audio no sale de Mythos.
+- Si la IA no está disponible, Mythos pasa al **modo manual** (D-066), que es siempre sin transcripción.
+- Sin IA no hay juego desatendido, porque en él la IA hace de DJ (D-045). Como ese juego lo paga el DJ con su clave, puede fijarle un **límite de gasto**.
+- La información restringida puede enviarse al **proveedor de IA** que configura el DJ, nunca a los jugadores (D-044).
+
+**Consecuencias.** Precisa D-044 y resuelve el modelo de transcripción de D-074. El DJ paga el uso de la IA según su consumo. Mythos necesita configurar el proveedor y la clave, y el límite de gasto del juego desatendido.
+*Traza (2026-12-06): en el MVP, la IA es la API de Claude, llamada desde el plugin, y la clave va en la API de secretos de Obsidian (D-109).*
+
+### D-078 · Montaje del contexto de la IA
+**Contexto.** La IA de Mythos necesita datos de los servidores para sus tareas (D-066, D-068, D-075, D-076). Unas son acotadas: se sabe de antemano qué datos necesitan. Otras son abiertas: no se puede prever qué hará falta.
+**Decisión.**
+- **Tareas acotadas** (interpretar acciones declaradas, sugerir reacciones, sugerir `intel`): Mythos **prepara el contexto** de forma determinista y lo entrega en una sola llamada. Ilustrativo, para interpretar una acción: la escena con sus participantes, lugar y momento (Chronicon), las etiquetas del lugar (Pharos), la hoja mecánica del actor (Codex), los objetos de los presentes (Inventarium y Nexus), lo que sabe el actor (Vigil) y los esquemas de los tipos de acción (D-070). Las únicas herramientas que recibe la IA son esos esquemas, que dan forma a su respuesta.
+- **Tareas abiertas** (consultas del DJ, preparación de escenas, PNJ e inventarios; D-076): la IA **llama directamente a las herramientas MCP** de consulta de los servidores y recibe además el contexto de la escena como punto de partida.
+- La IA solo tiene acceso a herramientas **de solo lectura**. Nunca escribe en los servidores: lo que el DJ acepta lo aplica Mythos mediante un evento (D-062, D-076).
+- El contexto de la escena se prepara al empezarla y se actualiza solo cuando hay un evento, que es el único momento en que cambia el estado (D-062). Así puede reutilizarse entre llamadas.
+- En el juego desatendido rige lo mismo; la parte abierta queda sujeta al límite de gasto (D-077).
+
+**Consecuencias.** Las tareas acotadas son rápidas, baratas, predecibles y reproducibles, y solo envían al proveedor lo que necesitan (D-077). Las abiertas conservan la flexibilidad que piden las consultas del DJ. Mythos necesita saber qué datos requiere cada tarea acotada y mantener esa preparación cuando cambian los servidores. Cada servidor tiene que distinguir sus herramientas de consulta de las de escritura.
+
+### D-079 · Campos de la escena y subescenas
+**Contexto.** D-062 dejó abiertos los campos de la escena. Al definirlos, escena y evento compartían muchos campos (momento, lugar, trama, sesión, participantes, condiciones). Además, una misma situación puede reunir a personajes de tramas distintas (ilustrativo: en la muerte del rey, el príncipe y la reina lloran, un aristócrata susurra algo a un sirviente y un espía disfrazado de guardia esconde una copa envenenada).
+**Decisión.**
+- **Todo evento ocurre dentro de una escena, y toda escena dentro de una trama.** Los campos comunes viven en la escena; el evento los conoce por su enlace a ella (D-064).
+- **Subescenas.** Una escena puede contener subescenas, y estas otras, sin ciclos. La subescena enlaza a su escena contenedora (D-065).
+  - Hereda `when`, `where` y `session` de su contenedora y puede sobrescribirlos. Tiene sus propios participantes, asistentes, condiciones, resultados y trama.
+  - Solo puede estar activa mientras lo está su contenedora, y su `when` cae dentro del intervalo de esta. Si no, la validación avisa, sin bloquear (D-053).
+  - Lo que sigue a una subescena cuando su contenedora termina continúa en una **escena encadenada**: una escena nueva cuyas condiciones se refieren al resultado de la subescena (ilustrativo: el espía sale sin ser visto del salón del trono y empieza su huida del castillo). No hace falta otro mecanismo: es una arista del grafo (D-065).
+  - Una subescena puede ir **fuera de cámara dentro de una escena en cámara**: si los PJs no están entre sus asistentes, no son testigos de ella (D-052).
+  - Los participantes de la escena contenedora **no pertenecen** a sus subescenas, pero pueden **intervenir** en ellas de dos formas:
+    - **De forma discreta**: el personaje se incorpora a la subescena y pasa a ser uno de sus asistentes; la escena contenedora no se ve afectada (ilustrativo: un PJ descubre al espía y lo amenaza con una daga para que le entregue la copa).
+    - **De forma pública**: la subescena se **reabsorbe** en la escena contenedora y lo que sigue ocurre en esta (ilustrativo: el PJ descubre públicamente al espía).
+    Con un PJ entre sus asistentes, la subescena pasa a estar en cámara.
+  - Una subescena **reabsorbida** termina (`occurred`) en el momento de reabsorberse, con un resultado propio que lo indica. Sus asistentes pasan a la escena contenedora y sus eventos programados pendientes se cancelan, salvo que el DJ los traslade a la contenedora.
+- **Tramas.** Cada escena guarda **una sola trama**. Una escena contenedora pertenece además a las tramas de sus subescenas, y eso **se calcula**: una segunda trama se cruza con la primera añadiendo subescenas a una de sus escenas. Las tramas de un evento también se calculan: la de su escena, las de las escenas que la contienen y las de las escenas que lo usan en sus condiciones. El evento no guarda tramas.
+- **Campos de la escena** (modelo lógico; nombres de propiedades del diccionario, D-089):
+  - **Mínimo**: `id` y nombre real (título y `aliases`); descripción en el cuerpo (la situación y qué está en juego); `status`, con los mismos valores que el evento (`planned`, `occurred`, `registered`, `cancelled`; D-064); `when` en vectums, normalmente un intervalo (`when_from`, `when_to`); `where`, uno o varios lugares; `plot`, una sola trama (sin trama declarada, el tronco principal).
+  - **Opcionales**: `container` (la escena contenedora, si es una subescena); `participants` (los previstos, enlazados en el frontmatter); `attended` (quién asistió, una vez jugada: la presencia que pasa a ser canónica, D-062); `outcome` (el resultado que se dio); `phase` (`setup`, `development`, `climax`, `resolution`; D-061); `session`.
+  - **Secciones del cuerpo**, con encabezados fijos en inglés:
+    - **Participants**: por cada uno, su asistencia (`attendance`: `required` u `optional`), si se identifica por identidad (Gens) o por rol (Census) (`match`: `identity` o `role`), su condición de asistencia (`condition`) y, si es `required`, qué ocurre si falta (`if_missing`: `wait`, `substitute` o `branch`).
+    - **Conditions**: cuándo se activa la escena. Pueden referirse a eventos y resultados de cualquier escena, incluidas las que la contienen. Aquí están las aristas del grafo (D-065).
+    - **Outcomes**: los resultados posibles, con nombre. Cada uno indica qué eventos programados de la escena ocurren con él; las condiciones de otras escenas se refieren a ellos. Uno se marca como **resultado por defecto**, el que se aplica fuera de cámara (D-062).
+    - **Mechanical effects**: los efectos en otros servidores condicionados a los resultados mecánicos de Codex (D-071).
+- La escena no tiene **Rolls** ni cambia el estado por sí misma: lo hacen sus eventos (D-062). Que sea en cámara o fuera de cámara no es un campo: depende de si hay PJs entre sus asistentes.
+- **Registro**: Mythos mantiene siempre una **escena en curso** en el tronco principal, y registrar un evento es añadirlo a ella. Los eventos de la historia previa van en escenas fuera de cámara del tronco principal.
+**Consecuencias.** El grafo de una trama solo tiene escenas (D-061). La lógica condicional de Chronicon queda en las escenas: las condiciones dicen cuándo se activan y los resultados, qué ocurre dentro y hacia dónde sigue el grafo. Para la validación de Codex (D-067), un personaje pertenece a la subescena si es su participante o se ha incorporado a ella.
+*Traza (2026-11-08): los participantes de la contenedora no pertenecen a sus subescenas, pero pueden intervenir de forma discreta (se incorporan) o pública (la subescena se reabsorbe).*
+*Traza (2026-11-08): una subescena reabsorbida termina con un resultado propio; sus asistentes pasan a la contenedora y sus eventos pendientes se cancelan salvo que el DJ los traslade.*
+*Traza (2026-11-08): la escena en curso se guarda en la nota de campaña (`current_scene`, D-086).*
+*Traza (2026-11-09): los nombres de las propiedades y de las columnas de Participants son los del diccionario (D-089).*
+
+### D-080 · Campos de la trama
+**Contexto.** D-061 dejó sin definir los campos de la trama. Además, decía que el planteamiento puede declarar efectos al activarse; pero el estado solo cambia a través de eventos (D-062), y todo evento ocurre dentro de una escena (D-079).
+**Decisión.**
+- **El planteamiento son una o varias escenas con `phase: setup`**, normalmente fuera de cámara. Sus eventos llevan los efectos que desequilibran el sistema (ilustrativo: conceder la `intel` secreta preparada de antemano; un efecto no crea información, D-088). La condición de activación de la trama son las **Conditions** de esas escenas.
+- **El estado de la trama se calcula** a partir de sus escenas:
+  - `latent`: no ha ocurrido ninguna de sus escenas.
+  - `active`: alguna ha ocurrido o está en curso.
+  - `resolved`: ha ocurrido una escena con `phase: resolution`.
+  Solo **abortar** una trama es una decisión del DJ que se guarda.
+- **Tronco principal**: es la trama raíz de la saga (`kind: trunk`), sin trama madre ni conflicto. La trama central de la saga (D-054) cuelga de él. La campaña, como rama de la saga (D-059), hereda el mismo tronco.
+- **Campos** (modelo lógico; nombres de propiedades del diccionario, D-089):
+  - **Mínimo**: `id` y nombre real (título y `aliases`); descripción en el cuerpo (la premisa y qué está en juego); `kind`:
+    - `trunk`: el tronco principal.
+    - `plot`: una trama.
+    - `challenge`: un reto opcional (D-045).
+  - **Opcionales**:
+    - `container`: la trama madre, si es una subtrama (D-065). Sin ella, la trama cuelga del tronco principal.
+    - `conflict`: la relación de Nexus del conflicto (D-061). La tiene toda trama salvo el tronco.
+    - `cast`: el reparto, enlaces a personajes, lugares, objetos, relaciones e `intel`. Son referencias que definen la trama, no de pertenencia (D-065).
+    - `aborted`: casilla de Obsidian, con el motivo en la sección **Aborted** del cuerpo.
+    - `priority`: número entero que el autor usa para imponer un orden entre tramas en conflicto; gana la mayor (D-081).
+  - Las condiciones, los resultados y los efectos no están en la trama, sino en sus escenas (D-079).
+**Consecuencias.** La trama no duplica la lógica de sus escenas y su estado no puede contradecir lo ocurrido. Epos distingue los retos por `kind: challenge` (D-045). Las escenas sin trama declarada pertenecen al tronco principal (D-079).
+*Traza (2026-11-08): se añade el campo opcional `priority` (D-081).*
+*Traza (2026-11-08): el ejemplo del planteamiento concede una `intel` preparada en vez de crearla: un efecto no crea información (D-088).*
+*Traza (2026-11-08): el ejemplo del planteamiento concede una `intel` preparada en vez de crearla (D-088).*
+*Traza (2026-11-09): los nombres de las propiedades dejan de ser provisionales: los fija el diccionario (D-089).*
+*Traza (2026-12-06): los retos (`kind: challenge`) quedan fuera del MVP (D-101).*
+
+### D-081 · Prioridad entre tramas
+**Contexto.** D-063 pide una regla de prioridad entre tramas que se disputan a un mismo personaje en el mismo momento, para que la historia sea determinista también en el juego desatendido.
+**Decisión.**
+- **Hay conflicto** cuando un personaje es participante de dos escenas cuyos intervalos se solapan y ambas pueden activarse. Las escenas anidadas no entran en conflicto: el participante de la contenedora no pertenece a sus subescenas (D-079). La agenda de Census tampoco: asistir a una escena se impone a la rutina, como un evento (D-032).
+- **Criterios en cascada**: se aplica el primero que desempate.
+  1. **La escena en curso gana**: un personaje que ya asiste a una escena no la abandona por otra que empieza.
+  2. **En cámara gana a fuera de cámara**.
+  3. **`required` gana a `optional`**.
+  4. **Prioridad explícita de la trama** (`priority`, D-080): gana la mayor.
+  5. **La fase más avanzada gana**: `resolution`, `climax`, `development`, `setup`.
+  6. **Desempate final**: gana la trama que se activó antes; si empatan, la de `id` menor por orden alfabético.
+- **La escena que pierde** aplica lo que ya declara para ese participante (D-079): si es `required`, `wait`, `substitute` o `branch`; si es `optional`, sigue sin él.
+- Con DJ humano, Chronicon presenta la resolución como sugerencia y el DJ puede cambiarla. En el juego desatendido, la regla se aplica directamente (D-063).
+**Consecuencias.** Se cierra la pregunta abierta de D-063. La trama recibe el campo opcional `priority` (D-080).
+
+### D-082 · Agendas como entidades y su modificación por eventos
+**Contexto.** D-032 define las agendas por rol y dice que los eventos de Chronicon las alteran; D-062 deja abierto el detalle. Para que una IA pueda dirigir, los PNJ tienen que adaptar su rutina a la secuencia de eventos de forma coherente y determinista (D-063).
+**Decisión.**
+- **Las agendas son entidades de Census**, cada una con su `id` y su nota (ilustrativo: `census/agendas/`). Una agenda es un conjunto de **franjas** dentro del ciclo de 1000 vectums (D-060), cada una con su intervalo, su lugar y su actividad, en la sección **Slots** del cuerpo (`from`, `to`, `place`, `activity`; D-089).
+- Cada agenda **enlaza a su titular** (`holder`): un individuo, un rol o un lugar de Census, o un personaje de Gens. La lista de agendas de un titular se calcula (D-065). Una agenda de lugar afecta a las criaturas con agenda que están en él, y se acumula por la jerarquía de Pharos (D-028).
+- Dos tipos (`kind`):
+  - **Agenda base** (`base`): siempre activa para su titular.
+  - **Agenda eventual** (`eventual`): solo está activa cuando la activa un evento, y caduca.
+- **Modificador de agenda**: un evento declara en **Effects** (D-064) que activa una agenda eventual, con:
+  - `agenda`: la agenda entrante. Su titular es el objetivo del modificador.
+  - `mode`: `insert` (sus franjas se imponen a la agenda vigente en su intervalo; fuera de ellas, sigue la vigente) o `replace` (sustituye por completo la agenda vigente mientras dura).
+  - Duración: hasta un vectum fijo o hasta que ocurra otro evento (ilustrativo: «hasta que se levante el asedio»).
+- **Combinación**: la agenda efectiva se calcula aplicando, por orden, la agenda base y los modificadores de lugar, de rol e individuales. Cada `insert` se superpone a lo anterior y cada `replace` lo reinicia: lo más concreto gana. A igual nivel, gana el modificador del evento más reciente. La asistencia a una escena se impone a todo (D-081).
+- **No hay modificadores permanentes.** Un cambio permanente es un cambio en Census mediante un evento: otro rol para la criatura, o una nueva agenda base (ilustrativo: tras una catástrofe, el artesano pasa a ser refugiado).
+- **Registro**: Chronicon declara el modificador en el evento; cuando el evento ocurre, Census guarda el modificador activo con referencia al evento (D-062).
+- **Reubicación**: cada vez que cambia la agenda efectiva de un individuo, sea por un modificador o por el paso de una franja a otra, si su posición calculada está en un lugar y la nueva franja lo sitúa en otro, recalcula su posición desde ese momento y sigue la ruta del enrutador de Pharos hasta el nuevo lugar, con el tiempo de viaje que da Pharos. Si está asistiendo a una escena, emprende el camino cuando termina su asistencia. Las posiciones siguen siendo calculadas, no canónicas (D-032). Cada franja puede indicar los modos de viaje (`mode`), que se pasan al enrutador; si no, se usa el modo por defecto de la saga. Si no hay ruta, el individuo se queda donde está y Mythos avisa al DJ. Si un evento cambia una conexión o una barrera de la ruta durante el viaje, la ruta se recalcula desde el siguiente lugar (D-095).
+- **Nivel Agentive**: una criatura pasa a nivel 3 cuando tiene una agenda base efectiva, propia o de su rol (D-031).
+**Consecuencias.** Se cierra el detalle del efecto de los eventos sobre las agendas (D-032, D-062). Las agendas eventuales se pueden reutilizar. Quedan abiertos los lugares relativos de las franjas (ilustrativo: «su casa») y cómo se combinan las agendas base de varios roles de una misma criatura.
+*Traza (2026-11-09): el titular va en `holder`, el tipo en `kind` y las franjas, en la sección Slots (D-089).*
+*Traza (2026-12-05): columna opcional `mode` en Slots; sin ruta, el individuo se queda donde está y Mythos avisa; la ruta se recalcula en el siguiente lugar si cambia durante el viaje (D-095).*
+
+### D-083 · Lenguaje común de condiciones y efectos
+**Contexto.** Varios servidores declaran condiciones y efectos: las escenas y los eventos de Chronicon (D-064, D-079), las máquinas de estados de Inventarium (D-034), los modificadores de agenda de Census (D-082) y el `constrains` de las invariantes de Cultus (D-043). Codex ya tiene un lenguaje de expresiones limitado para sus fórmulas (D-071). Para que la historia sea determinista, las condiciones tienen que ser evaluables y no prosa (D-063).
+**Decisión.**
+- **Condiciones**: expresiones booleanas en el **lenguaje de expresiones de Codex (D-071), extendido** a todos los servidores. Openlore tiene una sola sintaxis, limitada, sin bucles, que siempre termina.
+  - Operan sobre **consultas de solo lectura** que expone cada servidor (ilustrativo: `chronicon.outcome([[escena]]) == decree_refused`, `chronicon.occurred([[evento]])`, `nexus.label([[relación]], tension) >= hostile`, `vigil.knows([[personaje]], [[intel]])`, `inventarium.state([[cofre]]) == open`, `now >= 41000`).
+  - Se combinan con `and`, `or` y `not`.
+- **Efectos**: no son expresiones, sino **llamadas declaradas a las herramientas de escritura** de cada servidor, con sus argumentos (ilustrativo: `nexus.set_label([[relación]], tension, hostile)`, `vigil.grant_knowledge([[intel]], scene.attended, witnessed)`, `inventarium.move([[copa]], [[inventario]])`, `census.activate_agenda([[asedio]], replace, until: [[fin_del_asedio]])`). El catálogo de efectos es el de las herramientas MCP de escritura. Mythos los aplica mediante un evento; la IA nunca escribe (D-062, D-078).
+- **Referencias de contexto** (ilustrativo: `scene.attended`, `event.when`, `now`, `member` en las invariantes de Cultus, D-043; `traveller`, quien viaja, con la que Inventarium evalúa las barreras para el enrutador de Pharos, D-095), para que un efecto se refiera, por ejemplo, a los asistentes de la escena sin enumerarlos.
+- **En la nota** (D-053), cada condición o efecto ocupa una línea de su sección, con enlaces de Obsidian para el grafo y los *backlinks*. Una línea que el servidor no sabe leer se trata como una **nota para el DJ** y no se evalúa; la validación avisa, sin bloquear.
+**Consecuencias.** Precisa D-071: su lenguaje de expresiones deja de ser solo de Codex. Las máquinas de estados de Inventarium (D-034) y los modificadores de agenda (D-082) usan este lenguaje. El catálogo de Chronicon lo fija D-084; el de Vigil, D-088; el de Cultus, D-090, y el de Nexus, D-091. Quedan abiertos: el catálogo de consultas y herramientas de los demás servidores (el de Pharos lo fija D-102); la comparación de etiquetas ordinales, que depende de la jerarquía de etiquetas (D-029, D-030). El `constrains` de Cultus, que necesitaba contar elementos, lo resuelve D-043 con `nexus.count`.
+*Traza (2026-11-08): el catálogo de Chronicon lo fija D-084.*
+*Traza (2026-11-08): el catálogo de Vigil lo fija D-088.*
+*Traza (2026-11-16): el `constrains` de Cultus queda resuelto con la referencia `member` y la consulta `nexus.count` (D-043).*
+*Traza (2026-11-16): el catálogo de Cultus lo fija D-090.*
+*Traza (2026-11-28): el catálogo de Nexus lo fija D-091; los ejemplos de Nexus usan `label` y `set_label`, como las etiquetas (D-089).*
+*Traza (2026-12-05): se añade la referencia de contexto `traveller` (D-095).*
+*Traza (2026-12-05): el catálogo de Pharos lo fija D-102.*
+
+### D-084 · Catálogo MCP de Chronicon
+**Contexto.** D-083 dejó abierto el catálogo de consultas y herramientas de cada servidor para el lenguaje común, empezando por Chronicon.
+**Decisión.** Nombres provisionales.
+- **Consultas para condiciones**, de solo lectura (D-083):
+  - `now`: el vectum actual de la campaña (referencia de contexto).
+  - `chronicon.status(x)`: el `status` de una escena o un evento, o el estado calculado de una trama (D-080).
+  - `chronicon.occurred(x)`: si una escena o un evento ha ocurrido (`occurred` o `registered`).
+  - `chronicon.active(x)`: si una escena está en curso o una trama está activa.
+  - `chronicon.outcome(scene)`: el resultado con nombre de una escena, o nada si no ha terminado.
+  - `chronicon.attended(scene, character)`: si un personaje asistió a una escena o se incorporó a ella (D-079).
+  - `chronicon.when(x)`: el vectum o el intervalo de una escena o un evento.
+- **Herramientas de escritura usables como efectos**: solo `chronicon.cancel(x)`, que cancela una escena o un evento del guion, y `chronicon.abort(plot, reason)`, que aborta una trama (D-080). Un efecto declarado en el guion no puede crear escenas ni avanzar el reloj: eso lo decide quien dirige.
+- **Herramientas de operación**, para Mythos y el DJ, no usables como efectos:
+  - crear y editar: `create_plot`, `create_scene`, `create_event`, `record_event` (un evento `registered` en la escena en curso, D-079);
+  - jugar una escena: `start_scene`, `end_scene(scene, outcome)`, `join_subscene(scene, character)` y `reabsorb(subscene)` (D-079);
+  - tiempo y sesión: `advance_time(to)`, `start_session`, `end_session` (D-060).
+- **Consultas de lectura**, para Mythos y la IA, no usables en condiciones:
+  - estructura: `events_of(scene)`, `subscenes_of(scene)`, `scenes_of(plot)`, `plot_graph(plot)` (D-065);
+  - cronología: `timeline(entity | place | range)`;
+  - hoja del director: `what_next(context)` (D-063);
+  - avisos: `stalled_scenes()`, las escenas del guion que ya no pueden activarse (D-063), y `conflicts(range)`, los conflictos entre tramas y su resolución (D-081).
+**Consecuencias.** Las demás consultas que necesiten las escenas se añadirán cuando aparezcan. La IA solo recibe las consultas de solo lectura (D-078).
+
+### D-085 · Encuentros por agenda
+**Contexto.** D-012 asigna a Chronicon los encuentros aleatorios configurables, y la arquitectura dejaba abierto si implican que aparezcan PNJ de la nada. Con agendas y reubicación por la ruta de Pharos (D-082), muchos encuentros pueden deducirse sin azar.
+**Decisión.**
+- **Por ahora solo hay encuentros por agenda.** Si la ruta o la posición calculada de un PNJ con agenda coincide con la de los PJs, hay encuentro: en el mismo lugar o en tránsito por la misma conexión, en cualquier sentido, con intervalos que se solapan (D-095). Es el avistamiento que describe la arquitectura: se deduce de las agendas (Census) y del enrutador (Pharos), sin dados.
+- Chronicon detecta el encuentro y crea una escena `registered`, con su lugar, su momento y los implicados como participantes. Pertenece a la trama en curso o, si no hay ninguna, al tronco principal (D-080). Con DJ humano es una sugerencia que el DJ acepta o descarta; en el juego desatendido se aplica directamente (D-063).
+- **Fuera por ahora**: los encuentros por tabla, con azar, y la dificultad configurable.
+**Consecuencias.** Precisa D-012. No aparecen criaturas de la nada: solo producen encuentros los PNJ con agenda, es decir, de nivel Agentive (D-031). Se cierra la pregunta de la arquitectura.
+*Traza (2026-12-05): se precisa la coincidencia: en un lugar o en tránsito por la misma conexión (D-095).*
+
+### D-086 · Nota de campaña y nota de sesión
+**Contexto.** D-060 dejó abierto dónde guarda Chronicon el inicio (`start`) y el «ahora» de una campaña, y cómo se registran las sesiones reales. La ficha de Chronicon tenía abierta la frontera del diario del director con Mythos.
+**Decisión.** Nombres de propiedades del diccionario (D-089).
+- **Nota de campaña**: cada rama de campaña (D-059) tiene una sola, en Chronicon (ilustrativo: `chronicon/campaign.md`), con:
+  - `id` y nombre real de la campaña;
+  - `start`: el vectum de inicio en el eje de la saga; por defecto, 0 (D-060);
+  - `now`: el «ahora» de la campaña, que avanza con `advance_time` (D-084);
+  - `current_scene`: la escena en curso del tronco principal donde se registran los eventos (D-079);
+  - `branch`: el código de la rama de la campaña (D-110), que escribe Mythos;
+  - en el cuerpo, la sección **Frame**: el **marco** de la campaña, tono, temas y sensaciones (D-054), que Mythos pasa a la IA como contexto (D-078).
+  Solo guarda lo que es de Chronicon: los jugadores y sus PJs, la versión del paquete de reglas (D-071) o la red tienen su propio dueño. Excepciones, que escribe Mythos: `branch` (D-110) y la sección **Acknowledged** (`member` · `invariant`) con las transgresiones que el DJ ha marcado como conocidas en esta campaña (D-043).
+- **Nota de sesión**: una por sesión real (ilustrativo: `chronicon/sessions/sesion_012.md`), con:
+  - `id` y número de sesión (`number`);
+  - `date`: la fecha real, con el tipo fecha de Obsidian, que es del calendario real (D-053);
+  - `when_from` y `when_to`: los vectums al empezar y al terminar, que fijan `start_session` y `end_session` a partir de `now` (D-084);
+  - en el cuerpo, **Summary** (la versión completa del resumen de la IA para el DJ, D-076) y **Journal**, el **diario del director**: las notas libres del DJ sobre la sesión.
+- Las escenas enlazan su sesión (D-079); lo jugado en una sesión se calcula a partir de ellas y la sesión no lista sus escenas (D-065).
+- El diario del director es una sección de la nota de sesión: Chronicon lo guarda y Mythos lo presenta y edita.
+**Consecuencias.** Se cierran las preguntas de D-060 sobre el `start` y el «ahora», y la frontera del diario del director con Mythos. El resumen de cada jugador sigue en su Epos (D-075).
+*Traza (2026-11-08): sin calendario (D-060), se quita la pregunta abierta sobre el calendario de referencia.*
+*Traza (2026-11-09): nombres del diccionario (D-089); el número de sesión va en `number` y la sección del diario del director se llama Journal.*
+*Traza (2026-11-16): se añade la sección Acknowledged con las transgresiones marcadas como conocidas, que escribe Mythos (D-043).*
+*Traza (2026-12-05): se añade la sección Frame con el marco de la campaña (D-054).*
+*Traza (2026-12-06): en el MVP, el resumen de cada jugador le llega por Telegram, no por Epos (D-103); los jugadores, sus datos de contacto y qué personaje lleva cada uno viven en la configuración local de Mythos, fuera de la bóveda (D-108).*
+*Traza (2026-12-13): se añade el código de rama `branch`, que escribe Mythos (D-110).*
+
+### D-087 · Ramas: Git como motor interno de Mythos
+**Contexto.** D-059 dejó abiertos el mecanismo técnico de las ramas, quién lo gestiona, cómo vuelve a la saga lo que nace en una campaña y si la campaña recibe las novedades de su saga. Desde D-044, toda la campaña vive en Mythos y el juego desatendido se juega conectado a Mythos (D-045): todas las ramas están en la máquina del DJ y por la red solo viajan las acciones de los jugadores (D-069).
+**Decisión.**
+- **Mythos gestiona las ramas** con **Git como motor interno**, mediante una biblioteca embebida e invisible para el usuario: el DJ ve campañas, retos y propuestas, no comandos de Git. La bóveda es un repositorio de archivos de texto (D-053), y las notas pequeñas, los historiales que solo crecen y la referencia en la parte hija facilitan la fusión (D-040, D-065).
+- **Saga → campaña**: descargar una saga es clonarla; la campaña es una rama sobre ella. La saga queda como origen y la campaña **puede recibir sus novedades** cuando el DJ decide fusionarlas.
+- **Campaña → rama de jugador**: al empezar un reto desatendido, Mythos crea una rama desde la campaña y los eventos del reto se escriben en ella. Al terminar, la rama es la propuesta: el DJ la revisa en Mythos y la fusiona o la corrige (D-037, D-045). Mythos presenta los conflictos por entidad, no por línea de texto.
+- **Varias ramas a la vez**: cada rama activa tiene su propia copia de trabajo (*worktree*). La bóveda que el DJ abre en Obsidian es siempre la de la campaña principal.
+- **Campaña → saga**: una contribución es un conjunto de cambios empaquetado desde la rama de la campaña (D-055). Que entre en el canon es una fusión que hace el autor de aquello de lo que deriva (D-056).
+- **Sin bloqueos** por ahora: los conflictos se detectan al fusionar y los resuelve el DJ. Mythos avisa cuando dos retos aceptados comparten entidades de su reparto (D-080).
+**Consecuencias.** Se cierran las preguntas de D-059 y el sistema de bloqueos de D-037. Precisa D-044: Git no es el transporte de las propuestas, que sigue siendo libp2p (D-069), sino el motor interno con el que Mythos guarda las ramas. Los paquetes de reglas de Codex, fuera de la bóveda, se versionan aparte (D-071). Queda abierta la plataforma por la que se distribuyen las sagas y las contribuciones.
+*Traza (2026-12-06): en el MVP, Git se ejecuta como proceso hijo desde el plugin, con la bóveda abierta en Obsidian (D-109).*
+
+### D-088 · Catálogo MCP de Vigil
+**Contexto.** D-083 dejó abierto el catálogo de consultas y herramientas de cada servidor para el lenguaje común; D-084 fijó el de Chronicon. D-052 enumeraba unas herramientas iniciales de Vigil sin distinguir consultas de escrituras ni qué puede usarse en condiciones y efectos, y dejaba abierta la marca de tiempo de `known_by` (D-060).
+**Decisión.** Nombres provisionales.
+- **Consultas para condiciones**, de solo lectura (D-083):
+  - `vigil.knows(who, intel)`: si lo sabe un personaje, una organización o un conjunto; con un conjunto basta con que lo sepa uno (ilustrativo: `vigil.knows(scene.attended, [[vigil/la_conjura]])`). Para un personaje cuenta lo que sabe por sus organizaciones (D-052).
+  - `vigil.public(intel, place)`: si es pública en un lugar, sumando la jerarquía de Pharos (D-028).
+  - `vigil.disclosed(intel)`: si una información restringida ha dejado de estarlo.
+- **Herramientas de escritura usables como efectos**:
+  - `vigil.grant_knowledge(intel, holders, how, by?, via?)`: `holders` es uno o un conjunto, también una referencia de contexto (`scene.attended`). Si un `holder` ya la conocía, no se añade.
+  - `vigil.publish(intel, place)`: la información pasa a ser pública en un lugar (ilustrativo: el rumor llega al mercado).
+  - `vigil.disclose(intel)`: levanta la restricción; deja de ser secreta para todos los jugadores.
+  - Un efecto **no crea información**, igual que no crea escenas (D-084): la información del guion se escribe de antemano en `vigil/`, sin conocedores, y los efectos la conceden.
+- **Herramientas de operación**, para Mythos y el DJ, no usables como efectos:
+  - `record_intel(statement, about?, conceals?, accuracy, restricted, public_in?)`: información improvisada o generada por Census en una transgresión (D-043).
+  - `edit_intel(intel, …)`: enunciado, `about`, `conceals` y `accuracy`. `known_by` no se edita: solo crece.
+  - Además, `grant_knowledge`, `publish` y `disclose`.
+- **Consultas de lectura**, para Mythos y la IA, no usables en condiciones:
+  - `what_knows(holder, about?, at?)`, `who_knows(intel | entity, at?)`, `public_intel(place, at?)`.
+  - `player_view(player)`: el reparto entre pantalla compartida y cuaderno del personaje, nunca con `accuracy` (D-075).
+  - `knowledge_gap(a, b)`: alimenta los avisos narrativos de Mythos (D-040).
+- **Toda escritura se aplica mediante un evento** (D-062). Ese evento queda en la entrada de `known_by` (o en el historial de `public_in` y de la restricción) y da su momento, heredado de su escena (D-064). `at` consulta esa cronología en vectums (D-060).
+**Consecuencias.** Se cierra la marca de tiempo de `known_by`: no tiene campo propio. Los cambios de `public_in` y de `restricted` tienen historial en el cuerpo de la nota, con su evento (D-053). La IA solo recibe las consultas de solo lectura (D-078). Las demás consultas se añadirán cuando hagan falta.
+
+### D-089 · Diccionario común de propiedades
+**Contexto.** D-053 exige que cada propiedad tenga un único tipo en toda la bóveda de una saga y dejaba el diccionario por definir; hasta ahora los nombres de las propiedades de las decisiones eran provisionales (D-064, D-079, D-080, D-086). Había propiedades sin nombre, nombres con dos sentidos, valores que YAML lee como booleanos, valores de enumeración en castellano y campos anidados sin repartir entre el frontmatter y el cuerpo.
+**Decisión.**
+- **Dos capas.** El **núcleo** del diccionario lo fija Openlore y es común a todas las sagas. Las **extensiones** las declaran los paquetes de reglas para las hojas mecánicas de `codex/sheets/` (D-071, D-072). Una extensión no puede usar un nombre del núcleo, y dos extensiones con el mismo nombre deben tener el mismo tipo; si no, Mythos avisa al instalarlas.
+- **Materialización.** Mythos escribe el diccionario efectivo (núcleo y extensiones) en `.obsidian/types.json` de cada bóveda, para que Obsidian muestre y edite cada propiedad con su tipo sin plugins. Obsidian no distingue los enlaces del texto: el formato de los enlaces lo comprueba la validación (D-053).
+- **Nombres de propiedades**: en inglés, minúsculas ASCII, `snake_case`, sin prefijos. Sustantivo en singular si guarda un valor y en plural si guarda una lista; se admiten como excepción nombres que se leen bien (`when`, `where`, `about`, `conceals`, `known_by`, `public_in`, `avoided`, `exalts`, `condemns`). No se usa `level`, ni las claves reservadas de Obsidian para otro fin (D-053). El mismo nombre tiene el mismo tipo y el mismo sentido en toda la bóveda; la regla vale también para las columnas de las tablas del cuerpo.
+- **Valores de enumeración**: en inglés, minúsculas, `snake_case`. Nunca `true`, `false`, `yes`, `no` ni `null` como valor de texto, porque YAML los lee como booleanos o nulos.
+- **Tipos y formatos**:
+  - Texto, lista, número (entero salvo indicación), casilla y fecha. El tipo fecha solo se usa para el calendario real (`date` de la sesión, D-086).
+  - **Enlace**: texto con la ruta desde la raíz de la bóveda, sin extensión y entre comillas: `"[[ruta]]"`. En el frontmatter, sin alias (`|`) ni anclas; en el cuerpo se admite el alias. **Lista de enlaces**: lista de enlaces con ese formato.
+  - `id`: texto con la ruta, **sin corchetes**: no es un enlace, para no crear un autoenlace (D-017).
+  - **Tiempo de juego**: entero en vectums, con negativos, sin separadores de miles (D-060).
+  - Una propiedad opcional vacía se omite.
+- **Propiedades comunes**:
+  - `id` y `aliases` en toda nota. El primer alias es el nombre real, que es también el título de la nota (D-053). No hay una propiedad de nombre aparte.
+  - `detail`: el nivel del eje propio de cada servidor del mundo físico (D-029), en sus entidades principales y en los personajes de Gens. Se guarda, para que se lea sin Openlore; la validación avisa si contradice el contenido de la nota, y el servidor lo actualiza cuando un evento eleva el nivel (D-082).
+  - `label_detail`: el nivel del eje de etiquetas (`identity`, `impressionist`, `realist`), en las entidades principales del mundo físico y en las relaciones de Nexus.
+  - `labels`: las etiquetas estáticas (D-030). Las dinámicas van en el cuerpo: su valor vigente, en la sección **Labels**; sus cambios, en **History**.
+  - `kind`: subtipo dentro de una enumeración cerrada que fija Openlore (trama, relación de Nexus, agenda). `type` se reserva para el vocabulario libre de subtipo: el tipo de relación de Nexus (D-014) y el tipo de lugar y de área de Pharos (D-093).
+  - No hay propiedad de tipo de entidad: se deduce de la ruta de la nota.
+- **Subcarpetas.** Como el `id` es la ruta (D-053), mover una nota cambia su `id` y rompe los enlaces. Por eso las subcarpetas de un servidor solo se basan en el **tipo de entidad**, que no cambia, y nunca en propiedades editables (tipo de relación, clase, estado). Nexus: `nexus/relations/`, plana, con todas las relaciones, y `nexus/types/`, con las plantillas de tipo (D-040). Pharos: `pharos/places/`, `pharos/connections/` y `pharos/areas/` (D-093). Semillas: `seminarium/<rama>/` y `seminarium/<rama>/<semilla>/`, porque sus códigos no cambian (D-110).
+- **Referencias**: `parent` es solo derivación (D-051). La referencia de pertenencia (D-065) se llama `container` cuando el contenedor es del mismo tipo (lugar, escena, trama); si no, lleva el nombre del contenedor: `scene`, `plot`, `inventory` y `holder`.
+- **Cuerpo**: el título (`#`) es el nombre real; la descripción es el texto entre el título y la primera sección. Las secciones son de nivel `##`, con encabezado fijo en inglés, en tipo oración (solo la primera letra en mayúscula), con letras ASCII y espacios. Las tablas usan como columnas nombres del diccionario. Las condiciones, los efectos y los resultados van en listas, una línea por elemento (D-083). Toda nota con historial tiene una sola sección **History**: una tabla con `event` y `change`, cuyo momento es el del evento (D-088).
+- La tabla completa del núcleo, los valores de las enumeraciones y los encabezados de cada tipo de entidad están en `06-diccionario.md`, que forma parte del contrato de los servidores.
+**Consecuencias.** Los nombres de las propiedades de D-064, D-079, D-080 y D-086 dejan de ser provisionales. Se resuelven la clave de las etiquetas de D-053 y el reparto entre frontmatter y cuerpo de los campos anidados de Cultus, Nexus, Census, Inventarium y Codex. Los campos que las decisiones llaman `statement` son la descripción del cuerpo. Todo historial referencia su evento (D-014, D-039, D-062). Quedan abiertos: el formato de las insignias de Gens; si la asignación de roles a una criatura es una propiedad de Census o una relación de Nexus; si las características de un individuo van en el frontmatter, como extensión de la saga, o en el cuerpo; el tipo de `labels` si la jerarquía de etiquetas hace de ellas entidades; y las subcarpetas concretas de Gens, Census, Inventarium y Vigil.
+*Traza (2026-11-28): las subcarpetas solo se basan en el tipo de entidad; se fijan las de Nexus.*
+*Traza (2026-11-29): `type` es el vocabulario libre de subtipo también para lugares y áreas de Pharos; se fijan las subcarpetas de Pharos (D-093).*
+*Traza (2026-12-05): la nota de saga la fija D-096.*
+*Traza (2026-12-13): subcarpetas de la carpeta de semillas (D-110).*
+
+### D-090 · Catálogo MCP de Cultus
+**Contexto.** D-083 dejó abierto el catálogo de consultas y herramientas de cada servidor; D-084 y D-088 fijaron los de Chronicon y Vigil. Las decisiones de Cultus mencionaban herramientas sueltas (D-043, D-048, D-049, D-051), y D-076 decía que el generador de nombres usa la IA internamente, aunque la IA vive en Mythos (D-066, D-077).
+**Decisión.** Nombres provisionales.
+- **Consultas para condiciones**, de solo lectura (D-083):
+  - `cultus.belongs(entity, culture)`: si la entidad pertenece a esa cultura o a una variante suya (D-051). La pertenencia es una relación de Nexus (D-023); Cultus aporta la jerarquía de variantes.
+  - `cultus.speaks(entity, language)`: si alguna de sus culturas tiene ese idioma, con cualquier función, o un dialecto suyo.
+  - `cultus.transgresses(entity, invariant?)`: si la entidad transgrede esa norma o, sin indicarla, cualquiera (D-043).
+- **Herramienta de escritura usable como efecto**: `cultus.add_word(language, word, meaning)`, que añade una palabra al `lexicon` cuando recibe significado en juego. Las culturas no cambian durante el juego (D-047), así que no hay más efectos. Como toda escritura, se aplica mediante un evento (D-062), que queda en la columna opcional `event` de la tabla Lexicon.
+- **Herramientas de operación**, para Mythos y el DJ, no usables como efectos: `create_culture`, `create_language`, `create_religion`, `create_invariant`, `create_trait` y sus `edit_*`; `suggest_traits(field, text)`, que sugiere rasgos existentes antes de crear uno (D-046).
+- **Consultas de lectura y generación**, para Mythos y la IA, no usables en condiciones: `resolve(id)` (D-051); `place_culture(place)` (D-048); `generate_names(language, name_kind, sex, religion, count)` y `generate_text(language, length)`, que devuelven candidatas y no escriben nada (D-049); `check_invariants(entity)` y `transgressions(scope)` (D-043).
+- **Generación con IA**: Cultus prepara el contexto (variables del idioma, afijos, léxico, nombres registrados, elementos de la religión) y pide la respuesta al modelo de Mythos mediante el *sampling* de MCP. La IA y la clave del DJ siguen solo en Mythos (D-077). Es una tarea acotada con contexto preparado (D-078). Sin IA, Cultus usa su generador sencillo (D-016).
+**Consecuencias.** Se cierra el catálogo de Cultus que dejaba abierto D-083. Mythos debe atender las peticiones de *sampling* de Cultus. La IA solo recibe las consultas de solo lectura y de generación (D-078). Las demás consultas se añadirán cuando hagan falta.
+
+### D-091 · Catálogo MCP de Nexus
+**Contexto.** D-083 dejó abierto el catálogo de consultas y herramientas de cada servidor; D-084, D-088 y D-090 fijaron los de Chronicon, Vigil y Cultus. D-040 enumeraba unas herramientas de grafo, y D-043 añadió `nexus.count`.
+**Decisión.** Nombres provisionales.
+- **Consultas para condiciones**, de solo lectura (D-083):
+  - `nexus.label(relation, name)`: el valor vigente de una etiqueta dinámica. Por ahora solo se compara con `==` y `!=`; las comparaciones ordinales esperan a la jerarquía de etiquetas (D-029, D-030).
+  - `nexus.labeled(relation, label)`: si la relación tiene una etiqueta estática.
+  - `nexus.active(relation)`: si la relación está vigente (`lifecycle: ongoing`, D-040).
+  - `nexus.related(a, b, type?)`: si existe una relación vigente entre `a` y `b`, de ese tipo o de cualquiera. Acepta tipos derivados (D-092).
+  - `nexus.member(entity, relation, position?)`: si la entidad es participante actual de la relación, con esa posición o con cualquiera. Solo participación directa.
+  - `nexus.count(entity, type, position)` (D-043).
+- **Herramientas de escritura usables como efectos**:
+  - `nexus.set_label(relation, name, value)`.
+  - `nexus.add_participant(relation, entity, position)` y `nexus.remove_participant(relation, entity)`: las altas y bajas (D-039).
+  - `nexus.open(relation)` y `nexus.close(relation)`: pasan `lifecycle` a `ongoing` y a `ended`.
+  - Un efecto **no crea relaciones**, igual que no crea escenas ni información (D-084, D-088): las relaciones del guion se escriben de antemano en `nexus/` con `lifecycle: latent`, y un efecto las abre (ilustrativo: la alianza que se sella en el desenlace).
+- **Herramientas de operación**, para Mythos y el DJ, no usables como efectos:
+  - `create_relation(type, kind, participants, description?, labels?)`. Las relaciones estructurales también las crea Mythos con esta herramienta (ilustrativo: Census↔Gens al poner el foco, D-026), porque cada servidor solo escribe en su carpeta (D-016).
+  - `edit_relation(relation, …)`: tipo, clase, descripción y etiquetas estáticas. Los participantes no se editan: se dan de alta o de baja.
+  - `create_type`, `edit_type` y `suggest_types(text)`, que sugiere los tipos ya usados antes de crear uno nuevo (D-040).
+  - Además, las herramientas de escritura.
+- **Consultas de lectura**, para Mythos y la IA, no usables en condiciones:
+  - `get_relations(entity, type?, kind?, at?, derived?)`: con `derived`, incluye las relaciones derivadas (D-092). `path_between` y `neighborhood` recorren solo relaciones guardadas.
+  - `members(relation, at?, indirect?)` y `memberships(entity, indirect?)`: con `indirect`, también la pertenencia a través de organizaciones anidadas; la usa Vigil para lo que un personaje sabe por sus organizaciones (D-052).
+  - `path_between(a, b, max_depth?)` y `neighborhood(entity, depth, kind?)`.
+  - `history(relation)`.
+  - Avisos narrativos (D-040), que Mythos presenta al DJ: `isolated(scope)`, personajes sin relaciones narrativas; `stale_labels(range)`, etiquetas dinámicas sin eventos, que se aplica a los conflictos (D-061); y `new_bonds(since)`, vínculos nuevos que son ocasión de ofrecer insignias (D-036).
+- **Toda escritura se aplica mediante un evento** (D-062), también la creación de una relación. El evento queda en la sección History y da el momento, heredado de su escena (D-064); `at` consulta esa cronología en vectums (D-060).
+**Consecuencias.** Se cierra el catálogo de Nexus que dejaba abierto D-083. La IA solo recibe las consultas de solo lectura (D-078). Las demás consultas se añadirán cuando hagan falta.
+*Traza (2026-11-28): `nexus.related` y `get_relations` cubren las relaciones derivadas (D-092).*
+
+### D-092 · Relaciones derivadas
+**Contexto.** D-040 decidió que las relaciones derivadas se calculan en la consulta y no se guardan, y D-091 las dejó sin herramienta hasta decidir dónde se definen sus reglas.
+**Decisión.**
+- **Dónde.** En las plantillas de tipo (`nexus/types/`, D-040). Una plantilla con una sección **Chains** define un **tipo derivado**; para tener un tipo derivado hay que escribir su plantilla. Los tipos guardados siguen siendo libres y sus plantillas, opcionales (D-014).
+- Un tipo es **guardado o derivado, nunca ambos**. La validación de Mythos avisa si una nota de relación usa un tipo derivado.
+- **Cómo.** Cada línea de **Chains** es una **cadena de pasos** sobre relaciones; cada paso va de una posición a otra dentro de un tipo. Varias líneas son alternativas: basta con que se cumpla una. Ilustrativo, para `cousin`: `parentage(child → parent) · siblinghood(sibling → sibling) · parentage(parent → child)`.
+  - La relación resultante toma las posiciones de la plantilla (`positions`); el primer extremo de la cadena recibe la primera posición.
+  - Un paso puede usar otro tipo derivado. La validación rechaza los ciclos entre definiciones, para que el cálculo siempre termine.
+  - **Repetición**: un paso con `+` se repite una o más veces, con un tope opcional (`+3`). Ilustrativo: `ancestry` es `parentage(child → parent)+`. La búsqueda recorre un grafo finito y siempre termina.
+  - Solo cuentan las relaciones `ongoing` (D-040); con `at`, en ese momento (D-060).
+  - Los dos extremos son distintos: nadie se relaciona consigo mismo por derivación.
+  - No hay condiciones sobre los pasos intermedios (ilustrativo: distinguir medio hermanos).
+- **Naturaleza.** Una relación derivada no tiene `id`, nota, `lifecycle`, etiquetas ni historial: no puede ser participante de otra relación ni enlazarse. Si necesita historia propia (ilustrativo: la rivalidad entre dos primos), se crea una relación guardada de otro tipo.
+- **Uso.** `nexus.related(a, b, type)` acepta tipos derivados y se puede usar en condiciones: es determinista porque se calcula solo a partir de datos canónicos (D-063). `get_relations` las incluye con `derived` (D-091).
+- **Plantillas de parentesco de serie.** Openlore trae un juego básico de plantillas que Mythos copia en `nexus/types/` al crear una saga y que cada saga puede cambiar o quitar. Nombres provisionales:
+  - Guardados: `parentage` (`parent` / `child`), `siblinghood` (`sibling`), `marriage` (`spouse`). Los hermanos se guardan, no se derivan, porque a menudo no se conocen sus progenitores.
+  - Derivados: `grandparentage` (`grandparent` / `grandchild`), `ancestry` (`ancestor` / `descendant`, con `+`), `cousinhood` (`cousin`) y `in_law` (cuñados: hermano del cónyuge o cónyuge del hermano, dos cadenas alternativas).
+**Consecuencias.** Se cierra la pregunta abierta de D-040 y D-091. Los términos de parentesco varían según la cultura; de momento las plantillas de serie no se vinculan con Cultus. La sección **Chains** no se llama «Derivation» para no confundirla con la derivación de D-051.
+
+### D-093 · Primitivas de Pharos: lugar, conexión y área
+**Contexto.** D-028 y D-065 fijaron la jerarquía espacial y dónde se guarda la contención. Quedaban abiertos qué es un lugar, qué otras primitivas hacen falta, dónde van las divisiones políticas y las agrupaciones que no siguen la jerarquía (una costa, una ruta comercial) y qué es una «zona» en Pharos (D-031, D-054, D-055).
+**Decisión.**
+- Pharos tiene **tres tipos de entidad**, cada uno con su carpeta (D-089): **lugar** (`pharos/places/`), **conexión** (`pharos/connections/`, D-094) y **área** (`pharos/areas/`).
+- **Lugar**: la entidad principal de Pharos (D-029); un espacio físico de cualquier escala.
+  - La jerarquía de `container` es **solo geográfica física** y no cambia (D-028). Las divisiones políticas no forman parte de ella.
+  - Hay una **única raíz** por saga, el único lugar sin `container` (D-065); si hay más de una, la validación avisa, sin bloquear (D-053).
+  - Su subtipo va en `type`, un vocabulario libre; Pharos sugiere los tipos ya usados antes de crear uno nuevo, como Nexus (D-040).
+- **Área**: conjunto con nombre de lugares, conexiones u otras áreas, fuera de la jerarquía (ilustrativo: un reino, una baronía, una costa, una ruta comercial, una franja de clima). Las áreas pueden solaparse y anidarse (un área es componente de otra).
+  - Su nota tiene `id`, `aliases`, `type`, `labels`, la descripción y las secciones **Labels** e **History** (D-030, D-089), que recogen solo las etiquetas del área.
+  - **Lo que abarca es una relación estructural de Nexus** (D-039), n-aria, en la que el área participa con la posición `area` y sus componentes, con `component`. No es estructura propia de Pharos: no hay excepción a D-014.
+  - Las fronteras cambian con altas y bajas de participantes, con su evento e historial en Nexus (D-039, D-062); como efectos, `nexus.add_participant` y `nexus.remove_participant` (D-091). La relación la crea Mythos con `create_relation`, como las demás relaciones estructurales (D-091).
+  - Pharos **calcula** si un lugar está en un área: lo está si él, alguno de sus contenedores o una subárea de la que forma parte es componente del área.
+  - En el nivel Topological, un área abarca lugares enteros: un lugar repartido entre dos áreas se divide en lugares menores o está en las dos.
+- **Lo político**: el territorio es un área; la entidad política como actor es una organización de Nexus (D-039); quién gobierna un área es una relación de Nexus entre la organización y el área; la población y los tipos de gente (características y roles) son de Census (D-031).
+- **Zona** (D-054, D-055): un **área con encargo**, de cualquier `type`, no necesariamente política. El encargo va en la nota del área.
+- **Ruta comercial**: un área cuyos componentes son conexiones, sin orden de paso.
+**Consecuencias.** Pharos depende de Nexus solo para las áreas; el enrutador no las usa. Precisa D-028, D-054 y D-055. Quedan abiertos: la plantilla de tipo de Nexus con nombre fijo que Pharos reconoce para la extensión de un área; si el registro de características de Census se vincula también a áreas (D-031); si `public_in` de Vigil admite áreas (D-052); los itinerarios con orden de paso, cuando se trabajen las agendas de viaje (D-082); los campos del encargo (D-055).
+
+### D-094 · Modelo de la conexión
+**Contexto.** D-028 hace de las conexiones estructura propia de Pharos, pero no fijaba su forma. Una conexión puede ser secreta (`conceals` de Vigil la enlaza, D-052), cambiar durante el juego (un puente que se derrumba, D-030) y tener puertas o cierres de Inventarium (D-034). El enrutador (D-060, D-082, D-085) necesita su tiempo de viaje.
+**Decisión.**
+- La conexión es una **entidad con nota propia** en `pharos/connections/` (D-093).
+- **`ends`**: los dos lugares que une, sean o no hermanos (ilustrativo: un túnel), pero **nunca un lugar con uno de sus contenedores**. Llegar a un extremo es estar en ese lugar y en todos sus contenedores; desde un lugar se usan sus conexiones y las de sus contenedores, sin conexión de salida (D-095). Las conexiones de un lugar y el contenedor de una conexión se calculan; no se guardan (D-065).
+- **Sin conexión no hay movimiento**: no hay conectividad implícita entre lugares. Un lugar sin conexiones es inaccesible; la validación avisa, sin bloquear (D-053).
+- **`one_way`** (casilla): si está marcada, solo se va del primer extremo al segundo.
+- **`barriers`**: objetos de Inventarium (puertas, rastrillos, cierres). Siguen en su inventario (D-034); la conexión solo los referencia.
+- Sección **Travel** (`mode` · `duration` · `duration_back`): la duración del viaje en vectums (D-060) por cada modo; `duration_back`, solo si la vuelta tarda distinto (ilustrativo: una cuesta, la corriente de un río). Sin tabla, la conexión se recorre con cualquier modo en un tiempo despreciable (ilustrativo: una puerta entre salas); con tabla, solo con los modos listados. Los modos son un vocabulario libre de la saga (ilustrativo: `walk`, `horse`, `ship`): un dato del mundo, no una regla (D-011).
+- **Etiquetas**: `labels` y las secciones **Labels** e **History** (D-030). La etiqueta dinámica reservada `access` (`open`, `blocked`) dice si se puede pasar (ilustrativo: un puente derrumbado, un paso nevado). Los cambios de Travel también quedan en History, con su evento (D-062). La conexión no es entidad principal: no tiene `detail` ni `label_detail` (D-029).
+- **Conexión oculta**: no lleva nada en Pharos; su existencia secreta la modela `conceals` de Vigil (D-052).
+- **Transitable**: `access` no es `blocked` y todas las barreras están en un estado que deja pasar.
+**Consecuencias.** Se resuelve la sección de las conexiones que dejaba pendiente el diccionario: es una nota propia. Inventarium tiene que marcar qué estados de un objeto dejan pasar, pendiente del formato de States (D-034). El enrutador lo fija D-095.
+*Traza (2026-12-05): una conexión nunca une un lugar con uno de sus contenedores; se elimina la conexión de salida, porque desde un lugar se usan las conexiones de sus contenedores (D-095). El enrutador lo fija D-095.*
+
+### D-095 · Enrutador de Pharos
+**Contexto.** Census reubica a los individuos por la ruta de Pharos (D-082), Chronicon deduce los encuentros de las rutas (D-085) y la conexión ya está definida (D-094). Quedaba abierto qué calcula el enrutador y con qué datos.
+**Decisión.**
+- **Grafo.** Los nodos son los lugares y las aristas, las conexiones.
+  - Estar en un lugar es estar también en todos sus contenedores, se esté en su espacio abierto o dentro de uno de sus hijos.
+  - **Subir es implícito**: desde un lugar se usan sus conexiones y las de cualquiera de sus contenedores (ilustrativo: desde una casa se usa la conexión de su país con el país vecino).
+  - **Bajar no es implícito**: al usar una conexión se llega exactamente a su extremo. Para acabar en un lugar más concreto, hace falta una cadena de conexiones que termine en él; desde el espacio abierto de un lugar no se entra en sus hijos. Si un lugar ya tiene hijos, las conexiones que llegan a él deberían terminar en ellos (ilustrativo: las puertas de una ciudad).
+  - Un destino se alcanza al llegar a él o a cualquier lugar que contenga.
+  - Cruzar un lugar Topological no cuesta tiempo.
+- **Consulta** `route(from, to, travellers?, modes?, at?)`. `travellers` es un personaje, una criatura o un conjunto de ellos. Los modos los pasa quien llama; sin ellos, se usa el modo por defecto de la saga. `at` es el vectum de salida; por defecto, `now`. Devuelve los tramos (conexión, sentido, modo, salida y llegada en vectums) y la duración total, o nada si no hay ruta.
+- **Una conexión es transitable para quien viaja** si:
+  - `access` no es `blocked` en ese momento;
+  - respeta `one_way`;
+  - comparte un modo con el viajero, salvo que no tenga tabla Travel; se usa el más rápido de los disponibles (`duration_back` en sentido contrario);
+  - cada barrera está en un estado que deja pasar, o el viajero cumple las condiciones de una transición de Inventarium que lleva a uno así, evaluadas con la referencia de contexto `traveller` (D-083); el enrutador no cambia el estado de la barrera (D-032);
+  - si la conexión o uno de sus extremos están ocultos (`conceals`, D-052), el viajero conoce una información que los revela (`vigil.knows`, D-088).
+- **Grupos y casos sin viajero.** En un grupo, basta con que un miembro cumpla la condición de las barreras o de lo oculto. Sin viajero, solo cuenta el estado del mundo, sin conexiones ocultas.
+- **Criterio.** La ruta de menor duración total. Los empates se deshacen por número de conexiones y después por orden de `id` (D-063). La duración incluye los descansos. Se usa el estado del mundo en el momento de salida; si un evento cambia una conexión o una barrera de la ruta durante el viaje, la ruta se recalcula desde el siguiente lugar.
+- **Sin ruta.** Quien viaja se queda donde está y Mythos avisa al DJ.
+- **En tránsito.** Durante un tramo, el viajero está en tránsito por la conexión. Pharos da la ruta con sus tiempos; la posición la calcula Census (D-082) y el encuentro, Chronicon (D-085).
+- **Niveles.** La consulta es la misma en todos los niveles; cómo aporta la geometría en Schematic y Cartographic se decide con las coordenadas.
+- **Fuera por ahora**: otros criterios de ruta (evitar un área, la más segura).
+**Consecuencias.** Se cierra la pregunta abierta de D-094, que se corrige: una conexión nunca une un lugar con uno de sus contenedores. Precisa D-082, D-083 y D-085. El modo por defecto va en los ajustes de Pharos (D-096). La tensión entre «sin conexión no hay movimiento» (D-094) y las redes de calles del nivel Cartographic queda aplazada con ese nivel (D-097).
+*Traza (2026-12-05): el modo por defecto va en los ajustes de Pharos (D-096); Cartographic queda fuera del MVP (D-097).*
+
+### D-096 · Nota de saga y ajustes por servidor
+**Contexto.** Faltaba dónde guardar los metadatos de una saga (D-089) y el modo de viaje por defecto del enrutador (D-095). Los metadatos de la saga no son de ningún servidor (D-016).
+**Decisión.**
+- **Nota de saga**: una sola, en la **raíz de la bóveda** (ilustrativo: `saga.md`), escrita por **Mythos**. Es una excepción a D-016.
+  - Contiene solo lo que es de la saga entera: `id`, nombre real (título y `aliases`), la versión del formato de la bóveda (`format_version`) y, en la sección **Epoch**, qué representa el vectum 0 (D-060).
+  - El marco no va en ella: es de cada campaña (D-054, D-086). El paquete de reglas tampoco: es de cada campaña (D-071, D-072).
+  - **No se cambia en las campañas**: solo la edita el creador en la rama de la saga; si una campaña la modifica, la validación avisa (D-053, D-087).
+- **Ajustes por servidor**: cada servidor que los necesite tiene una nota de ajustes en su carpeta (ilustrativo: `pharos/settings.md`), como la nota de sistema de Codex (D-072). La escribe su servidor, y una campaña puede cambiarla en su rama.
+- **Pharos**: su nota de ajustes guarda los modos por defecto (`default_modes`) que usa el enrutador cuando quien llama no indica modos (D-095).
+**Consecuencias.** Se cierran el pendiente de la nota de saga de D-089 y el modo por defecto de D-095. Lo que vaya surgiendo a nivel de saga se reparte con el mismo criterio: en la nota de saga, solo lo que es de la saga; lo demás, en los ajustes de cada servidor.
+
+### D-097 · El nivel Cartographic de Pharos queda fuera del MVP
+**Decisión.** El nivel Cartographic (D-029) no se desarrolla en el MVP. Quedan aplazados con él las coordenadas y los polígonos a escala, la contención deducida de la geometría (D-028) y las redes de calles frente a «sin conexión no hay movimiento» (D-094, D-095).
+**Consecuencias.** Adelanta parte del alcance del MVP de Pharos; el resto lo fijan D-098 y D-099.
+*Traza (2026-12-05): el resto del alcance de Pharos lo fijan D-098 y D-099.*
+
+### D-098 · Alcance y cambios de Pharos en el MVP
+**Contexto.** Quedaban abiertos las escalas, los cambios de un lugar durante el juego, las fronteras con Inventarium y el clima, y el alcance de Pharos en el MVP.
+**Decisión.**
+- **Escala**: la da el `type` del lugar (D-093); no hay propiedad de escala.
+- **Etiquetas**: en el MVP entran los tres niveles (D-029), con etiquetas dinámicas libres y reservadas (D-030). Etiquetas dinámicas reservadas:
+  - `access` (`open`, `blocked`), en lugares y conexiones (D-094). Un lugar `blocked` no se puede cruzar, ni entrar en él ni salir.
+  - `condition` (`intact`, `damaged`, `ruined`), en lugares y conexiones. Es descriptiva: no afecta al enrutador.
+- **Cambios**: las etiquetas cambian con el efecto `pharos.set_label` (D-102), con su evento en History (D-062).
+- **Rasgos fijos** (ilustrativo: una fuente, un altar tallado en la roca): son parte de la descripción del lugar hasta que necesitan identidad (pasan a objeto de Inventarium de nivel 2) o estado (nivel 3), en el inventario del lugar (D-020, D-034).
+- **Clima**: es un subsistema de Pharos, porque depende del lugar.
+- **Fuera del MVP**, pendientes: el clima; la existencia de un lugar (`lifecycle`) y la propagación de los cambios a lo contenido; la etiqueta `light`, que depende de demasiados factores; los cambios de Travel como efecto; las herramientas de operación: en el MVP el DJ escribe las notas a mano o con IA en Obsidian, y el servidor las valida al leerlas (D-053).
+**Consecuencias.** Cierra el alcance de Pharos en el MVP junto con D-097 y D-099. Sin propagación, bloquear un lugar no bloquea lo que contiene.
+
+### D-099 · Geometría Schematic con Foundry VTT
+**Contexto.** Schematic entra en el MVP como datos, sin editor ni visor en Mythos (D-098). El MVP usa Foundry VTT (D-101).
+**Decisión.**
+- Un lugar Schematic tiene su propio **plano local**, en los píxeles de una escena de Foundry. Su nota lleva la sección **Plane**: `image` (enlace al fondo en `attachments/`, D-100) y `size` (ancho y alto).
+- **La forma de un lugar en el plano de su contenedor la guarda el propio lugar**, como su `container` (D-065), en la sección **Shape**, una línea por elemento: `polygon`, `hole` o `point` (chincheta), con coordenadas `x,y`. Los hijos de un lugar Schematic deberían tener forma; si no, la validación avisa. El hijo conserva su propio nivel.
+- **Colocación del plano**: un lugar Schematic cuyo contenedor también lo es puede llevar la sección **Placement**, con dos anclas `anchor`, una por línea, cada una un punto `x,y` de su plano y su punto correspondiente en el plano del contenedor; definen escala, giro y desplazamiento. Si falta, el plano se estira hasta el rectángulo que envuelve su forma en el contenedor, sin giro; sin Placement ni polígono, no se coloca. La importación desde Foundry no genera Placement.
+- Una conexión puede llevar su trazado en el plano del contenedor común de sus extremos, en la sección **Path** (`line`). Es opcional; los tiempos siguen siendo los de Travel (D-094).
+- Las áreas no tienen geometría propia: su forma es la de sus componentes (D-093).
+- **Foundry VTT es el editor y el visor** de la geometría en el MVP. La geometría llega por **importación manual del JSON** de la escena: escena → Plane; región → Shape (formas y huecos); nota → `point`; dibujo de línea → Path. El nombre de cada escena, región, nota o dibujo es el `id` de Pharos. Un elemento con nombre desconocido solo produce un aviso: la importación no crea lugares. La importación descuenta el margen (*padding*) de la escena.
+- En la bóveda se guarda **solo lo que Pharos necesita**. Los muros, luces y puertas dibujados quedan solo en Foundry: excepción temporal a D-018 en el MVP.
+**Consecuencias.** La geometría queda en formato abierto, independiente de la versión de Foundry. Para volver a Foundry hará falta un exportador, fuera del MVP.
+*Traza (2026-12-06): la importación manual del JSON queda solo para la geometría; el resto de la integración con Foundry va por el puente (D-104).*
+*Traza (2026-12-19): se añade la colocación del plano en el de su contenedor, para el mapa continuo de Mythos (D-111).*
+
+### D-100 · Carpeta de adjuntos
+**Contexto.** D-019 y D-053 dejaron abierta la carpeta de adjuntos, y la geometría Schematic necesita imágenes de fondo (D-099).
+**Decisión.**
+- Una carpeta común **`attachments/`** en la raíz de la bóveda, que escriben Mythos y el DJ; Obsidian se configura para guardar en ella los adjuntos nuevos. Excepción a D-016.
+- La ruta de cada adjunto refleja el `id` de su entidad dueña y su uso (ilustrativo: `attachments/pharos/places/villa_del_puerto_plane.webp`). Si el dueño se renombra y el adjunto no, la validación avisa.
+- En el MVP, **solo imágenes**, en `webp`: fondos de plano de hasta 2048 px de lado largo (orientativo: hasta 1 MB) y retratos e imágenes de entidad de hasta 1024 px (hasta 300 KB). La validación avisa si se superan, sin bloquear (D-053).
+- **Flujo con Foundry**: la imagen original vive en `attachments/`, el DJ la sube también a Foundry y la importación del JSON la asocia por nombre de archivo; si no coincide, avisa (D-099).
+**Consecuencias.** Se cierra la carpeta de adjuntos de D-019 y D-053. Queda abierto si usar Git LFS para los binarios (D-087).
+
+### D-101 · Alcance general del MVP: sin Epos, con Foundry VTT
+**Contexto.** Para ahorrar esfuerzo en el MVP, Mythos se apoya en un VTT externo en lugar de visores propios y de la aplicación de jugador.
+**Decisión.**
+- En el MVP **no hay Epos**.
+- Mythos usa **Foundry VTT** como visor y tablero. La geometría de Pharos llega por **JSON manual** (D-099); el resto de la integración, por el **puente** (D-104).
+**Consecuencias.** Quedan marcadas para revisar, en una sesión aparte, las decisiones afectadas: D-007, D-037, D-044, D-045, D-052, D-053, D-062, D-066, D-067, D-068, D-069, D-071, D-072, D-074, D-075, D-076, D-080 y D-086. Hasta esa revisión, prevalece esta decisión sobre lo que digan de Epos o del tablero en el MVP.
+*Traza (2026-12-06): la integración con Foundry deja de ser solo por JSON manual (D-104). Revisadas D-007, D-037, D-044, D-045, D-052, D-066, D-068, D-069, D-074, D-075, D-076 y D-080 (D-103, D-104, D-105). Pendientes: D-053, D-062, D-067, D-071, D-072 y D-086.*
+*Traza (2026-12-06): revisadas D-062, D-067, D-071 y D-072 (D-106, D-107). Pendientes: D-053 y D-086.*
+*Traza (2026-12-06): revisadas D-053 y D-086 (D-108). Revisión de las decisiones afectadas completa.*
+
+### D-102 · Catálogo MCP de Pharos (MVP)
+**Contexto.** D-083 dejó abierto el catálogo de cada servidor; D-084, D-088, D-090 y D-091 fijaron los de Chronicon, Vigil, Cultus y Nexus.
+**Decisión.** Nombres provisionales.
+- **Consultas para condiciones**, de solo lectura (D-083): `pharos.within(place, container)`; `pharos.in_area(place, area)` (D-093); `pharos.label(x, name)` y `pharos.labeled(x, label)`, sobre lugares y conexiones; `pharos.reachable(a, b, travellers?, modes?)`, con las reglas del enrutador (D-095).
+- **Herramienta de escritura usable como efecto**: `pharos.set_label(x, name, value)`. Un efecto no crea lugares, igual que no crea escenas, información ni relaciones (D-084, D-088, D-091). Como toda escritura, se aplica mediante un evento (D-062).
+- **Herramientas de operación**: ninguna en el MVP (D-098).
+- **Consultas de lectura**, para Mythos y la IA: `route(from, to, travellers?, modes?, at?)` (D-095); `connections_of(place)`; `contents(place)`; `ancestors(place)`; `areas_of(place)`; `geometry(place)`: el Plane y la colocación del lugar, explícita o deducida (D-099), las formas de sus hijos y los trazados de sus conexiones (D-111); y la **ficha rápida** del lugar: etiquetas, conexiones, objetos (Inventarium y Nexus) e información pública (Vigil).
+**Consecuencias.** Se cierra el catálogo de Pharos para el MVP. La IA solo recibe las consultas de solo lectura (D-078).
+*Traza (2026-12-19): se añade la lectura de geometría (D-111).*
+
+### D-103 · Jugadores en el MVP: Foundry VTT y Telegram
+**Contexto.** Sin Epos (D-101), los jugadores necesitan otro medio para ver el juego, su hoja de personaje y lo que sabe su personaje.
+**Decisión.**
+- Los jugadores entran en **Foundry VTT** con su navegador. En el MVP, Foundry es la **vista de jugadores** y sustituye a la pantalla compartida (D-044). La conversación de voz va por **StreamYard**, software de terceros del que no se usa la API ni la grabación (D-074).
+- **Mythos es la fuente de verdad.** Por el puente (D-104), escribe en Foundry una copia de la hoja de cada personaje como actor.
+- Mythos detecta de forma automática los cambios que un jugador hace en su hoja de Foundry, los **registra** sin intervención del DJ y le **avisa**. Cada cambio entra mediante un evento en la escena en curso (D-062, D-079), así que el DJ puede revertirlo con otro evento.
+- Si un mismo dato ha cambiado en Mythos y en Foundry desde la última sincronización, prevalece Mythos y avisa al DJ.
+- **Telegram**, para lo que es de un solo jugador: un bot del DJ que maneja Mythos. Cada jugador inicia la conversación con el bot al unirse a la campaña, porque un bot de Telegram no puede escribir primero. Mythos envía a cada jugador:
+  - lo restringido que conoce su personaje, cuando el DJ lo registra en Vigil (`grant_knowledge`), sin `accuracy` (D-075);
+  - su resumen de la sesión (D-076).
+  En el MVP, el historial del chat hace de cuaderno del personaje (D-075).
+- La vista por jugador de D-052 se reparte entre Foundry, para lo no restringido, y Telegram, para lo restringido. El modelo de Vigil no cambia.
+**Consecuencias.** El registro automático de los cambios de los jugadores es una excepción del MVP al control del DJ sobre los hechos canónicos (D-037, D-076): no pasa por su aprobación, pero queda en un evento y se puede revertir. Telegram es un servicio externo y sus chats con bots no tienen cifrado de extremo a extremo; solo sale por él lo que el personaje ya conoce, como con el proveedor de IA (D-077). Las posiciones en el tablero quedan para la revisión de D-067 y D-072.
+*Traza (2026-12-06): solo se sincronizan y registran los campos que declara la correspondencia del paquete de reglas (D-107).*
+
+### D-104 · Puente entre Foundry VTT y Mythos
+**Contexto.** D-099 y D-101 fijaron la integración con Foundry por JSON manual. Para las hojas de los jugadores (D-103) y la resolución de acciones (D-105), Mythos necesita leer y escribir en Foundry sin que el DJ intervenga. Foundry no tiene una API nativa para aplicaciones externas.
+**Decisión.**
+- Un **módulo puente** propio de Foundry, instalado en el mundo de la campaña. Solo actúa en el cliente del DJ, su navegador, y habla con Mythos por **WebSocket** dentro del ordenador del DJ, sin servidores externos.
+- **Lee** las tiradas y los cambios en los actores mediante los avisos de Foundry. Al reconectar, compara las hojas para recoger lo que cambió mientras no estaba conectado.
+- **Escribe** la copia de la hoja de cada personaje (D-103).
+- Cada actor guarda en sus datos internos de Foundry (*flags*) el `id` de su hoja mecánica de Codex (D-072).
+- La geometría de Pharos sigue llegando por **importación manual del JSON** (D-099).
+- Foundry se aloja en un **alojamiento en la nube** (ilustrativo: The Forge), siempre disponible para los jugadores. El puente funciona igual, porque actúa en el navegador del DJ.
+**Consecuencias.** Corrige D-099 y D-101: el JSON manual queda solo para la geometría. El puente solo funciona con Foundry abierto en el navegador del DJ. Con Foundry en la nube, los jugadores pueden cambiar su hoja entre sesiones, y Mythos lo recoge cuando el DJ vuelve a abrir Foundry. El alojamiento es un servicio externo, pero el puente no depende de él. El módulo depende de la versión de Foundry y hay que mantenerlo. Como Foundry está en la nube y el módulo conecta a `localhost`, Chrome pide permiso de acceso a la red local para las conexiones WebSocket (desde Chrome 147): el DJ lo concede una vez para el sitio de Foundry y, si lo deniega, el puente no funciona.
+*Traza (2026-12-06): Foundry se aloja en un alojamiento en la nube; antes, abierto.*
+*Traza (2026-12-06): se añade el permiso de acceso a la red local de Chrome; en el MVP, el servidor WebSocket del puente vive en el plugin de Obsidian (D-109).*
+
+### D-105 · Resolución de acciones en el MVP
+**Contexto.** El flujo de D-068 cuenta con Epos para capturar la voz del jugador y para tirar. En el MVP no hay Epos (D-101) y los jugadores tiran en Foundry VTT (D-103).
+**Decisión.** Flujo en sesión en el MVP:
+1. El DJ habilita al jugador en Mythos.
+2. El jugador describe su acción en la llamada y el DJ la transcribe en Mythos, escribiendo o dictando con su micrófono (D-074).
+3. Mythos compone la acción estructurada, con IA o en modo manual (D-066, D-070). Codex la valida y propone al DJ la tirada y los modificadores (D-067).
+4. El DJ acepta o modifica la tirada en Mythos, que se lo comunica a Codex. Las interrupciones y la eliminación o fusión de pasos son las de D-068.
+5. El DJ le dice al jugador qué tirada debe hacer.
+6. El jugador tira en Foundry.
+7. El DJ indica en Mythos que la tirada está hecha. Mythos lee por el puente (D-104) la última tirada de ese jugador desde que fue habilitado. Codex toma solo los dados y aplica los modificadores aceptados en el punto 4; si la fórmula tirada no coincide con la indicada, Mythos avisa al DJ. Si el puente no está disponible, el DJ introduce el resultado a mano.
+8. La narración y el registro son los de D-068, sin capturar la voz del jugador: si narra el jugador, el DJ registra la narración.
+
+Si la acción estructurada tiene varios pasos con tirada, los puntos 3 a 7 se repiten para cada uno.
+**Consecuencias.** D-068 sigue siendo el flujo de después del MVP. La sección **Declaration** del evento recoge la transcripción del DJ (D-064). Los dados llegan de fuera de Codex: lo recogen D-063 y el origen de los dados en **Rolls** (D-064).
+
+### D-106 · Tablero en el MVP: Foundry VTT y posiciones en Codex
+**Contexto.** D-067 hace del tablero algo de Codex, construido a partir del plano de Pharos y con turnos que propone Codex. En el MVP, el tablero es Foundry VTT (D-101) y el puente puede leerlo (D-104).
+**Decisión.**
+- Los tokens se mueven en Foundry, tanto los de los jugadores como los del DJ.
+- El puente lee los movimientos de los tokens cuyo actor tiene `id` de Openlore (D-104). Mythos los registra automáticamente en la sección **Moves** de la nota de tablero de la escena en curso (D-072), sin intervención del DJ, como los cambios de hoja (D-103). Los tokens sin `id` se ignoran.
+- Una posición es `x`, `y` en píxeles de la escena de Foundry, que es el plano del lugar de la escena de juego (D-099); la escena de Foundry se encuentra por su nombre, que es el `id` del lugar.
+- En el MVP **no hay turnos ni iniciativa formales**: Codex no propone turnos y el DJ lleva el protagonismo de la escena. Las entradas de Moves llevan su orden dentro de la escena (`seq`) y `turn` queda vacío.
+- En el MVP, Codex **no usa las posiciones para resolver**: el alcance lo decide el DJ. Encaja con las bandas de alcance de Daggerheart y las zonas de Year Zero Engine (D-073).
+**Consecuencias.** D-067 y D-072 se aplican al MVP con estos cambios. `turn_order` y las modalidades del tablero quedan fuera del MVP. La iniciativa de Year Zero Engine la lleva el DJ, fuera del sistema.
+
+### D-107 · Correspondencia entre Codex y los sistemas de Foundry VTT
+**Contexto.** Los sistemas de Foundry calculan por sí solos algunos valores de la hoja. Sin un filtro, el puente vería cambios que no ha hecho nadie y Mythos los registraría (D-103).
+**Decisión.**
+- El paquete de reglas (D-071) declara qué estadísticas y qué estado de Codex corresponden a qué campos del actor en un sistema de Foundry concreto, con su versión.
+- Solo se sincronizan esos campos, en las dos direcciones. Lo que calcula el sistema de Foundry se ignora.
+- Esta correspondencia **solo vale mientras Openlore funcione con Foundry**. Si Foundry se sustituye, esa parte del paquete deja de usarse.
+**Consecuencias.** Corrige D-071: el paquete puede incluir la correspondencia. Precisa D-103: solo se registran los cambios en los campos declarados.
+
+### D-108 · Los jugadores en la configuración local de Mythos
+**Contexto.** D-105 necesita saber qué usuario de Foundry VTT es cada jugador y D-103, su chat de Telegram. D-086 dice que los jugadores y sus personajes tienen su propio dueño, pero ninguna decisión dice cuál.
+**Decisión.**
+- Los **jugadores** de una campaña, sus **datos de contacto** (usuario de Foundry y chat de Telegram) y **qué personaje lleva cada uno** viven en la **configuración local de Mythos**, fuera de la bóveda, como la clave de IA (D-077). En el MVP, es un archivo de configuración de Mythos en la carpeta del usuario, no en `.obsidian/`, que está dentro de la bóveda (D-109).
+- No forman parte de la rama de la campaña ni de las contribuciones a la saga (D-059, D-087).
+**Consecuencias.** Mythos usa esta correspondencia para leer la tirada del jugador habilitado (D-105), enviarle sus mensajes (D-103) y saber de quién es cada cambio en Foundry. Los datos personales no salen del ordenador del DJ. Qué jugador llevó cada personaje no queda en la historia de la campaña; cuando el nivel Immortal de Gens, fuera del MVP, necesite ligar un PJ a su jugador (D-035), habrá que decidir dónde se registra.
+*Traza (2026-12-06): en el MVP, la configuración local es un archivo en la carpeta del usuario, fuera de `.obsidian/` (D-109).*
+
+### D-109 · Mythos como plugin de Obsidian en el MVP
+**Contexto.** El MVP sirve para probar el concepto completo con el mínimo esfuerzo (D-101). Es un prototipo que no se va a distribuir.
+**Decisión.**
+- Mythos sigue siendo una aplicación de escritorio (D-006). **En el MVP es un plugin de Obsidian de escritorio** que trabaja sobre la bóveda de la campaña abierta.
+- El MVP es un **prototipo que no se distribuye**: ni la tienda de plugins ni el reparto de los servidores MCP y demás binarios condicionan el diseño.
+- **Sin terminal interactiva**: el plugin lanza como procesos hijos los servidores MCP, la transcripción local y Git, y muestra lo necesario en vistas de Obsidian.
+- **Interfaz**: el panel de control, la hoja del director y el diario son vistas de Obsidian; las acciones de Mythos son comandos de la paleta.
+- **IA**: en el MVP, la API de Claude, llamada desde el plugin con la clave del DJ. El diseño sigue sin atarse a un proveedor (D-077).
+- **Secretos**: la clave de la API y el token del bot de Telegram van en la API de secretos de Obsidian, no en la configuración del plugin.
+- **Puente**: el servidor WebSocket del puente vive en el plugin (D-104).
+- **Jugadores**: su configuración es un archivo de Mythos en la carpeta del usuario, fuera de la bóveda (D-108).
+**Consecuencias.** La pregunta del stack de escritorio de Mythos sigue abierta para después del MVP. La configuración del plugin está en `.obsidian/`, dentro de la bóveda: la carpeta del plugin queda fuera de Git, pero no todo `.obsidian/`, donde Mythos escribe `types.json` (D-089). Riesgos asumidos en el prototipo: todo funciona solo con Obsidian abierto; la API de secretos es reciente; los servidores pueden escribir una nota que el DJ está editando; Git cambia archivos con la bóveda abierta.
+
+### D-110 · Semillas: ideas en bruto en `seminarium/`
+**Contexto.** Las ideas del DJ nacen sin forma y tocan a la vez varios servidores (un personaje, un lugar, una trama) y varios niveles: la sesión próxima, un trasfondo que aparecerá mucho más tarde, la conexión entre campañas. Ningún servidor las acoge, y desarrollarlas no debe interferir con lo que está en juego.
+**Decisión.**
+- Una **semilla** es una nota de texto libre del DJ en la carpeta **`seminarium/`** de la raíz de la bóveda, excepción a D-016. No es un servidor: los servidores no la leen ni la escriben.
+- **Códigos.** La rama tiene un código de dos caracteres y la semilla, uno de tres. Se numeran primero en dígitos (`00`–`99`, `000`–`999`), luego en letras latinas minúsculas (`aa`–`zz`, `aaa`–`zzz`) y después en los alfabetos siguientes por orden Unicode, cada uno con su lista cerrada de letras (griego: las 24 minúsculas, sin `ς`), de modo que el orden alfabético coincide con el de creación. Son texto.
+- La saga es la rama `00`. Mythos da a cada campaña el código siguiente y lo guarda en `branch` de su nota de campaña (D-086). Las ramas de jugador (D-087) no llevan código. Los códigos solo son únicos en el repositorio del DJ.
+- **Nota de semilla**: `seminarium/<rama>/<semilla>_<nombre>.md` (ilustrativo: `seminarium/01/345_cartografa_de_mapas_falsos.md`), con su código en `seed`. Enlaza las entidades que toca con su ruta de destino.
+- **Zona de preparación**: la carpeta `seminarium/<rama>/<semilla>/` replica la bóveda con las entidades nuevas y las copias de las existentes, cada una con su ruta de destino (ilustrativo: `seminarium/01/345/pharos/places/villa_del_puerto.md`), que es su `id` (D-053). Las copias las hace Mythos, que guarda en Git el estado del original en ese momento.
+- **Ciclo de vida**:
+  - **Captura**: se escribe la nota.
+  - **Desarrollo**: se trabaja en la zona de preparación, de forma iterativa y sin histórico.
+  - **Cristalización**: Mythos fusiona cada copia con su original a tres bandas (el original al copiarlo, el original ahora y la copia; D-087), con los conflictos presentados por entidad, y mueve cada entidad nueva a su destino. La zona se borra y la nota conserva sus enlaces.
+  - **Descarte**: se borra la zona de preparación y la nota se conserva con `discarded`.
+  - Por lo demás, el estado se calcula: sin enlaces, en captura; con zona de preparación, en desarrollo; con enlaces y sin zona, cristalizada.
+- Lo que está en preparación **no aparece en juego**; los originales siguen en juego mientras se desarrollan sus copias.
+- La semilla no expresa que una entidad existente deje de existir: si hace falta, el DJ la borra a mano. Que algo muera o se destruya en el mundo es un evento (D-062).
+- Las semillas son notas de trabajo del DJ: **no viajan con las contribuciones** (D-055) y `seminarium/` queda **fuera del paquete de distribución** de la saga. La validación no revisa `seminarium/` ni avisa de sus enlaces rotos.
+- **Mythos** facilita crear semillas y copiar entidades a su zona de preparación, y es quien las cristaliza y las descarta. Una IA externa que ayude con las semillas solo puede leer: la bóveda y las herramientas de lectura de los servidores.
+**Consecuencias.** «Aventura» no forma parte del modelo: saga, campaña y sesión bastan (D-059, D-086). Precisa D-016, D-053, D-086 y D-089. Queda por verificar cómo resuelve Obsidian, dentro de la zona de preparación, los enlaces escritos con la ruta de destino.
+*Traza (2026-12-13): `seminarium/` queda fuera del paquete de distribución de la saga.*
+
+### D-111 · Vista de mapa en Mythos (experimental)
+**Contexto.** En el MVP, Foundry VTT es el visor de la geometría (D-099, D-101). Se quiere explorar una vista de mapa propia en Mythos sin comprometer el MVP. Mythos no debe depender de Foundry.
+**Decisión.**
+- Mythos tiene una **vista de mapa experimental, fuera del alcance oficial del MVP**: se puede abandonar en cualquier momento sin afectar a lo demás.
+- Representa el modelo de Openlore, no lo que admite Foundry: Foundry muestra lo que pueda; lo demás, Mythos.
+- Lee solo la bóveda, a través de Pharos (`geometry`, D-102). No depende de Foundry.
+- **Lugares Schematic**: sus planos, con zoom y desplazamiento, y **mapa continuo** entre planos mediante la colocación de cada plano en el de su contenedor (D-099). La continuidad se corta en un contenedor Topological o en un hijo que no se puede colocar.
+- **Lugares Topological**: grafo de conexiones con distribución y dibujo propios de Mythos. La distribución inicial es determinista a partir de los `id`; las posiciones que fija el DJ se guardan en el estado local de Mythos, fuera de la bóveda.
+- **Mezcla de niveles**: los hijos sin forma van en una bandeja al borde del plano, con sus conexiones en línea discontinua. En el grafo, los hijos con plano llevan una marca y se entra en su plano con doble clic. Unas migas de pan muestran la cadena de contenedores.
+- **Conexiones**: con Path, su trazado. Sin él y con forma en los dos extremos, una recta discontinua entre sus centros. En otro caso, solo en el grafo.
+- **Personajes**, según el nivel: en Topological, una marca sobre el nodo de su lugar; en Schematic, en la chincheta o en el centro de la forma del lugar, o en su `x`, `y` si la escena tiene tablero de Codex (D-106); en tránsito, sobre el trazado o la arista de la conexión, en la proporción del tiempo transcurrido sobre la duración de Travel. Los PJ, por su relación de ubicación (D-112); los PNJ, por su posición calculada (D-032).
+- **Interacción**: clic en un elemento abre su nota en una pestaña nueva.
+**Consecuencias.** Corrige D-099 (colocación de planos) y D-102 (lectura de geometría). Si se abandona la vista, la colocación queda como dato sin uso hasta el visor propio de Mythos.
+
+### D-112 · Posición de los PJ: relación de ubicación en Nexus
+**Contexto.** La posición de un PNJ se calcula a partir de su agenda y no es canónica (D-032); la de un PJ no estaba modelada.
+**Decisión.**
+- Cada PJ tiene una relación estructural de Nexus de tipo `location` (nombre provisional), con las posiciones `occupant` (el personaje) y `place`.
+- Moverse es dar de baja el lugar y dar de alta el nuevo, mediante un evento (D-062). El historial de la relación es el recorrido del personaje.
+- En tránsito, el participante en `place` es la conexión (D-094). La posición sobre ella se calcula con el momento de salida y la duración de Travel; no se guarda.
+- Dentro de una escena con tablero, la posición fina es la `x`, `y` del tablero de Codex (D-106). La relación da el lugar.
+- Un grupo que viaja junto: una relación por PJ, movidas por el mismo evento.
+- `location` es una plantilla de tipo de serie que Mythos copia al crear la saga, como las de parentesco (D-092).
+- Los PNJ no la usan: su posición sigue siendo calculada (D-032).
+**Consecuencias.** Precisa D-032. Queda abierto el caso de un PNJ cuya posición fija el DJ a mano.
