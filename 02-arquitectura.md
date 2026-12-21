@@ -43,7 +43,7 @@ El esquema muestra el diseño completo. **En el MVP no hay Epos** y Mythos usa *
 - **Opsis** es el sistema de juego propio de Openlore para Foundry VTT (D-113): una pieza propia, cliente de Mythos, que hace de Foundry una vista de Openlore. **Mythos con Epos** y **Mythos con Foundry y Opsis** son variantes excluyentes (D-114).
 - Orientación tecnológica: el SDK oficial de MCP en Rust es maduro.
 
-Fichas de cada subsistema en `subsistemas/`; de las aplicaciones (Mythos y Epos), en `aplicaciones/`.
+Fichas de cada subsistema en `subsistemas/`; de las aplicaciones (Mythos, Epos y Opsis), en `aplicaciones/`.
 
 ## Mundo declarativo
 
@@ -96,10 +96,10 @@ Una pieza del sistema será un servidor de mapas detallados que permita renderiz
 
 ## Alcance del MVP
 
-- **Foundry VTT** es el VTT del MVP (D-101): visor y tablero de Mythos y editor de la geometría Schematic de Pharos, que llega por JSON manual y que Mythos sube a Foundry bajo demanda (D-099). No forma parte de Codex (D-007). Se usa con **Opsis**, sistema de juego propio: Foundry es una vista de Openlore, sin mecánicas propias (D-113, D-114).
+- **Foundry VTT** es el VTT del MVP (D-101): visor y tablero de Mythos y visor de la geometría Schematic de Pharos, que Mythos sube y actualiza bajo demanda (D-099). No forma parte de Codex (D-007). Se usa con **Opsis**, sistema de juego propio: Foundry es una vista de Openlore, sin mecánicas propias (D-113, D-114).
 - **Jugadores** (D-103): entran en Foundry con su navegador, que es la vista de jugadores y sustituye a la pantalla compartida; la voz va por StreamYard; lo restringido que conoce cada PJ y su resumen de sesión les llegan por un bot de Telegram que maneja Mythos.
 - **Mythos como plugin de Obsidian** (D-109): en el MVP, Mythos es un plugin de escritorio sobre la bóveda de la campaña; lanza los servidores MCP, la transcripción y Git como procesos hijos, usa la API de Claude y guarda los secretos en la API de secretos de Obsidian. Después del MVP será una aplicación de escritorio.
-- **Puente** (D-104): Foundry se aloja en la nube; el puente es parte de Opsis, actúa en el navegador del DJ y habla con Mythos por WebSocket local (D-114). Mythos escribe la copia de las hojas, los valores calculados y el estado de la campaña; añade PNJ y criaturas cuando interesa y sube imágenes y geometría bajo demanda; registra automáticamente los cambios que Opsis habilita a los jugadores, avisando al DJ (D-115).
+- **Puente** (D-104): Foundry se aloja en la nube y solo se usa en sesión, con Mythos conectado; el puente es parte de Opsis, actúa en el navegador del DJ y habla con Mythos por WebSocket local (D-114). Mythos escribe la copia de las hojas, los valores calculados y el estado de la campaña; añade PNJ y criaturas cuando interesa y sube imágenes y geometría bajo demanda; registra automáticamente los cambios que Opsis habilita a los jugadores, avisando al DJ (D-115).
 - **Resolución de acciones** (D-105, D-116): el DJ transcribe la declaración; Mythos ordena la tirada, que el jugador lanza en Foundry con un botón, y Codex resuelve. No hay tiradas libres.
 - **Sin Epos** (D-101). Quedan fuera del MVP con él la red P2P con libp2p (D-069), el juego entre sesiones y desatendido (D-037, D-045) y los retos opcionales (D-045). Su diseño se conserva para después del MVP.
 - Las decisiones afectadas por este alcance están en revisión (D-101).

@@ -27,10 +27,9 @@ Aplicación de escritorio que sirve de orquestador de todos los servidores al **
 - Presentar al DJ la **hoja del director** (`what_next` de Chronicon): qué viene a continuación, quién y dónde (D-063). La forma de visualizarla está por definir.
 - Resolver las acciones de los jugadores (D-068): habilitar al jugador; transcribir de voz a texto las narraciones del jugador y del DJ para el registro, salvo en el modo manual (D-066); la voz del jugador la captura su Epos y la del DJ, Mythos; el audio se descarta tras transcribirlo (D-074); interpretar la acción declarada con IA o, en modo manual, ofrecer al DJ el formulario para componer la acción estructurada (D-066, D-070); presentar al DJ en su panel la acción estructurada, que puede aceptar tal cual, recortar eliminando pasos o fusionar en una sola tirada (D-070), y la tirada propuesta por Codex o la acción que toma preferencia; mostrar la propuesta de resolución en la pantalla compartida; registrar, a discreción del DJ, la narración del resultado; registrar el evento con los efectos que decide el DJ. En el juego desatendido, la IA narra y decide. En el MVP, sin Epos, el flujo es el de D-105: el DJ transcribe la declaración y el jugador tira en Foundry con el botón que le envía Mythos (D-116).
 - Mostrar bajo demanda el tablero virtual de Codex (D-067). En el MVP, el tablero es Foundry VTT: Mythos registra automáticamente los movimientos de los tokens en la nota de tablero de la escena en curso, sin turnos formales (D-106).
-- Usar **Foundry VTT** como visor y tablero en el MVP; Foundry es también el editor de la geometría Schematic de Pharos, que llega por importación manual del JSON de cada escena y que Mythos sube a Foundry bajo demanda (D-099, D-101).
+- Usar **Foundry VTT**, con Opsis, como visor y tablero en el MVP, también de la geometría Schematic de Pharos (D-099, D-101, D-114).
 - **Vista de mapa experimental**, fuera del alcance oficial del MVP: planos Schematic con mapa continuo, grafo Topological propio, personajes según el nivel y apertura de notas con un clic; posiciones del grafo en su estado local (D-111).
-- Mantener el **puente con Foundry**, parte de Opsis (D-104, D-114): escribir la copia de la hoja de cada personaje en su actor, con el `id` de su entidad de Gens o Census en los datos internos del actor (D-115), y los valores calculados con Codex (D-114); enviar el estado de la campaña, visible para todos (D-115); registrar automáticamente, mediante un evento, los cambios que hagan los jugadores en los campos que Opsis les habilita, y avisar al DJ; si un dato ha cambiado en los dos lados, prevalece Mythos y avisa (D-103).
-- Con Opsis (D-115, D-116): añadir a Foundry un PNJ de Gens o una criatura de Census cuando interesa representarlo (ilustrativo: en una batalla); subir bajo demanda retratos, fondos y la geometría de los lugares; ordenar todas las tiradas, las de los jugadores con un botón en su cliente y las del DJ, y leer su resultado. A Foundry no llega nada restringido ni oculto (D-052).
+- Dirigir **Foundry VTT con Opsis** (D-113 a D-116; ficha en `aplicaciones/opsis.md`): escribir la copia de la hoja de cada personaje y los valores calculados con Codex; enviar el estado de la campaña; añadir PNJ y criaturas cuando interesa; subir y actualizar escenas, geometría e imágenes; ordenar todas las tiradas y leer de Foundry su resultado, incluidos los dados de Esperanza y Miedo, para actualizar Codex y los servidores afectados; registrar mediante un evento los cambios en los valores que habilita a un jugador y avisar al DJ; si un dato ha cambiado en los dos lados, prevalece Mythos y avisa (D-103). El servidor WebSocket del puente vive en Mythos (D-104, D-109). A Foundry no llega nada restringido ni oculto (D-052, D-115).
 - Guardar en su configuración local, un archivo en la carpeta del usuario fuera de la bóveda, los jugadores de la campaña, su usuario de Foundry, su chat de Telegram y qué personaje lleva cada uno (D-108).
 - Enviar a cada jugador por **Telegram**, con un bot del DJ, lo restringido que conoce su PJ, sin `accuracy`, y su resumen de la sesión (D-103).
 - Componer el registro de la sesión a partir de los eventos de Chronicon y la historia mecánica de Codex, sin almacén aparte (D-068).
@@ -51,7 +50,11 @@ Dependen de Epos, de la red P2P o del juego entre sesiones y quedan fuera del MV
 
 ## Epos (D-037, D-044)
 
-Aplicación de jugador, independiente de Mythos. Fuera del MVP (D-101). Después del MVP, Mythos con Epos y Mythos con Foundry VTT y Opsis son variantes excluyentes (D-114). Ficha propia en `aplicaciones/epos.md`.
+Aplicación de jugador, independiente de Mythos. Fuera del MVP (D-101). Después del MVP, Mythos con Epos y Mythos con Foundry VTT y Opsis son variantes excluyentes (D-114).
+
+## Opsis (D-113, D-114)
+
+Sistema de juego propio para Foundry VTT: pieza propia y cliente de Mythos, que hace de Foundry una vista de Openlore. Ficha propia en `aplicaciones/opsis.md`. Ficha propia en `aplicaciones/epos.md`.
 
 ## Preguntas abiertas
 

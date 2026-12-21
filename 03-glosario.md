@@ -110,10 +110,10 @@
 | **ABM** | Agent-Based Model: simulación basada en agentes; en Openlore, los personajes con agenda podrán ser visualizados en tiempo real en el mapa (D-032). |
 | **PJ / PNJ** | Personaje jugador / personaje no jugador. |
 | **VTT** | Virtual tabletop (Foundry, Roll20…). |
-| **Foundry VTT** | VTT del MVP: vista de jugadores, tablero y editor de la geometría Schematic de Pharos. Los jugadores y el DJ entran con el navegador (D-099, D-101, D-103). |
+| **Foundry VTT** | VTT del MVP, con Opsis: vista de jugadores y tablero, y visor de la geometría Schematic de Pharos, que sube Mythos. Los jugadores y el DJ entran con el navegador (D-099, D-101, D-103). |
 | **Escena de Foundry** | Mapa de Foundry VTT: el plano de un lugar de Pharos, cuyo nombre es el `id` del lugar (D-099, D-106). No confundir con la escena de Chronicon, que es la unidad de juego. |
 | **Actor** | Ficha de un personaje o criatura en Foundry VTT. En el MVP es una copia de su hoja mecánica de Codex y guarda en sus datos internos el `id` de su entidad de Gens o Census; los PNJ y las criaturas solo tienen actor cuando Mythos los añade (D-103, D-104, D-115). |
 | **Token** | Ficha que representa a un actor sobre una escena de Foundry. Sus movimientos son las posiciones del tablero en el MVP (D-106). |
 | **Sistema de Foundry** | Paquete de Foundry VTT que implementa un juego de rol concreto. Openlore usa el suyo, Opsis, en lugar de los de terceros (D-113, D-114). |
-| **Opsis** | Sistema de juego propio de Openlore para Foundry VTT, genérico: puente entre varios sistemas de juego dentro de Foundry y Openlore. Pieza propia y cliente de Mythos; hace de Foundry una vista de Openlore, sin mecánicas propias, e incluye el módulo puente. Representa lo que puede; lo demás queda en Mythos (D-113, D-114). |
+| **Opsis** | Sistema de juego propio de Openlore para Foundry VTT, genérico: puente entre varios sistemas de juego dentro de Foundry y Openlore. Pieza propia y cliente de Mythos; hace de Foundry una vista de Openlore, sin mecánicas propias, e incluye el módulo puente. Representa lo que puede; lo demás queda en Mythos (D-113, D-114). Ficha en `aplicaciones/opsis.md`. |
 | **Módulo puente** | Parte de Opsis que actúa en el navegador del DJ y conecta Foundry con Mythos por WebSocket local: lee tiradas, movimientos y los cambios que Opsis habilita a los jugadores, y escribe la copia de las hojas (D-104, D-114). |
