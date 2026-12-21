@@ -1012,6 +1012,7 @@ En el juego desatendido (D-045), el flujo es el mismo con la IA como DJ, y el re
 - Los **efectos** del catálogo son solo **mecánicos**, sobre el estado de Codex. Los efectos de un resultado mecánico en otros servidores los declara la **escena de Chronicon** (D-062) y, cuando hay DJ humano, siempre los aprueba él (D-068).
 - Cada **modificador** declara su fuente: estadística, objeto (D-011), condición mecánica o entorno. Para el entorno, Codex traduce etiquetas de Pharos a modificadores (ilustrativo: `dark` da desventaja); la regla vive en Codex y la etiqueta en Pharos (D-011).
 - El catálogo de un sistema es un **paquete de reglas** reutilizable que Codex instala y que cada campaña referencia en su nota de sistema (D-072): campañas de una misma saga pueden jugarse con reglas distintas. Es un conjunto de **datos en YAML**, no de notas: excepción a D-053. El estado mecánico de una campaña (estadísticas de los personajes, estado mutable, posiciones) sigue como notas en `codex/` dentro de la bóveda (D-016, D-053).
+- El paquete declara también, de forma neutral, la **presentación** de la hoja de cada sistema de juego: grupos, orden, etiquetas y controles (ilustrativo: casillas para los Puntos de Golpe, un contador de Esperanza). Sirve a cualquier vista: Opsis, Epos o Mythos (D-114).
 - Cada campaña fija la **versión** del paquete. La sección **Rolls** del evento registra el paquete y su versión, para que la resolución sea reproducible (D-064, D-070).
 - Openlore incluye mecánicas de juego como cualquier VTT; cada paquete se ajusta a la licencia de su sistema.
 
@@ -1020,6 +1021,7 @@ En el juego desatendido (D-045), el flujo es el mismo con la IA como DJ, y el re
 *Traza (2026-12-05): el paquete lo referencia la campaña, no la saga (D-072); las reglas propias se añaden por campaña, no por saga.*
 *Traza (2026-12-06): el paquete puede declarar la correspondencia con los campos del actor de un sistema de Foundry (D-107).*
 *Traza (2026-12-20): se quita la correspondencia con los campos de un sistema de Foundry: D-107 queda sustituida por D-114.*
+*Traza (2026-12-21): el paquete declara de forma neutral la presentación de la hoja (D-114).*
 
 ### D-072 · Estado mecánico de la campaña en `codex/`
 **Contexto.** D-071 saca de la bóveda las reglas de Codex, pero el estado mecánico de una campaña sigue como notas en `codex/` (D-016, D-053). Falta fijar su estructura.
@@ -1514,11 +1516,12 @@ En el juego desatendido (D-045), el flujo es el mismo con la IA como DJ, y el re
 - **Foundry VTT es el visor** de la geometría en el MVP, no su editor: es una vista (D-114). Cómo se obtiene la geometría queda abierto; hasta decidirlo, puede llegar por **importación manual del JSON** de una escena de Foundry: escena → Plane; región → Shape (formas y huecos); nota → `point`; dibujo de línea → Path. El nombre de cada escena, región, nota o dibujo es el `id` de Pharos. Un elemento con nombre desconocido solo produce un aviso: la importación no crea lugares. La importación descuenta el margen (*padding*) de la escena.
 - En la bóveda se guarda **solo lo que Pharos necesita**. Los muros, luces y puertas dibujados quedan solo en Foundry: excepción temporal a D-018 en el MVP.
 - **Subida a Foundry**: Mythos sube con Opsis, bajo demanda y de forma automática, la geometría de un lugar a Foundry (D-114, D-115): crea o actualiza la escena con su fondo y su tamaño (Plane) y con los elementos de sus hijos y conexiones (Shape → regiones y notas; Path → dibujos), con el `id` de Pharos como nombre. Los cambios se hacen en Mythos y Opsis actualiza la vista.
-**Consecuencias.** La geometría queda en formato abierto, independiente de la versión de Foundry. Una escena subida desde la bóveda no tiene muros, luces ni puertas hasta que se dibujan en Foundry. Queda abierto qué pasa con los muros, luces y puertas, que solo viven en Foundry, cuando Mythos actualiza una escena.
+**Consecuencias.** La geometría queda en formato abierto, independiente de la versión de Foundry. Una escena subida desde la bóveda no tiene muros, luces ni puertas hasta que se dibujan en Foundry. Las puertas son barreras de Inventarium (D-094). Quedan abiertos los muros, un hueco del modelo de Pharos que apareció al diseñar Opsis, y las luces, que dependen de las fuentes de luz de Inventarium.
 *Traza (2026-12-06): la importación manual del JSON queda solo para la geometría; el resto de la integración con Foundry va por el puente (D-104).*
 *Traza (2026-12-19): se añade la colocación del plano en el de su contenedor, para el mapa continuo de Mythos (D-111).*
 *Traza (2026-12-20): se añade la subida de la geometría a Foundry, bajo demanda y automática, con Opsis (D-115); antes, el exportador quedaba fuera del MVP.*
 *Traza (2026-12-21): Foundry deja de ser el editor de la geometría: es una vista; cómo se obtiene la geometría queda abierto; la subida crea o actualiza la escena (D-114).*
+*Traza (2026-12-21): muros y luces: los muros, hueco en Pharos; las luces, fuentes de luz de Inventarium; ambos en estudio.*
 
 ### D-100 · Carpeta de adjuntos
 **Contexto.** D-019 y D-053 dejaron abierta la carpeta de adjuntos, y la geometría Schematic necesita imágenes de fondo (D-099).
@@ -1705,9 +1708,11 @@ Si la acción estructurada tiene varios pasos con tirada, los puntos 3 a 7 se re
 - **Mythos dirige todo en Foundry.** Foundry solo se usa en sesión, con Mythos conectado; los jugadores no lo abren entre sesiones. Foundry no es editor de nada: los cambios se hacen en Mythos y Opsis actualiza la vista.
 - **Los jugadores no cambian libremente nada en Foundry.** Opsis puede habilitar a un jugador para cambiar algún valor, normalmente bajo el mandato de Mythos; lo demás es de solo lectura. Los cambios habilitados se registran como dice D-103.
 - **Valores calculados**: los calcula Mythos con Codex y los envía a Foundry. Opsis no calcula.
+- **Presentación de la hoja**: la declara de forma neutral el paquete de reglas (D-071); Mythos la envía con los valores y Opsis la dibuja.
 - **El módulo puente forma parte de Opsis** (D-104): un solo paquete de Foundry. Solo el cliente del DJ habla con Mythos; lo que sale del cliente de un jugador (ilustrativo: el botón de una tirada, D-116) llega a Mythos a través de Foundry y del cliente del DJ.
-**Consecuencias.** Corrige D-101 (después del MVP, dos variantes), D-103 (solo los campos habilitados) y D-104 (el puente es parte de Opsis). Sustituye a D-107: sin sistemas de terceros, no hay correspondencia que declarar. Para las peticiones entre clientes, Foundry ofrece desde la v13 consultas entre usuarios (`CONFIG.queries`, `User#query`). Corrige también D-099 (Foundry deja de ser el editor de la geometría) y D-104 (sin cambios entre sesiones). La ficha de Opsis está en `aplicaciones/opsis.md`. Quedan abiertos: cómo se presenta cada sistema de juego y qué datos guarda el actor; qué valores puede habilitar Opsis a un jugador.
+**Consecuencias.** Corrige D-101 (después del MVP, dos variantes), D-103 (solo los campos habilitados) y D-104 (el puente es parte de Opsis). Sustituye a D-107: sin sistemas de terceros, no hay correspondencia que declarar. Para las peticiones entre clientes, Foundry ofrece desde la v13 consultas entre usuarios (`CONFIG.queries`, `User#query`). Corrige también D-099 (Foundry deja de ser el editor de la geometría) y D-104 (sin cambios entre sesiones). La ficha de Opsis está en `aplicaciones/opsis.md`. Queda abierto qué valores puede habilitar Opsis a un jugador; se decide al diseñar la hoja de Daggerheart.
 *Traza (2026-12-21): se puede cambiar de variante entre sesiones; Mythos dirige todo en Foundry, que solo se usa en sesión y no es editor de nada; Opsis puede habilitar valores a un jugador bajo el mandato de Mythos; ficha propia.*
+*Traza (2026-12-21): la presentación de la hoja la declara el paquete de reglas de forma neutral (D-071); los valores habilitables se deciden al diseñar la hoja de Daggerheart.*
 
 ### D-115 · Opsis en el prototipo
 **Contexto.** D-113 deja abierto qué hace Opsis en el prototipo y qué datos toma de cada servidor.

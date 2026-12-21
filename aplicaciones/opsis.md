@@ -16,7 +16,7 @@ Es una **pieza propia**, como Mythos y Epos, y cliente de Mythos; no forma parte
 ## Responsabilidades
 
 - **Actores** (D-115): los PJ; un PNJ de Gens o una criatura de Census solo cuando interesa representarlo (ilustrativo: en una batalla) y Mythos lo añade. Cada actor guarda en sus *flags* el `id` de su entidad de Gens o Census; Mythos llega a su hoja mecánica por la relación de Nexus (D-072).
-- **Hoja** (D-114, D-115): las estadísticas y el estado de la hoja mecánica de Codex y los valores calculados que envía Mythos. Opsis no calcula.
+- **Hoja** (D-114, D-115): las estadísticas y el estado de la hoja mecánica de Codex y los valores calculados que envía Mythos. Opsis no calcula. La presentación la declara de forma neutral el paquete de reglas (D-071); Mythos la envía y Opsis la dibuja.
 - **Estado de la campaña** (D-072, D-115): lo muestra a todos (ilustrativo: el Miedo de Daggerheart); Mythos lo envía cuando cambia.
 - **Escenas, geometría e imágenes** (D-099, D-115): muestra las escenas que Mythos crea o actualiza bajo demanda a partir de Pharos, con las imágenes de `attachments/` que sube Mythos.
 - **Tokens** (D-106): el puente lee sus movimientos y Mythos los registra en la nota de tablero de la escena en curso.
@@ -34,7 +34,6 @@ Es una **pieza propia**, como Mythos y Epos, y cliente de Mythos; no forma parte
 
 ## Preguntas abiertas
 
-- Cómo se presenta cada sistema de juego en la hoja (grupos, orden, etiquetas, controles) y qué datos guarda el actor; dónde se declara la presentación (D-114).
-- Qué valores puede habilitar Opsis a un jugador (D-114).
-- Qué pasa con los muros, luces y puertas, que solo viven en Foundry, cuando Mythos actualiza una escena (D-099).
+- Qué valores puede habilitar Opsis a un jugador: se decide al diseñar la hoja de Daggerheart (D-114).
+- Muros y luces de las escenas: los muros, hueco en Pharos; las luces, fuentes de luz de Inventarium; las puertas ya son barreras de Inventarium (D-094, D-099).
 - Licencias: condiciones de Foundry para los sistemas y licencia de las piezas reutilizadas de Foundryborne (D-113).

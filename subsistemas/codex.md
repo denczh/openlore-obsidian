@@ -8,7 +8,7 @@
 
 - **Catálogo de tipos de acción** por sistema de juego: parámetros (en JSON Schema, D-070), si exige tirada, precondiciones, fórmula de tirada, fuentes de modificadores y efectos (D-067).
 - Primeros paquetes: **Daggerheart** y, después, el **Year Zero Engine** con una aventura de Tales from the Loop (D-073).
-- **Paquetes de reglas** reutilizables, en YAML y fuera de la bóveda, que Codex instala y la saga referencia; cada campaña fija su versión (D-071).
+- **Paquetes de reglas** reutilizables, en YAML y fuera de la bóveda, que Codex instala y la saga referencia; cada campaña fija su versión (D-071). El paquete declara también, de forma neutral, la presentación de la hoja (D-114).
 - **Lenguaje de expresiones limitado** (dados, aritmética, comparaciones, referencias) y **primitivas** versionadas del núcleo para las mecánicas especiales (D-071). El lenguaje se extiende a las condiciones de todos los servidores (D-083).
 - **Resultados graduados** por tipo de acción; **efectos solo mecánicos**; modificadores declarados por fuente, incluido el entorno a partir de etiquetas de Pharos (D-071).
 - **Estado mecánico de la campaña** como notas en `codex/` (D-072): una nota de sistema con el paquete y su versión (`rules_package`, `rules_version`) y el estado mecánico de la campaña que no es de ningún personaje (ilustrativo: el Miedo de Daggerheart), con su **History**; una hoja mecánica por personaje, con estadísticas en el frontmatter, cuyos nombres y tipos declara el paquete como extensión del diccionario (D-089), e historial del estado mutable en la sección **History**; un tablero por escena, que enlaza su escena (`scene`), con la tabla de movimientos en la sección **Moves** (`turn`, `character`, `cell`).

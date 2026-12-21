@@ -41,6 +41,7 @@ El nivel se asigna objeto por objeto y puede subir durante el juego por un event
 ## Preguntas abiertas
 
 - Cómo se ejecutan los efectos de una transición en otros servidores (una criatura que aparece, un objeto que queda a la vista).
+- Fuentes de luz con estado (ilustrativo: encendida, apagada), de las que dependen las luces de una escena (D-099); en estudio.
 - Formato de la máquina de estados, en las secciones **States** y **Transitions** (D-089); sus condiciones y efectos usan el lenguaje común (D-083).
 
 ## Fronteras

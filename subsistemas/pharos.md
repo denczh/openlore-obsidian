@@ -111,7 +111,7 @@ Los niveles bajos no son un «modo improvisación»: permiten que un mundo rico 
 - Fuera del MVP (D-098): clima; existencia de un lugar (`lifecycle`) y propagación de los cambios; `light`; cambios de Travel como efecto; herramientas de operación.
 - Aplazado con Cartographic (D-097): coordenadas a escala y ampliación hasta escala de edificio; modelo propio o basado en OpenStreetMap; redes de calles frente a «sin conexión no hay movimiento» (D-094, D-095).
 - Cómo se obtiene la geometría, ahora que Foundry no es su editor (D-099, D-114).
-- Qué pasa con los muros, luces y puertas, que solo viven en Foundry, cuando Mythos actualiza una escena (D-099).
+- **Muros**: lo que delimita un lugar (ilustrativo: de qué está hecho) no tiene sitio en el modelo. Es estable y no tiene estados, así que no es de Inventarium, a diferencia de una puerta. Hueco detectado al diseñar Opsis (D-099, D-114), en estudio.
 - Plantilla de tipo de Nexus con nombre fijo para lo que abarca un área (D-093).
 - Si el registro de características de Census se vincula también a áreas (D-031) y si `public_in` de Vigil admite áreas (D-052).
 - Itinerarios con orden de paso, cuando se trabajen las agendas de viaje (D-082).
