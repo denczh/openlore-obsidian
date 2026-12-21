@@ -1,6 +1,6 @@
 # Pharos — Localizaciones
 
-*Estado: diseño desde cero (D-009). Definidos: jerarquía espacial (D-028), con la contención en el lugar contenido (D-065); niveles de detalle (D-029); primitivas lugar, conexión y área (D-093); modelo de la conexión (D-094); enrutador (D-095); ajustes (D-096); alcance del MVP (D-097, D-098); geometría Schematic con Foundry VTT (D-099); catálogo MCP (D-102); vista de mapa experimental en Mythos (D-111). Modelo cerrado para el MVP.*
+*Estado: diseño desde cero (D-009). Definidos: jerarquía espacial (D-028), con la contención en el lugar contenido (D-065); niveles de detalle (D-029); primitivas lugar, conexión y área (D-093); modelo de la conexión (D-094); enrutador (D-095); ajustes (D-096); alcance del MVP (D-097, D-098); geometría Schematic con Foundry VTT y subida bajo demanda (D-099); catálogo MCP (D-102); vista de mapa experimental en Mythos (D-111). Modelo cerrado para el MVP.*
 
 ## Propósito
 
@@ -59,6 +59,7 @@ Nota `pharos/settings.md` (ilustrativo), que una campaña puede cambiar: `defaul
 - El hijo guarda su forma en el plano de su contenedor: sección **Shape** (`polygon`, `hole`, `point`). La conexión, su trazado opcional en **Path** (`line`). Las áreas no tienen geometría propia.
 - **Colocación del plano**: sección **Placement** con dos anclas `anchor` (un punto de su plano y su correspondiente en el del contenedor), que dan escala, giro y desplazamiento. Si falta, el plano se estira hasta el rectángulo que envuelve su forma, sin giro; sin Placement ni polígono, no se coloca. Permite el mapa continuo de Mythos (D-111).
 - **Foundry VTT** es el editor y el visor en el MVP; la geometría llega por importación manual del JSON de la escena, con el `id` de Pharos como nombre de cada elemento. En la bóveda solo se guarda lo que Pharos necesita; muros, luces y puertas quedan en Foundry (excepción temporal a D-018).
+- **Subida a Foundry**: Mythos sube con Opsis, bajo demanda y de forma automática, la escena de un lugar que no existe en Foundry: fondo y tamaño (Plane) y las formas, chinchetas y trazados de sus hijos y conexiones, con el `id` de Pharos como nombre (D-115). Lo que solo vive en Foundry (muros, luces, puertas) no se sube.
 - Las imágenes de fondo van en `attachments/` (D-100).
 
 ## Alcance del MVP (D-097, D-098)
@@ -109,7 +110,7 @@ Los niveles bajos no son un «modo improvisación»: permiten que un mundo rico 
 
 - Fuera del MVP (D-098): clima; existencia de un lugar (`lifecycle`) y propagación de los cambios; `light`; cambios de Travel como efecto; herramientas de operación.
 - Aplazado con Cartographic (D-097): coordenadas a escala y ampliación hasta escala de edificio; modelo propio o basado en OpenStreetMap; redes de calles frente a «sin conexión no hay movimiento» (D-094, D-095).
-- Exportador de la geometría a Foundry (D-099).
+- Si la subida a Foundry actualiza una escena que ya existe (D-099).
 - Plantilla de tipo de Nexus con nombre fijo para lo que abarca un área (D-093).
 - Si el registro de características de Census se vincula también a áreas (D-031) y si `public_in` de Vigil admite áreas (D-052).
 - Itinerarios con orden de paso, cuando se trabajen las agendas de viaje (D-082).

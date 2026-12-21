@@ -6,7 +6,7 @@ Lista común a toda la bóveda de una saga: fija el nombre, el tipo y el formato
 
 ## Reglas (D-089)
 
-- **Núcleo y extensiones.** El núcleo lo fija Openlore. Las extensiones las declaran los paquetes de reglas para las hojas mecánicas de `codex/sheets/` (D-072). Una extensión no puede usar un nombre del núcleo; dos extensiones con el mismo nombre deben tener el mismo tipo.
+- **Núcleo y extensiones.** El núcleo lo fija Openlore. Las extensiones las declaran los paquetes de reglas para las hojas mecánicas de `codex/sheets/` y para el estado de la campaña en la nota de sistema (D-072). Una extensión no puede usar un nombre del núcleo; dos extensiones con el mismo nombre deben tener el mismo tipo.
 - **Nombres**: inglés, minúsculas ASCII, `snake_case`, sin prefijos; singular para un valor, plural para una lista (excepciones admitidas: `when`, `where`, `about`, `conceals`, `known_by`, `public_in`, `avoided`, `exalts`, `condemns`). Nunca `level` ni las claves reservadas de Obsidian para otro fin.
 - **Un nombre, un tipo, un sentido** en toda la bóveda, también en las columnas de las tablas del cuerpo.
 - **Valores de enumeración**: inglés, minúsculas, `snake_case`; nunca `true`, `false`, `yes`, `no` ni `null` como texto.
@@ -97,7 +97,7 @@ Solo las comunes (`detail`, `label_detail`, `labels`).
 | `rules_package` | texto | Identificador del paquete de reglas. | Nota de sistema | D-071, D-072 |
 | `rules_version` | texto | Versión fijada del paquete. | Nota de sistema | D-071, D-072 |
 | `scene` | enlace | Escena del tablero. | Tablero | D-067, D-072 |
-| *(extensión)* | según el paquete | Estadísticas planas. | Hoja mecánica | D-072 |
+| *(extensión)* | según el paquete | Estadísticas planas; en la nota de sistema, estado de la campaña. | Hoja mecánica, nota de sistema | D-072 |
 
 ### Chronicon
 

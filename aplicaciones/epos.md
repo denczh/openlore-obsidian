@@ -1,6 +1,6 @@
 # Epos — Aplicación de jugador
 
-*Fuera del MVP (D-101). Lo que sigue describe el diseño para después del MVP. En el MVP, sus funciones las cubren Foundry VTT y Telegram (D-103, D-105).*
+*Fuera del MVP (D-101). Lo que sigue describe el diseño para después del MVP, en el que Mythos con Epos y Mythos con Foundry VTT y Opsis son variantes excluyentes (D-114). En el MVP, sus funciones las cubren Foundry VTT con Opsis y Telegram (D-103, D-105, D-113).*
 
 ## Propósito
 

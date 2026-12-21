@@ -97,7 +97,7 @@
 | **Propuesta de resolución** | Tirada con sus modificadores que propone Codex, que el DJ acepta o modifica en su panel y que Mythos presenta en la pantalla compartida. No es una propuesta del juego entre sesiones (D-068). |
 | **Tiempo de descuento** | Momento posterior a la propuesta de resolución en que el jugador puede pedir un ajuste, que el DJ rechaza o aprueba e introduce (D-068). |
 | **Tablero virtual** | Representación del lugar de una escena con la posición de los personajes, bajo demanda y sobre todo en batallas. Es de Codex y se construye a partir del plano del lugar en Pharos (D-067). En el MVP, es una escena de Foundry VTT (D-106). |
-| **Epos** | Aplicación de jugador, independiente de Mythos: interfaz para la hoja de personaje, no para el tablero. Siempre conectada a Mythos por P2P; entre sesiones permite el juego desatendido con la IA de Mythos (D-037, D-044, D-045). Fuera del MVP (D-101). |
+| **Epos** | Aplicación de jugador, independiente de Mythos: interfaz para la hoja de personaje, no para el tablero. Siempre conectada a Mythos por P2P; entre sesiones permite el juego desatendido con la IA de Mythos (D-037, D-044, D-045). Fuera del MVP (D-101); después, variante excluyente con Foundry VTT y Opsis (D-114). |
 | **Identity / Impressionist / Realist** | Niveles del eje común de etiquetas (mundo físico y relaciones de Nexus): solo identificador y datos propios; descripción y etiquetas estáticas; etiquetas dinámicas (D-029). Nombres inspirados en la pintura. |
 | **Etiqueta estática** | Etiqueta que no cambia durante el juego; va en la propiedad `labels` (D-030, D-089). |
 | **Etiqueta dinámica** | Etiqueta con información adicional que puede cambiar; tiene historial con referencia al evento de Chronicon que causó cada cambio; va en las secciones Labels y History del cuerpo (D-030, D-089). |
@@ -112,7 +112,8 @@
 | **VTT** | Virtual tabletop (Foundry, Roll20…). |
 | **Foundry VTT** | VTT del MVP: vista de jugadores, tablero y editor de la geometría Schematic de Pharos. Los jugadores y el DJ entran con el navegador (D-099, D-101, D-103). |
 | **Escena de Foundry** | Mapa de Foundry VTT: el plano de un lugar de Pharos, cuyo nombre es el `id` del lugar (D-099, D-106). No confundir con la escena de Chronicon, que es la unidad de juego. |
-| **Actor** | Ficha de un personaje o criatura en Foundry VTT. En el MVP es una copia de la hoja mecánica de Codex, cuyo `id` guarda en sus datos internos (D-103, D-104). |
+| **Actor** | Ficha de un personaje o criatura en Foundry VTT. En el MVP es una copia de su hoja mecánica de Codex y guarda en sus datos internos el `id` de su entidad de Gens o Census; los PNJ y las criaturas solo tienen actor cuando Mythos los añade (D-103, D-104, D-115). |
 | **Token** | Ficha que representa a un actor sobre una escena de Foundry. Sus movimientos son las posiciones del tablero en el MVP (D-106). |
-| **Sistema de Foundry** | Módulo de Foundry VTT que implementa un juego de rol concreto. El paquete de reglas declara qué campos de sus actores corresponden a Codex (D-107). |
-| **Módulo puente** | Módulo propio de Foundry VTT que actúa en el navegador del DJ y conecta Foundry con Mythos por WebSocket local: lee tiradas, cambios de hojas y movimientos, y escribe la copia de las hojas (D-104). |
+| **Sistema de Foundry** | Paquete de Foundry VTT que implementa un juego de rol concreto. Openlore usa el suyo, Opsis, en lugar de los de terceros (D-113, D-114). |
+| **Opsis** | Sistema de juego propio de Openlore para Foundry VTT, genérico: puente entre varios sistemas de juego dentro de Foundry y Openlore. Pieza propia y cliente de Mythos; hace de Foundry una vista de Openlore, sin mecánicas propias, e incluye el módulo puente. Representa lo que puede; lo demás queda en Mythos (D-113, D-114). |
+| **Módulo puente** | Parte de Opsis que actúa en el navegador del DJ y conecta Foundry con Mythos por WebSocket local: lee tiradas, movimientos y los cambios que Opsis habilita a los jugadores, y escribe la copia de las hojas (D-104, D-114). |

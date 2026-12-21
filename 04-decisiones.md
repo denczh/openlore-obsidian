@@ -1014,26 +1014,28 @@ En el juego desatendido (D-045), el flujo es el mismo con la IA como DJ, y el re
 - El catálogo de un sistema es un **paquete de reglas** reutilizable que Codex instala y que cada campaña referencia en su nota de sistema (D-072): campañas de una misma saga pueden jugarse con reglas distintas. Es un conjunto de **datos en YAML**, no de notas: excepción a D-053. El estado mecánico de una campaña (estadísticas de los personajes, estado mutable, posiciones) sigue como notas en `codex/` dentro de la bóveda (D-016, D-053).
 - Cada campaña fija la **versión** del paquete. La sección **Rolls** del evento registra el paquete y su versión, para que la resolución sea reproducible (D-064, D-070).
 - Openlore incluye mecánicas de juego como cualquier VTT; cada paquete se ajusta a la licencia de su sistema.
-- Mientras Openlore funcione con Foundry VTT, el paquete puede declarar la **correspondencia** entre sus estadísticas y estado y los campos del actor de un sistema de Foundry concreto, con su versión (D-107).
 
 **Consecuencias.** Precisa D-067 y D-070 y añade una excepción a D-053. Codex guarda dos cosas distintas: las reglas, como paquetes de datos fuera de la bóveda, y el estado mecánico de la campaña, como notas dentro de ella. El formato de transporte sigue siendo JSON (D-070). Quedan pendientes la revisión legal de las licencias de cada sistema y cómo añade una campaña sus reglas propias sobre un paquete.
 *Traza (2026-11-08): su lenguaje de expresiones se extiende a las condiciones de todos los servidores (D-083).*
 *Traza (2026-12-05): el paquete lo referencia la campaña, no la saga (D-072); las reglas propias se añaden por campaña, no por saga.*
 *Traza (2026-12-06): el paquete puede declarar la correspondencia con los campos del actor de un sistema de Foundry (D-107).*
+*Traza (2026-12-20): se quita la correspondencia con los campos de un sistema de Foundry: D-107 queda sustituida por D-114.*
 
 ### D-072 · Estado mecánico de la campaña en `codex/`
 **Contexto.** D-071 saca de la bóveda las reglas de Codex, pero el estado mecánico de una campaña sigue como notas en `codex/` (D-016, D-053). Falta fijar su estructura.
 **Decisión.**
-- **Nota de sistema**, una por campaña (ilustrativo: `codex/system.md`): el paquete de reglas (`rules_package`) y su versión fijada (`rules_version`) (D-071). Es el único sitio donde la campaña dice qué reglas usa.
+- **Nota de sistema**, una por campaña (ilustrativo: `codex/system.md`): el paquete de reglas (`rules_package`) y su versión fijada (`rules_version`) (D-071). Es el único sitio donde la campaña dice qué reglas usa. Guarda también el **estado mecánico de la campaña** que no es de ningún personaje (ilustrativo: el Miedo de Daggerheart): en el frontmatter, como extensión del diccionario que declara el paquete (D-089), y con su historial en la sección **History**, como una hoja mecánica.
 - **Hoja mecánica**, una nota por personaje (ilustrativo: `codex/sheets/orrik_de_issardi.md`):
   - las estadísticas, como propiedades planas del frontmatter (D-053), cuyos nombres y tipos declara el paquete como extensión del diccionario (D-089); lo que no sea plano (ilustrativo: una lista de capacidades con sus usos) va en el cuerpo;
   - en la sección **History** del cuerpo, el historial del estado mecánico mutable (puntos de vida, recursos, condiciones), en el que solo se añade y cada entrada referencia su evento (D-067);
   - el vínculo con el personaje de Gens o la criatura de Census es una relación estructural de Nexus (D-011, D-039).
 - **Tablero**, una nota por escena (ilustrativo: `codex/boards/<escena>.md`): enlaza su escena (`scene`) y guarda en la sección **Moves** la tabla de movimientos con orden, turno, personaje y posición (`seq`, `turn`, `character`, `x`, `y`). La posición está en píxeles del plano del lugar (D-099); `turn` queda vacío mientras no haya turnos (D-106). Las entradas referencian la escena y el turno o el orden, no un evento (D-067).
 
-**Consecuencias.** La hoja mecánica es la parte de Codex de la hoja de personaje que muestra Epos (D-044); en el MVP, se muestra como copia en un actor de Foundry VTT (D-103, D-107). Las notas siguen el formato común (D-053); los nombres de las propiedades dependen de cada paquete de reglas.
+**Consecuencias.** La hoja mecánica es la parte de Codex de la hoja de personaje que muestra Epos (D-044); en el MVP, se muestra como copia en un actor de Foundry VTT (D-103, D-115). Las notas siguen el formato común (D-053); los nombres de las propiedades dependen de cada paquete de reglas.
 *Traza (2026-11-09): se fijan los nombres de la nota de sistema, el enlace del tablero a su escena y las secciones History y Moves; las estadísticas son una extensión del diccionario (D-089).*
 *Traza (2026-12-06): las columnas de Moves pasan a ser `seq`, `turn`, `character`, `x` e `y`, con la posición en píxeles del plano en lugar de la casilla (D-106); en el MVP, la hoja se muestra como copia en Foundry (D-103).*
+*Traza (2026-12-20): la nota de sistema guarda también el estado mecánico de la campaña que no es de ningún personaje, con su sección History.*
+*Traza (2026-12-20): la copia en Foundry la fija D-115; D-107 queda sustituida.*
 
 ### D-073 · Primeros sistemas: Daggerheart y Year Zero Engine
 **Contexto.** D-067 dejó abierto qué sistema soporta Codex primero. El sistema elegido condiciona el primer paquete de reglas y las primitivas del núcleo (D-071).
@@ -1041,8 +1043,11 @@ En el juego desatendido (D-045), el flujo es el mismo con la IA como DJ, y el re
 - El **primer** paquete de reglas es **Daggerheart**. Pone a prueba el diseño: los dados de Esperanza y Miedo como primitiva, los resultados graduados, los movimientos del DJ tras una tirada con Miedo como reacciones (D-068) y un orden de turnos sin iniciativa clásica (D-067).
 - El **segundo** es el **Year Zero Engine**, probado con una aventura de **Tales from the Loop**. Es un sistema muy distinto de Daggerheart: reserva de d6 en la que se cuentan los seises, forzar la tirada con un coste, estados en lugar de puntos de vida y un DJ que no tira. Sirve para validar que el formato de los paquetes es general antes de darlo por estable.
 - Los dos quedan sujetos a la revisión de sus licencias (D-071).
+- El **prototipo del MVP** solo usa **Daggerheart**; el Year Zero Engine queda para después del prototipo, con forzar la tirada y la ayuda entre personajes. En Daggerheart, la ayuda a un aliado y los demás ajustes sencillos los declara el jugador y los introduce el DJ en Mythos (D-116).
 
 **Consecuencias.** El Year Zero Engine plantea casos que el diseño todavía no cubre: forzar la tirada es una decisión del jugador después de tirar, con un coste mecánico (D-068); la ayuda de otros personajes añade dados a la tirada de un actor, y la acción estructurada solo tiene un `actor` (D-070). La mecánica del Year Zero Engine tiene su propia licencia; el contenido propio de Tales from the Loop (ambientación, aventuras) no forma parte de ella.
+*Traza (2026-12-20): el prototipo del MVP solo usa Daggerheart; el Year Zero Engine pasa a después del prototipo.*
+*Traza (2026-12-20): en Daggerheart, la ayuda a un aliado entra en el prototipo como ajuste que introduce el DJ (D-116).*
 
 ### D-074 · Captura de la voz
 **Contexto.** D-068 transcribe de voz a texto las narraciones del jugador y del DJ, y dejaba abierto desde dónde se captura la voz: el software de terceros, Epos o Mythos.
@@ -1507,9 +1512,11 @@ En el juego desatendido (D-045), el flujo es el mismo con la IA como DJ, y el re
 - Las áreas no tienen geometría propia: su forma es la de sus componentes (D-093).
 - **Foundry VTT es el editor y el visor** de la geometría en el MVP. La geometría llega por **importación manual del JSON** de la escena: escena → Plane; región → Shape (formas y huecos); nota → `point`; dibujo de línea → Path. El nombre de cada escena, región, nota o dibujo es el `id` de Pharos. Un elemento con nombre desconocido solo produce un aviso: la importación no crea lugares. La importación descuenta el margen (*padding*) de la escena.
 - En la bóveda se guarda **solo lo que Pharos necesita**. Los muros, luces y puertas dibujados quedan solo en Foundry: excepción temporal a D-018 en el MVP.
-**Consecuencias.** La geometría queda en formato abierto, independiente de la versión de Foundry. Para volver a Foundry hará falta un exportador, fuera del MVP.
+- **Subida a Foundry**: Mythos sube con Opsis, bajo demanda y de forma automática, la geometría de un lugar a Foundry (D-114, D-115): si la escena no existe, la crea con su fondo y su tamaño (Plane) y con los elementos de sus hijos y conexiones (Shape → regiones y notas; Path → dibujos), con el `id` de Pharos como nombre.
+**Consecuencias.** La geometría queda en formato abierto, independiente de la versión de Foundry. Una escena subida desde la bóveda no tiene muros, luces ni puertas hasta que se dibujan en Foundry. Queda abierto si la subida actualiza una escena que ya existe.
 *Traza (2026-12-06): la importación manual del JSON queda solo para la geometría; el resto de la integración con Foundry va por el puente (D-104).*
 *Traza (2026-12-19): se añade la colocación del plano en el de su contenedor, para el mapa continuo de Mythos (D-111).*
+*Traza (2026-12-20): se añade la subida de la geometría a Foundry, bajo demanda y automática, con Opsis (D-115); antes, el exportador quedaba fuera del MVP.*
 
 ### D-100 · Carpeta de adjuntos
 **Contexto.** D-019 y D-053 dejaron abierta la carpeta de adjuntos, y la geometría Schematic necesita imágenes de fondo (D-099).
@@ -1525,10 +1532,12 @@ En el juego desatendido (D-045), el flujo es el mismo con la IA como DJ, y el re
 **Decisión.**
 - En el MVP **no hay Epos**.
 - Mythos usa **Foundry VTT** como visor y tablero. La geometría de Pharos llega por **JSON manual** (D-099); el resto de la integración, por el **puente** (D-104).
+- Después del MVP, **Mythos con Epos** y **Mythos con Foundry VTT y Opsis** son variantes excluyentes (D-114).
 **Consecuencias.** Quedan marcadas para revisar, en una sesión aparte, las decisiones afectadas: D-007, D-037, D-044, D-045, D-052, D-053, D-062, D-066, D-067, D-068, D-069, D-071, D-072, D-074, D-075, D-076, D-080 y D-086. Hasta esa revisión, prevalece esta decisión sobre lo que digan de Epos o del tablero en el MVP.
 *Traza (2026-12-06): la integración con Foundry deja de ser solo por JSON manual (D-104). Revisadas D-007, D-037, D-044, D-045, D-052, D-066, D-068, D-069, D-074, D-075, D-076 y D-080 (D-103, D-104, D-105). Pendientes: D-053, D-062, D-067, D-071, D-072 y D-086.*
 *Traza (2026-12-06): revisadas D-062, D-067, D-071 y D-072 (D-106, D-107). Pendientes: D-053 y D-086.*
 *Traza (2026-12-06): revisadas D-053 y D-086 (D-108). Revisión de las decisiones afectadas completa.*
+*Traza (2026-12-20): después del MVP, Epos es una de dos variantes excluyentes; la otra es Foundry con Opsis (D-114).*
 
 ### D-102 · Catálogo MCP de Pharos (MVP)
 **Contexto.** D-083 dejó abierto el catálogo de cada servidor; D-084, D-088, D-090 y D-091 fijaron los de Chronicon, Vigil, Cultus y Nexus.
@@ -1545,28 +1554,30 @@ En el juego desatendido (D-045), el flujo es el mismo con la IA como DJ, y el re
 **Decisión.**
 - Los jugadores entran en **Foundry VTT** con su navegador. En el MVP, Foundry es la **vista de jugadores** y sustituye a la pantalla compartida (D-044). La conversación de voz va por **StreamYard**, software de terceros del que no se usa la API ni la grabación (D-074).
 - **Mythos es la fuente de verdad.** Por el puente (D-104), escribe en Foundry una copia de la hoja de cada personaje como actor.
-- Mythos detecta de forma automática los cambios que un jugador hace en su hoja de Foundry, los **registra** sin intervención del DJ y le **avisa**. Cada cambio entra mediante un evento en la escena en curso (D-062, D-079), así que el DJ puede revertirlo con otro evento.
+- Mythos detecta de forma automática los cambios que un jugador hace en su hoja de Foundry, en los campos que Opsis le habilita (D-114), los **registra** sin intervención del DJ y le **avisa**. Cada cambio entra mediante un evento en la escena en curso (D-062, D-079), así que el DJ puede revertirlo con otro evento.
 - Si un mismo dato ha cambiado en Mythos y en Foundry desde la última sincronización, prevalece Mythos y avisa al DJ.
 - **Telegram**, para lo que es de un solo jugador: un bot del DJ que maneja Mythos. Cada jugador inicia la conversación con el bot al unirse a la campaña, porque un bot de Telegram no puede escribir primero. Mythos envía a cada jugador:
   - lo restringido que conoce su personaje, cuando el DJ lo registra en Vigil (`grant_knowledge`), sin `accuracy` (D-075);
   - su resumen de la sesión (D-076).
   En el MVP, el historial del chat hace de cuaderno del personaje (D-075).
-- La vista por jugador de D-052 se reparte entre Foundry, para lo no restringido, y Telegram, para lo restringido. El modelo de Vigil no cambia.
+- La vista por jugador de D-052 se reparte entre Foundry, para lo no restringido, y Telegram, para lo restringido. El modelo de Vigil no cambia. En el prototipo, Foundry no muestra información de Vigil (D-115).
 **Consecuencias.** El registro automático de los cambios de los jugadores es una excepción del MVP al control del DJ sobre los hechos canónicos (D-037, D-076): no pasa por su aprobación, pero queda en un evento y se puede revertir. Telegram es un servicio externo y sus chats con bots no tienen cifrado de extremo a extremo; solo sale por él lo que el personaje ya conoce, como con el proveedor de IA (D-077). Las posiciones en el tablero quedan para la revisión de D-067 y D-072.
 *Traza (2026-12-06): solo se sincronizan y registran los campos que declara la correspondencia del paquete de reglas (D-107).*
+*Traza (2026-12-20): los jugadores solo cambian en Foundry los campos que Opsis habilita (D-114); en el prototipo, Foundry no muestra información de Vigil (D-115).*
 
 ### D-104 · Puente entre Foundry VTT y Mythos
 **Contexto.** D-099 y D-101 fijaron la integración con Foundry por JSON manual. Para las hojas de los jugadores (D-103) y la resolución de acciones (D-105), Mythos necesita leer y escribir en Foundry sin que el DJ intervenga. Foundry no tiene una API nativa para aplicaciones externas.
 **Decisión.**
-- Un **módulo puente** propio de Foundry, instalado en el mundo de la campaña. Solo actúa en el cliente del DJ, su navegador, y habla con Mythos por **WebSocket** dentro del ordenador del DJ, sin servidores externos.
-- **Lee** las tiradas y los cambios en los actores mediante los avisos de Foundry. Al reconectar, compara las hojas para recoger lo que cambió mientras no estaba conectado.
+- El **módulo puente** forma parte de Opsis, el sistema de juego propio de Foundry (D-113, D-114). Solo actúa en el cliente del DJ, su navegador, y habla con Mythos por **WebSocket** dentro del ordenador del DJ, sin servidores externos.
+- **Lee** las tiradas, los movimientos y los cambios que Opsis habilita a los jugadores, mediante los avisos de Foundry. Al reconectar, compara las hojas para recoger lo que cambió mientras no estaba conectado.
 - **Escribe** la copia de la hoja de cada personaje (D-103).
-- Cada actor guarda en sus datos internos de Foundry (*flags*) el `id` de su hoja mecánica de Codex (D-072).
+- Cada actor guarda en sus datos internos de Foundry (*flags*) el `id` de su entidad de Gens o Census (D-115); Mythos llega a su hoja mecánica por el vínculo de D-072.
 - La geometría de Pharos sigue llegando por **importación manual del JSON** (D-099).
 - Foundry se aloja en un **alojamiento en la nube** (ilustrativo: The Forge), siempre disponible para los jugadores. El puente funciona igual, porque actúa en el navegador del DJ.
 **Consecuencias.** Corrige D-099 y D-101: el JSON manual queda solo para la geometría. El puente solo funciona con Foundry abierto en el navegador del DJ. Con Foundry en la nube, los jugadores pueden cambiar su hoja entre sesiones, y Mythos lo recoge cuando el DJ vuelve a abrir Foundry. El alojamiento es un servicio externo, pero el puente no depende de él. El módulo depende de la versión de Foundry y hay que mantenerlo. Como Foundry está en la nube y el módulo conecta a `localhost`, Chrome pide permiso de acceso a la red local para las conexiones WebSocket (desde Chrome 147): el DJ lo concede una vez para el sitio de Foundry y, si lo deniega, el puente no funciona.
 *Traza (2026-12-06): Foundry se aloja en un alojamiento en la nube; antes, abierto.*
 *Traza (2026-12-06): se añade el permiso de acceso a la red local de Chrome; en el MVP, el servidor WebSocket del puente vive en el plugin de Obsidian (D-109).*
+*Traza (2026-12-20): el módulo puente pasa a formar parte de Opsis (D-114); el actor guarda el `id` de su entidad en lugar del de su hoja mecánica (D-115).*
 
 ### D-105 · Resolución de acciones en el MVP
 **Contexto.** El flujo de D-068 cuenta con Epos para capturar la voz del jugador y para tirar. En el MVP no hay Epos (D-101) y los jugadores tiran en Foundry VTT (D-103).
@@ -1575,13 +1586,14 @@ En el juego desatendido (D-045), el flujo es el mismo con la IA como DJ, y el re
 2. El jugador describe su acción en la llamada y el DJ la transcribe en Mythos, escribiendo o dictando con su micrófono (D-074).
 3. Mythos compone la acción estructurada, con IA o en modo manual (D-066, D-070). Codex la valida y propone al DJ la tirada y los modificadores (D-067).
 4. El DJ acepta o modifica la tirada en Mythos, que se lo comunica a Codex. Las interrupciones y la eliminación o fusión de pasos son las de D-068.
-5. El DJ le dice al jugador qué tirada debe hacer.
-6. El jugador tira en Foundry.
-7. El DJ indica en Mythos que la tirada está hecha. Mythos lee por el puente (D-104) la última tirada de ese jugador desde que fue habilitado. Codex toma solo los dados y aplica los modificadores aceptados en el punto 4; si la fórmula tirada no coincide con la indicada, Mythos avisa al DJ. Si el puente no está disponible, el DJ introduce el resultado a mano.
+5. Mythos envía al cliente del jugador, con Opsis, un botón con la propuesta de resolución: la tirada y sus modificadores (D-116).
+6. El jugador pulsa el botón y la tirada se ejecuta en Foundry, que la muestra en el chat.
+7. Mythos recibe por el puente (D-104) el resultado, identificado. Codex toma los dados y aplica los modificadores aceptados en el punto 4. Si el puente no está disponible, el DJ introduce el resultado a mano.
 8. La narración y el registro son los de D-068, sin capturar la voz del jugador: si narra el jugador, el DJ registra la narración.
 
 Si la acción estructurada tiene varios pasos con tirada, los puntos 3 a 7 se repiten para cada uno.
 **Consecuencias.** D-068 sigue siendo el flujo de después del MVP. La sección **Declaration** del evento recoge la transcripción del DJ (D-064). Los dados llegan de fuera de Codex: lo recogen D-063 y el origen de los dados en **Rolls** (D-064).
+*Traza (2026-12-20): con Opsis, Mythos envía la tirada al jugador como un botón y recibe el resultado identificado; desaparecen el aviso del DJ al jugador, la búsqueda de la última tirada y el aviso de fórmula distinta (D-116).*
 
 ### D-106 · Tablero en el MVP: Foundry VTT y posiciones en Codex
 **Contexto.** D-067 hace del tablero algo de Codex, construido a partir del plano de Pharos y con turnos que propone Codex. En el MVP, el tablero es Foundry VTT (D-101) y el puente puede leerlo (D-104).
@@ -1594,12 +1606,10 @@ Si la acción estructurada tiene varios pasos con tirada, los puntos 3 a 7 se re
 **Consecuencias.** D-067 y D-072 se aplican al MVP con estos cambios. `turn_order` y las modalidades del tablero quedan fuera del MVP. La iniciativa de Year Zero Engine la lleva el DJ, fuera del sistema.
 
 ### D-107 · Correspondencia entre Codex y los sistemas de Foundry VTT
-**Contexto.** Los sistemas de Foundry calculan por sí solos algunos valores de la hoja. Sin un filtro, el puente vería cambios que no ha hecho nadie y Mythos los registraría (D-103).
-**Decisión.**
-- El paquete de reglas (D-071) declara qué estadísticas y qué estado de Codex corresponden a qué campos del actor en un sistema de Foundry concreto, con su versión.
-- Solo se sincronizan esos campos, en las dos direcciones. Lo que calcula el sistema de Foundry se ignora.
-- Esta correspondencia **solo vale mientras Openlore funcione con Foundry**. Si Foundry se sustituye, esa parte del paquete deja de usarse.
-**Consecuencias.** Corrige D-071: el paquete puede incluir la correspondencia. Precisa D-103: solo se registran los cambios en los campos declarados.
+*Sustituida por D-114.*
+**Decisión original.** El paquete de reglas declaraba qué estadísticas y qué estado de Codex correspondían a qué campos del actor en un sistema de Foundry de terceros, con su versión; solo se sincronizaban esos campos y se ignoraba lo que calculaba el sistema de Foundry.
+*Traza (2026-12-20): en revisión. Supone un sistema de Foundry de terceros; con Opsis (D-113), la correspondencia puede dejar de hacer falta.*
+*Traza (2026-12-20): sustituida por D-114: con Opsis no hay sistema de terceros y Foundry es una vista de Openlore; los valores calculados los envía Mythos.*
 
 ### D-108 · Los jugadores en la configuración local de Mythos
 **Contexto.** D-105 necesita saber qué usuario de Foundry VTT es cada jugador y D-103, su chat de Telegram. D-086 dice que los jugadores y sus personajes tienen su propio dueño, pero ninguna decisión dice cuál.
@@ -1618,9 +1628,10 @@ Si la acción estructurada tiene varios pasos con tirada, los puntos 3 a 7 se re
 - **Interfaz**: el panel de control, la hoja del director y el diario son vistas de Obsidian; las acciones de Mythos son comandos de la paleta.
 - **IA**: en el MVP, la API de Claude, llamada desde el plugin con la clave del DJ. El diseño sigue sin atarse a un proveedor (D-077).
 - **Secretos**: la clave de la API y el token del bot de Telegram van en la API de secretos de Obsidian, no en la configuración del plugin.
-- **Puente**: el servidor WebSocket del puente vive en el plugin (D-104).
+- **Puente**: el servidor WebSocket del puente vive en el plugin (D-104); el lado de Foundry es parte de Opsis (D-114).
 - **Jugadores**: su configuración es un archivo de Mythos en la carpeta del usuario, fuera de la bóveda (D-108).
 **Consecuencias.** La pregunta del stack de escritorio de Mythos sigue abierta para después del MVP. La configuración del plugin está en `.obsidian/`, dentro de la bóveda: la carpeta del plugin queda fuera de Git, pero no todo `.obsidian/`, donde Mythos escribe `types.json` (D-089). Riesgos asumidos en el prototipo: todo funciona solo con Obsidian abierto; la API de secretos es reciente; los servidores pueden escribir una nota que el DJ está editando; Git cambia archivos con la bóveda abierta.
+*Traza (2026-12-20): el lado de Foundry del puente es parte de Opsis (D-114).*
 
 ### D-110 · Semillas: ideas en bruto en `seminarium/`
 **Contexto.** Las ideas del DJ nacen sin forma y tocan a la vez varios servidores (un personaje, un lugar, una trama) y varios niveles: la sesión próxima, un trasfondo que aparecerá mucho más tarde, la conexión entre campañas. Ningún servidor las acoge, y desarrollarlas no debe interferir con lo que está en juego.
@@ -1668,3 +1679,57 @@ Si la acción estructurada tiene varios pasos con tirada, los puntos 3 a 7 se re
 - `location` es una plantilla de tipo de serie que Mythos copia al crear la saga, como las de parentesco (D-092).
 - Los PNJ no la usan: su posición sigue siendo calculada (D-032).
 **Consecuencias.** Precisa D-032. Queda abierto el caso de un PNJ cuya posición fija el DJ a mano.
+
+### D-113 · Opsis: sistema de juego propio para Foundry VTT
+**Contexto.** D-103, D-104 y D-107 suponen un sistema de Foundry VTT de terceros para cada juego (para Daggerheart, el de Foundryborne). Adaptarse a él obliga a separar los valores que calcula el sistema, desactivar sus automatismos y validar sus campos, y deja el puente con Mythos atado al modelo y al ritmo de otros.
+**Decisión.**
+- **Opsis** es un sistema de juego propio para Foundry VTT, hecho desde cero. En el MVP sustituye a los sistemas de Foundry de terceros.
+- Es **genérico**: sirve de puente entre varios sistemas de juego dentro de Foundry y Openlore. No es solo de Codex: muestra datos de varios servidores (ilustrativo: hojas de Codex, personajes de Gens, criaturas de Census, planos de Pharos, lo no restringido de Vigil).
+- **Principio de representación** (como en D-111): la entidad de Openlore es la fuente de verdad y Opsis la representa como puede; lo que no se puede representar se queda en Mythos. Los PNJ de Gens son personajes con nombre e importancia en Openlore, se representen como se representen en Foundry.
+- En el MVP se representan los **PJ** y, cuando interesa, **PNJ de Gens y criaturas de Census** (D-115). De Foundry a Openlore solo llegan las tiradas, los movimientos de los tokens y los cambios en los campos que Opsis habilita a los jugadores (D-103, D-114).
+- Puede reutilizar piezas de sistemas de código abierto con licencia compatible (ilustrativo: Foundryborne, MIT) sin heredar su modelo.
+- El nombre viene de la *opsis* de la *Poética*, lo que se ve, de la misma familia que Mythos y Epos.
+**Consecuencias.** D-107 queda sustituida (D-114). El encaje de Opsis lo fija D-114; qué hace en el prototipo, D-115; las tiradas, D-116.
+*Traza (2026-12-20): los PNJ y las criaturas solo llegan a Foundry cuando interesa (D-115); de Foundry solo vuelven tiradas, movimientos y los campos habilitados (D-114); los abiertos se resuelven en D-114 a D-116.*
+
+### D-114 · Encaje de Opsis: pieza propia y vista de Openlore
+**Contexto.** D-113 deja abiertos el encaje de Opsis en la arquitectura (parte de Mythos o pieza propia) y su relación con el puente de D-104 y D-109 y con Epos.
+**Decisión.**
+- Hay **dos variantes** de juego, excluyentes: **Mythos con Epos** y **Mythos con Foundry VTT y Opsis**. En el MVP solo existe la segunda (D-101); después del MVP existirán las dos.
+- **Opsis es una pieza propia**, como Mythos y Epos: un sistema de juego de Foundry que es cliente de Mythos. No forma parte de Mythos.
+- **Foundry es una vista de Openlore.** Openlore es el sistema y la fuente de verdad: Opsis muestra lo que le envía Mythos y no tiene mecánicas ni automatismos propios. Las mecánicas de Foundry se incorporan poco a poco y solo las que interesen.
+- **Los jugadores no cambian libremente nada en Foundry.** Lo que un jugador puede editar lo habilita Opsis expresamente, de forma controlada; lo demás es de solo lectura. Los cambios habilitados se registran como dice D-103.
+- **Valores calculados**: los calcula Mythos con Codex y los envía a Foundry. Opsis no calcula.
+- **El módulo puente forma parte de Opsis** (D-104): un solo paquete de Foundry. Solo el cliente del DJ habla con Mythos; lo que sale del cliente de un jugador (ilustrativo: el botón de una tirada, D-116) llega a Mythos a través de Foundry y del cliente del DJ.
+**Consecuencias.** Corrige D-101 (después del MVP, dos variantes), D-103 (solo los campos habilitados) y D-104 (el puente es parte de Opsis). Sustituye a D-107: sin sistemas de terceros, no hay correspondencia que declarar. Para las peticiones entre clientes, Foundry ofrece desde la v13 consultas entre usuarios (`CONFIG.queries`, `User#query`). Quedan abiertos: el alcance de la exclusión entre variantes; cómo conoce Foundry la estructura de los datos de cada actor; cómo se presenta cada sistema de juego; qué campos habilita Opsis a los jugadores en el prototipo.
+
+### D-115 · Opsis en el prototipo
+**Contexto.** D-113 deja abierto qué hace Opsis en el prototipo y qué datos toma de cada servidor.
+**Decisión.**
+- **Lo mínimo imprescindible**: Foundry es una vista (D-114). Lo demás se añade cuando interese.
+- **Actores**: los PJ. Un PNJ de Gens o una criatura de Census solo llega a Foundry cuando interesa representarlo (ilustrativo: en una batalla): Mythos ofrece añadirlo en el momento y solo entonces se crea su actor.
+- Cada actor guarda en sus *flags* el `id` de su **entidad** de Gens o Census; Mythos llega a su hoja mecánica por el vínculo de D-072.
+- **Hoja**: las estadísticas y el estado de la hoja mecánica de Codex y los valores calculados que envía Mythos (D-114).
+- **Estado de la campaña** (D-072; ilustrativo: el Miedo de Daggerheart): visible para todos en Foundry. Mythos lo envía cuando cambia.
+- **Imágenes**: Mythos sube a Foundry los retratos y los fondos de `attachments/` bajo demanda, durante la partida (D-100).
+- **Geometría**: Mythos la sube con Opsis bajo demanda y de forma automática (D-099).
+- **Ocultación estricta** (D-052): a Foundry no llega nada restringido ni oculto por `conceals`. Si Foundry no permite mostrar algo a un solo usuario sin que llegue a los demás, no se muestra en Foundry. En el prototipo, Opsis no muestra información de Vigil; lo restringido sigue llegando por Telegram (D-103).
+**Consecuencias.** Corrige D-104 (el actor guarda el `id` de la entidad, no el de la hoja), D-113 (PNJ y criaturas solo cuando interesa) y D-099 (subida de la geometría). Queda por comprobar en la implementación la subida de archivos a Foundry alojado en la nube.
+
+### D-116 · Tiradas con Opsis
+**Contexto.** D-105 supone un sistema de Foundry de terceros: el DJ dice al jugador qué tirada hacer, el jugador tira libremente y Mythos busca su última tirada. Con Opsis (D-113, D-114), Mythos puede ordenar las tiradas.
+**Decisión.**
+- **Todas las tiradas las ordena Mythos**: no hay tiradas libres en Foundry. Así no divergen los servidores y lo que pasa en Foundry.
+- **Tirada de un jugador**: cuando el DJ acepta la tirada en Mythos, Mythos envía al cliente del jugador un botón con la propuesta de resolución: la tirada y sus modificadores. El jugador lo pulsa, la tirada se ejecuta en Foundry y se muestra en el chat; Mythos recibe el resultado identificado y Codex resuelve (D-105).
+- **Tirada del DJ** (ilustrativo: un adversario): la ordena el DJ desde Mythos, con Codex, y se ejecuta en Foundry para que se vea en el chat.
+- En Daggerheart, el chat muestra si la tirada es **con Esperanza o con Miedo**, y Mythos lo lee.
+- **Ajustes del jugador** (ilustrativo: gastar Esperanza, ayudar a un aliado): el jugador los declara de palabra y el DJ los introduce en Mythos (`declared_adjustments`, D-070). Las mecánicas sencillas no tienen un flujo propio en Opsis ni en otra parte del sistema.
+- El origen de los dados en **Rolls** es `foundry` (D-064).
+**Consecuencias.** Corrige D-105: desaparecen el aviso del DJ al jugador, la búsqueda de la última tirada y el aviso de fórmula distinta. Precisa D-073: la ayuda a un aliado de Daggerheart entra en el prototipo como ajuste. Opsis implementa la tirada dual (Esperanza y Miedo) y puede reutilizar la de Foundryborne (D-113).
+
+### D-117 · Codex en el prototipo: aplazamientos
+**Contexto.** Codex tiene preguntas abiertas que no hacen falta resolver para el prototipo (D-071, D-072).
+**Decisión.**
+- Las **reglas propias de una campaña** sobre un paquete quedan fuera del prototipo: el DJ las incluye a mano.
+- **Un personaje en dos campañas** con paquetes de reglas distintos: aplazado.
+**Consecuencias.** Siguen abiertas las dos preguntas de D-071 y D-072 para después del prototipo.
