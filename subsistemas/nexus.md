@@ -46,7 +46,7 @@ Las relaciones llevan etiquetas del eje común Identity, Impressionist, Realist 
 - **Una nota por relación** en `nexus/relations/` (D-089), con los participantes enlazados en el frontmatter para el grafo de Obsidian. El historial va en el cuerpo de la nota y solo se añade (D-053).
 - **Relaciones derivadas** (ilustrativo: primos): se calculan en la consulta; no se guardan ni son hechos canónicos (D-092).
 - **Herramientas**: ver el catálogo MCP (D-091).
-- **Ubicación de los PJ**: relación estructural `location` (`occupant`, `place`), plantilla de serie; en tránsito, `place` es la conexión (D-112).
+- **Ubicación** (D-112, D-121): relación estructural `location` (`occupant`, `reference`), plantilla de serie, para PJ, objetos con `id`, inventarios y PNJ cuya posición fija el DJ. La referencia es un lugar, una conexión (en tránsito), un objeto o un personaje. La sección opcional **Spot** precisa el modo (`in`, `on`, `attached`, `under`), `part`, `wall` y `x`, `y`, `z` en metros. Pharos calcula el lugar y el punto.
 - **Avisos narrativos** (PNJs aislados, tensiones sin eventos, ocasiones para ofrecer insignias Partnership o Leadership, D-036): Nexus aporta las consultas; Mythos presenta los avisos al DJ.
 
 ## Relaciones derivadas (D-092)
@@ -62,7 +62,7 @@ Las relaciones llevan etiquetas del eje común Identity, Impressionist, Realist 
 Nombres provisionales.
 
 - **Consultas para condiciones** (D-083): `nexus.label(relation, name)` (por ahora solo `==` y `!=`), `nexus.labeled(relation, label)`, `nexus.active(relation)`, `nexus.related(a, b, type?)` (también tipos derivados), `nexus.member(entity, relation, position?)` (participación directa) y `nexus.count(entity, type, position)` (D-043).
-- **Escritura usable como efecto**: `nexus.set_label(relation, name, value)`, `nexus.add_participant(relation, entity, position)`, `nexus.remove_participant(relation, entity)`, `nexus.open(relation)` y `nexus.close(relation)`. Un efecto no crea relaciones: las del guion se escriben de antemano con `lifecycle: latent` y un efecto las abre.
+- **Escritura usable como efecto**: `nexus.set_label(relation, name, value)`, `nexus.add_participant(relation, entity, position)`, `nexus.remove_participant(relation, entity)`, `nexus.open(relation)`, `nexus.close(relation)` y `nexus.locate(occupant, reference, spot?)` (D-121). Un efecto no crea relaciones, salvo `nexus.locate`: las del guion se escriben de antemano con `lifecycle: latent` y un efecto las abre.
 - **Operación** (Mythos y el DJ): `create_relation(type, kind, participants, description?, labels?)`, también para las estructurales; `edit_relation`; `create_type`, `edit_type`, `suggest_types(text)`; y las de escritura.
 - **Lectura** (Mythos y la IA): `get_relations(entity, type?, kind?, at?, derived?)`, `members(relation, at?, indirect?)`, `memberships(entity, indirect?)`, `path_between(a, b, max_depth?)`, `neighborhood(entity, depth, kind?)`, `history(relation)`; avisos `isolated(scope)`, `stale_labels(range)` y `new_bonds(since)`.
 - Toda escritura, incluida la creación, se aplica mediante un evento (D-062), que queda en History.

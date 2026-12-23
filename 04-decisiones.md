@@ -111,11 +111,13 @@ Chronicon registra el evento; Nexus guarda el cambio de la relación con una ref
 ### D-018 · La bóveda es el almacenamiento canónico
 **Contexto.** D-005 dejó abierto si la bóveda es el almacenamiento canónico o una vista.
 **Decisión.** La bóveda es el almacenamiento canónico: es la infraestructura. Cada servidor la consulta y actualiza como una base de datos.
-**Consecuencias.** No hay un almacén paralelo que sincronizar. Lo que se edite a mano en la bóveda es tan canónico como lo que escriba un servidor. Lo que se lleva a blockchain (D-035) no es un almacén paralelo: es un registro de hechos e insignias en el que solo se añade. Como las insignias registran momentos de la historia del personaje (D-036), ninguna queda invalidada por cambios posteriores en la bóveda. Los cambios que surgen del juego individual entre sesiones son propuestas y solo pasan a ser canónicos cuando el DJ los acepta (D-037). Tampoco es un almacén paralelo el registro de autoría, derivación y licencias de las contribuciones (D-057): en la cadena va el registro, el contenido sigue en la bóveda. **Excepción temporal del MVP**: los muros, luces y puertas dibujados en Foundry VTT solo están en Foundry; la bóveda guarda solo la geometría que necesita Pharos (D-099).
+**Consecuencias.** No hay un almacén paralelo que sincronizar. Lo que se edite a mano en la bóveda es tan canónico como lo que escriba un servidor. Lo que se lleva a blockchain (D-035) no es un almacén paralelo: es un registro de hechos e insignias en el que solo se añade. Como las insignias registran momentos de la historia del personaje (D-036), ninguna queda invalidada por cambios posteriores en la bóveda. Los cambios que surgen del juego individual entre sesiones son propuestas y solo pasan a ser canónicos cuando el DJ los acepta (D-037). Tampoco es un almacén paralelo el registro de autoría, derivación y licencias de las contribuciones (D-057): en la cadena va el registro, el contenido sigue en la bóveda. Foundry VTT no guarda nada propio: los muros están en Pharos (D-119) y las fuentes de luz, en Inventarium (D-122).
 *Traza (2026-10-13): se añade la relación entre la bóveda y lo que se lleva a blockchain (D-035).*
 *Traza (2026-10-14): los cambios del juego individual entre sesiones solo son canónicos cuando el DJ los acepta (D-037).*
 *Traza (2026-10-17): el registro de autoría, derivación y licencias tampoco es un almacén paralelo (D-057).*
 *Traza (2026-12-05): excepción temporal del MVP para lo dibujado en Foundry que Pharos no necesita (D-099).*
+*Traza (2026-12-22): la excepción temporal queda solo para las luces; los muros pasan a Pharos (D-119).*
+*Traza (2026-12-23): desaparece la excepción temporal: las fuentes de luz son objetos de Inventarium (D-122).*
 
 ### D-019 · Imágenes bajo demanda como servicio común
 **Decisión.** La generación de imágenes bajo demanda (lugares, criaturas, personajes…) mediante API de IA es un servicio común, no una capacidad de cada servidor.
@@ -200,6 +202,7 @@ El nivel de detalle se asigna **entidad por entidad**: no es una configuración 
 - **Gens**: 1 Recognized, 2 Distinguished, 3 Immortal (D-035). Gens no hereda el eje de Census. Gens es una excepción: su nivel 3 no mide detalle, sino perdurabilidad y propiedad, aunque exige haber pasado por los niveles 1 y 2.
 - **Etiquetas (común a Pharos, Gens, Census, Inventarium y las relaciones de Nexus; D-030)**: 1 Identity, 2 Impressionist, 3 Realist. Los nombres se inspiran en la pintura (un cuadro impresionista frente a uno realista).
 - En la nota, el nivel del eje propio va en `detail` y el del eje de etiquetas, en `label_detail`, con el nombre del nivel en minúsculas (D-089).
+En Pharos, Schematic tiene coordenadas en metros, pero aproximadas y en un **plano local** de cada lugar (D-099); Cartographic tiene un sistema de coordenadas global y preciso, del que se puede deducir la contención (D-028).
 **Consecuencias.** Modelar el nivel de detalle orienta a la IA sobre cuánto puede generar o improvisar; lo que se genere o improvise y se establezca en juego se registra como hecho canónico (D-004). Los niveles bajos no son un «modo improvisación»: permiten que un mundo rico tenga zonas todavía sin desarrollar.
 *Traza (2026-10-12): las relaciones de Nexus entran en el eje de etiquetas (D-030); se explicita que no se pueden saltar niveles.*
 *Traza (2026-10-13): Gens recibe su nivel 3, Immortal (D-035), como excepción a que los niveles midan detalle.*
@@ -207,6 +210,7 @@ El nivel de detalle se asigna **entidad por entidad**: no es una configuración 
 *Traza (2026-10-14): se recogen los niveles 1 y 2 de Gens, Recognized y Distinguished (D-035).*
 *Traza (2026-11-09): el nivel va en `detail` y el de etiquetas, en `label_detail` (D-089).*
 *Traza (2026-12-05): en el MVP, Pharos tiene Topological y Schematic, este solo como datos (D-097, D-099); entran los tres niveles de etiquetas (D-098).*
+*Traza (2026-12-22): se precisa la diferencia entre Schematic (metros aproximados en un plano local) y Cartographic (sistema global y preciso) (D-118).*
 
 ### D-030 · Etiquetas: entidades del mundo físico y relaciones de Nexus; estáticas y dinámicas
 **Decisión.**
@@ -247,12 +251,13 @@ La cultura aparece en Census de dos formas: como característica del registro po
 
 ### D-032 · Agendas de PNJs en Census; posiciones calculadas
 **Contexto.** La ficha de Gens dejaba abierto si las rutinas de PNJs eran de Gens o de Chronicon.
-**Decisión.** Las **agendas** (horas, lugares y actividades) son entidades de Census, vinculadas a un individuo, un rol, un lugar o un personaje de Gens, y se crean de forma incremental (D-082). Una criatura de nivel 2 con una agenda base efectiva, propia o de su rol, pasa a nivel 3 (Agentive, D-031). Si tiene varios roles con agenda, su agenda combina las de cada rol según reglas de prioridad. Las criaturas con agenda pueden entrar en un modelo basado en agentes (ABM) que represente la actividad de una zona; no hace falta que estén todos sus habitantes. La posición de un PNJ se **calcula** cuando hace falta (por ejemplo, al saltar a una escena); no es un hecho canónico. Los eventos de Chronicon afectan a las agendas activando agendas eventuales que se imponen a la vigente o la sustituyen (D-082).
+**Decisión.** Las **agendas** (horas, lugares y actividades) son entidades de Census, vinculadas a un individuo, un rol, un lugar o un personaje de Gens, y se crean de forma incremental (D-082). Una criatura de nivel 2 con una agenda base efectiva, propia o de su rol, pasa a nivel 3 (Agentive, D-031). Si tiene varios roles con agenda, su agenda combina las de cada rol según reglas de prioridad. Las criaturas con agenda pueden entrar en un modelo basado en agentes (ABM) que represente la actividad de una zona; no hace falta que estén todos sus habitantes. La posición de un PNJ se **calcula** cuando hace falta (por ejemplo, al saltar a una escena); no es un hecho canónico. Excepción: si tiene una ubicación vigente en Nexus, esta prevalece (D-121). Los eventos de Chronicon afectan a las agendas activando agendas eventuales que se imponen a la vigente o la sustituyen (D-082).
 **Consecuencias.** Las rutinas no son de Gens ni de Chronicon. El efecto de los eventos sobre las agendas y la reubicación de los individuos al cambiar de agenda los fija D-082. Las horas de las agendas se expresan en vectums (D-060). Los agentes usan el enrutador de Pharos. La posición de los PJ sí es canónica y vive en Nexus (D-112).
 *Traza (2026-10-13): las agendas se definen por rol y de forma incremental; la simulación incluye solo a las criaturas con agenda.*
 *Traza (2026-10-19): los eventos declaran su efecto sobre las agendas (D-062); el tiempo de las agendas se expresa en vectums (D-060).*
 *Traza (2026-11-08): las agendas son entidades vinculadas a individuo, rol, lugar o personaje de Gens; los eventos activan agendas eventuales; la reubicación la fija D-082.*
 *Traza (2026-12-19): posición de los PJ en Nexus (D-112).*
+*Traza (2026-12-23): la ubicación que fija el DJ a un PNJ prevalece sobre la posición calculada (D-121).*
 
 ### D-033 · Vigil no es una especialización de Nexus
 **Contexto.** D-015 hacía de Vigil una especialización de Nexus.
@@ -263,7 +268,7 @@ La cultura aparece en Census de dos formas: como característica del registro po
 ### D-034 · Niveles de detalle de Inventarium
 **Contexto.** D-029 dejó por definir el eje propio de Inventarium. La mayoría de los objetos se enriquecen bien con etiquetas, pero hay dos casos que no: los objetos en cantidad y los objetos con estados.
 **Decisión.**
-- **1 · Inventory**: el objeto es solo una línea de un inventario (nombre y, si hace falta, cantidad), sin identidad propia, en la sección **Items** del inventario (D-089). Ejemplos ilustrativos de inventarios: el equipo de un personaje, la mercancía de una tienda, lo que hay en una habitación, los libros de una biblioteca. El inventario sí es una entidad de Inventarium; su vínculo con un dueño o un lugar es una relación de Nexus (D-014).
+- **1 · Inventory**: el objeto es solo una línea de un inventario (nombre y, si hace falta, cantidad), sin identidad propia, en la sección **Items** del inventario (D-089). Ejemplos ilustrativos de inventarios: el equipo de un personaje, la mercancía de una tienda, lo que hay en una habitación, los libros de una biblioteca. El inventario sí es una entidad de Inventarium; su vínculo con un dueño o un lugar es una relación de Nexus (D-014); dónde o con quién está lo dice su relación `location` (D-121).
 - **2 · Singular**: el objeto tiene `id` (D-017) y puede tener descripción, etiquetas y relaciones propias. Singularizar un objeto lo decide siempre el DJ.
 - **3 · Interactive**: el objeto tiene estados, transiciones, condiciones y efectos. Todo lo que tiene estados es un objeto de Inventarium de nivel 3, incluidas puertas, cierres y mecanismos. Ejemplos ilustrativos: un cofre o una caja fuerte que se abre con llave o combinación; un mecanismo de puzle; una varita que da un poder u otro según las palabras pronunciadas.
 
@@ -272,13 +277,14 @@ Reglas:
 - No todo lugar de Pharos tiene inventario: crear el inventario del mundo entero no es factible. Cuando el DJ pone el foco en un lugar sin inventario (por ejemplo, cuando los personajes llegan a un sitio nuevo), genera uno si lo considera oportuno, con objetos de nivel 2 y 3 si hacen falta (una puerta cerrada, una llave).
 - Cuando un objeto cambia de manos, siempre cambia de inventario. Una línea de nivel 1 se da de baja en un inventario y de alta en otro. Un objeto de nivel 2 o 3 cambia el enlace a su inventario. Además, el DJ puede singularizarlo: la línea de nivel 1 se da de baja y nace la nota del objeto, que enlaza al mismo inventario, en el mismo evento.
 - Los cambios tienen historial con referencia al evento de Chronicon que los causó (D-030). El historial está donde está el dato: las altas y bajas de líneas de nivel 1, en el inventario; los cambios de inventario de un objeto de nivel 2 o 3, en el objeto. Qué ha entrado o salido de un inventario se calcula combinando ambos.
-- Nivel 3: el estado actual es una etiqueta dinámica (D-030). La máquina de estados es una regla del mundo, no una regla mecánica (D-024): Inventarium la guarda y delega las condiciones en el servidor que corresponda (una llave poseída en Nexus, una tirada en Codex).
+- Nivel 3: el estado actual es la etiqueta dinámica reservada `state` (D-030), y sus estados van en la sección States (D-120). La máquina de estados es una regla del mundo, no una regla mecánica (D-024): Inventarium la guarda y delega las condiciones en el servidor que corresponda (una llave poseída en Nexus, una tirada en Codex).
 - Un objeto puede subir de nivel durante el juego por un evento (D-029).
 
 **Consecuencias.** El mobiliario (D-020) es de nivel 1 mientras sea una lista sin descripción; con descripción pasa a nivel 2, y con estados, a nivel 3. El enrutador de Pharos depende del estado de las puertas y cierres de Inventarium en sus conexiones (D-028). Los efectos de las transiciones sobre otros servidores (una criatura que aparece, un objeto que queda a la vista) siguen abiertos.
 *Traza (2026-10-20): los objetos de nivel 2 y 3 enlazan a su inventario en lugar de aparecer como línea en él; el historial de sus cambios de inventario pasa al objeto (D-065).*
 *Traza (2026-11-08): las condiciones y los efectos de las máquinas de estados usan el lenguaje común de D-083.*
 *Traza (2026-11-09): el enlace al inventario va en `inventory` y las líneas de nivel 1, en la sección Items (D-089).*
+*Traza (2026-12-23): se fijan el formato de los estados y la etiqueta `state` (D-120), y la ubicación de inventarios y objetos (D-121).*
 
 ### D-035 · Eje de Gens: Recognized, Distinguished, Immortal
 **Contexto.** D-029 dejó por definir el eje propio de Gens. Como servicio del modelo de negocio (visión, «Personajes inmortalizados»), se quiere dar perdurabilidad y propiedad a los personajes más allá de la campaña y de la cuenta del DJ.
@@ -1031,7 +1037,7 @@ En el juego desatendido (D-045), el flujo es el mismo con la IA como DJ, y el re
   - las estadísticas, como propiedades planas del frontmatter (D-053), cuyos nombres y tipos declara el paquete como extensión del diccionario (D-089); lo que no sea plano (ilustrativo: una lista de capacidades con sus usos) va en el cuerpo;
   - en la sección **History** del cuerpo, el historial del estado mecánico mutable (puntos de vida, recursos, condiciones), en el que solo se añade y cada entrada referencia su evento (D-067);
   - el vínculo con su entidad (un personaje de Gens, una criatura de Census, un objeto de Inventarium u otra) es una relación estructural de Nexus (D-011, D-039). Las estadísticas dependen de las reglas del juego; por eso viven en Codex.
-- **Tablero**, una nota por escena (ilustrativo: `codex/boards/<escena>.md`): enlaza su escena (`scene`) y guarda en la sección **Moves** la tabla de movimientos con orden, turno, personaje y posición (`seq`, `turn`, `character`, `x`, `y`). La posición está en píxeles del plano del lugar (D-099); `turn` queda vacío mientras no haya turnos (D-106). Las entradas referencian la escena y el turno o el orden, no un evento (D-067).
+- **Tablero**, una nota por escena (ilustrativo: `codex/boards/<escena>.md`): enlaza su escena (`scene`) y guarda en la sección **Moves** la tabla de movimientos con orden, turno, personaje y posición (`seq`, `turn`, `character`, `x`, `y`). La posición está en metros del plano del lugar (D-099, D-118); `turn` queda vacío mientras no haya turnos (D-106). Las entradas referencian la escena y el turno o el orden, no un evento (D-067).
 
 **Consecuencias.** La hoja mecánica es la parte de Codex de la hoja de personaje que muestra Epos (D-044); en el MVP, se muestra como copia en un actor de Foundry VTT (D-103, D-115). Las notas siguen el formato común (D-053); los nombres de las propiedades dependen de cada paquete de reglas.
 *Traza (2026-11-09): se fijan los nombres de la nota de sistema, el enlace del tablero a su escena y las secciones History y Moves; las estadísticas son una extensión del diccionario (D-089).*
@@ -1039,6 +1045,7 @@ En el juego desatendido (D-045), el flujo es el mismo con la IA como DJ, y el re
 *Traza (2026-12-20): la nota de sistema guarda también el estado mecánico de la campaña que no es de ningún personaje, con su sección History.*
 *Traza (2026-12-20): la copia en Foundry la fija D-115; D-107 queda sustituida.*
 *Traza (2026-12-21): el vínculo con la entidad vale para cualquier entidad con estadísticas, también objetos; las estadísticas viven en Codex porque dependen de las reglas.*
+*Traza (2026-12-22): la posición del tablero pasa a metros del plano; antes, píxeles (D-118).*
 
 ### D-073 · Primeros sistemas: Daggerheart y Year Zero Engine
 **Contexto.** D-067 dejó abierto qué sistema soporta Codex primero. El sistema elegido condiciona el primer paquete de reglas y las primitivas del núcleo (D-071).
@@ -1354,6 +1361,7 @@ En el juego desatendido (D-045), el flujo es el mismo con la IA como DJ, y el re
 *Traza (2026-11-29): `type` es el vocabulario libre de subtipo también para lugares y áreas de Pharos; se fijan las subcarpetas de Pharos (D-093).*
 *Traza (2026-12-05): la nota de saga la fija D-096.*
 *Traza (2026-12-13): subcarpetas de la carpeta de semillas (D-110).*
+*Traza (2026-12-23): se fijan el formato de States (D-120) y la sección Spot de las ubicaciones (D-121).*
 
 ### D-090 · Catálogo MCP de Cultus
 **Contexto.** D-083 dejó abierto el catálogo de consultas y herramientas de cada servidor; D-084 y D-088 fijaron los de Chronicon y Vigil. Las decisiones de Cultus mencionaban herramientas sueltas (D-043, D-048, D-049, D-051), y D-076 decía que el generador de nombres usa la IA internamente, aunque la IA vive en Mythos (D-066, D-077).
@@ -1382,7 +1390,7 @@ En el juego desatendido (D-045), el flujo es el mismo con la IA como DJ, y el re
   - `nexus.set_label(relation, name, value)`.
   - `nexus.add_participant(relation, entity, position)` y `nexus.remove_participant(relation, entity)`: las altas y bajas (D-039).
   - `nexus.open(relation)` y `nexus.close(relation)`: pasan `lifecycle` a `ongoing` y a `ended`.
-  - Un efecto **no crea relaciones**, igual que no crea escenas ni información (D-084, D-088): las relaciones del guion se escriben de antemano en `nexus/` con `lifecycle: latent`, y un efecto las abre (ilustrativo: la alianza que se sella en el desenlace).
+  - Un efecto **no crea relaciones**, igual que no crea escenas ni información (D-084, D-088): las relaciones del guion se escriben de antemano en `nexus/` con `lifecycle: latent`, y un efecto las abre (ilustrativo: la alianza que se sella en el desenlace). Excepción: `nexus.locate(occupant, reference, spot?)`, que mueve la ubicación de una entidad o la crea si no la tiene (D-121).
 - **Herramientas de operación**, para Mythos y el DJ, no usables como efectos:
   - `create_relation(type, kind, participants, description?, labels?)`. Las relaciones estructurales también las crea Mythos con esta herramienta (ilustrativo: Census↔Gens al poner el foco, D-026), porque cada servidor solo escribe en su carpeta (D-016).
   - `edit_relation(relation, …)`: tipo, clase, descripción y etiquetas estáticas. Los participantes no se editan: se dan de alta o de baja.
@@ -1397,6 +1405,7 @@ En el juego desatendido (D-045), el flujo es el mismo con la IA como DJ, y el re
 - **Toda escritura se aplica mediante un evento** (D-062), también la creación de una relación. El evento queda en la sección History y da el momento, heredado de su escena (D-064); `at` consulta esa cronología en vectums (D-060).
 **Consecuencias.** Se cierra el catálogo de Nexus que dejaba abierto D-083. La IA solo recibe las consultas de solo lectura (D-078). Las demás consultas se añadirán cuando hagan falta.
 *Traza (2026-11-28): `nexus.related` y `get_relations` cubren las relaciones derivadas (D-092).*
+*Traza (2026-12-23): se añade `nexus.locate`, el único efecto que puede crear una relación (D-121).*
 
 ### D-092 · Relaciones derivadas
 **Contexto.** D-040 decidió que las relaciones derivadas se calculan en la consulta y no se guardan, y D-091 las dejó sin herramienta hasta decidir dónde se definen sus reglas.
@@ -1434,7 +1443,8 @@ En el juego desatendido (D-045), el flujo es el mismo con la IA como DJ, y el re
 - **Lo político**: el territorio es un área; la entidad política como actor es una organización de Nexus (D-039); quién gobierna un área es una relación de Nexus entre la organización y el área; la población y los tipos de gente (características y roles) son de Census (D-031).
 - **Zona** (D-054, D-055): un **área con encargo**, de cualquier `type`, no necesariamente política. El encargo va en la nota del área.
 - **Ruta comercial**: un área cuyos componentes son conexiones, sin orden de paso.
-**Consecuencias.** Pharos depende de Nexus solo para las áreas; el enrutador no las usa. Precisa D-028, D-054 y D-055. Quedan abiertos: la plantilla de tipo de Nexus con nombre fijo que Pharos reconoce para la extensión de un área; si el registro de características de Census se vincula también a áreas (D-031); si `public_in` de Vigil admite áreas (D-052); los itinerarios con orden de paso, cuando se trabajen las agendas de viaje (D-082); los campos del encargo (D-055).
+**Consecuencias.** Pharos depende de Nexus para las áreas, que el enrutador no usa, y para las ubicaciones (D-121). Precisa D-028, D-054 y D-055. Quedan abiertos: la plantilla de tipo de Nexus con nombre fijo que Pharos reconoce para la extensión de un área; si el registro de características de Census se vincula también a áreas (D-031); si `public_in` de Vigil admite áreas (D-052); los itinerarios con orden de paso, cuando se trabajen las agendas de viaje (D-082); los campos del encargo (D-055).
+*Traza (2026-12-23): Pharos lee también de Nexus las ubicaciones (D-121).*
 
 ### D-094 · Modelo de la conexión
 **Contexto.** D-028 hace de las conexiones estructura propia de Pharos, pero no fijaba su forma. Una conexión puede ser secreta (`conceals` de Vigil la enlaza, D-052), cambiar durante el juego (un puente que se derrumba, D-030) y tener puertas o cierres de Inventarium (D-034). El enrutador (D-060, D-082, D-085) necesita su tiempo de viaje.
@@ -1448,8 +1458,9 @@ En el juego desatendido (D-045), el flujo es el mismo con la IA como DJ, y el re
 - **Etiquetas**: `labels` y las secciones **Labels** e **History** (D-030). La etiqueta dinámica reservada `access` (`open`, `blocked`) dice si se puede pasar (ilustrativo: un puente derrumbado, un paso nevado). Los cambios de Travel también quedan en History, con su evento (D-062). La conexión no es entidad principal: no tiene `detail` ni `label_detail` (D-029).
 - **Conexión oculta**: no lleva nada en Pharos; su existencia secreta la modela `conceals` de Vigil (D-052).
 - **Transitable**: `access` no es `blocked` y todas las barreras están en un estado que deja pasar.
-**Consecuencias.** Se resuelve la sección de las conexiones que dejaba pendiente el diccionario: es una nota propia. Inventarium tiene que marcar qué estados de un objeto dejan pasar, pendiente del formato de States (D-034). El enrutador lo fija D-095.
+**Consecuencias.** Se resuelve la sección de las conexiones que dejaba pendiente el diccionario: es una nota propia. Una barrera deja pasar si su estado no incluye `passage` en `blocks` (D-120). El enrutador lo fija D-095.
 *Traza (2026-12-05): una conexión nunca une un lugar con uno de sus contenedores; se elimina la conexión de salida, porque desde un lugar se usan las conexiones de sus contenedores (D-095). El enrutador lo fija D-095.*
+*Traza (2026-12-23): se fija qué estados de una barrera dejan pasar (D-120).*
 
 ### D-095 · Enrutador de Pharos
 **Contexto.** Census reubica a los individuos por la ruta de Pharos (D-082), Chronicon deduce los encuentros de las rutas (D-085) y la conexión ya está definida (D-094). Quedaba abierto qué calcula el enrutador y con qué datos.
@@ -1499,29 +1510,34 @@ En el juego desatendido (D-045), el flujo es el mismo con la IA como DJ, y el re
 - **Etiquetas**: en el MVP entran los tres niveles (D-029), con etiquetas dinámicas libres y reservadas (D-030). Etiquetas dinámicas reservadas:
   - `access` (`open`, `blocked`), en lugares y conexiones (D-094). Un lugar `blocked` no se puede cruzar, ni entrar en él ni salir.
   - `condition` (`intact`, `damaged`, `ruined`), en lugares y conexiones. Es descriptiva: no afecta al enrutador.
+  - `light` (`dark`, `dim`, `moderate`, `bright`), en lugares: la luz ambiental, que pone el DJ (D-122).
 - **Cambios**: las etiquetas cambian con el efecto `pharos.set_label` (D-102), con su evento en History (D-062).
-- **Rasgos fijos** (ilustrativo: una fuente, un altar tallado en la roca): son parte de la descripción del lugar hasta que necesitan identidad (pasan a objeto de Inventarium de nivel 2) o estado (nivel 3), en el inventario del lugar (D-020, D-034).
+- **Rasgos fijos** (ilustrativo: una fuente, un altar tallado en la roca): son parte de la descripción del lugar hasta que necesitan identidad (pasan a objeto de Inventarium de nivel 2) o estado (nivel 3), en el inventario del lugar (D-020, D-034). Los **muros** no son rasgos fijos: son de Pharos, y un muro con identidad o estado se modela como conexión (D-119).
 - **Clima**: es un subsistema de Pharos, porque depende del lugar.
-- **Fuera del MVP**, pendientes: el clima; la existencia de un lugar (`lifecycle`) y la propagación de los cambios a lo contenido; la etiqueta `light`, que depende de demasiados factores; los cambios de Travel como efecto; las herramientas de operación: en el MVP el DJ escribe las notas a mano o con IA en Obsidian, y el servidor las valida al leerlas (D-053).
+- **Fuera del MVP**, pendientes: el clima; la existencia de un lugar (`lifecycle`) y la propagación de los cambios a lo contenido; los cambios de Travel como efecto; las herramientas de operación: en el MVP el DJ escribe las notas a mano o con IA en Obsidian, y el servidor las valida al leerlas (D-053).
 **Consecuencias.** Cierra el alcance de Pharos en el MVP junto con D-097 y D-099. Sin propagación, bloquear un lugar no bloquea lo que contiene.
+*Traza (2026-12-22): los muros quedan fuera de la regla de los rasgos fijos (D-119).*
+*Traza (2026-12-23): `light` entra en el MVP, solo como luz ambiental (D-122).*
 
 ### D-099 · Geometría Schematic con Foundry VTT
 **Contexto.** Schematic entra en el MVP como datos, sin editor ni visor en Mythos (D-098). El MVP usa Foundry VTT (D-101).
 **Decisión.**
-- Un lugar Schematic tiene su propio **plano local**, en los píxeles de una escena de Foundry. Su nota lleva la sección **Plane**: `image` (enlace al fondo en `attachments/`, D-100) y `size` (ancho y alto).
-- **La forma de un lugar en el plano de su contenedor la guarda el propio lugar**, como su `container` (D-065), en la sección **Shape**, una línea por elemento: `polygon`, `hole` o `point` (chincheta), con coordenadas `x,y`. Los hijos de un lugar Schematic deberían tener forma; si no, la validación avisa. El hijo conserva su propio nivel.
+- Un lugar Schematic tiene su propio **plano local**, con coordenadas en **metros** (D-118). Su nota lleva la sección **Plane**: `image` (enlace al fondo en `attachments/`, D-100) y `size` (ancho y alto en metros que cubre la imagen). El origen es la esquina inferior izquierda, con `y` hacia arriba (D-121).
+- **La forma de un lugar en el plano de su contenedor la guarda el propio lugar**, como su `container` (D-065), en la sección **Shape**, una línea por elemento: `polygon`, `hole` o `point` (chincheta), con coordenadas `x,y` en metros. Los hijos de un lugar Schematic deberían tener forma; si no, la validación avisa. El hijo conserva su propio nivel.
 - **Colocación del plano**: un lugar Schematic cuyo contenedor también lo es puede llevar la sección **Placement**, con dos anclas `anchor`, una por línea, cada una un punto `x,y` de su plano y su punto correspondiente en el plano del contenedor; definen escala, giro y desplazamiento. Si falta, el plano se estira hasta el rectángulo que envuelve su forma en el contenedor, sin giro; sin Placement ni polígono, no se coloca. La importación desde Foundry no genera Placement.
 - Una conexión puede llevar su trazado en el plano del contenedor común de sus extremos, en la sección **Path** (`line`). Es opcional; los tiempos siguen siendo los de Travel (D-094).
 - Las áreas no tienen geometría propia: su forma es la de sus componentes (D-093).
-- **Foundry VTT es el visor** de la geometría en el MVP, no su editor: es una vista (D-114). Cómo se obtiene la geometría queda abierto; hasta decidirlo, puede llegar por **importación manual del JSON** de una escena de Foundry: escena → Plane; región → Shape (formas y huecos); nota → `point`; dibujo de línea → Path. El nombre de cada escena, región, nota o dibujo es el `id` de Pharos. Un elemento con nombre desconocido solo produce un aviso: la importación no crea lugares. La importación descuenta el margen (*padding*) de la escena.
-- En la bóveda se guarda **solo lo que Pharos necesita**. Los muros, luces y puertas dibujados quedan solo en Foundry: excepción temporal a D-018 en el MVP.
-- **Subida a Foundry**: Mythos sube con Opsis, bajo demanda y de forma automática, la geometría de un lugar a Foundry (D-114, D-115): crea o actualiza la escena con su fondo y su tamaño (Plane) y con los elementos de sus hijos y conexiones (Shape → regiones y notas; Path → dibujos), con el `id` de Pharos como nombre. Los cambios se hacen en Mythos y Opsis actualiza la vista.
-**Consecuencias.** La geometría queda en formato abierto, independiente de la versión de Foundry. Una escena subida desde la bóveda no tiene muros, luces ni puertas hasta que se dibujan en Foundry. Las puertas son barreras de Inventarium (D-094). Quedan abiertos los muros, un hueco del modelo de Pharos que apareció al diseñar Opsis, y las luces, que dependen de las fuentes de luz de Inventarium.
+- **Foundry VTT es una vista** de la geometría en el MVP, no su editor (D-114). Cómo se obtiene la geometría queda abierto; en el MVP, el DJ escribe las notas a mano o con IA (D-098).
+- Los **muros** son geometría de Pharos (D-119). Las fuentes de luz son objetos de Inventarium (D-122).
+- **Subida a Foundry**: Mythos sube con Opsis, bajo demanda y de forma automática, la geometría de un lugar a Foundry (D-114, D-115): crea o actualiza su escena con el fondo, las formas y chinchetas de sus hijos, los trazados de sus conexiones, sus muros y sus fuentes de luz (D-122). Cómo se traduce a Foundry (metros a píxeles, tipos de muro, nombres) es cosa de Opsis (D-118). Los cambios se hacen en Mythos y Opsis actualiza la vista.
+**Consecuencias.** La geometría queda en formato abierto e independiente de Foundry (D-118). Las puertas son barreras de Inventarium (D-094) y se dibujan como aberturas de los muros (D-119). Las luces las fija D-122.
 *Traza (2026-12-06): la importación manual del JSON queda solo para la geometría; el resto de la integración con Foundry va por el puente (D-104).*
 *Traza (2026-12-19): se añade la colocación del plano en el de su contenedor, para el mapa continuo de Mythos (D-111).*
 *Traza (2026-12-20): se añade la subida de la geometría a Foundry, bajo demanda y automática, con Opsis (D-115); antes, el exportador quedaba fuera del MVP.*
 *Traza (2026-12-21): Foundry deja de ser el editor de la geometría: es una vista; cómo se obtiene la geometría queda abierto; la subida crea o actualiza la escena (D-114).*
 *Traza (2026-12-21): muros y luces: los muros, hueco en Pharos; las luces, fuentes de luz de Inventarium; ambos en estudio.*
+*Traza (2026-12-22): coordenadas en metros, no en píxeles; se quita la importación del JSON de Foundry; los muros pasan a Pharos (D-119) y la excepción a D-018 queda para las luces; la traducción a Foundry es de Opsis (D-118).*
+*Traza (2026-12-23): se fija el origen del plano (D-121); las luces salen de las fuentes de luz de Inventarium y desaparece la excepción a D-018 (D-122).*
 
 ### D-100 · Carpeta de adjuntos
 **Contexto.** D-019 y D-053 dejaron abierta la carpeta de adjuntos, y la geometría Schematic necesita imágenes de fondo (D-099).
@@ -1529,8 +1545,9 @@ En el juego desatendido (D-045), el flujo es el mismo con la IA como DJ, y el re
 - Una carpeta común **`attachments/`** en la raíz de la bóveda, que escriben Mythos y el DJ; Obsidian se configura para guardar en ella los adjuntos nuevos. Excepción a D-016.
 - La ruta de cada adjunto refleja el `id` de su entidad dueña y su uso (ilustrativo: `attachments/pharos/places/villa_del_puerto_plane.webp`). Si el dueño se renombra y el adjunto no, la validación avisa.
 - En el MVP, **solo imágenes**, en `webp`: fondos de plano de hasta 2048 px de lado largo (orientativo: hasta 1 MB) y retratos e imágenes de entidad de hasta 1024 px (hasta 300 KB). La validación avisa si se superan, sin bloquear (D-053).
-- **Flujo con Foundry**: la imagen original vive en `attachments/`, el DJ la sube también a Foundry y la importación del JSON la asocia por nombre de archivo; si no coincide, avisa (D-099).
+- La imagen vive en `attachments/`; Mythos la sube a Foundry bajo demanda (D-115).
 **Consecuencias.** Se cierra la carpeta de adjuntos de D-019 y D-053. Queda abierto si usar Git LFS para los binarios (D-087).
+*Traza (2026-12-22): se quita el flujo de importación del JSON; Mythos sube las imágenes (D-115). Los límites en píxeles son del archivo de imagen, no medidas del mundo (D-118).*
 
 ### D-101 · Alcance general del MVP: sin Epos, con Foundry VTT
 **Contexto.** Para ahorrar esfuerzo en el MVP, Mythos se apoya en un VTT externo en lugar de visores propios y de la aplicación de jugador.
@@ -1551,9 +1568,11 @@ En el juego desatendido (D-045), el flujo es el mismo con la IA como DJ, y el re
 - **Consultas para condiciones**, de solo lectura (D-083): `pharos.within(place, container)`; `pharos.in_area(place, area)` (D-093); `pharos.label(x, name)` y `pharos.labeled(x, label)`, sobre lugares y conexiones; `pharos.reachable(a, b, travellers?, modes?)`, con las reglas del enrutador (D-095).
 - **Herramienta de escritura usable como efecto**: `pharos.set_label(x, name, value)`. Un efecto no crea lugares, igual que no crea escenas, información ni relaciones (D-084, D-088, D-091). Como toda escritura, se aplica mediante un evento (D-062).
 - **Herramientas de operación**: ninguna en el MVP (D-098).
-- **Consultas de lectura**, para Mythos y la IA: `route(from, to, travellers?, modes?, at?)` (D-095); `connections_of(place)`; `contents(place)`; `ancestors(place)`; `areas_of(place)`; `geometry(place)`: el Plane y la colocación del lugar, explícita o deducida (D-099), las formas de sus hijos y los trazados de sus conexiones (D-111); y la **ficha rápida** del lugar: etiquetas, conexiones, objetos (Inventarium y Nexus) e información pública (Vigil).
+- **Consultas de lectura**, para Mythos y la IA: `route(from, to, travellers?, modes?, at?)` (D-095); `connections_of(place)`; `contents(place)`; `ancestors(place)`; `areas_of(place)`; `geometry(place)`: el Plane y la colocación del lugar, explícita o deducida (D-099), las formas de sus hijos, los trazados de sus conexiones y sus muros (D-111, D-119); `position(entity)`, el lugar de una entidad ubicada y su punto en el plano, y `occupants(place)`, lo ubicado en un lugar (D-121); y la **ficha rápida** del lugar: etiquetas, conexiones, objetos (Inventarium y Nexus) e información pública (Vigil).
 **Consecuencias.** Se cierra el catálogo de Pharos para el MVP. La IA solo recibe las consultas de solo lectura (D-078).
 *Traza (2026-12-19): se añade la lectura de geometría (D-111).*
+*Traza (2026-12-22): `geometry` devuelve también los muros (D-119).*
+*Traza (2026-12-23): se añaden `position` y `occupants` (D-121).*
 
 ### D-103 · Jugadores en el MVP: Foundry VTT y Telegram
 **Contexto.** Sin Epos (D-101), los jugadores necesitan otro medio para ver el juego, su hoja de personaje y lo que sabe su personaje.
@@ -1607,10 +1626,11 @@ Si la acción estructurada tiene varios pasos con tirada, los puntos 3 a 7 se re
 **Decisión.**
 - Los tokens se mueven en Foundry, tanto los de los jugadores como los del DJ.
 - El puente lee los movimientos de los tokens cuyo actor tiene `id` de Openlore (D-104). Mythos los registra automáticamente en la sección **Moves** de la nota de tablero de la escena en curso (D-072), sin intervención del DJ, como los cambios de hoja (D-103). Los tokens sin `id` se ignoran.
-- Una posición es `x`, `y` en píxeles de la escena de Foundry, que es el plano del lugar de la escena de juego (D-099); la escena de Foundry se encuentra por su nombre, que es el `id` del lugar.
+- Una posición es `x`, `y` en metros del plano del lugar de la escena de juego (D-099). Traducirla desde y hacia la escena de Foundry es cosa de Opsis (D-118).
 - En el MVP **no hay turnos ni iniciativa formales**: Codex no propone turnos y el DJ lleva el protagonismo de la escena. Las entradas de Moves llevan su orden dentro de la escena (`seq`) y `turn` queda vacío.
 - En el MVP, Codex **no usa las posiciones para resolver**: el alcance lo decide el DJ. Encaja con las bandas de alcance de Daggerheart y las zonas de Year Zero Engine (D-073).
 **Consecuencias.** D-067 y D-072 se aplican al MVP con estos cambios. `turn_order` y las modalidades del tablero quedan fuera del MVP. La iniciativa de Year Zero Engine la lleva el DJ, fuera del sistema.
+*Traza (2026-12-22): la posición pasa a metros del plano; la traducción a Foundry es de Opsis (D-118).*
 
 ### D-107 · Correspondencia entre Codex y los sistemas de Foundry VTT
 *Sustituida por D-114.*
@@ -1670,22 +1690,26 @@ Si la acción estructurada tiene varios pasos con tirada, los puntos 3 a 7 se re
 - **Lugares Schematic**: sus planos, con zoom y desplazamiento, y **mapa continuo** entre planos mediante la colocación de cada plano en el de su contenedor (D-099). La continuidad se corta en un contenedor Topological o en un hijo que no se puede colocar.
 - **Lugares Topological**: grafo de conexiones con distribución y dibujo propios de Mythos. La distribución inicial es determinista a partir de los `id`; las posiciones que fija el DJ se guardan en el estado local de Mythos, fuera de la bóveda.
 - **Mezcla de niveles**: los hijos sin forma van en una bandeja al borde del plano, con sus conexiones en línea discontinua. En el grafo, los hijos con plano llevan una marca y se entra en su plano con doble clic. Unas migas de pan muestran la cadena de contenedores.
+- **Muros**: sus tramos, con sus aberturas (D-119).
 - **Conexiones**: con Path, su trazado. Sin él y con forma en los dos extremos, una recta discontinua entre sus centros. En otro caso, solo en el grafo.
-- **Personajes**, según el nivel: en Topological, una marca sobre el nodo de su lugar; en Schematic, en la chincheta o en el centro de la forma del lugar, o en su `x`, `y` si la escena tiene tablero de Codex (D-106); en tránsito, sobre el trazado o la arista de la conexión, en la proporción del tiempo transcurrido sobre la duración de Travel. Los PJ, por su relación de ubicación (D-112); los PNJ, por su posición calculada (D-032).
+- **Personajes**, según el nivel: en Topological, una marca sobre el nodo de su lugar; en Schematic, en el punto de su ubicación (D-121) o, si no lo tiene, en la chincheta o en el centro de la forma del lugar, o en su `x`, `y` si la escena tiene tablero de Codex (D-106); en tránsito, sobre el trazado o la arista de la conexión, en la proporción del tiempo transcurrido sobre la duración de Travel. Los PJ, por su relación de ubicación (D-112); los PNJ, por su posición calculada (D-032), salvo que tengan una ubicación vigente (D-121).
 - **Interacción**: clic en un elemento abre su nota en una pestaña nueva.
 **Consecuencias.** Corrige D-099 (colocación de planos) y D-102 (lectura de geometría). Si se abandona la vista, la colocación queda como dato sin uso hasta el visor propio de Mythos.
+*Traza (2026-12-22): la vista dibuja también los muros (D-119).*
+*Traza (2026-12-23): los personajes se dibujan en el punto de su ubicación, si lo tiene (D-121).*
 
 ### D-112 · Posición de los PJ: relación de ubicación en Nexus
 **Contexto.** La posición de un PNJ se calcula a partir de su agenda y no es canónica (D-032); la de un PJ no estaba modelada.
 **Decisión.**
-- Cada PJ tiene una relación estructural de Nexus de tipo `location` (nombre provisional), con las posiciones `occupant` (el personaje) y `place`.
+- Cada PJ tiene una relación estructural de Nexus de tipo `location` (nombre provisional), con las posiciones `occupant` (el personaje) y `reference` (el lugar u otra referencia, D-121).
 - Moverse es dar de baja el lugar y dar de alta el nuevo, mediante un evento (D-062). El historial de la relación es el recorrido del personaje.
-- En tránsito, el participante en `place` es la conexión (D-094). La posición sobre ella se calcula con el momento de salida y la duración de Travel; no se guarda.
-- Dentro de una escena con tablero, la posición fina es la `x`, `y` del tablero de Codex (D-106). La relación da el lugar.
+- En tránsito, el participante en `reference` es la conexión (D-094). La posición sobre ella se calcula con el momento de salida y la duración de Travel; no se guarda.
+- Dentro de una escena con tablero, la posición fina es la `x`, `y` del tablero de Codex (D-106). La relación da el lugar y la posición inicial y, al terminar la escena, se actualiza con la última (D-121).
 - Un grupo que viaja junto: una relación por PJ, movidas por el mismo evento.
 - `location` es una plantilla de tipo de serie que Mythos copia al crear la saga, como las de parentesco (D-092).
-- Los PNJ no la usan: su posición sigue siendo calculada (D-032).
-**Consecuencias.** Precisa D-032. Queda abierto el caso de un PNJ cuya posición fija el DJ a mano.
+- Un PNJ solo la tiene si el DJ fija su posición; si no, se calcula (D-032, D-121).
+**Consecuencias.** Precisa D-032. D-121 extiende la relación a objetos, inventarios y PNJ, y añade la posición precisa.
+*Traza (2026-12-23): la posición `place` pasa a llamarse `reference`; se resuelve el caso del PNJ cuya posición fija el DJ; la relación se actualiza al terminar una escena con tablero (D-121).*
 
 ### D-113 · Opsis: sistema de juego propio para Foundry VTT
 **Contexto.** D-103, D-104 y D-107 suponen un sistema de Foundry VTT de terceros para cada juego (para Daggerheart, el de Foundryborne). Adaptarse a él obliga a separar los valores que calcula el sistema, desactivar sus automatismos y validar sus campos, y deja el puente con Mythos atado al modelo y al ritmo de otros.
@@ -1724,8 +1748,10 @@ Si la acción estructurada tiene varios pasos con tirada, los puntos 3 a 7 se re
 - **Estado de la campaña** (D-072; ilustrativo: el Miedo de Daggerheart): visible para todos en Foundry. Mythos lo envía cuando cambia.
 - **Imágenes**: Mythos sube a Foundry los retratos y los fondos de `attachments/` bajo demanda, durante la partida (D-100).
 - **Geometría**: Mythos la sube con Opsis bajo demanda y de forma automática (D-099).
+- **Fuentes de luz**: Mythos envía las del lugar, con su estado y su punto, y Opsis las dibuja (D-122).
 - **Ocultación estricta** (D-052): a Foundry no llega nada restringido ni oculto por `conceals`. Si Foundry no permite mostrar algo a un solo usuario sin que llegue a los demás, no se muestra en Foundry. En el prototipo, Opsis no muestra información de Vigil; lo restringido sigue llegando por Telegram (D-103).
 **Consecuencias.** Corrige D-104 (el actor guarda el `id` de la entidad, no el de la hoja), D-113 (PNJ y criaturas solo cuando interesa) y D-099 (subida de la geometría). Queda por comprobar en la implementación la subida de archivos a Foundry alojado en la nube.
+*Traza (2026-12-23): se añaden las fuentes de luz (D-122).*
 
 ### D-116 · Tiradas con Opsis
 **Contexto.** D-105 supone un sistema de Foundry de terceros: el DJ dice al jugador qué tirada hacer, el jugador tira libremente y Mythos busca su última tirada. Con Opsis (D-113, D-114), Mythos puede ordenar las tiradas.
@@ -1745,3 +1771,94 @@ Si la acción estructurada tiene varios pasos con tirada, los puntos 3 a 7 se re
 - Las **reglas propias de una campaña** sobre un paquete quedan fuera del prototipo: el DJ las incluye a mano.
 - **Un personaje en dos campañas** con paquetes de reglas distintos: aplazado.
 **Consecuencias.** Siguen abiertas las dos preguntas de D-071 y D-072 para después del prototipo.
+
+### D-118 · Openlore no depende de Foundry VTT; magnitudes en unidades del SI
+**Contexto.** Al diseñar Opsis (D-113, D-114) y los muros, varias decisiones habían tomado formas de Foundry VTT como modelo de Openlore (posiciones en píxeles, importación del JSON de una escena).
+**Decisión.**
+- **El diseño de Openlore nunca depende de Foundry VTT.** Foundry solo le importa a Opsis, que traduce el modelo de Openlore a Foundry. Lo que es propio de Foundry (píxeles, tipos de muro, puertas secretas, nombres de los elementos de una escena) es un detalle de la vista que resuelve Opsis.
+- **Las magnitudes van en unidades del SI** en todos los servidores: metros, litros… Los píxeles son vista y no se guardan en ningún servidor; la traducción de metros a píxeles es de Opsis.
+**Consecuencias.** Corrige D-072, D-099 y D-106: las coordenadas del plano y las posiciones del tablero pasan a metros, y se quita la importación del JSON de Foundry. Los límites en píxeles de los adjuntos (D-100) son del archivo de imagen, no medidas del mundo. Opsis nunca sube como puerta secreta de Foundry un tramo cuya conexión está oculta, por la ocultación estricta (D-115).
+
+### D-119 · Muros
+**Contexto.** Un lugar Schematic tiene su forma (D-099), pero el modelo no recogía los límites que impiden el paso o la vista ni de qué están hechos. Es un hueco de Pharos, que faltaría con cualquier vista; apareció al diseñar Opsis.
+**Decisión.**
+- **Muro** (`wall`): cualquier límite que impide el paso o la vista (ilustrativo: una pared, una muralla, la roca de una cueva, un acantilado, un seto, una empalizada). Es de Pharos, no de Inventarium.
+- **Dónde vive**: en la nota del lugar que tiene el plano, en la sección **Walls**, una línea por tramo, con coordenadas `x,y` en metros de ese plano (D-099, D-118). Un muro va en el plano donde separa lugares hermanos, o un lugar del espacio abierto; la validación no comprueba duplicados en el MVP.
+- **Tipos de línea**: `wall`, un muro; `door`, una abertura con puerta, que enlaza su conexión (la puerta es la barrera de Inventarium de esa conexión, D-094); `passage`, un vano sin puerta, que enlaza su conexión. Un `wall` puede enlazar una conexión: es un muro con identidad o estado (ilustrativo: que se puede derribar, o secreto), que se puede pasar cuando la conexión es transitable.
+- **Propiedades del tramo**, opcionales: `name`, único en el plano, para ubicar algo respecto a él (D-121); `material` (vocabulario libre de la saga); `labels` (etiquetas estáticas del tramo); `thickness` y `height`, en metros; `blocks`, lo que impide, entre `passage`, `sight` y `sound` (por defecto, las tres; en un `door`, prevalece el estado de su barrera, D-120); `one_side`, `left` o `right`, el lado desde el que el tramo no impide nada, según el sentido de sus puntos (ilustrativo: una aspillera, un desnivel que se salta hacia abajo); `connection`, la conexión enlazada. Son hechos físicos, no reglas (D-011).
+- **Estado**: un muro sin conexión es estable y no tiene etiquetas dinámicas. Lo que cambia (derribarse, dañarse, ocultarse) va en su conexión: `access`, `condition` y `conceals` de Vigil (D-052, D-098).
+- **Niveles**: solo hay muros en lugares Schematic. En Topological, el material de los muros queda como etiqueta o descripción del lugar.
+- Los muros son independientes de Shape: un muro puede seguir el borde de una forma o no, y una forma puede no tener muros.
+**Consecuencias.** Corrige D-098 (los muros no son rasgos fijos), D-099 (los muros pasan a la bóveda), D-018 (los muros dejan de ser una excepción), D-102 (`geometry` devuelve los muros) y D-111 (la vista los dibuja). La subida a Foundry incluye los muros y la traducción es de Opsis (D-118).
+*Traza (2026-12-23): los tramos pueden tener `name` (D-121); en un `door`, prevalece lo que impide el estado de su barrera (D-120).*
+
+### D-120 · Estados de los objetos
+**Contexto.** D-034 da estados a los objetos de nivel 3 y D-089 dejó pendiente su formato. D-094 necesita saber qué estados dejan pasar.
+**Decisión.**
+- **States**: una línea por estado, con su nombre (vocabulario libre) y sus propiedades opcionales:
+  - `light`: la luz que da (D-122).
+  - `blocks`: lo que impide si el objeto es una barrera, con los valores de D-119. Sin ella, no impide nada.
+- El estado vigente va en la etiqueta dinámica reservada `state`, en **Labels**; sus cambios, en **History**, con su evento.
+- **Transitions** es opcional. Sin ella, el DJ cambia el estado libremente, mediante un evento.
+- Un objeto puede representar un **conjunto** (ilustrativo: las antorchas de una sala), con un solo estado y una sola ubicación. Para tratarlos por separado, se singularizan.
+- Catálogo, nombres provisionales: `inventarium.state(object)`, para condiciones, e `inventarium.set_state(object, state)`, como efecto.
+
+Ilustrativo:
+
+```markdown
+## States
+- closed | blocks: passage, sight, sound
+- open
+```
+
+**Consecuencias.** Una barrera deja pasar si su estado no incluye `passage` en `blocks`; su estado prevalece sobre el `blocks` del tramo `door`. Corrige D-034, D-089, D-094 y D-119. Quedan abiertos el formato de Transitions, la ejecución de sus efectos y el resto del catálogo de Inventarium.
+
+### D-121 · Ubicación
+**Contexto.** D-112 ubica solo a los PJ, y solo en un lugar o una conexión. Los objetos no tienen posición y una ubicación no siempre se expresa con coordenadas de un plano.
+**Decisión.**
+- La relación estructural `location` de Nexus vale para PJ, PNJ, objetos con `id` e inventarios. Posiciones: `occupant`, lo que se ubica, y `reference`, aquello respecto a lo que se ubica: un lugar, una conexión, un objeto o un personaje.
+- La sección opcional **Spot**, de una línea, precisa la ubicación:
+  - Modo: `in`, `on`, `attached` o `under`.
+  - `part`: texto libre.
+  - `wall`: el `name` de un tramo de Walls. Se busca en el plano del lugar y, si no está, en el de su contenedor.
+  - `x`, `y`, `z`: en metros; `z` es la altura.
+- Sin Spot, solo se sabe que está ahí; el resto lo interpreta el DJ.
+- **Origen**: en un plano, la esquina inferior izquierda, con `y` hacia arriba. En un muro o un objeto se mide desde la izquierda, visto de frente; un valor negativo mide desde el extremo contrario.
+- **Cadena**: el lugar se calcula siguiendo las referencias, sin ciclos. Lo ubicado respecto a algo se mueve con ello.
+- **Inventarios**: `inventory` sigue siendo obligatorio (D-034). El inventario se ubica con `location`; la del objeto es opcional y solo precisa. Sin ella, el objeto está donde su inventario. Al cambiar de inventario, el mismo evento cierra o cambia su ubicación. Si se contradicen, la validación avisa, sin bloquear.
+- **PNJ**: su posición se calcula (D-032), salvo que tenga una ubicación vigente, que prevalece. Al cerrarla, vuelve el cálculo desde ese lugar.
+- **Tablero**: durante la escena manda el tablero (D-106). La ubicación da la posición inicial y, al terminar, un evento la actualiza con la última.
+- **Reparto**: Nexus guarda; Pharos calcula el lugar y el punto en el plano. Lo ubicado respecto a un objeto toma el punto de ese objeto. Sin coordenadas, se usa el centro del lugar.
+- Catálogo, nombres provisionales: `nexus.locate(occupant, reference, spot?)`, como efecto, que mueve o crea la relación; `pharos.position(entity)` y `pharos.occupants(place)`, de lectura.
+
+Ilustrativo, una antorcha cuya referencia es una sala:
+
+```markdown
+## Spot
+- attached | wall: north | x: 1.5 | z: 2
+```
+
+**Consecuencias.** Corrige D-032, D-091, D-093, D-099, D-102, D-111, D-112 y D-119, que añade `name` a los tramos. Dónde está algo no dice de quién es: la posesión es otra relación.
+
+### D-122 · Luz
+**Contexto.** D-099 dejó las luces solo en Foundry hasta modelar las fuentes de luz, y D-098 dejó `light` fuera del MVP.
+**Decisión.**
+- **Fuente de luz**: objeto de nivel 3 con algún estado con `light`. Un objeto de nivel 1 nunca da luz: para encenderlo, el DJ lo singulariza.
+- **Intensidad**, cualitativa: `dim` (solo lo inmediato), `moderate` (parte de una sala), `bright` (una sala entera).
+- **Luz ambiental**: etiqueta dinámica reservada `light` de los lugares de Pharos, con esa escala más `dark`. La pone el DJ; no se calcula a partir de las fuentes ni se hereda. Sin ella, la interpreta el DJ.
+- La iluminación total de un lugar no se guarda ni se calcula.
+- Una fuente cuenta en el lugar donde está, también si la lleva un personaje.
+- Mythos reúne las fuentes, su estado y su punto. Opsis las dibuja y decide metros y aspecto; la de un personaje sigue a su token.
+- Si un muro deja pasar la luz lo interpreta el DJ: no se modela.
+- La falta de luz no oculta nada: `conceals` modela una intención de ocultar (D-052).
+- **Fuera del MVP**: el consumo de las fuentes.
+
+Ilustrativo:
+
+```markdown
+## States
+- lit | light: moderate
+- unlit
+```
+
+**Consecuencias.** Corrige D-018 (desaparece la excepción de las luces), D-098, D-099 y D-115. Si Codex usa la oscuridad como modificador (D-071), lee solo la luz ambiental; el DJ lo ajusta al aceptar la tirada.

@@ -18,7 +18,8 @@ Es una **pieza propia**, como Mythos y Epos, y cliente de Mythos; no forma parte
 - **Actores** (D-115): los PJ; un PNJ de Gens o una criatura de Census solo cuando interesa representarlo (ilustrativo: en una batalla) y Mythos lo añade. Cada actor guarda en sus *flags* el `id` de su entidad de Gens o Census; Mythos llega a su hoja mecánica por la relación de Nexus (D-072).
 - **Hoja** (D-114, D-115): las estadísticas y el estado de la hoja mecánica de Codex y los valores calculados que envía Mythos. Opsis no calcula. La presentación la declara de forma neutral el paquete de reglas (D-071); Mythos la envía y Opsis la dibuja.
 - **Estado de la campaña** (D-072, D-115): lo muestra a todos (ilustrativo: el Miedo de Daggerheart); Mythos lo envía cuando cambia.
-- **Escenas, geometría e imágenes** (D-099, D-115): muestra las escenas que Mythos crea o actualiza bajo demanda a partir de Pharos, con las imágenes de `attachments/` que sube Mythos.
+- **Escenas, geometría e imágenes** (D-099, D-115): muestra las escenas que Mythos crea o actualiza bajo demanda a partir de Pharos, con sus muros, sin subir nunca como puerta secreta un tramo cuya conexión está oculta (D-115, D-118, D-119), y con las imágenes de `attachments/` que sube Mythos.
+- **Luces** (D-122): dibuja las fuentes de luz que envía Mythos, con su estado y su punto (sin coordenadas, en el centro del lugar), y la luz ambiental. Decide metros y aspecto; la fuente que lleva un personaje sigue a su token.
 - **Tokens** (D-106): el puente lee sus movimientos y Mythos los registra en la nota de tablero de la escena en curso.
 - **Tiradas** (D-116): todas las ordena Mythos. Al jugador le llega un botón con la propuesta de resolución (la tirada y sus modificadores); solo tiene que pulsarlo y los dados se lanzan en Foundry, con su animación, y se muestran en el chat (en Daggerheart, con Esperanza o con Miedo). Las tiradas del DJ las ordena Mythos y se ven en el chat. Mythos lee de Foundry el resultado identificado, incluidos los dados de Esperanza y Miedo. Opsis implementa la tirada dual y puede reutilizar la de Foundryborne (D-113).
 - **Valores habilitados** (D-114): puede habilitar a un jugador para cambiar algún valor, normalmente bajo el mandato de Mythos; los cambios se registran mediante un evento y se avisa al DJ (D-103).
@@ -35,5 +36,4 @@ Es una **pieza propia**, como Mythos y Epos, y cliente de Mythos; no forma parte
 ## Preguntas abiertas
 
 - Qué valores puede habilitar Opsis a un jugador: se decide al diseñar la hoja de Daggerheart (D-114).
-- Muros y luces de las escenas: los muros, hueco en Pharos; las luces, fuentes de luz de Inventarium; las puertas ya son barreras de Inventarium (D-094, D-099).
 - Licencias: condiciones de Foundry para los sistemas y licencia de las piezas reutilizadas de Foundryborne (D-113).

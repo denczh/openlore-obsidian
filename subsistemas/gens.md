@@ -56,7 +56,7 @@ Jerarquías: Experience + Achievement → Merit → Champion; Community → Caus
 ## Qué NO hace
 
 - Dónde está un lugar o cómo se llega → **Pharos**.
-- Dónde está un PJ → **Nexus** (D-112).
+- Dónde está un personaje → **Nexus** (D-112, D-121); la posición calculada de un PNJ, de **Census** (D-032).
 - Criaturas sin seguimiento → **Census**.
 - Objetos → **Inventarium**.
 - Estadísticas y su resolución → **Codex** (D-011, D-024).

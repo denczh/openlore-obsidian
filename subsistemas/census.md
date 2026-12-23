@@ -43,6 +43,7 @@ Además, el eje común de etiquetas: Identity, Impressionist, Realist (D-029, D-
 - Los eventos de Chronicon activan **agendas eventuales** (D-082): `insert` (se imponen a la vigente en sus franjas) o `replace` (la sustituyen), hasta un vectum o hasta otro evento. Census guarda el modificador activo con referencia al evento.
 - **Agenda efectiva** (calculada): agenda base, luego modificadores de lugar, de rol e individuales; lo más concreto gana y, a igual nivel, el evento más reciente. La asistencia a una escena se impone a todo (D-081).
 - No hay modificadores permanentes: un cambio permanente es otro rol o una nueva agenda base, mediante un evento.
+- **Ubicación fijada**: si un PNJ tiene una ubicación vigente en Nexus, prevalece sobre la agenda; al cerrarla, vuelve el cálculo desde ese lugar (D-121).
 - **Reubicación**: cada vez que cambia la agenda efectiva (por un modificador o por el paso de una franja a otra), quien según ella debe estar en otro lugar recalcula su posición desde ese momento y sigue la ruta de Pharos, con su tiempo de viaje y los modos de la franja (`mode`) o, si no los indica, el modo por defecto de la saga. Si asiste a una escena, sale al terminar su asistencia. Sin ruta, se queda donde está y Mythos avisa al DJ; si la ruta cambia durante el viaje, se recalcula desde el siguiente lugar (D-095).
 
 ## Invariantes de Cultus (D-027, D-043)
@@ -89,4 +90,3 @@ Las invariantes son normas que impone una cultura y viven en Cultus. Pueden tran
 - Coste de generar todos los individuos de una zona grande cuando el DJ quiere simular su población entera.
 - Cómo se representan en la bóveda una población, un rol y un individuo (la agenda, en D-082 y D-089).
 - Catálogo de consultas y herramientas MCP; incluye `census.characteristic(entity, name)`, que usan las invariantes de Cultus (D-043).
-- PNJ cuya posición fija el DJ a mano (D-112).

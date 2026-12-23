@@ -1,6 +1,6 @@
 # Openlore — Diccionario de propiedades
 
-*Actualizado: 2026-12-13. Lo fija D-089; 04-decisiones.md prevalece sobre este documento.*
+*Actualizado: 2026-12-23. Lo fija D-089; 04-decisiones.md prevalece sobre este documento.*
 
 Lista común a toda la bóveda de una saga: fija el nombre, el tipo y el formato de cada propiedad del frontmatter, sea cual sea el servidor (D-053), y los encabezados fijos del cuerpo de cada tipo de nota. Mythos escribe el diccionario efectivo (núcleo y extensiones) en `.obsidian/types.json` de cada bóveda.
 
@@ -9,6 +9,8 @@ Lista común a toda la bóveda de una saga: fija el nombre, el tipo y el formato
 - **Núcleo y extensiones.** El núcleo lo fija Openlore. Las extensiones las declaran los paquetes de reglas para las hojas mecánicas de `codex/sheets/` y para el estado de la campaña en la nota de sistema (D-072). Una extensión no puede usar un nombre del núcleo; dos extensiones con el mismo nombre deben tener el mismo tipo.
 - **Nombres**: inglés, minúsculas ASCII, `snake_case`, sin prefijos; singular para un valor, plural para una lista (excepciones admitidas: `when`, `where`, `about`, `conceals`, `known_by`, `public_in`, `avoided`, `exalts`, `condemns`). Nunca `level` ni las claves reservadas de Obsidian para otro fin.
 - **Un nombre, un tipo, un sentido** en toda la bóveda, también en las columnas de las tablas del cuerpo.
+- **Unidades**: las magnitudes van en unidades del SI (metros, litros…); nunca en píxeles ni en unidades de una vista (D-118).
+- **Coordenadas**: el origen de un plano es la esquina inferior izquierda, con `y` hacia arriba; en un muro o un objeto se mide desde la izquierda, visto de frente, y un valor negativo mide desde el extremo contrario (D-121).
 - **Valores de enumeración**: inglés, minúsculas, `snake_case`; nunca `true`, `false`, `yes`, `no` ni `null` como texto.
 - Una propiedad opcional vacía se omite.
 - El tipo de entidad no es una propiedad: se deduce de la ruta.
@@ -188,8 +190,14 @@ Solo las comunes (`detail`, `label_detail`, `labels`).
 | `placement` | `prefix`, `suffix`, `second_name` (este último solo en Name elements) | Name elements, Affixes | D-049, D-050 |
 | `name_kind` | `person`, `place` | Affixes | D-049 |
 | `lifecycle` (etiqueta reservada) | `latent`, `ongoing`, `ended` | Labels (relación de Nexus) | D-040 |
+| `blocks` | `passage`, `sight`, `sound` (por defecto, en Walls los tres; en States, ninguno) | Walls, States | D-119, D-120 |
+| `one_side` | `left`, `right` | Walls | D-119 |
 | `access` (etiqueta reservada) | `open`, `blocked` | Labels (lugar y conexión de Pharos) | D-094, D-098 |
 | `condition` (etiqueta reservada) | `intact`, `damaged`, `ruined` | Labels (lugar y conexión de Pharos) | D-098 |
+| `light` (etiqueta reservada) | `dark`, `dim`, `moderate`, `bright`: luz ambiental | Labels (lugar de Pharos) | D-098, D-122 |
+| `light` | `dim`, `moderate`, `bright`: luz que da el estado | States | D-120, D-122 |
+| `state` (etiqueta reservada) | Nombre de uno de los estados de States (vocabulario libre) | Labels (objeto de nivel 3) | D-120 |
+| modo de la ubicación (inicio de la línea) | `in`, `on`, `attached`, `under` | Spot | D-121 |
 
 ## Cuerpo de la nota
 
@@ -210,7 +218,7 @@ Solo las comunes (`detail`, `label_detail`, `labels`).
 
 | Entidad | Secciones | Origen |
 |---|---|---|
-| Lugar | **Plane** (`image`, `size`: si es Schematic); **Shape** (`polygon`, `hole`, `point`, con coordenadas `x,y` en el plano de su contenedor; una línea por elemento); **Placement** (`anchor`, dos líneas: punto de su plano y punto correspondiente en el del contenedor; opcional); **Labels**; **History** | D-030, D-093, D-099, D-111 |
+| Lugar | **Plane** (`image`, `size` en metros: si es Schematic); **Shape** (`polygon`, `hole`, `point`, con coordenadas `x,y` en el plano de su contenedor; una línea por elemento); **Placement** (`anchor`, dos líneas: punto de su plano y punto correspondiente en el del contenedor; opcional); **Walls** (`wall`, `door`, `passage`: una línea por tramo, puntos `x,y` en metros del plano y propiedades `name`, `material`, `labels`, `thickness`, `height`, `blocks`, `one_side`, `connection`; si es Schematic); **Labels**; **History** | D-030, D-093, D-099, D-111, D-118, D-119 |
 | Conexión | **Travel** (`mode` · `duration` · `duration_back`; duración en vectums; `mode` es un vocabulario libre de la saga); **Path** (`line`, opcional); **Labels**; **History** | D-094, D-099 |
 | Área | **Labels**; **History** | D-093 |
 | Evento | **Declaration**, **Circumstances** (texto); **Effects** (lista); **Rolls** (por paso: tipo de acción, parámetros, modificadores y resultado; paquete y versión; origen de los dados: `codex`, `foundry` o `manual`, D-105) | D-064, D-070, D-071 |
@@ -220,7 +228,7 @@ Solo las comunes (`detail`, `label_detail`, `labels`).
 | Campaña | **Frame** (texto): el marco, tono, temas y sensaciones; **Acknowledged** (`member` · `invariant`): transgresiones marcadas como conocidas; la escribe Mythos | D-043, D-054, D-086 |
 | Sesión | **Summary**, **Journal** (texto) | D-086 |
 | Intel | **Known by** (`holder` · `how` · `by` · `via` · `event`); **History** | D-052, D-088 |
-| Relación de Nexus | **Participants** (`participant` · `position`); **Labels**; **History** | D-039, D-040 |
+| Relación de Nexus | **Participants** (`participant` · `position`); **Spot** (solo en `location`, opcional; una línea: modo y `part`, `wall`, `x`, `y`, `z`, en metros); **Labels**; **History** | D-039, D-040, D-121 |
 | Plantilla de tipo de Nexus | **Chains** (lista): en un tipo derivado, una cadena de pasos por línea, alternativas entre sí | D-092 |
 | Cultura | **Languages** (`language` · `function`); **Religions** (`religion` · `recognition`); **Invariants** (`invariant` · `source` · `religion` · `prevalence` · `visibility` · `severity` · `applies_to` · `exemptions`) | D-042, D-043 |
 | Idioma | **Affixes** (`affix` · `placement` · `name_kind` · `sex` · `weight`; varias filas por caso, afijo vacío = sin afijo); **Lexicon** (`word` · `meaning` · `event` opcional, solo se añade) | D-049 |
@@ -229,9 +237,9 @@ Solo las comunes (`detail`, `label_detail`, `labels`).
 | Registro de características del lugar (Census) | **Invariants** (`culture` · `invariant` · `prevalence`): cambio local de `prevalence` | D-043 |
 | Agenda | **Slots** (`from` · `to` · `place` · `activity` · `mode`, opcional: modos de viaje separados por comas); **History** | D-082, D-095 |
 | Inventario | **Items** (`name` · `quantity`); **History** | D-034 |
-| Objeto de nivel 3 | **States**, **Transitions**; **Labels**; **History** | D-034 |
+| Objeto de nivel 3 | **States** (una línea por estado: nombre y propiedades `light`, `blocks`); **Transitions** (opcional); **Labels**; **History** | D-034, D-120 |
 | Hoja mecánica | Secciones del paquete; **History** | D-072 |
-| Tablero | **Moves** (`seq` · `turn` · `character` · `x` · `y`) | D-067, D-072, D-106 |
+| Tablero | **Moves** (`seq` · `turn` · `character` · `x` · `y`, en metros del plano del lugar) | D-067, D-072, D-106 |
 
 
 ## Adjuntos (D-100)
@@ -240,7 +248,7 @@ Carpeta común `attachments/` en la raíz; la ruta refleja el `id` del dueño y 
 
 ## Pendiente
 
-- Formato de **States** y **Transitions**; columnas de **Rolls**.
+- Formato de **Transitions**; columnas de **Rolls**.
 - Secciones de los personajes de Gens.
 - Insignias de Gens: sección de la nota del personaje o una nota por insignia.
 - Roles de una criatura: propiedad de Census o relación de Nexus.
@@ -248,4 +256,3 @@ Carpeta común `attachments/` en la raíz; la ruta refleja el `id` del dueño y 
 - Tipo de `labels` si la jerarquía de etiquetas hace de ellas entidades.
 - Subcarpetas de Gens, Census, Inventarium y Vigil.
 - Plantilla de tipo de Nexus con nombre fijo para lo que abarca un área (D-093).
-- Marca de Inventarium para los estados que dejan pasar por una conexión (D-094), con el formato de States.

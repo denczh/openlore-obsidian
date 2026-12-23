@@ -72,7 +72,11 @@
 | **Lugar** | Entidad principal de Pharos: espacio físico de cualquier escala dentro de la jerarquía geográfica (`container`), que no cambia (D-028, D-093). |
 | **Conexión** | Entidad de Pharos: paso entre dos lugares, con sentido, barreras de Inventarium y tiempo de viaje por modo. Sin conexión no hay movimiento (D-094). |
 | **Enrutador** | Consulta de Pharos que calcula la ruta más rápida entre dos lugares para quien viaja, con sus modos, barreras y conexiones ocultas que conoce. Subir por la jerarquía es implícito; bajar exige conexiones (D-095). |
-| **Plano** | Plano local de un lugar Schematic, en píxeles de una escena de Foundry: fondo y tamaño en la sección Plane; sus hijos se sitúan en él con su sección Shape (D-099). |
+| **Plano** | Plano local de un lugar Schematic, en metros: fondo y tamaño en la sección Plane; sus hijos se sitúan en él con su sección Shape y sus muros, en Walls (D-099, D-119). |
+| **Muro** | Cualquier límite que impide el paso o la vista, en la sección Walls del plano de un lugar Schematic; con identidad o estado, se modela como conexión (D-119). |
+| **Ubicación** | Relación `location` de Nexus: dónde está un personaje, un objeto o un inventario respecto a un lugar, una conexión, un objeto o un personaje, con una posición precisa opcional en la sección Spot (D-112, D-121). |
+| **Fuente de luz** | Objeto de nivel Interactive con algún estado que da luz, de intensidad `dim`, `moderate` o `bright` (D-122). |
+| **Luz ambiental** | Luz de un lugar que no viene de un objeto: etiqueta reservada `light` de Pharos, que pone el DJ (D-122). |
 | **Adjuntos** | Carpeta `attachments/` en la raíz de la bóveda, con las imágenes; la ruta refleja el `id` del dueño y el uso (D-100). |
 | **Área** | Entidad de Pharos: conjunto con nombre de lugares, conexiones u otras áreas fuera de la jerarquía (ilustrativo: un reino, una costa, una ruta comercial). Lo que abarca es una relación de Nexus y cambia con los eventos (D-093). |
 | **Basic / Behavioral / Agentive** | Niveles de detalle de una criatura de Census: solo características; con roles; con agenda, apta para simulación con agentes (D-029, D-031). |

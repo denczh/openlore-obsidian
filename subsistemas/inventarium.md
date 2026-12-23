@@ -1,6 +1,6 @@
 # Inventarium — Objetos
 
-*Estado: ficha de propósito; niveles de detalle definidos (D-034); referencias de pertenencia en la parte hija (D-065); nombres de propiedades (D-089).*
+*Estado: ficha de propósito; niveles de detalle definidos (D-034); referencias de pertenencia en la parte hija (D-065); nombres de propiedades (D-089); estados (D-120), ubicación (D-121) y fuentes de luz (D-122).*
 
 ## Propósito
 
@@ -23,7 +23,27 @@ El nivel se asigna objeto por objeto y puede subir durante el juego por un event
 - Al cambiar de manos, un objeto siempre cambia de inventario: una línea de nivel 1 se da de baja en uno y de alta en otro; un objeto de nivel 2 o 3 cambia su enlace. Al singularizar, la línea se da de baja y nace la nota del objeto, que enlaza al mismo inventario, en el mismo evento.
 - Los cambios tienen historial con referencia al evento de Chronicon (D-030). El historial está donde está el dato: líneas de nivel 1, en el inventario; cambios de inventario de un objeto de nivel 2 o 3, en el objeto (D-065).
 - El mobiliario es de nivel 1 mientras sea una lista sin descripción; con descripción, nivel 2; con estados, nivel 3.
-- Nivel 3: el estado actual es una etiqueta dinámica. La máquina de estados es una regla del mundo (D-024); las condiciones se resuelven en el servidor que corresponda (posesión en Nexus, tiradas en Codex).
+- Nivel 3: el estado actual es la etiqueta dinámica reservada `state` (D-120). La máquina de estados es una regla del mundo (D-024); las condiciones se resuelven en el servidor que corresponda (posesión en Nexus, tiradas en Codex).
+
+## Estados (D-120)
+
+- Sección **States**: una línea por estado, con su nombre (vocabulario libre) y, opcionales, `light` (la luz que da) y `blocks` (lo que impide si es una barrera: `passage`, `sight`, `sound`; sin ella, nada).
+- El estado vigente va en la etiqueta reservada `state`; sus cambios, en History, con su evento.
+- **Transitions** es opcional: sin ella, el DJ cambia el estado libremente, mediante un evento.
+- Un objeto puede representar un conjunto, con un solo estado y una sola ubicación.
+- `inventarium.state(object)`, para condiciones; `inventarium.set_state(object, state)`, como efecto (nombres provisionales).
+
+## Ubicación (D-121)
+
+- El inventario se ubica con una relación `location` de Nexus. Un objeto de nivel 2 o 3 está donde su inventario, salvo que tenga su propia `location`, opcional, que solo precisa: sobre qué, dentro de qué o en qué punto.
+- Al cambiar de inventario, el mismo evento cierra o cambia la ubicación del objeto. Si se contradicen, la validación avisa.
+
+## Fuentes de luz (D-122)
+
+- Objeto de nivel 3 con algún estado con `light`: `dim` (solo lo inmediato), `moderate` (parte de una sala) o `bright` (una sala entera).
+- Un objeto de nivel 1 nunca da luz: para encenderlo, el DJ lo singulariza.
+- Una fuente cuenta en el lugar donde está, también si la lleva un personaje.
+- El consumo de las fuentes queda fuera del MVP.
 
 ## Responsabilidades
 
@@ -34,15 +54,16 @@ El nivel se asigna objeto por objeto y puede subir durante el juego por un event
 ## Qué NO hace
 
 - Lugares → **Pharos**.
-- Con quién o dónde está un inventario, y quién posee un objeto → **Nexus** (D-014).
+- Con quién o dónde está un inventario o un objeto, y quién lo posee → **Nexus** (D-014, D-121).
+- Luz ambiental de un lugar → **Pharos** (D-122).
 - Estadísticas de objetos (armas, armaduras…) y resolución de tiradas → **Codex** (D-011, D-024).
 - Registrar los eventos que mueven objetos o cambian estados → **Chronicon**.
 
 ## Preguntas abiertas
 
 - Cómo se ejecutan los efectos de una transición en otros servidores (una criatura que aparece, un objeto que queda a la vista).
-- Fuentes de luz con estado (ilustrativo: encendida, apagada), de las que dependen las luces de una escena (D-099); en estudio.
-- Formato de la máquina de estados, en las secciones **States** y **Transitions** (D-089); sus condiciones y efectos usan el lenguaje común (D-083).
+- Formato de la sección **Transitions** (D-120); sus condiciones y efectos usan el lenguaje común (D-083).
+- Resto del catálogo MCP (D-083, D-120).
 
 ## Fronteras
 

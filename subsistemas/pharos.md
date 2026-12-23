@@ -55,25 +55,52 @@ Nota `pharos/settings.md` (ilustrativo), que una campaña puede cambiar: `defaul
 
 ## Geometría Schematic (D-099)
 
-- Un lugar Schematic tiene su **plano local** (píxeles de una escena de Foundry): sección **Plane** (`image`, `size`).
+- Un lugar Schematic tiene su **plano local**, en metros (D-118): sección **Plane** (`image`, `size`). El origen es la esquina inferior izquierda, con `y` hacia arriba (D-121).
 - El hijo guarda su forma en el plano de su contenedor: sección **Shape** (`polygon`, `hole`, `point`). La conexión, su trazado opcional en **Path** (`line`). Las áreas no tienen geometría propia.
 - **Colocación del plano**: sección **Placement** con dos anclas `anchor` (un punto de su plano y su correspondiente en el del contenedor), que dan escala, giro y desplazamiento. Si falta, el plano se estira hasta el rectángulo que envuelve su forma, sin giro; sin Placement ni polígono, no se coloca. Permite el mapa continuo de Mythos (D-111).
-- **Foundry VTT** es el visor en el MVP, no el editor: es una vista (D-114). Cómo se obtiene la geometría queda abierto; hasta decidirlo, puede llegar por importación manual del JSON de una escena de Foundry, con el `id` de Pharos como nombre de cada elemento. En la bóveda solo se guarda lo que Pharos necesita; muros, luces y puertas quedan en Foundry (excepción temporal a D-018).
-- **Subida a Foundry**: Mythos, con Opsis, crea o actualiza bajo demanda y de forma automática la escena de un lugar: fondo y tamaño (Plane) y las formas, chinchetas y trazados de sus hijos y conexiones, con el `id` de Pharos como nombre (D-115). Los cambios se hacen en Mythos y Opsis actualiza la vista. Lo que solo vive en Foundry (muros, luces, puertas) no se sube.
+- **Foundry VTT** es una vista, no el editor (D-114). Cómo se obtiene la geometría queda abierto; en el MVP, el DJ escribe las notas. Las fuentes de luz son objetos de Inventarium (D-122).
+- **Subida a Foundry**: Mythos, con Opsis, crea o actualiza bajo demanda y de forma automática la escena de un lugar: fondo, formas, chinchetas, trazados y muros (D-115). La traducción a Foundry (metros a píxeles, tipos de muro, nombres) es de Opsis: el diseño de Openlore no depende de Foundry (D-118).
 - Las imágenes de fondo van en `attachments/` (D-100).
+
+## Muros (D-119)
+
+- **Muro** (`wall`): cualquier límite que impide el paso o la vista (pared, muralla, roca, acantilado, seto, empalizada; ilustrativo). Es de Pharos.
+- Vive en la sección **Walls** del lugar que tiene el plano, una línea por tramo, en metros del plano. Va en el plano donde separa lugares hermanos o un lugar del espacio abierto.
+- Tipos: `wall`; `door`, con su conexión (la puerta es su barrera de Inventarium); `passage`, vano con su conexión. Un `wall` con conexión es un muro con identidad o estado.
+- Propiedades: `name` (único en el plano, para ubicar algo respecto al tramo, D-121), `material`, `labels`, `thickness` y `height` (metros), `blocks` (`passage`, `sight`, `sound`), `one_side` (`left`, `right`), `connection`.
+- Sin conexión, es estable. Lo que cambia va en la conexión: `access`, `condition`, `conceals`.
+- Solo en lugares Schematic; independiente de Shape.
+
+Ilustrativo:
+
+```markdown
+## Walls
+- wall: 0,0 12,0 12,8 | material: stone | labels: rough, mossy | thickness: 0.6 | height: 4
+- wall: 12,3 12,5 | material: wood | blocks: passage
+- door: 4,0 5.2,0 | material: wood | connection: [[pharos/connections/puerta_del_salon]]
+```
+
+## Ubicaciones (D-121)
+
+- Las relaciones `location` son de Nexus; Pharos calcula a partir de ellas el **lugar** de una entidad, siguiendo la cadena de referencias, y su **punto** en el plano.
+- Lo ubicado respecto a un objeto toma el punto de ese objeto. Sin coordenadas, se usa el centro del lugar.
+
+## Luz ambiental (D-122)
+
+- Etiqueta dinámica reservada `light` del lugar: `dark`, `dim`, `moderate`, `bright`. La pone el DJ; no se calcula a partir de las fuentes de luz ni se hereda. Sin ella, la interpreta el DJ.
 
 ## Alcance del MVP (D-097, D-098)
 
 - Niveles Topological y Schematic (este, solo como datos); Cartographic fuera.
-- Los tres niveles de etiquetas. Reservadas: `access` y `condition`, en lugares y conexiones; cambian con `pharos.set_label`.
+- Los tres niveles de etiquetas. Reservadas: `access` y `condition`, en lugares y conexiones, y `light`, en lugares; cambian con `pharos.set_label`.
 - La escala la da `type`.
-- Fuera: clima (subsistema de Pharos), existencia (`lifecycle`) y propagación de los cambios, `light`, cambios de Travel como efecto y herramientas de operación (el DJ escribe las notas en Obsidian).
+- Fuera: clima (subsistema de Pharos), existencia (`lifecycle`) y propagación de los cambios, cambios de Travel como efecto y herramientas de operación (el DJ escribe las notas en Obsidian).
 
 ## Catálogo MCP (D-102)
 
 - Condiciones: `pharos.within`, `pharos.in_area`, `pharos.label`, `pharos.labeled`, `pharos.reachable`.
 - Efecto: `pharos.set_label`.
-- Lectura: `route`, `connections_of`, `contents`, `ancestors`, `areas_of`, `geometry` (D-111), ficha rápida.
+- Lectura: `route`, `connections_of`, `contents`, `ancestors`, `areas_of`, `geometry` (D-111), `position` y `occupants` (D-121), ficha rápida.
 
 ## Niveles de detalle (D-029)
 
@@ -95,7 +122,7 @@ Los niveles bajos no son un «modo improvisación»: permiten que un mundo rico 
 
 - Quién o qué está en un lugar como entidad → **Gens** (personajes), **Census** (población y criaturas), **Inventarium** (objetos, incluido el mobiliario; D-020).
 - Qué ocurre en un lugar → **Chronicon**.
-- Dónde está un PJ → **Nexus** (D-112).
+- Guardar dónde está un personaje, un objeto o un inventario → **Nexus** (D-112, D-121).
 - Relaciones de un lugar con otras entidades que pueden cambiar (quién habita, qué hay) → **Nexus** (D-014). La contención y las conexiones espaciales sí son de Pharos (D-028). Lo que abarca un área y quién la gobierna también son relaciones de Nexus (D-093).
 - Población y tipos de gente de un territorio → **Census** (D-031).
 - Quién ha visto o sabe qué de un lugar → **Vigil** (D-052).
@@ -108,11 +135,9 @@ Los niveles bajos no son un «modo improvisación»: permiten que un mundo rico 
 
 ## Preguntas abiertas de diseño
 
-- Fuera del MVP (D-098): clima; existencia de un lugar (`lifecycle`) y propagación de los cambios; `light`; cambios de Travel como efecto; herramientas de operación.
+- Fuera del MVP (D-098): clima; existencia de un lugar (`lifecycle`) y propagación de los cambios; cambios de Travel como efecto; herramientas de operación.
 - Aplazado con Cartographic (D-097): coordenadas a escala y ampliación hasta escala de edificio; modelo propio o basado en OpenStreetMap; redes de calles frente a «sin conexión no hay movimiento» (D-094, D-095).
 - Cómo se obtiene la geometría, ahora que Foundry no es su editor (D-099, D-114).
-- **Muros**: lo que delimita un lugar (ilustrativo: de qué está hecho) no tiene sitio en el modelo. Es estable y no tiene estados, así que no es de Inventarium, a diferencia de una puerta. Hueco detectado al diseñar Opsis (D-099, D-114), en estudio.
 - Plantilla de tipo de Nexus con nombre fijo para lo que abarca un área (D-093).
 - Si el registro de características de Census se vincula también a áreas (D-031) y si `public_in` de Vigil admite áreas (D-052).
 - Itinerarios con orden de paso, cuando se trabajen las agendas de viaje (D-082).
-- Marca de Inventarium para los estados que dejan pasar (D-034, D-094).
