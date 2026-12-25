@@ -59,9 +59,9 @@ aliases:
 kind: plot
 conflict: "[[nexus/disputa_por_el_trono]]"
 cast:
-  - "[[gens/el_rey]]"
-  - "[[gens/la_regente]]"
-  - "[[gens/el_principe]]"
+  - "[[gens/characters/el_rey]]"
+  - "[[gens/characters/la_regente]]"
+  - "[[gens/characters/el_principe]]"
   - "[[pharos/places/palacio_real]]"
   - "[[vigil/testamento_oculto]]"
 ---
@@ -112,8 +112,8 @@ where:
   - "[[pharos/places/salon_del_trono]]"
 plot: "[[chronicon/plots/sucesion]]"
 participants:
-  - "[[gens/el_rey]]"
-  - "[[gens/la_regente]]"
+  - "[[gens/characters/el_rey]]"
+  - "[[gens/characters/la_regente]]"
   - "[[census/roles/guardia_de_palacio]]"
 ---
 # Audiencia en palacio
@@ -124,8 +124,8 @@ El rey, ya enfermo, recibe en audiencia. La regente intenta que firme un decreto
 
 | participant | attendance | match | condition | if_missing |
 |---|---|---|---|---|
-| [[gens/el_rey]] | required | identity | vivo | branch |
-| [[gens/la_regente]] | required | identity | en palacio | wait |
+| [[gens/characters/el_rey]] | required | identity | vivo | branch |
+| [[gens/characters/la_regente]] | required | identity | en palacio | wait |
 | [[census/roles/guardia_de_palacio]] | optional | role | de servicio | |
 
 ## Conditions

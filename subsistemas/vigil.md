@@ -10,7 +10,7 @@ Qué información conocen los personajes y cómo la adquirieron; qué es de domi
 
 Vigil **no guarda hechos canónicos**: guarda **información** (`intel`) tal como se conoce en el mundo, y quién la conoce. Los hechos viven en su servidor: eventos en Chronicon (programados de antemano o añadidos por el DJ), relaciones en Nexus, lugares en Pharos… Si no hay entrada en otro servidor, el enunciado de la `intel` tiene que bastar.
 
-Una nota por `intel` en `vigil/`, con el formato común (D-053). Campos (modelo lógico):
+Una nota por `intel` en `vigil/`, sin subcarpetas (D-089), con el formato común (D-053). Campos (modelo lógico):
 
 - `id` (D-017, D-053) y `statement`: el enunciado, que es la descripción de la nota.
 - `about`: opcional, las entidades a las que se refiere.
@@ -30,10 +30,10 @@ id: vigil/sobornos_del_puerto
 accuracy: partial
 restricted: true
 about:
-  - "[[gens/administrador_del_puerto]]"
+  - "[[gens/characters/administrador_del_puerto]]"
 known_by:
-  - "[[gens/administrador_del_puerto]]"
-  - "[[gens/tejedora_del_muelle]]"
+  - "[[gens/characters/administrador_del_puerto]]"
+  - "[[gens/characters/tejedora_del_muelle]]"
 ---
 # Sobornos del puerto
 
@@ -43,8 +43,8 @@ El administrador del puerto cobra sobornos de un gremio rival.
 
 | holder | how | by | via | event |
 |---|---|---|---|---|
-| [[gens/administrador_del_puerto]] | witnessed | | | |
-| [[gens/tejedora_del_muelle]] | told | [[gens/administrador_del_puerto]] | | |
+| [[gens/characters/administrador_del_puerto]] | witnessed | | | |
+| [[gens/characters/tejedora_del_muelle]] | told | [[gens/characters/administrador_del_puerto]] | | |
 ```
 
 ## Reglas (D-052)

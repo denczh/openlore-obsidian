@@ -44,7 +44,7 @@ Además, el eje común de etiquetas: Identity, Impressionist, Realist (D-029, D-
 - **Agenda efectiva** (calculada): agenda base, luego modificadores de lugar, de rol e individuales; lo más concreto gana y, a igual nivel, el evento más reciente. La asistencia a una escena se impone a todo (D-081).
 - No hay modificadores permanentes: un cambio permanente es otro rol o una nueva agenda base, mediante un evento.
 - **Ubicación fijada**: si un PNJ tiene una ubicación vigente en Nexus, prevalece sobre la agenda; al cerrarla, vuelve el cálculo desde ese lugar (D-121).
-- **Reubicación**: cada vez que cambia la agenda efectiva (por un modificador o por el paso de una franja a otra), quien según ella debe estar en otro lugar recalcula su posición desde ese momento y sigue la ruta de Pharos, con su tiempo de viaje y los modos de la franja (`mode`) o, si no los indica, el modo por defecto de la saga. Si asiste a una escena, sale al terminar su asistencia. Sin ruta, se queda donde está y Mythos avisa al DJ; si la ruta cambia durante el viaje, se recalcula desde el siguiente lugar (D-095).
+- **Reubicación**: cada vez que cambia la agenda efectiva (por un modificador o por el paso de una franja a otra), quien según ella debe estar en otro lugar recalcula su posición desde ese momento y sigue la ruta de Pharos, con su tiempo de viaje y los modos de la franja (`mode`) o, si no los indica, el modo por defecto de la saga. Si asiste a una escena, sale al terminar su asistencia. Usa la ruta sin bloqueos; si no la hay, se queda donde está y Mythos avisa al DJ; si la ruta cambia durante el viaje, se recalcula desde el siguiente lugar (D-095).
 
 ## Invariantes de Cultus (D-027, D-043)
 

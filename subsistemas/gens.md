@@ -21,31 +21,71 @@ En la nota, el nivel va en `detail` (`recognized`, `distinguished`, `immortal`; 
 - **2 · Distinguished**: recibe insignias por su historia y sus logros (D-036).
 - **3 · Immortal**: el personaje (NFT principal) y sus insignias (SBT vinculados a él) se llevan a blockchain, como servicio bajo demanda. Puede ser un PJ, ligado a su jugador, o un PNJ, a iniciativa del DJ. Excepción a D-029: no mide detalle, sino perdurabilidad y propiedad. Como en todos los ejes, exige haber pasado por los niveles 1 y 2. A la cadena van hechos e insignias, no la geografía de Pharos. Las insignias registran momentos, así que ninguna queda invalidada por cambios posteriores en la bóveda. El personaje inmortalizado queda vinculado a su saga, en su salón de la fama, y da a su jugador participación en los derechos de la saga (D-057). Fuera del MVP (D-008).
 
-## Insignias (D-036)
+## Insignias (D-036, D-125, D-126)
 
-- Instrumento del jugador para enriquecer a su personaje con su recorrido vital: batallas, lugares visitados, relaciones, cualquier momento que decida registrar. En una línea de tiempo, cuentan quién fue el personaje.
-- Campos: nombre, nivel (★ a ★★★) y texto descriptivo. Autocontenidas: no referencian eventos ni otras entidades.
-- Registran un momento, no un estado vigente; el estado vive donde corresponde (Nexus, etiquetas).
-- Sin catálogo: se crean ad hoc. El DJ las pone a disposición al inicio o al final de la partida, también como resultado de retos opcionales (D-037). Las reglas de concesión son reglas para el DJ, no automatismos. «A discreción» significa siempre que el jugador propone y el DJ concede.
+- Los personajes se construyen a base de experiencias, descritas en insignias: batallas, lugares visitados, relaciones, cualquier momento que el jugador decida registrar, también negativo. En una línea de tiempo, cuentan quién fue el personaje.
+- Registran un momento, no un estado vigente; el estado vive donde corresponde (Nexus, etiquetas, Codex).
+- Sin catálogo de insignias concretas: se crean ad hoc a partir de los tipos. El DJ las pone a disposición al inicio o al final de la partida, también como resultado de retos opcionales (D-037).
+- Flexibles, siempre bajo la dirección del DJ: las reglas son para él, y Mythos avisa si no se cumplen, sin bloquear. «A discreción» significa siempre que el jugador propone y el DJ concede.
 - Opcionales. Las pueden tener PJs y PNJs.
-- **Consumo**: las insignias de nivel superior se construyen sobre otras de nivel inferior, que quedan consumidas y no pueden volver a usarse para ese fin. Gens guarda aparte qué insignias se han consumido y para obtener cuál; la insignia en sí no cambia.
+- **Consumo**: una insignia de nivel superior consume las de nivel inferior que indica la tabla. Cada una se consume una sola vez, y no cambia ni desaparece.
+- **Fin de partida**: al terminar una partida corta o un capítulo de campaña, los jugadores reciben una Achievement. Merit y Champion no se reciben por terminar.
 
-### Prowess (meritorias)
+| Familia | Tipo (`type`) | `grade` | Consume | Exige además |
+|---|---|---|---|---|
+| Prowess | Experience | 1 | | |
+| Prowess | Achievement | 1 | | |
+| Prowess | Merit | 2 | Experience + Achievement | Una misión, o una situación única de supervivencia o heroísmo |
+| Prowess | Champion | 3 | Merit | Una misión de dificultad notable |
+| Standing | Work | 1 | | |
+| Standing | Talent | 1 | | |
+| Standing | Community | 1 | | |
+| Standing | Speciality | 2 | Work + Talent | La misma habilidad |
+| Standing | Venture | 2 | Talent | Recursos |
+| Standing | Cause | 2 | Community | Recursos |
+| Standing | Partnership | 2 | Community | Recursos |
+| Standing | Mastery | 3 | Speciality | Obra maestra |
+| Standing | Business | 3 | Venture | Inversión de capital |
+| Standing | Leadership | 3 | Cause | Acto relevante por la causa |
+| Standing | Legacy | 3 | Partnership | Propiedad en común |
 
-- **Experience (★)**: hechos que el jugador quiere que se recuerden de su personaje (una visita a un lugar destacado, una reunión, un trayecto). Se crean a discreción (el jugador propone, el DJ concede) y no exigen superar una dificultad: son registro, histórico. Siempre será el grupo más numeroso.
-- **Achievement (★)**: superar alguna de las pequeñas pruebas o puzles secretos (información restringida de Vigil, D-052) que el DJ incluye al inicio de cada partida (no obligatorias: no superarlas no compromete la partida), o salir victorioso de un conflicto con riesgo. Se recomienda que el DJ sea generoso y reparta varias por sesión entre todos o casi todos los PJs. Al terminar una partida corta o un capítulo de campaña, los jugadores reciben una.
-- **Merit (★★)**: cumplir una misión sencilla, que puede coincidir o no con el objetivo de la aventura (una misión secundaria, o a sugerencia del jugador, por ejemplo ligada a su trasfondo). Consume una Experience y una Achievement. También registra situaciones únicas de supervivencia o heroísmo, y puede otorgarse a todos los que participaron. Al terminar una campaña, un jugador con una Experience y una Achievement sin consumir recibe una.
-- **Champion (★★★)**: como Merit, pero la misión entraña una dificultad notable. Se recomienda dedicar una o varias sesiones en exclusiva al personaje candidato. Consume una Merit. Al terminar una campaña, un jugador con una Merit sin consumir recibe una.
+### Nota de la insignia (D-125)
 
-### Standing (sociales)
+- Una nota por insignia, en `gens/badges/<personaje>/`; las de los personajes, en `gens/characters/`. Su nombre es único dentro del personaje.
+- Propiedades: `holder`, `type`, `grade`, `when` (o `when_from` y `when_to`), `consumes` y `about`.
+- La descripción es obligatoria y se entiende sin abrir los enlaces. **History** tiene una sola línea, con el evento de concesión; el evento vivido va en `about`.
+- `consumes` va en la insignia nueva; cuáles están gastadas se calcula. Una vez concedida, no cambia, salvo erratas.
 
-- **Community (★)**: el personaje es activo socialmente y suma contactos de distintos ámbitos, desarrollando una red social diversa.
-- **Cause (★★)**: el personaje desarrolla afinidad por un ideal político y hace campaña por él. A discreción del DJ, puede exigir invertir recursos. Si prospera, crea un círculo de seguidores.
-- **Partnership (★★)**: vínculo fuerte con un individuo (hermano de sangre, alma gemela, cónyuge). A discreción del DJ, puede exigir recursos (que se acepte una proposición de matrimonio). Depende de una relación de Nexus; es registro histórico aunque el vínculo se rompa, así que puede haber varias.
-- **Leadership (★★★)**: el personaje se convierte en líder reconocido de un movimiento político, con seguidores fieles, capacidad de convocatoria y opinión respetada en ciertas esferas. Condición: un acto relevante por la causa. Depende de una relación de Nexus.
-- **Legacy (★★★)**: el personaje dispone de un PNJ heredero. Al morir, sus insignias se conservan cerradas y el heredero recibe insignias nuevas y posesiones, a discreción del DJ (D-038).
+### Concesión (D-126)
 
-Jerarquías: Experience + Achievement → Merit → Champion; Community → Cause → Leadership; Community → Partnership → Legacy.
+- El DJ concede en Mythos, mediante un evento en la escena en curso.
+- Coherencia con Codex cuando hay conexión lógica, a discreción del DJ: Mythos ofrece el cambio en la hoja al conceder una insignia, y la insignia al mejorar una habilidad.
+- El jugador la recibe por Telegram, sin enlaces.
+
+### Prowess (de logro)
+
+- **Experience**: hechos que el jugador quiere que se recuerden de su personaje (una visita a un lugar destacado, una reunión, un trayecto, una herida). Se crean a discreción y no exigen superar una dificultad: son registro, histórico. Siempre será el grupo más numeroso.
+- **Achievement**: superar alguna de las pequeñas pruebas o puzles secretos (información restringida de Vigil, D-052) que el DJ incluye al inicio de cada partida (no obligatorias: no superarlas no compromete la partida), o salir victorioso de un conflicto con riesgo. Se recomienda que el DJ sea generoso y reparta varias por sesión entre todos o casi todos los PJs.
+- **Merit**: cumplir una misión sencilla, que puede coincidir o no con el objetivo de la partida (una misión secundaria, o a sugerencia del jugador, por ejemplo ligada a su trasfondo). También registra situaciones únicas de supervivencia o heroísmo, sin misión, y puede otorgarse a todos los que participaron.
+- **Champion**: como Merit, pero solo por una misión, que entraña una dificultad notable. Se recomienda dedicar una o varias sesiones en exclusiva al personaje candidato.
+
+### Standing (de rango)
+
+Reflejan la relación del personaje con la sociedad en la que vive, así que exigen una sociedad suficientemente compleja.
+
+- **Work**: un trabajo realizado. El pago lo decide el DJ aparte.
+- **Talent**: práctica o entrenamiento de una habilidad, por experiencia, con un maestro o de forma autodidacta.
+- **Community**: el personaje es activo socialmente y suma contactos de distintos ámbitos, desarrollando una red social diversa.
+- **Speciality**: se especializa en una habilidad con talento ya desarrollado. Da acceso a trabajos que exigen esa especialidad.
+- **Venture**: emprende un negocio ligado a un Talent, arriesgando recursos. Depende del lugar: no es lo mismo la capital que un territorio fronterizo.
+- **Cause**: desarrolla afinidad por un ideal político y hace campaña por él, arriesgando recursos. Si prospera, crea un círculo de seguidores.
+- **Partnership**: vínculo fuerte con un individuo (hermano de sangre, alma gemela, cónyuge), arriesgando recursos (ilustrativo: que se acepte una proposición de matrimonio). Depende de una relación de Nexus; es registro histórico aunque el vínculo se rompa, así que puede haber varias.
+- **Mastery**: alcanza la maestría en una habilidad plenamente desarrollada, con una obra maestra. Da acceso a trabajos mejor remunerados.
+- **Business**: es propietario de un negocio, que le da una fuente de recursos fija. Depende del lugar y exige una inversión de capital.
+- **Leadership**: se convierte en líder reconocido de un movimiento político, con seguidores fieles, capacidad de convocatoria y opinión respetada en ciertas esferas. Exige un acto relevante por la causa. Depende de una relación de Nexus.
+- **Legacy**: dispone de un PNJ heredero. Exige una propiedad en común (ilustrativo: una vivienda familiar). Al morir, sus insignias se conservan cerradas y el heredero recibe insignias nuevas y posesiones, a discreción del DJ (D-038).
+
+En Venture, Cause y Partnership, el DJ decide cuánto se arriesga y si hay tirada. Si falla, los recursos se pierden y no hay insignia.
 
 ## Responsabilidades (según notas)
 
@@ -67,8 +107,9 @@ Jerarquías: Experience + Achievement → Merit → Champion; Community → Caus
 
 ## Preguntas abiertas
 
-- Formato de las insignias: sección de la nota del personaje o una nota por insignia; afecta a su acuñación como SBT (D-035, D-089).
 - Secciones del cuerpo de la nota del personaje (voz, motivaciones, manías, temores, deseos) (D-089).
+- Catálogo de consultas y herramientas MCP (D-083).
+- Después del MVP: tipos de insignia creados por el DJ, insignias para personajes niños y Scars (D-036).
 - Qué hechos se llevan a la cadena (D-035).
 - Si un personaje inmortalizado paga hacia la saga cuando se licencia por separado (D-057).
 - Qué pasa con los derechos cuando el NFT de un personaje cambia de manos (D-057).

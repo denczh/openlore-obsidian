@@ -43,10 +43,12 @@ Tres tipos de entidad, cada uno con su carpeta:
 ## Enrutador (D-095)
 
 - **Grafo**: lugares y conexiones. Estar en un lugar es estar en todos sus contenedores. **Subir es implícito** (desde un lugar se usan las conexiones de sus contenedores); **bajar no**: se llega al extremo de la conexión, y para acabar más abajo hace falta una cadena de conexiones que termine allí. Un destino se alcanza al llegar a él o a algo que contenga. Cruzar un lugar Topological no cuesta tiempo.
-- `route(from, to, travellers?, modes?, at?)`: tramos (conexión, sentido, modo, salida y llegada) y duración total, o nada. Modos que pasa quien llama; sin ellos, el modo por defecto de la saga.
-- **Transitable para quien viaja**: `access` no `blocked`; `one_way`; un modo común (el más rápido); barreras que dejan pasar o cuya transición puede hacer el viajero (`traveller`, D-083); lo oculto, solo si lo conoce (`vigil.knows`). En un grupo basta con un miembro; sin viajero, solo el estado del mundo y sin ocultas.
+- `route(from, to, travellers?, modes?, at?)`: una o dos rutas, con sus tramos (conexión, sentido, modo, salida y llegada) y su duración total, o nada: `shortest`, la más corta sin tener en cuenta los bloqueos temporales, que señala en su tramo; y, si tiene alguno, `clear`, la alternativa más corta sin bloqueos. Modos que pasa quien llama; sin ellos, el modo por defecto de la saga.
+- **Transitable para quien viaja**: `access` no `blocked`; `one_way`; un modo común (el más rápido); barreras que dejan pasar o que el viajero puede abrir con una o varias transiciones (`actor`, D-123); lo oculto, solo si lo conoce (`vigil.knows`). En un grupo basta con un miembro; sin viajero, solo el estado del mundo y sin ocultas.
+- **Bloqueos temporales**: `access: blocked` y barreras que el viajero no puede pasar. El sentido único, los modos y la falta de conexión no se ignoran nunca; lo oculto que el viajero no conoce no aparece ni se señala.
+- **Uso**: el DJ ve las dos rutas; los PNJ con agenda y `pharos.reachable` usan la ruta sin bloqueos.
 - **Criterio**: menor duración, empates por número de conexiones y por `id`; descansos incluidos; estado en la salida, con recálculo en el siguiente lugar si cambia durante el viaje.
-- **Sin ruta**: se queda donde está y Mythos avisa. **En tránsito**: en la conexión; la posición la calcula Census y el encuentro, Chronicon.
+- **Sin ruta sin bloqueos**: el PNJ se queda donde está y Mythos avisa, con los bloqueos. **En tránsito**: en la conexión; la posición la calcula Census y el encuentro, Chronicon.
 - Fuera por ahora: otros criterios (evitar un área, la más segura).
 
 ## Ajustes (D-096)

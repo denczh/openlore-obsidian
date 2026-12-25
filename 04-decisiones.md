@@ -104,7 +104,7 @@ Chronicon registra el evento; Nexus guarda el cambio de la relación con una ref
 ### D-017 · Identificador compartido en el frontmatter
 **Contexto.** D-003 dejó abierta la convención de identificadores compartidos para las referencias cruzadas entre servidores.
 **Decisión.** Toda entidad de Openlore, incluidas las relaciones de Nexus, tiene un campo `id` en el frontmatter de su nota. Ese `id` es el que se usa para referenciarla desde las carpetas de otros servidores.
-**Consecuencias.** El `id` es la ruta de la nota en la bóveda, sin extensión (ilustrativo: `gens/orrik_de_issardi`), y es único en la saga (D-053). Es texto, sin corchetes: no es un enlace (D-089).
+**Consecuencias.** El `id` es la ruta de la nota en la bóveda, sin extensión (ilustrativo: `gens/characters/orrik_de_issardi`), y es único en la saga (D-053). Es texto, sin corchetes: no es un enlace (D-089).
 *Traza (2026-10-16): se resuelve el formato del `id`: la ruta de la nota en la bóveda (D-053).*
 *Traza (2026-11-09): el `id` es texto sin corchetes (D-089).*
 
@@ -277,14 +277,15 @@ Reglas:
 - No todo lugar de Pharos tiene inventario: crear el inventario del mundo entero no es factible. Cuando el DJ pone el foco en un lugar sin inventario (por ejemplo, cuando los personajes llegan a un sitio nuevo), genera uno si lo considera oportuno, con objetos de nivel 2 y 3 si hacen falta (una puerta cerrada, una llave).
 - Cuando un objeto cambia de manos, siempre cambia de inventario. Una línea de nivel 1 se da de baja en un inventario y de alta en otro. Un objeto de nivel 2 o 3 cambia el enlace a su inventario. Además, el DJ puede singularizarlo: la línea de nivel 1 se da de baja y nace la nota del objeto, que enlaza al mismo inventario, en el mismo evento.
 - Los cambios tienen historial con referencia al evento de Chronicon que los causó (D-030). El historial está donde está el dato: las altas y bajas de líneas de nivel 1, en el inventario; los cambios de inventario de un objeto de nivel 2 o 3, en el objeto. Qué ha entrado o salido de un inventario se calcula combinando ambos.
-- Nivel 3: el estado actual es la etiqueta dinámica reservada `state` (D-030), y sus estados van en la sección States (D-120). La máquina de estados es una regla del mundo, no una regla mecánica (D-024): Inventarium la guarda y delega las condiciones en el servidor que corresponda (una llave poseída en Nexus, una tirada en Codex).
+- Nivel 3: el estado actual es la etiqueta dinámica reservada `state` (D-030), y sus estados van en la sección States (D-120). La máquina de estados es una regla del mundo, no una regla mecánica (D-024): Inventarium la guarda. Sus condiciones usan el lenguaje común; las tiradas no son condiciones, y una llave cuenta si se lleva encima, no por de quién es (D-123).
 - Un objeto puede subir de nivel durante el juego por un evento (D-029).
 
-**Consecuencias.** El mobiliario (D-020) es de nivel 1 mientras sea una lista sin descripción; con descripción pasa a nivel 2, y con estados, a nivel 3. El enrutador de Pharos depende del estado de las puertas y cierres de Inventarium en sus conexiones (D-028). Los efectos de las transiciones sobre otros servidores (una criatura que aparece, un objeto que queda a la vista) siguen abiertos.
+**Consecuencias.** El mobiliario (D-020) es de nivel 1 mientras sea una lista sin descripción; con descripción pasa a nivel 2, y con estados, a nivel 3. El enrutador de Pharos depende del estado de las puertas y cierres de Inventarium en sus conexiones (D-028). Los efectos de las transiciones sobre otros servidores (una criatura que aparece, un objeto que queda a la vista) los aplica Mythos (D-123).
 *Traza (2026-10-20): los objetos de nivel 2 y 3 enlazan a su inventario en lugar de aparecer como línea en él; el historial de sus cambios de inventario pasa al objeto (D-065).*
 *Traza (2026-11-08): las condiciones y los efectos de las máquinas de estados usan el lenguaje común de D-083.*
 *Traza (2026-11-09): el enlace al inventario va en `inventory` y las líneas de nivel 1, en la sección Items (D-089).*
 *Traza (2026-12-23): se fijan el formato de los estados y la etiqueta `state` (D-120), y la ubicación de inventarios y objetos (D-121).*
+*Traza (2026-12-24): las tiradas y la posesión en Nexus dejan de ser condiciones de una transición; sus efectos los aplica Mythos (D-123).*
 
 ### D-035 · Eje de Gens: Recognized, Distinguished, Immortal
 **Contexto.** D-029 dejó por definir el eje propio de Gens. Como servicio del modelo de negocio (visión, «Personajes inmortalizados»), se quiere dar perdurabilidad y propiedad a los personajes más allá de la campaña y de la cuenta del DJ.
@@ -305,26 +306,47 @@ Reglas:
 ### D-036 · Insignias
 **Contexto.** D-035 dejó la insignia por definir.
 **Decisión.**
-- La insignia es el instrumento de los jugadores para enriquecer a sus personajes. Muestra lo que no es estadística ni texto de trasfondo: el recorrido vital del personaje (batallas, lugares visitados, relaciones con otros personajes) y, en general, cualquier momento que el jugador decida registrar. La acompaña en adelante.
+- Los personajes se construyen a base de **experiencias, descritas en insignias**. Muestran lo que no es estadística ni texto de trasfondo: el recorrido vital del personaje (batallas, lugares visitados, relaciones con otros personajes) y, en general, cualquier momento que el jugador decida registrar, también negativo (ilustrativo: «Perdió la mano»).
 - Las insignias de un personaje, en una línea de tiempo, cuentan su historia: para saber quién fue no hay que revisar las sesiones grabadas.
-- Una insignia tiene **nombre**, **nivel** (★, ★★ o ★★★) y **texto descriptivo**. Es **autocontenida**: no referencia eventos de Chronicon ni otras entidades.
 - Registra un **momento** de la historia del personaje, no un estado vigente. Ejemplo ilustrativo: «Nombrado capitán», no «Es capitán»; perder el rango sería otra insignia, que no anula la anterior.
-- Tipos, cada uno con su jerarquía:
-  - **Prowess** (meritorias): Experience y Achievement (★) → Merit (★★) → Champion (★★★).
-  - **Standing** (sociales): Community (★) → Cause o Partnership (★★); Cause → Leadership (★★★); Partnership → Legacy (★★★, D-038).
-- **Consumo**: una insignia de nivel superior se obtiene consumiendo insignias de nivel inferior, que ya no pueden volver a usarse para ese fin. La insignia consumida no cambia ni desaparece: Gens guarda aparte qué insignias se han consumido y para obtener cuál.
+- Dos familias: **Prowess** (de logro: la solidez interior del personaje) y **Standing** (de rango: su posición en la sociedad en la que vive). En el MVP, los tipos los fija Openlore:
+
+| Familia | Tipo (`type`) | `grade` | Consume | Exige además |
+|---|---|---|---|---|
+| Prowess | Experience | 1 | | |
+| Prowess | Achievement | 1 | | |
+| Prowess | Merit | 2 | Experience + Achievement | Una misión, o una situación única de supervivencia o heroísmo |
+| Prowess | Champion | 3 | Merit | Una misión de dificultad notable |
+| Standing | Work | 1 | | |
+| Standing | Talent | 1 | | |
+| Standing | Community | 1 | | |
+| Standing | Speciality | 2 | Work + Talent | La misma habilidad |
+| Standing | Venture | 2 | Talent | Recursos |
+| Standing | Cause | 2 | Community | Recursos |
+| Standing | Partnership | 2 | Community | Recursos |
+| Standing | Mastery | 3 | Speciality | Obra maestra |
+| Standing | Business | 3 | Venture | Inversión de capital |
+| Standing | Leadership | 3 | Cause | Acto relevante por la causa |
+| Standing | Legacy | 3 | Partnership | Propiedad en común |
+
+- **Consumo**: una insignia de nivel superior consume las de nivel inferior que indica la tabla. Cada insignia se consume **una sola vez**. La consumida no cambia ni desaparece.
+- **Fin de partida**: al terminar una partida corta o un capítulo de campaña, los jugadores reciben una Achievement. Merit y Champion no se reciben por terminar una partida ni una campaña: hay que ganarlas como indica la tabla.
+- **Recursos**: en Venture, Cause y Partnership, el DJ decide cuánto se arriesga y si hay tirada. Si falla, los recursos se pierden y no hay insignia.
+- **Work** registra un trabajo; el pago lo decide el DJ aparte.
+- **Flexibles, siempre bajo la dirección del DJ**: todas las concesiones las ofrece él, y las reglas son para él, no automatismos del sistema. Mythos avisa si no se cumplen, sin bloquear.
 - «A discreción» significa siempre negociación entre jugador y DJ: el jugador propone y el DJ concede, como en cualquier mesa de rol.
-- Todas las concesiones las ofrece el DJ: las reglas de concesión (incluidas las de fin de partida, capítulo o campaña) son reglas para el DJ, no automatismos del sistema. Si una insignia exige invertir recursos (Cause, Partnership), lo decide el DJ.
 - Partnership y Leadership dependen de relaciones de Nexus (un vínculo, un liderazgo). La insignia es el registro histórico del momento en que nació ese lazo, aunque luego se rompa: un personaje puede tener varias Partnership (ilustrativo: cinco matrimonios).
-- No hay catálogo: las insignias se crean ad hoc. El DJ las pone a disposición de los jugadores al inicio o al final de la partida.
+- No hay catálogo de insignias concretas: se crean ad hoc a partir de los tipos. El DJ las pone a disposición de los jugadores al inicio o al final de la partida.
 - Son **opcionales**: hay jugadores que querrán usarlas y otros que no.
 - Viven en **Gens**. Las pueden tener PJs y PNJs.
 - Son ligeras, lo que permite acuñarlas como SBT vinculados al NFT principal del personaje en el nivel Immortal (D-035).
-**Consecuencias.** El estado vigente que refleja una insignia vive donde corresponde (ilustrativo: un vínculo o un liderazgo como relación de Nexus; los recursos invertidos, en Inventarium o Codex); la insignia no es fuente de verdad (D-004). En la cadena, una insignia consumida tampoco cambia (D-035). La línea de tiempo se ordena en vectums (D-060). Las pruebas secretas de Achievement son información restringida de Vigil (D-052). El detalle de cada insignia está en la ficha de Gens.
+- **Fuera del MVP**: los tipos creados por el DJ, las insignias para personajes niños y las de estado, con el nombre reservado **Scars**. Una herida vigente es una etiqueta (D-030), y su penalización, un dato de Codex.
+**Consecuencias.** El estado vigente que refleja una insignia vive donde corresponde (ilustrativo: un vínculo o un liderazgo como relación de Nexus; los recursos invertidos, en Inventarium o Codex); la insignia no es fuente de verdad (D-004). En la cadena, una insignia consumida tampoco cambia (D-035). La línea de tiempo se ordena en vectums (D-060). Las pruebas secretas de Achievement son información restringida de Vigil (D-052). El formato de la nota lo fija D-125 y la concesión en el MVP, D-126. El detalle de cada tipo está en la ficha de Gens.
 *Traza (2026-10-14): se suprimen las insignias de estado.*
 *Traza (2026-10-14): se definen el nivel (★ a ★★★), las jerarquías Prowess y Standing, el consumo y que las concesiones las ofrece siempre el DJ; «a discreción» significa que el jugador propone y el DJ concede.*
 *Traza (2026-10-16): las pruebas secretas de Achievement son información restringida de Vigil (D-052).*
 *Traza (2026-10-19): la línea de tiempo usa el modelo de tiempo de D-060.*
+*Traza (2026-12-24): Standing incorpora Work, Talent, Speciality, Venture, Mastery y Business; cada insignia se consume una sola vez; Merit y Champion dejan de recibirse al terminar una campaña; Scars queda como nombre reservado, fuera del MVP; la insignia puede enlazar otras entidades y su formato lo fija D-125.*
 
 ### D-037 · Juego individual entre sesiones
 **Contexto.** Hay jugadores para los que el rol es un pasatiempo de mesa y otros que lo usan para crear historias fantásticas (visión, «Para quién»). Estos últimos necesitan seguir desarrollando a sus personajes sin esperar a la siguiente reunión.
@@ -874,6 +896,7 @@ Chronicon **no fuerza nada, sugiere**: el DJ, humano o IA, decide.
 - **Chronicon**: el evento enlaza su escena (`scene`); la subescena, su escena contenedora (`container`); la escena, su trama (`plot`); la subtrama, su trama madre (`container`, D-080). Las tramas de una escena contenedora y las de un evento se calculan (D-079).
 - **Inventarium**: cada objeto de nivel 2 o 3 enlaza a su único inventario (`inventory`, D-034).
 - **Census**: cada agenda enlaza a su titular (`holder`, D-082).
+- **Gens**: cada insignia enlaza a su personaje (`holder`, D-125).
 - La propiedad se llama `container` cuando el contenedor es del mismo tipo; si no, lleva el nombre del contenedor (D-089).
 - La dirección inversa la muestran los *backlinks* y el grafo de Obsidian, y el servidor la calcula al consultar (ilustrativo: `events_of(scene)`, `plot_graph(plot)`), como las relaciones derivadas de Nexus (D-040).
 - Las **aristas del grafo de una trama** viven en las condiciones de cada nodo (ilustrativo: «puede ocurrir si la escena X terminó con el resultado Y»). La trama no guarda la lista de sus nodos: su grafo se calcula. No es causalidad (D-064): es una condición del guion.
@@ -885,6 +908,7 @@ Chronicon **no fuerza nada, sugiere**: el DJ, humano o IA, decide.
 *Traza (2026-11-08): se añaden las subescenas; el evento ya no enlaza sus tramas, que se calculan (D-079).*
 *Traza (2026-11-08): se añaden las agendas de Census, que enlazan a su titular (D-082).*
 *Traza (2026-11-09): se fijan los nombres de las referencias de pertenencia (D-089).*
+*Traza (2026-12-24): se añaden las insignias de Gens, que enlazan a su personaje (D-125).*
 
 ### D-066 · Acción declarada: la IA traduce, Codex resuelve
 **Contexto.** Mythos puede usar IA para resolver las acciones de los jugadores, no solo para apoyar al DJ (D-006). La IA no puede ser fuente de verdad (D-004) y el azar solo entra por Codex (D-063).
@@ -991,12 +1015,12 @@ En el juego desatendido (D-045), el flujo es el mismo con la IA como DJ, y el re
     "schema_version": 1,
     "system": "daggerheart",
     "scene": "chronicon/scenes/interrogatorio_en_la_posada",
-    "actor": "gens/orrik_de_issardi",
+    "actor": "gens/characters/orrik_de_issardi",
     "steps": [
       { "action_type": "presence_check",
-        "params": { "target": "gens/ladron_de_la_posada", "intent": "intimidate" } },
+        "params": { "target": "gens/characters/ladron_de_la_posada", "intent": "intimidate" } },
       { "action_type": "instinct_check",
-        "params": { "target": "gens/ladron_de_la_posada", "intent": "detect_lie" } }
+        "params": { "target": "gens/characters/ladron_de_la_posada", "intent": "detect_lie" } }
     ],
     "declared_adjustments": [],
     "source": "ai",
@@ -1215,11 +1239,12 @@ En el juego desatendido (D-045), el flujo es el mismo con la IA como DJ, y el re
 - **Combinación**: la agenda efectiva se calcula aplicando, por orden, la agenda base y los modificadores de lugar, de rol e individuales. Cada `insert` se superpone a lo anterior y cada `replace` lo reinicia: lo más concreto gana. A igual nivel, gana el modificador del evento más reciente. La asistencia a una escena se impone a todo (D-081).
 - **No hay modificadores permanentes.** Un cambio permanente es un cambio en Census mediante un evento: otro rol para la criatura, o una nueva agenda base (ilustrativo: tras una catástrofe, el artesano pasa a ser refugiado).
 - **Registro**: Chronicon declara el modificador en el evento; cuando el evento ocurre, Census guarda el modificador activo con referencia al evento (D-062).
-- **Reubicación**: cada vez que cambia la agenda efectiva de un individuo, sea por un modificador o por el paso de una franja a otra, si su posición calculada está en un lugar y la nueva franja lo sitúa en otro, recalcula su posición desde ese momento y sigue la ruta del enrutador de Pharos hasta el nuevo lugar, con el tiempo de viaje que da Pharos. Si está asistiendo a una escena, emprende el camino cuando termina su asistencia. Las posiciones siguen siendo calculadas, no canónicas (D-032). Cada franja puede indicar los modos de viaje (`mode`), que se pasan al enrutador; si no, se usa el modo por defecto de la saga. Si no hay ruta, el individuo se queda donde está y Mythos avisa al DJ. Si un evento cambia una conexión o una barrera de la ruta durante el viaje, la ruta se recalcula desde el siguiente lugar (D-095).
+- **Reubicación**: cada vez que cambia la agenda efectiva de un individuo, sea por un modificador o por el paso de una franja a otra, si su posición calculada está en un lugar y la nueva franja lo sitúa en otro, recalcula su posición desde ese momento y sigue la ruta del enrutador de Pharos hasta el nuevo lugar, con el tiempo de viaje que da Pharos. Si está asistiendo a una escena, emprende el camino cuando termina su asistencia. Las posiciones siguen siendo calculadas, no canónicas (D-032). Cada franja puede indicar los modos de viaje (`mode`), que se pasan al enrutador; si no, se usa el modo por defecto de la saga. Sigue la ruta sin bloqueos (D-095); si no la hay, se queda donde está y Mythos avisa al DJ. Si un evento cambia una conexión o una barrera de la ruta durante el viaje, la ruta se recalcula desde el siguiente lugar (D-095).
 - **Nivel Agentive**: una criatura pasa a nivel 3 cuando tiene una agenda base efectiva, propia o de su rol (D-031).
 **Consecuencias.** Se cierra el detalle del efecto de los eventos sobre las agendas (D-032, D-062). Las agendas eventuales se pueden reutilizar. Quedan abiertos los lugares relativos de las franjas (ilustrativo: «su casa») y cómo se combinan las agendas base de varios roles de una misma criatura.
 *Traza (2026-11-09): el titular va en `holder`, el tipo en `kind` y las franjas, en la sección Slots (D-089).*
 *Traza (2026-12-05): columna opcional `mode` en Slots; sin ruta, el individuo se queda donde está y Mythos avisa; la ruta se recalcula en el siguiente lugar si cambia durante el viaje (D-095).*
+*Traza (2026-12-24): el individuo sigue la ruta sin bloqueos (D-095).*
 
 ### D-083 · Lenguaje común de condiciones y efectos
 **Contexto.** Varios servidores declaran condiciones y efectos: las escenas y los eventos de Chronicon (D-064, D-079), las máquinas de estados de Inventarium (D-034), los modificadores de agenda de Census (D-082) y el `constrains` de las invariantes de Cultus (D-043). Codex ya tiene un lenguaje de expresiones limitado para sus fórmulas (D-071). Para que la historia sea determinista, las condiciones tienen que ser evaluables y no prosa (D-063).
@@ -1228,9 +1253,9 @@ En el juego desatendido (D-045), el flujo es el mismo con la IA como DJ, y el re
   - Operan sobre **consultas de solo lectura** que expone cada servidor (ilustrativo: `chronicon.outcome([[escena]]) == decree_refused`, `chronicon.occurred([[evento]])`, `nexus.label([[relación]], tension) >= hostile`, `vigil.knows([[personaje]], [[intel]])`, `inventarium.state([[cofre]]) == open`, `now >= 41000`).
   - Se combinan con `and`, `or` y `not`.
 - **Efectos**: no son expresiones, sino **llamadas declaradas a las herramientas de escritura** de cada servidor, con sus argumentos (ilustrativo: `nexus.set_label([[relación]], tension, hostile)`, `vigil.grant_knowledge([[intel]], scene.attended, witnessed)`, `inventarium.move([[copa]], [[inventario]])`, `census.activate_agenda([[asedio]], replace, until: [[fin_del_asedio]])`). El catálogo de efectos es el de las herramientas MCP de escritura. Mythos los aplica mediante un evento; la IA nunca escribe (D-062, D-078).
-- **Referencias de contexto** (ilustrativo: `scene.attended`, `event.when`, `now`, `member` en las invariantes de Cultus, D-043; `traveller`, quien viaja, con la que Inventarium evalúa las barreras para el enrutador de Pharos, D-095), para que un efecto se refiera, por ejemplo, a los asistentes de la escena sin enumerarlos.
+- **Referencias de contexto** (ilustrativo: `scene.attended`, `event.when`, `now`, `member` en las invariantes de Cultus, D-043; `actor`, quien provoca una transición de Inventarium o, para el enrutador de Pharos, quien viaja, D-095, D-123), para que un efecto se refiera, por ejemplo, a los asistentes de la escena sin enumerarlos.
 - **En la nota** (D-053), cada condición o efecto ocupa una línea de su sección, con enlaces de Obsidian para el grafo y los *backlinks*. Una línea que el servidor no sabe leer se trata como una **nota para el DJ** y no se evalúa; la validación avisa, sin bloquear.
-**Consecuencias.** Precisa D-071: su lenguaje de expresiones deja de ser solo de Codex. Las máquinas de estados de Inventarium (D-034) y los modificadores de agenda (D-082) usan este lenguaje. El catálogo de Chronicon lo fija D-084; el de Vigil, D-088; el de Cultus, D-090, y el de Nexus, D-091. Quedan abiertos: el catálogo de consultas y herramientas de los demás servidores (el de Pharos lo fija D-102); la comparación de etiquetas ordinales, que depende de la jerarquía de etiquetas (D-029, D-030). El `constrains` de Cultus, que necesitaba contar elementos, lo resuelve D-043 con `nexus.count`.
+**Consecuencias.** Precisa D-071: su lenguaje de expresiones deja de ser solo de Codex. Las máquinas de estados de Inventarium (D-034) y los modificadores de agenda (D-082) usan este lenguaje. El catálogo de Chronicon lo fija D-084; el de Vigil, D-088; el de Cultus, D-090, y el de Nexus, D-091. Quedan abiertos: el catálogo de consultas y herramientas de los demás servidores (el de Pharos lo fija D-102 y el de Inventarium, D-124); la comparación de etiquetas ordinales, que depende de la jerarquía de etiquetas (D-029, D-030). El `constrains` de Cultus, que necesitaba contar elementos, lo resuelve D-043 con `nexus.count`.
 *Traza (2026-11-08): el catálogo de Chronicon lo fija D-084.*
 *Traza (2026-11-08): el catálogo de Vigil lo fija D-088.*
 *Traza (2026-11-16): el `constrains` de Cultus queda resuelto con la referencia `member` y la consulta `nexus.count` (D-043).*
@@ -1238,6 +1263,7 @@ En el juego desatendido (D-045), el flujo es el mismo con la IA como DJ, y el re
 *Traza (2026-11-28): el catálogo de Nexus lo fija D-091; los ejemplos de Nexus usan `label` y `set_label`, como las etiquetas (D-089).*
 *Traza (2026-12-05): se añade la referencia de contexto `traveller` (D-095).*
 *Traza (2026-12-05): el catálogo de Pharos lo fija D-102.*
+*Traza (2026-12-24): `actor` sustituye a `traveller` (D-123); el catálogo de Inventarium lo fija D-124.*
 
 ### D-084 · Catálogo MCP de Chronicon
 **Contexto.** D-083 dejó abierto el catálogo de consultas y herramientas de cada servidor para el lenguaje común, empezando por Chronicon.
@@ -1350,18 +1376,20 @@ En el juego desatendido (D-045), el flujo es el mismo con la IA como DJ, y el re
   - `detail`: el nivel del eje propio de cada servidor del mundo físico (D-029), en sus entidades principales y en los personajes de Gens. Se guarda, para que se lea sin Openlore; la validación avisa si contradice el contenido de la nota, y el servidor lo actualiza cuando un evento eleva el nivel (D-082).
   - `label_detail`: el nivel del eje de etiquetas (`identity`, `impressionist`, `realist`), en las entidades principales del mundo físico y en las relaciones de Nexus.
   - `labels`: las etiquetas estáticas (D-030). Las dinámicas van en el cuerpo: su valor vigente, en la sección **Labels**; sus cambios, en **History**.
-  - `kind`: subtipo dentro de una enumeración cerrada que fija Openlore (trama, relación de Nexus, agenda). `type` se reserva para el vocabulario libre de subtipo: el tipo de relación de Nexus (D-014) y el tipo de lugar y de área de Pharos (D-093).
+  - `kind`: subtipo dentro de una enumeración cerrada que fija Openlore (trama, relación de Nexus, agenda). `type` se reserva para el vocabulario libre de subtipo: el tipo de relación de Nexus (D-014), el tipo de lugar y de área de Pharos (D-093) y el tipo de insignia de Gens, cuyos valores fija Openlore en el MVP (D-036).
   - No hay propiedad de tipo de entidad: se deduce de la ruta de la nota.
-- **Subcarpetas.** Como el `id` es la ruta (D-053), mover una nota cambia su `id` y rompe los enlaces. Por eso las subcarpetas de un servidor solo se basan en el **tipo de entidad**, que no cambia, y nunca en propiedades editables (tipo de relación, clase, estado). Nexus: `nexus/relations/`, plana, con todas las relaciones, y `nexus/types/`, con las plantillas de tipo (D-040). Pharos: `pharos/places/`, `pharos/connections/` y `pharos/areas/` (D-093). Semillas: `seminarium/<rama>/` y `seminarium/<rama>/<semilla>/`, porque sus códigos no cambian (D-110).
+- **Subcarpetas.** Como el `id` es la ruta (D-053), mover una nota cambia su `id` y rompe los enlaces. Por eso las subcarpetas de un servidor solo se basan en el **tipo de entidad**, que no cambia, y nunca en propiedades editables (tipo de relación, clase, estado). Nexus: `nexus/relations/`, plana, con todas las relaciones, y `nexus/types/`, con las plantillas de tipo (D-040). Pharos: `pharos/places/`, `pharos/connections/` y `pharos/areas/` (D-093). Inventarium: `inventarium/inventories/`, con los inventarios y sus líneas de nivel 1, e `inventarium/objects/`, con los objetos de nivel 2 y 3. Vigil: sin subcarpetas, porque solo tiene un tipo de entidad. Gens: `gens/characters/` y `gens/badges/<personaje>/`; la carpeta por personaje es una excepción, segura porque una insignia nunca cambia de personaje (D-125). Semillas: `seminarium/<rama>/` y `seminarium/<rama>/<semilla>/`, porque sus códigos no cambian (D-110).
 - **Referencias**: `parent` es solo derivación (D-051). La referencia de pertenencia (D-065) se llama `container` cuando el contenedor es del mismo tipo (lugar, escena, trama); si no, lleva el nombre del contenedor: `scene`, `plot`, `inventory` y `holder`.
 - **Cuerpo**: el título (`#`) es el nombre real; la descripción es el texto entre el título y la primera sección. Las secciones son de nivel `##`, con encabezado fijo en inglés, en tipo oración (solo la primera letra en mayúscula), con letras ASCII y espacios. Las tablas usan como columnas nombres del diccionario. Las condiciones, los efectos y los resultados van en listas, una línea por elemento (D-083). Toda nota con historial tiene una sola sección **History**: una tabla con `event` y `change`, cuyo momento es el del evento (D-088).
 - La tabla completa del núcleo, los valores de las enumeraciones y los encabezados de cada tipo de entidad están en `06-diccionario.md`, que forma parte del contrato de los servidores.
-**Consecuencias.** Los nombres de las propiedades de D-064, D-079, D-080 y D-086 dejan de ser provisionales. Se resuelven la clave de las etiquetas de D-053 y el reparto entre frontmatter y cuerpo de los campos anidados de Cultus, Nexus, Census, Inventarium y Codex. Los campos que las decisiones llaman `statement` son la descripción del cuerpo. Todo historial referencia su evento (D-014, D-039, D-062). Quedan abiertos: el formato de las insignias de Gens; si la asignación de roles a una criatura es una propiedad de Census o una relación de Nexus; si las características de un individuo van en el frontmatter, como extensión de la saga, o en el cuerpo; el tipo de `labels` si la jerarquía de etiquetas hace de ellas entidades; y las subcarpetas concretas de Gens, Census, Inventarium y Vigil.
+**Consecuencias.** Los nombres de las propiedades de D-064, D-079, D-080 y D-086 dejan de ser provisionales. Se resuelven la clave de las etiquetas de D-053 y el reparto entre frontmatter y cuerpo de los campos anidados de Cultus, Nexus, Census, Inventarium y Codex. Los campos que las decisiones llaman `statement` son la descripción del cuerpo. Todo historial referencia su evento (D-014, D-039, D-062). Quedan abiertos: si la asignación de roles a una criatura es una propiedad de Census o una relación de Nexus; si las características de un individuo van en el frontmatter, como extensión de la saga, o en el cuerpo; el tipo de `labels` si la jerarquía de etiquetas hace de ellas entidades; y las subcarpetas concretas de Census.
 *Traza (2026-11-28): las subcarpetas solo se basan en el tipo de entidad; se fijan las de Nexus.*
 *Traza (2026-11-29): `type` es el vocabulario libre de subtipo también para lugares y áreas de Pharos; se fijan las subcarpetas de Pharos (D-093).*
 *Traza (2026-12-05): la nota de saga la fija D-096.*
 *Traza (2026-12-13): subcarpetas de la carpeta de semillas (D-110).*
 *Traza (2026-12-23): se fijan el formato de States (D-120) y la sección Spot de las ubicaciones (D-121).*
+*Traza (2026-12-24): se fijan las subcarpetas de Inventarium; Vigil no tiene.*
+*Traza (2026-12-24): se fijan las subcarpetas de Gens y el formato de las insignias (D-125).*
 
 ### D-090 · Catálogo MCP de Cultus
 **Contexto.** D-083 dejó abierto el catálogo de consultas y herramientas de cada servidor; D-084 y D-088 fijaron los de Chronicon y Vigil. Las decisiones de Cultus mencionaban herramientas sueltas (D-043, D-048, D-049, D-051), y D-076 decía que el generador de nombres usa la IA internamente, aunque la IA vive en Mythos (D-066, D-077).
@@ -1471,21 +1499,26 @@ En el juego desatendido (D-045), el flujo es el mismo con la IA como DJ, y el re
   - **Bajar no es implícito**: al usar una conexión se llega exactamente a su extremo. Para acabar en un lugar más concreto, hace falta una cadena de conexiones que termine en él; desde el espacio abierto de un lugar no se entra en sus hijos. Si un lugar ya tiene hijos, las conexiones que llegan a él deberían terminar en ellos (ilustrativo: las puertas de una ciudad).
   - Un destino se alcanza al llegar a él o a cualquier lugar que contenga.
   - Cruzar un lugar Topological no cuesta tiempo.
-- **Consulta** `route(from, to, travellers?, modes?, at?)`. `travellers` es un personaje, una criatura o un conjunto de ellos. Los modos los pasa quien llama; sin ellos, se usa el modo por defecto de la saga. `at` es el vectum de salida; por defecto, `now`. Devuelve los tramos (conexión, sentido, modo, salida y llegada en vectums) y la duración total, o nada si no hay ruta.
+- **Consulta** `route(from, to, travellers?, modes?, at?)`. `travellers` es un personaje, una criatura o un conjunto de ellos. Los modos los pasa quien llama; sin ellos, se usa el modo por defecto de la saga. `at` es el vectum de salida; por defecto, `now`. Devuelve una o dos rutas, cada una con sus tramos (conexión, sentido, modo, salida y llegada en vectums) y su duración total, o nada si no hay ninguna:
+  - `shortest`: la más corta sin tener en cuenta los bloqueos temporales, con cada bloqueo señalado en su tramo y su motivo (como los peajes en un mapa de carreteras).
+  - `clear`: la alternativa, la más corta sin bloqueos. Solo se calcula si la primera tiene alguno; si no existe, se indica.
 - **Una conexión es transitable para quien viaja** si:
   - `access` no es `blocked` en ese momento;
   - respeta `one_way`;
   - comparte un modo con el viajero, salvo que no tenga tabla Travel; se usa el más rápido de los disponibles (`duration_back` en sentido contrario);
-  - cada barrera está en un estado que deja pasar, o el viajero cumple las condiciones de una transición de Inventarium que lleva a uno así, evaluadas con la referencia de contexto `traveller` (D-083); el enrutador no cambia el estado de la barrera (D-032);
+  - cada barrera está en un estado que deja pasar, o una sucesión de transiciones de Inventarium lleva a uno así y el viajero cumple todas sus condiciones, evaluadas con la referencia de contexto `actor` (D-123); el enrutador no cambia el estado de la barrera (D-032);
   - si la conexión o uno de sus extremos están ocultos (`conceals`, D-052), el viajero conoce una información que los revela (`vigil.knows`, D-088).
+- **Bloqueos temporales**: un lugar o una conexión con `access: blocked` y una barrera que el viajero no puede pasar. Son lo único que ignora `shortest`. El sentido único, los modos y la falta de conexión no son bloqueos: ninguna ruta los ignora. Una conexión o un lugar oculto que el viajero no conoce tampoco se señala como bloqueo: no aparece en la ruta, para no revelarlo (D-052). La duración de `shortest` no incluye lo que cueste superar los bloqueos.
+- **Quién usa cada una**: el DJ ve las dos. Los PNJ con agenda (D-082) y `pharos.reachable` (D-102) usan la ruta sin bloqueos: `shortest` si no tiene ninguno o, si no, `clear`.
 - **Grupos y casos sin viajero.** En un grupo, basta con que un miembro cumpla la condición de las barreras o de lo oculto. Sin viajero, solo cuenta el estado del mundo, sin conexiones ocultas.
-- **Criterio.** La ruta de menor duración total. Los empates se deshacen por número de conexiones y después por orden de `id` (D-063). La duración incluye los descansos. Se usa el estado del mundo en el momento de salida; si un evento cambia una conexión o una barrera de la ruta durante el viaje, la ruta se recalcula desde el siguiente lugar.
-- **Sin ruta.** Quien viaja se queda donde está y Mythos avisa al DJ.
+- **Criterio.** En las dos rutas, la de menor duración total. Los empates se deshacen por número de conexiones y después por orden de `id` (D-063). La duración incluye los descansos. Se usa el estado del mundo en el momento de salida; si un evento cambia una conexión o una barrera de la ruta durante el viaje, la ruta se recalcula desde el siguiente lugar.
+- **Sin ruta sin bloqueos.** Un PNJ se queda donde está y Mythos avisa al DJ, con los bloqueos que lo impiden.
 - **En tránsito.** Durante un tramo, el viajero está en tránsito por la conexión. Pharos da la ruta con sus tiempos; la posición la calcula Census (D-082) y el encuentro, Chronicon (D-085).
 - **Niveles.** La consulta es la misma en todos los niveles; cómo aporta la geometría en Schematic y Cartographic se decide con las coordenadas.
 - **Fuera por ahora**: otros criterios de ruta (evitar un área, la más segura).
 **Consecuencias.** Se cierra la pregunta abierta de D-094, que se corrige: una conexión nunca une un lugar con uno de sus contenedores. Precisa D-082, D-083 y D-085. El modo por defecto va en los ajustes de Pharos (D-096). La tensión entre «sin conexión no hay movimiento» (D-094) y las redes de calles del nivel Cartographic queda aplazada con ese nivel (D-097).
 *Traza (2026-12-05): el modo por defecto va en los ajustes de Pharos (D-096); Cartographic queda fuera del MVP (D-097).*
+*Traza (2026-12-24): `route` devuelve la ruta más corta con los bloqueos temporales señalados y una alternativa sin bloqueos; `actor` sustituye a `traveller` y las transiciones de una barrera se encadenan (D-123).*
 
 ### D-096 · Nota de saga y ajustes por servidor
 **Contexto.** Faltaba dónde guardar los metadatos de una saga (D-089) y el modo de viaje por defecto del enrutador (D-095). Los metadatos de la saga no son de ningún servidor (D-016).
@@ -1565,14 +1598,15 @@ En el juego desatendido (D-045), el flujo es el mismo con la IA como DJ, y el re
 ### D-102 · Catálogo MCP de Pharos (MVP)
 **Contexto.** D-083 dejó abierto el catálogo de cada servidor; D-084, D-088, D-090 y D-091 fijaron los de Chronicon, Vigil, Cultus y Nexus.
 **Decisión.** Nombres provisionales.
-- **Consultas para condiciones**, de solo lectura (D-083): `pharos.within(place, container)`; `pharos.in_area(place, area)` (D-093); `pharos.label(x, name)` y `pharos.labeled(x, label)`, sobre lugares y conexiones; `pharos.reachable(a, b, travellers?, modes?)`, con las reglas del enrutador (D-095).
+- **Consultas para condiciones**, de solo lectura (D-083): `pharos.within(place, container)`; `pharos.in_area(place, area)` (D-093); `pharos.label(x, name)` y `pharos.labeled(x, label)`, sobre lugares y conexiones; `pharos.reachable(a, b, travellers?, modes?)`, si hay una ruta sin bloqueos, con las reglas del enrutador (D-095).
 - **Herramienta de escritura usable como efecto**: `pharos.set_label(x, name, value)`. Un efecto no crea lugares, igual que no crea escenas, información ni relaciones (D-084, D-088, D-091). Como toda escritura, se aplica mediante un evento (D-062).
 - **Herramientas de operación**: ninguna en el MVP (D-098).
-- **Consultas de lectura**, para Mythos y la IA: `route(from, to, travellers?, modes?, at?)` (D-095); `connections_of(place)`; `contents(place)`; `ancestors(place)`; `areas_of(place)`; `geometry(place)`: el Plane y la colocación del lugar, explícita o deducida (D-099), las formas de sus hijos, los trazados de sus conexiones y sus muros (D-111, D-119); `position(entity)`, el lugar de una entidad ubicada y su punto en el plano, y `occupants(place)`, lo ubicado en un lugar (D-121); y la **ficha rápida** del lugar: etiquetas, conexiones, objetos (Inventarium y Nexus) e información pública (Vigil).
+- **Consultas de lectura**, para Mythos y la IA: `route(from, to, travellers?, modes?, at?)`, la ruta más corta con sus bloqueos temporales y, si los tiene, la alternativa sin ellos (D-095); `connections_of(place)`; `contents(place)`; `ancestors(place)`; `areas_of(place)`; `geometry(place)`: el Plane y la colocación del lugar, explícita o deducida (D-099), las formas de sus hijos, los trazados de sus conexiones y sus muros (D-111, D-119); `position(entity)`, el lugar de una entidad ubicada y su punto en el plano, y `occupants(place)`, lo ubicado en un lugar (D-121); y la **ficha rápida** del lugar: etiquetas, conexiones, objetos (Inventarium y Nexus) e información pública (Vigil).
 **Consecuencias.** Se cierra el catálogo de Pharos para el MVP. La IA solo recibe las consultas de solo lectura (D-078).
 *Traza (2026-12-19): se añade la lectura de geometría (D-111).*
 *Traza (2026-12-22): `geometry` devuelve también los muros (D-119).*
 *Traza (2026-12-23): se añaden `position` y `occupants` (D-121).*
+*Traza (2026-12-24): `route` señala los bloqueos y da una alternativa; `reachable` exige una ruta sin bloqueos (D-095).*
 
 ### D-103 · Jugadores en el MVP: Foundry VTT y Telegram
 **Contexto.** Sin Epos (D-101), los jugadores necesitan otro medio para ver el juego, su hoja de personaje y lo que sabe su personaje.
@@ -1584,11 +1618,13 @@ En el juego desatendido (D-045), el flujo es el mismo con la IA como DJ, y el re
 - **Telegram**, para lo que es de un solo jugador: un bot del DJ que maneja Mythos. Cada jugador inicia la conversación con el bot al unirse a la campaña, porque un bot de Telegram no puede escribir primero. Mythos envía a cada jugador:
   - lo restringido que conoce su personaje, cuando el DJ lo registra en Vigil (`grant_knowledge`), sin `accuracy` (D-075);
   - su resumen de la sesión (D-076).
+  - sus insignias, cuando el DJ las concede (D-126).
   En el MVP, el historial del chat hace de cuaderno del personaje (D-075).
 - La vista por jugador de D-052 se reparte entre Foundry, para lo no restringido, y Telegram, para lo restringido. El modelo de Vigil no cambia. En el prototipo, Foundry no muestra información de Vigil (D-115).
 **Consecuencias.** El registro automático de los cambios de los jugadores es una excepción del MVP al control del DJ sobre los hechos canónicos (D-037, D-076): no pasa por su aprobación, pero queda en un evento y se puede revertir. Telegram es un servicio externo y sus chats con bots no tienen cifrado de extremo a extremo; solo sale por él lo que el personaje ya conoce, como con el proveedor de IA (D-077). Las posiciones en el tablero quedan para la revisión de D-067 y D-072.
 *Traza (2026-12-06): solo se sincronizan y registran los campos que declara la correspondencia del paquete de reglas (D-107).*
 *Traza (2026-12-20): los jugadores solo cambian en Foundry los campos que Opsis habilita (D-114); en el prototipo, Foundry no muestra información de Vigil (D-115).*
+*Traza (2026-12-24): Telegram entrega también las insignias (D-126).*
 
 ### D-104 · Puente entre Foundry VTT y Mythos
 **Contexto.** D-099 y D-101 fijaron la integración con Foundry por JSON manual. Para las hojas de los jugadores (D-103) y la resolución de acciones (D-105), Mythos necesita leer y escribir en Foundry sin que el DJ intervenga. Foundry no tiene una API nativa para aplicaciones externas.
@@ -1799,9 +1835,9 @@ Si la acción estructurada tiene varios pasos con tirada, los puntos 3 a 7 se re
   - `light`: la luz que da (D-122).
   - `blocks`: lo que impide si el objeto es una barrera, con los valores de D-119. Sin ella, no impide nada.
 - El estado vigente va en la etiqueta dinámica reservada `state`, en **Labels**; sus cambios, en **History**, con su evento.
-- **Transitions** es opcional. Sin ella, el DJ cambia el estado libremente, mediante un evento.
+- **Transitions** es opcional; su formato lo fija D-123. Sin ella, el DJ cambia el estado libremente, mediante un evento.
 - Un objeto puede representar un **conjunto** (ilustrativo: las antorchas de una sala), con un solo estado y una sola ubicación. Para tratarlos por separado, se singularizan.
-- Catálogo, nombres provisionales: `inventarium.state(object)`, para condiciones, e `inventarium.set_state(object, state)`, como efecto.
+- Las herramientas de Inventarium las fija D-124.
 
 Ilustrativo:
 
@@ -1811,7 +1847,8 @@ Ilustrativo:
 - open
 ```
 
-**Consecuencias.** Una barrera deja pasar si su estado no incluye `passage` en `blocks`; su estado prevalece sobre el `blocks` del tramo `door`. Corrige D-034, D-089, D-094 y D-119. Quedan abiertos el formato de Transitions, la ejecución de sus efectos y el resto del catálogo de Inventarium.
+**Consecuencias.** Una barrera deja pasar si su estado no incluye `passage` en `blocks`; su estado prevalece sobre el `blocks` del tramo `door`. Corrige D-034, D-089, D-094 y D-119.
+*Traza (2026-12-24): el formato de Transitions y la ejecución de sus efectos los fija D-123; el catálogo, D-124.*
 
 ### D-121 · Ubicación
 **Contexto.** D-112 ubica solo a los PJ, y solo en un lugar o una conexión. Los objetos no tienen posición y una ubicación no siempre se expresa con coordenadas de un plano.
@@ -1862,3 +1899,108 @@ Ilustrativo:
 ```
 
 **Consecuencias.** Corrige D-018 (desaparece la excepción de las luces), D-098, D-099 y D-115. Si Codex usa la oscuridad como modificador (D-071), lee solo la luz ambiental; el DJ lo ajusta al aceptar la tirada.
+
+### D-123 · Transiciones de los objetos
+**Contexto.** D-120 fijó los estados y dejó abiertos el formato de Transitions y quién ejecuta sus efectos en otros servidores (D-034).
+**Decisión.**
+- **Transitions**: una línea por transición, con su nombre, su origen y su destino. El origen es un estado, varios separados por comas o `any`; el destino puede ser el mismo estado. Debajo, una línea por condición (`if`) y por efecto (`do`), en el lenguaje común (D-083). Se deben cumplir todas las condiciones.
+- **`actor`**: referencia de contexto a quien provoca la transición. Para el enrutador, es quien viaja; sustituye a `traveller`.
+- **Lanzarla**: la lanza el DJ o el efecto de un evento, nunca ella sola en el MVP.
+- **Condiciones**: no obligan al DJ. Mythos avisa si alguna no se cumple y él decide. Una condición en prosa es una nota para el DJ.
+- **Tiradas**: no son condiciones. La tirada sigue el flujo de D-105 y, según el resultado, el DJ lanza la transición.
+- **Ejecución**: Inventarium comprueba la transición y devuelve sus efectos, sin tocar otros servidores. Mythos los muestra al DJ y, si acepta, los aplica en un mismo evento junto con el cambio de estado: todos o, si alguno no es válido, ninguno.
+- **Encadenadas**: una transición puede lanzar otra como efecto. Cada una se lanza como mucho una vez por evento.
+- Un efecto no crea entidades: lo que aparece se prepara antes y el efecto lo ubica (`nexus.locate`) o lo revela (`vigil.grant_knowledge`).
+- **Enrutador**: una barrera que impide el paso es transitable si una sucesión de transiciones lleva a un estado que deja pasar y el viajero cumple todas sus condiciones. Para él sí obligan, y una condición en prosa no se cumple. Sin transiciones, la barrera no se abre. Una barrera que el viajero no puede abrir es un bloqueo temporal: la ruta más corta la señala y la alternativa la evita (D-095).
+
+Ilustrativo:
+
+```markdown
+## Transitions
+- unlock: locked → closed
+  - if: inventarium.has(actor, [[inventarium/objects/llave]])
+- open: closed → open
+- force: locked, closed → broken
+  - if: forzar la puerta
+  - do: inventarium.trigger([[inventarium/objects/alarma]], ring)
+```
+
+**Consecuencias.** Corrige D-034 (ni las tiradas ni la posesión en Nexus son condiciones), D-083 y D-095 (`actor` en lugar de `traveller`; varias transiciones seguidas) y D-120. Queda para después del MVP que Mythos avise cuando se cumplen las condiciones de una transición.
+
+### D-124 · Catálogo MCP de Inventarium
+**Contexto.** D-083 dejó abierto el catálogo de cada servidor, y D-120 adelantó dos herramientas de Inventarium.
+**Decisión.** Nombres provisionales.
+- **Consultas para condiciones**, de solo lectura:
+  - `inventarium.state(object)`.
+  - `inventarium.label(object, name)` e `inventarium.labeled(object, label)`.
+  - `inventarium.has(character, object)`: si el personaje lleva el objeto, en un inventario suyo o ubicado en él, siguiendo la cadena de D-121. No mira de quién es. Solo reconoce objetos con `id`, no líneas de nivel 1.
+- **Herramientas de escritura usables como efectos**:
+  - `trigger(object, transition)`: lanza la transición, con sus efectos.
+  - `set_state(object, state)`: cambia solo el estado, sin condiciones ni efectos.
+  - `set_label(object, name, value)`.
+  - `move(object, inventory)`: en el mismo evento, Mythos cierra o cambia su ubicación (D-121).
+  - `add_item(inventory, name, quantity?)` y `remove_item(inventory, name, quantity?)`: líneas de nivel 1.
+- **Herramientas de operación**, para Mythos y el DJ:
+  - `create_inventory`, `create_object` y `edit_object`.
+  - `singularize(inventory, name)`: da de baja la línea y crea el objeto en el mismo inventario.
+- **Consultas de lectura**, para Mythos y la IA:
+  - `contents(inventory)`: líneas y objetos, con su estado.
+  - `transitions_of(object, actor?)`: las transiciones posibles desde el estado actual y, con `actor`, qué condiciones cumple.
+- Toda escritura se aplica mediante un evento (D-062). La IA solo recibe las consultas de solo lectura (D-078).
+
+**Consecuencias.** Cierra el catálogo de Inventarium que dejaba abierto D-083. Corrige D-120, cuyas herramientas pasan a este catálogo.
+
+### D-125 · Nota de la insignia
+**Contexto.** D-036 define las insignias y D-089 dejó pendiente su formato. Un personaje de larga duración puede tener cientos: una sección en su nota no es escalable.
+**Decisión.**
+- **Una nota por insignia**, en `gens/badges/<personaje>/`. Su nombre es único dentro del personaje.
+- **Propiedades**:
+  - `holder`: el personaje.
+  - `type`: el tipo de insignia (D-036).
+  - `grade`: su nivel, 1, 2 o 3. Lo escribe Gens según el tipo.
+  - `when`, o `when_from` y `when_to` si es impreciso: el momento vivido, en vectums de la saga. Mythos propone el de la escena; puede ser anterior a la campaña.
+  - `consumes`, opcional: las insignias que gastó para obtenerse.
+  - `about`, opcional: las entidades de las que trata, incluido el evento de Chronicon.
+- **Descripción** obligatoria, en el cuerpo: cuenta la experiencia del personaje y se entiende sin abrir los enlaces.
+- **History**: una sola línea, con el evento en que se concedió. El evento vivido va en `about`.
+- `consumes` va en la insignia nueva; cuáles están gastadas se calcula.
+- Una vez concedida, no cambia, salvo las erratas que corrija el DJ a mano.
+- **Subcarpetas de Gens**: `gens/characters/`, con las notas de los personajes, y `gens/badges/<personaje>/`. Si el personaje se renombra, Mythos renombra también su carpeta de insignias y corrige los `id`.
+
+Ilustrativo:
+
+```markdown
+---
+id: gens/badges/orrik_de_issardi/la_defensa_del_puente
+aliases:
+  - La defensa del puente
+holder: "[[gens/characters/orrik_de_issardi]]"
+type: merit
+grade: 2
+when: 12500
+consumes:
+  - "[[gens/badges/orrik_de_issardi/primera_guardia]]"
+  - "[[gens/badges/orrik_de_issardi/el_paso_nevado]]"
+about:
+  - "[[chronicon/events/caida_del_puente]]"
+---
+# La defensa del puente
+
+Contuvo el asalto hasta que cruzó el último refugiado.
+
+## History
+
+| event | change |
+|---|---|
+| [[chronicon/events/reparto_de_insignias]] | granted |
+```
+
+**Consecuencias.** Corrige D-036, D-065 y D-089. La insignia es una nota autosuficiente que no cambia, así que se puede acuñar tal cual como SBT (D-035).
+
+### D-126 · Concesión de insignias en el MVP
+**Contexto.** Las insignias las mostraba Epos, que está fuera del MVP (D-101). Además, algunas describen algo que también está en la hoja mecánica (ilustrativo: un Talent y una habilidad).
+**Decisión.**
+- El jugador propone y el DJ concede en Mythos, mediante un evento en la escena en curso (D-062, D-079).
+- **Coherencia con Codex**, cuando hay una conexión lógica y a discreción del DJ: al conceder una insignia, Mythos ofrece el cambio en la hoja mecánica; al mejorar una habilidad en la hoja, ofrece la insignia. Si el DJ acepta, ambos van en el mismo evento. Nunca bloquea.
+- **Entrega**: Mythos envía al jugador por Telegram el nombre, el tipo, el nivel y la descripción de la insignia, nunca sus enlaces, que pueden llevar a algo oculto (D-103).
+**Consecuencias.** Corrige D-103. Una vista de las insignias en Opsis queda para después.

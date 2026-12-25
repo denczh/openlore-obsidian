@@ -71,7 +71,7 @@
 | **Topological / Schematic / Cartographic** | Niveles de detalle de Pharos: conexiones y pertenencia sin mapa; mapa con posiciones relativas; coordenadas y polígonos a escala (D-029). |
 | **Lugar** | Entidad principal de Pharos: espacio físico de cualquier escala dentro de la jerarquía geográfica (`container`), que no cambia (D-028, D-093). |
 | **Conexión** | Entidad de Pharos: paso entre dos lugares, con sentido, barreras de Inventarium y tiempo de viaje por modo. Sin conexión no hay movimiento (D-094). |
-| **Enrutador** | Consulta de Pharos que calcula la ruta más rápida entre dos lugares para quien viaja, con sus modos, barreras y conexiones ocultas que conoce. Subir por la jerarquía es implícito; bajar exige conexiones (D-095). |
+| **Enrutador** | Consulta de Pharos que calcula la ruta más corta entre dos lugares para quien viaja, con los bloqueos temporales señalados, y una alternativa sin bloqueos; tiene en cuenta sus modos, las barreras y las conexiones ocultas que conoce. Subir por la jerarquía es implícito; bajar exige conexiones (D-095). |
 | **Plano** | Plano local de un lugar Schematic, en metros: fondo y tamaño en la sección Plane; sus hijos se sitúan en él con su sección Shape y sus muros, en Walls (D-099, D-119). |
 | **Muro** | Cualquier límite que impide el paso o la vista, en la sección Walls del plano de un lugar Schematic; con identidad o estado, se modela como conexión (D-119). |
 | **Ubicación** | Relación `location` de Nexus: dónde está un personaje, un objeto o un inventario respecto a un lugar, una conexión, un objeto o un personaje, con una posición precisa opcional en la sección Spot (D-112, D-121). |
@@ -82,8 +82,11 @@
 | **Basic / Behavioral / Agentive** | Niveles de detalle de una criatura de Census: solo características; con roles; con agenda, apta para simulación con agentes (D-029, D-031). |
 | **Recognized / Distinguished / Immortal** | Niveles de Gens: con nombre y seguimiento; con insignias; llevado a blockchain (D-035). |
 | **Immortal** | Nivel 3 de Gens: el personaje (NFT principal) y sus insignias (SBT vinculados a él) se llevan a blockchain. Puede ser un PJ o un PNJ. Servicio bajo demanda, fuera del MVP (D-035). Queda vinculado a su saga, en su salón de la fama (D-057). |
-| **Insignia** | Registro autocontenido de un momento de la historia de un personaje (batalla, lugar visitado, relación…), con nombre, nivel (★ a ★★★) y texto. Prowess, meritorias (Experience, Achievement, Merit, Champion) o Standing, sociales (Community, Cause, Partnership, Leadership, Legacy); opcional; vive en Gens (D-036). |
-| **Consumir** | Usar insignias de nivel inferior para obtener una de nivel superior; ya no pueden volver a usarse para ese fin, pero no cambian ni desaparecen (D-036). |
+| **Insignia** | Nota de Gens que describe una experiencia de un personaje (batalla, lugar visitado, relación…) en un momento concreto. Tiene tipo y nivel (`grade`, de 1 a 3) y no cambia. Es de la familia Prowess o de Standing; opcional (D-036, D-125). |
+| **Prowess** | Familia de insignias de logro: Experience, Achievement, Merit, Champion. Reflejan la solidez interior del personaje (D-036). |
+| **Standing** | Familia de insignias de rango: Work, Talent, Community, Speciality, Venture, Cause, Partnership, Mastery, Business, Leadership, Legacy. Reflejan su posición en la sociedad (D-036). |
+| **Scars** | Nombre reservado para las insignias de estado, fuera del MVP (D-036). |
+| **Consumir** | Usar insignias de nivel inferior para obtener una de nivel superior. Cada una se consume una sola vez, y no cambia ni desaparece (D-036). |
 | **Legacy** | Insignia Standing que da al personaje un PNJ heredero; al morir, el heredero recibe insignias nuevas y posesiones a discreción del DJ (D-038). |
 | **Reto opcional** | Misión secundaria o subtrama que el DJ propone desde Mythos y el jugador acepta en Epos. Cada jugador ve una lista distinta según el lugar donde está su personaje; se juega con el DJ humano o de forma desatendida con la IA de Mythos como DJ. Da insignias (D-037, D-045). |
 | **Propuesta** | Cambio de estado surgido del juego individual entre sesiones; solo es canónico cuando el DJ lo acepta, como una PR (D-037). |
@@ -110,6 +113,8 @@
 | **Agenda** | Entidad de Census: franjas de lugares y actividades en el ciclo de 1000 vectums, enlazada a un individuo, un rol, un lugar o un personaje de Gens. Base (siempre activa) o eventual (la activa un evento y caduca). Con una agenda base efectiva, la criatura es Agentive (D-032, D-082). |
 | **Inventario** | Entidad de Inventarium que agrupa objetos (el equipo de un personaje, lo que hay en una habitación). Todo objeto está siempre en alguno (D-034). |
 | **Inventory / Singular / Interactive** | Niveles de detalle de Inventarium: línea de un inventario; objeto con identidad propia; objeto con máquina de estados (D-034). |
+| **Transición** | Paso de un objeto de un estado a otro, con nombre, condiciones y efectos. La lanza el DJ o el efecto de un evento, y Mythos aplica sus efectos (D-123). |
+| **Bloqueo temporal** | Lugar o conexión con `access: blocked`, o barrera que quien viaja no puede pasar. La ruta más corta lo señala y la alternativa lo evita (D-095). |
 | **Singularizar** | Acción del DJ por la que un objeto de un inventario pasa a tener identidad propia (nivel Singular, D-034). |
 | **ABM** | Agent-Based Model: simulación basada en agentes; en Openlore, los personajes con agenda podrán ser visualizados en tiempo real en el mapa (D-032). |
 | **PJ / PNJ** | Personaje jugador / personaje no jugador. |

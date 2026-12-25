@@ -13,8 +13,11 @@ Aplicación de escritorio que sirve de orquestador de todos los servidores al **
 - Mantener siempre una escena en curso en el tronco principal, para que registrar un evento sea añadirlo a ella (D-079).
 - Presentar y editar el diario del director, que Chronicon guarda en la nota de sesión (D-086).
 - Registrar hechos canónicos a través de las herramientas de los servidores.
+- Lanzar las transiciones de los objetos (D-123): avisar al DJ de las condiciones que no se cumplen, mostrarle los efectos y, si acepta, aplicarlos en los servidores en un mismo evento, todos o ninguno.
+- Mostrar al DJ las rutas de Pharos: la más corta, con sus bloqueos temporales señalados, y la alternativa sin bloqueos (D-095).
 - Con IA: narración a partir del estado estructurado, sugerencias al DJ. Al narrar un PNJ, la IA recibe lo que sabe ese PNJ (Vigil, D-052).
 - Registrar en Vigil a los nuevos conocedores cuando se revela información, también entre jugadores (D-052).
+- Conceder insignias (D-126): avisar si no se cumplen las reglas de su tipo, sin bloquear; ofrecer el cambio relacionado en la hoja de Codex y, al mejorar una habilidad, la insignia; enviarla al jugador por Telegram. Si un personaje se renombra, renombrar su carpeta de insignias (D-125).
 - IA con DJ humano (D-076): la IA sugiere y el DJ decide; cada función se activa o desactiva. Consultas del DJ por voz o teclado, respondidas en su panel; preparación de escenas, batallas, PNJ en foco e inventarios; narración bajo demanda; resumen de la sesión para el DJ y para cada jugador. Lo que el DJ acepta se materializa en los servidores mediante un evento.
 - Modelo de IA en la nube con la clave de API del DJ, sin atarse a un proveedor; transcripción con un modelo local; modo manual si la IA no está disponible; límite de gasto del juego desatendido (D-077).
 - Montar el contexto de la IA (D-078): para las tareas acotadas, prepararlo de forma determinista a partir de la escena y actualizarlo con cada evento; para las abiertas, dar a la IA las herramientas MCP de solo lectura de los servidores. La IA nunca escribe: Mythos aplica lo que el DJ acepta.

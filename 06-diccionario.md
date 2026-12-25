@@ -1,6 +1,6 @@
 # Openlore — Diccionario de propiedades
 
-*Actualizado: 2026-12-23. Lo fija D-089; 04-decisiones.md prevalece sobre este documento.*
+*Actualizado: 2026-12-24. Lo fija D-089; 04-decisiones.md prevalece sobre este documento.*
 
 Lista común a toda la bóveda de una saga: fija el nombre, el tipo y el formato de cada propiedad del frontmatter, sea cual sea el servidor (D-053), y los encabezados fijos del cuerpo de cada tipo de nota. Mythos escribe el diccionario efectivo (núcleo y extensiones) en `.obsidian/types.json` de cada bóveda.
 
@@ -14,7 +14,7 @@ Lista común a toda la bóveda de una saga: fija el nombre, el tipo y el formato
 - **Valores de enumeración**: inglés, minúsculas, `snake_case`; nunca `true`, `false`, `yes`, `no` ni `null` como texto.
 - Una propiedad opcional vacía se omite.
 - El tipo de entidad no es una propiedad: se deduce de la ruta.
-- **Subcarpetas**: solo por tipo de entidad, nunca por propiedades editables, porque el `id` es la ruta. Nexus: `nexus/relations/` y `nexus/types/`. Pharos: `pharos/places/`, `pharos/connections/` y `pharos/areas/`. Semillas: `seminarium/<rama>/` y `seminarium/<rama>/<semilla>/` (D-110).
+- **Subcarpetas**: solo por tipo de entidad, nunca por propiedades editables, porque el `id` es la ruta. Nexus: `nexus/relations/` y `nexus/types/`. Pharos: `pharos/places/`, `pharos/connections/` y `pharos/areas/`. Inventarium: `inventarium/inventories/` e `inventarium/objects/`. Vigil: ninguna. Gens: `gens/characters/` y `gens/badges/<personaje>/`, excepción por personaje (D-125). Semillas: `seminarium/<rama>/` y `seminarium/<rama>/<semilla>/` (D-110).
 
 ## Tipos y formatos
 
@@ -39,7 +39,7 @@ Lista común a toda la bóveda de una saga: fija el nombre, el tipo y el formato
 | `detail` | texto | Pharos: `topological`, `schematic`, `cartographic`. Census: `basic`, `behavioral`, `agentive`. Inventarium: `singular`, `interactive` (el nivel 1 no es nota). Gens: `recognized`, `distinguished`, `immortal`. | Lugar, criatura, objeto, personaje | D-029, D-034, D-035 |
 | `label_detail` | texto | `identity`, `impressionist`, `realist` | Lugar, criatura, objeto, personaje, relación de Nexus | D-029, D-030 |
 | `labels` | lista | Etiquetas estáticas. Las dinámicas, en Labels y History. | Lugar, conexión y área de Pharos, criatura, objeto, personaje, relación de Nexus | D-030, D-093, D-094 |
-| `type` | texto | Vocabulario libre de subtipo, con sugerencia de los ya usados. | Relación de Nexus, lugar, área | D-014, D-040, D-093 |
+| `type` | texto | Vocabulario libre de subtipo, con sugerencia de los ya usados. | Relación de Nexus, lugar, área, insignia | D-014, D-040, D-093, D-125 |
 | `kind` | texto | Enumeración cerrada propia de cada tipo de entidad (ver más abajo). | Trama, relación de Nexus, agenda | D-039, D-080, D-082 |
 | `parent` | enlace | Entidad del mismo tipo de la que deriva. | Cultura, idioma, religión, rol | D-051 |
 | `container` | enlace | Contenedor del mismo tipo. | Lugar, escena, trama | D-065 |
@@ -76,7 +76,17 @@ Lo que abarca un área no es una propiedad: es una relación estructural de Nexu
 
 ### Gens
 
-Solo las comunes (`detail`, `label_detail`, `labels`).
+El personaje, solo las comunes (`detail`, `label_detail`, `labels`).
+
+| Propiedad | Tipo | Valores o formato | Entidad | Origen |
+|---|---|---|---|---|
+| `holder` | enlace | El personaje. | Insignia | D-065, D-125 |
+| `type` | texto | `experience`, `achievement`, `merit`, `champion`, `work`, `talent`, `community`, `speciality`, `venture`, `cause`, `partnership`, `mastery`, `business`, `leadership`, `legacy`; en el MVP, solo estos. | Insignia | D-036, D-125 |
+| `grade` | número | Nivel: 1, 2 o 3, según el tipo; lo escribe Gens. | Insignia | D-036, D-125 |
+| `when` | vectum | Momento vivido. | Insignia | D-060, D-125 |
+| `when_from`, `when_to` | vectum | Intervalo, si es impreciso. | Insignia | D-060, D-125 |
+| `consumes` | lista de enlaces | Insignias que gastó; opcional. | Insignia | D-036, D-125 |
+| `about` | lista de enlaces | Entidades de las que trata, incluido el evento vivido; opcional. | Insignia | D-125 |
 
 ### Census
 
@@ -237,7 +247,8 @@ Solo las comunes (`detail`, `label_detail`, `labels`).
 | Registro de características del lugar (Census) | **Invariants** (`culture` · `invariant` · `prevalence`): cambio local de `prevalence` | D-043 |
 | Agenda | **Slots** (`from` · `to` · `place` · `activity` · `mode`, opcional: modos de viaje separados por comas); **History** | D-082, D-095 |
 | Inventario | **Items** (`name` · `quantity`); **History** | D-034 |
-| Objeto de nivel 3 | **States** (una línea por estado: nombre y propiedades `light`, `blocks`); **Transitions** (opcional); **Labels**; **History** | D-034, D-120 |
+| Objeto de nivel 3 | **States** (una línea por estado: nombre y propiedades `light`, `blocks`); **Transitions** (opcional; una línea por transición: nombre, origen `→` destino, con varios orígenes separados por comas o `any`; debajo, líneas `if` y `do`); **Labels**; **History** | D-034, D-120, D-123 |
+| Insignia | **History** (una sola línea: el evento de concesión); la descripción es obligatoria | D-125 |
 | Hoja mecánica | Secciones del paquete; **History** | D-072 |
 | Tablero | **Moves** (`seq` · `turn` · `character` · `x` · `y`, en metros del plano del lugar) | D-067, D-072, D-106 |
 
@@ -248,11 +259,10 @@ Carpeta común `attachments/` en la raíz; la ruta refleja el `id` del dueño y 
 
 ## Pendiente
 
-- Formato de **Transitions**; columnas de **Rolls**.
+- Columnas de **Rolls**.
 - Secciones de los personajes de Gens.
-- Insignias de Gens: sección de la nota del personaje o una nota por insignia.
 - Roles de una criatura: propiedad de Census o relación de Nexus.
 - Características de un individuo: frontmatter, como extensión de la saga, o cuerpo.
 - Tipo de `labels` si la jerarquía de etiquetas hace de ellas entidades.
-- Subcarpetas de Gens, Census, Inventarium y Vigil.
+- Subcarpetas de Census.
 - Plantilla de tipo de Nexus con nombre fijo para lo que abarca un área (D-093).

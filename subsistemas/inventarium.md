@@ -1,6 +1,6 @@
 # Inventarium — Objetos
 
-*Estado: ficha de propósito; niveles de detalle definidos (D-034); referencias de pertenencia en la parte hija (D-065); nombres de propiedades (D-089); estados (D-120), ubicación (D-121) y fuentes de luz (D-122).*
+*Estado: ficha de propósito; niveles de detalle definidos (D-034); referencias de pertenencia en la parte hija (D-065); nombres de propiedades (D-089); estados (D-120), ubicación (D-121), fuentes de luz (D-122), transiciones (D-123) y catálogo MCP (D-124).*
 
 ## Propósito
 
@@ -23,7 +23,12 @@ El nivel se asigna objeto por objeto y puede subir durante el juego por un event
 - Al cambiar de manos, un objeto siempre cambia de inventario: una línea de nivel 1 se da de baja en uno y de alta en otro; un objeto de nivel 2 o 3 cambia su enlace. Al singularizar, la línea se da de baja y nace la nota del objeto, que enlaza al mismo inventario, en el mismo evento.
 - Los cambios tienen historial con referencia al evento de Chronicon (D-030). El historial está donde está el dato: líneas de nivel 1, en el inventario; cambios de inventario de un objeto de nivel 2 o 3, en el objeto (D-065).
 - El mobiliario es de nivel 1 mientras sea una lista sin descripción; con descripción, nivel 2; con estados, nivel 3.
-- Nivel 3: el estado actual es la etiqueta dinámica reservada `state` (D-120). La máquina de estados es una regla del mundo (D-024); las condiciones se resuelven en el servidor que corresponda (posesión en Nexus, tiradas en Codex).
+- Nivel 3: el estado actual es la etiqueta dinámica reservada `state` (D-120). La máquina de estados es una regla del mundo (D-024); sus transiciones las fija D-123.
+
+## Carpetas (D-089)
+
+- `inventarium/inventories/`: los inventarios, con sus líneas de nivel 1.
+- `inventarium/objects/`: los objetos de nivel 2 y 3. Subir de nivel, cambiar de lugar o de manos no mueve la nota.
 
 ## Estados (D-120)
 
@@ -31,7 +36,14 @@ El nivel se asigna objeto por objeto y puede subir durante el juego por un event
 - El estado vigente va en la etiqueta reservada `state`; sus cambios, en History, con su evento.
 - **Transitions** es opcional: sin ella, el DJ cambia el estado libremente, mediante un evento.
 - Un objeto puede representar un conjunto, con un solo estado y una sola ubicación.
-- `inventarium.state(object)`, para condiciones; `inventarium.set_state(object, state)`, como efecto (nombres provisionales).
+
+## Transiciones (D-123)
+
+- Una línea por transición: nombre, origen (`any` o varios separados por comas) `→` destino; debajo, sus condiciones (`if`) y sus efectos (`do`), en el lenguaje común (D-083). `actor` es quien la provoca.
+- La lanza el DJ o el efecto de un evento, nunca ella sola en el MVP. Las condiciones no obligan al DJ: Mythos avisa. Al enrutador sí le obligan, y una condición en prosa no se cumple.
+- Las tiradas no son condiciones: siguen el flujo de D-105 y el DJ lanza la transición según el resultado.
+- Inventarium devuelve los efectos y Mythos los aplica en un mismo evento, todos o ninguno.
+- Una transición puede lanzar otra; cada una, como mucho una vez por evento.
 
 ## Ubicación (D-121)
 
@@ -44,6 +56,15 @@ El nivel se asigna objeto por objeto y puede subir durante el juego por un event
 - Un objeto de nivel 1 nunca da luz: para encenderlo, el DJ lo singulariza.
 - Una fuente cuenta en el lugar donde está, también si la lleva un personaje.
 - El consumo de las fuentes queda fuera del MVP.
+
+## Catálogo MCP (D-124)
+
+Nombres provisionales.
+
+- Condiciones: `inventarium.state`, `inventarium.label`, `inventarium.labeled`, `inventarium.has(character, object)` (lo lleva encima; solo objetos con `id`).
+- Efectos: `trigger` (la transición, con sus efectos), `set_state` (solo el estado), `set_label`, `move`, `add_item`, `remove_item`.
+- Operación: `create_inventory`, `create_object`, `edit_object`, `singularize`.
+- Lectura: `contents(inventory)`, `transitions_of(object, actor?)`.
 
 ## Responsabilidades
 
@@ -61,9 +82,7 @@ El nivel se asigna objeto por objeto y puede subir durante el juego por un event
 
 ## Preguntas abiertas
 
-- Cómo se ejecutan los efectos de una transición en otros servidores (una criatura que aparece, un objeto que queda a la vista).
-- Formato de la sección **Transitions** (D-120); sus condiciones y efectos usan el lenguaje común (D-083).
-- Resto del catálogo MCP (D-083, D-120).
+- Después del MVP: consumo de las fuentes de luz (D-122) y avisos de transiciones cuyas condiciones se cumplen (D-123).
 
 ## Fronteras
 
