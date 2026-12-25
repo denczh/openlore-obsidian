@@ -8,10 +8,10 @@
 
 - **Catálogo de tipos de acción** por sistema de juego: parámetros (en JSON Schema, D-070), si exige tirada, precondiciones, fórmula de tirada, fuentes de modificadores y efectos (D-067).
 - Primeros paquetes: **Daggerheart** y, después, el **Year Zero Engine** con una aventura de Tales from the Loop (D-073).
-- **Paquetes de reglas** reutilizables, en YAML y fuera de la bóveda, que Codex instala y la saga referencia; cada campaña fija su versión (D-071). El paquete declara también, de forma neutral, la presentación de la hoja (D-114).
+- **Paquetes de reglas** reutilizables, en YAML y fuera de la bóveda, que Codex instala y cada campaña referencia, con su versión fijada (D-071). El paquete declara también, de forma neutral, la presentación de la hoja (D-114).
 - **Lenguaje de expresiones limitado** (dados, aritmética, comparaciones, referencias) y **primitivas** versionadas del núcleo para las mecánicas especiales (D-071). El lenguaje se extiende a las condiciones de todos los servidores (D-083).
 - **Resultados graduados** por tipo de acción; **efectos solo mecánicos**; modificadores declarados por fuente, incluido el entorno a partir de etiquetas de Pharos (D-071).
-- **Estado mecánico de la campaña** como notas en `codex/` (D-072): una nota de sistema con el paquete y su versión (`rules_package`, `rules_version`) y el estado mecánico de la campaña que no es de ningún personaje (ilustrativo: el Miedo de Daggerheart), con su **History**; una hoja mecánica por personaje, con estadísticas en el frontmatter, cuyos nombres y tipos declara el paquete como extensión del diccionario (D-089), e historial del estado mutable en la sección **History**; un tablero por escena, que enlaza su escena (`scene`), con la tabla de movimientos en la sección **Moves** (`turn`, `character`, `cell`).
+- **Estado mecánico de la campaña** como notas en `codex/` (D-072): una nota de sistema con el paquete y su versión (`rules_package`, `rules_version`) y el estado mecánico de la campaña que no es de ningún personaje (ilustrativo: el Miedo de Daggerheart), con su **History**; una hoja mecánica por personaje, con estadísticas en el frontmatter, cuyos nombres y tipos declara el paquete como extensión del diccionario (D-089), e historial del estado mutable en la sección **History**; un tablero por escena, que enlaza su escena (`scene`), con la tabla de movimientos en la sección **Moves** (`seq`, `turn`, `character`, `x`, `y`).
 - Herramientas (nombres provisionales): `list_action_types(system)`, `propose(action)` (valida y devuelve la tirada con sus modificadores, sin tirar), `resolve(action, proposal)` (tira) y `turn_order(scene)` (D-067).
 - **Validación por escena**: respuesta negativa si la acción implica un personaje o un objeto que no pertenece a la escena. Un objeto pertenece a la escena si está en el inventario de un participante o del lugar de la escena (D-062, D-067).
 - **Turnos e iniciativa**, según cada sistema. Con DJ humano, Codex los propone y el DJ puede alterarlos o ignorarlos (D-067). En el MVP no hay turnos ni iniciativa formales (D-106).
@@ -32,6 +32,7 @@
 
 - Cómo añade una campaña sus reglas propias sobre un paquete (D-071). Fuera del prototipo: el DJ las incluye a mano (D-117).
 - Catálogo MCP de Codex para el MVP (D-083).
+- Hoja de Daggerheart: incluye los ganchos, las motivaciones y el trasfondo de su sistema (D-127).
 - Revisión legal de las licencias de cada sistema (D-071).
 - Forzar la tirada (Year Zero Engine): decisión del jugador después de tirar, con coste mecánico; cómo entra en el flujo de D-068 (D-073). Después del prototipo.
 - Ayuda de otros personajes que añade dados a la tirada de un actor: la acción estructurada solo tiene un `actor` (D-070, D-073). Después del prototipo.

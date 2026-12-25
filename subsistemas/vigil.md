@@ -72,7 +72,7 @@ Nombres provisionales.
 - **Consultas para condiciones** (D-083): `vigil.knows(who, intel)` (personaje, organización o conjunto; basta con uno), `vigil.public(intel, place)`, `vigil.disclosed(intel)`.
 - **Escrituras usables como efectos**: `vigil.grant_knowledge(intel, holders, how, by?, via?)` (`holders` puede ser `scene.attended`; si ya la conocía, no se añade), `vigil.publish(intel, place)`, `vigil.disclose(intel)`. Un efecto no crea información: la del guion se escribe de antemano, sin conocedores, y los efectos la conceden.
 - **Operación** (Mythos y el DJ): `record_intel(statement, about?, conceals?, accuracy, restricted, public_in?)`, `edit_intel(intel, …)` (`known_by` no se edita), además de las tres escrituras anteriores.
-- **Consultas de lectura** (Mythos y la IA): `what_knows(holder, about?, at?)`, `who_knows(intel | entity, at?)`, `public_intel(place, at?)`, `player_view(player)` (nunca con `accuracy`, D-075), `knowledge_gap(a, b)` (avisos narrativos, D-040). La IA solo recibe estas (D-078).
+- **Consultas de lectura** (Mythos y la IA): `what_knows(holder, about?, at?)`, `who_knows(intel | entity, at?)`, `public_intel(place, at?)`, `player_view(character)` (nunca con `accuracy`, D-075), `knowledge_gap(a, b)` (avisos narrativos, D-040). La IA solo recibe estas (D-078).
 
 ## Qué NO hace
 

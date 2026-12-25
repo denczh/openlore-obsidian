@@ -26,7 +26,7 @@ Reglas:
 
 ## Clases de relación (D-039)
 
-- **Estructurales** (`kind: structural`): las crea el propio sistema (Census↔Gens, D-025; estadísticas de Codex, D-011; inventario↔dueño, D-034; características↔lugar, D-031). Pueden no tener descripción.
+- **Estructurales** (`kind: structural`): las crea el propio sistema (Census↔Gens, de tipo `same_being`, con `creature` y `character`, plantilla de serie, D-025, D-128; estadísticas de Codex, D-011; inventario↔dueño, D-034; características↔lugar, D-031). Pueden no tener descripción.
 - **Narrativas** (`kind: narrative`): forman parte de la historia.
 
 Las estructurales se pueden filtrar en las consultas y en el grafo.

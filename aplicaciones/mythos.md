@@ -17,7 +17,11 @@ Aplicación de escritorio que sirve de orquestador de todos los servidores al **
 - Mostrar al DJ las rutas de Pharos: la más corta, con sus bloqueos temporales señalados, y la alternativa sin bloqueos (D-095).
 - Con IA: narración a partir del estado estructurado, sugerencias al DJ. Al narrar un PNJ, la IA recibe lo que sabe ese PNJ (Vigil, D-052).
 - Registrar en Vigil a los nuevos conocedores cuando se revela información, también entre jugadores (D-052).
+- Orquestar la creación de un personaje (D-128): en un mismo evento, su entrada de Census si no existe, su nota de Gens y la relación `same_being`; ayudar al DJ a convertir el trasfondo relevante de la hoja en hechos de Vigil, Chronicon y Nexus y en insignias.
 - Conceder insignias (D-126): avisar si no se cumplen las reglas de su tipo, sin bloquear; ofrecer el cambio relacionado en la hoja de Codex y, al mejorar una habilidad, la insignia; enviarla al jugador por Telegram. Si un personaje se renombra, renombrar su carpeta de insignias (D-125).
+- Ofrecer Prologue en la primera sesión de un personaje en la campaña y Epilogue cuando termina su papel, y avisar si falta la pareja (D-129).
+- Al registrar la muerte de un personaje, recordar al DJ lo pendiente: Epilogue, cuerpo, relaciones, posesiones y heredero, sin automatismos (D-130).
+- Componer el recorrido vital de un personaje a partir de sus insignias (D-127); su visualización está por diseñar.
 - IA con DJ humano (D-076): la IA sugiere y el DJ decide; cada función se activa o desactiva. Consultas del DJ por voz o teclado, respondidas en su panel; preparación de escenas, batallas, PNJ en foco e inventarios; narración bajo demanda; resumen de la sesión para el DJ y para cada jugador. Lo que el DJ acepta se materializa en los servidores mediante un evento.
 - Modelo de IA en la nube con la clave de API del DJ, sin atarse a un proveedor; transcripción con un modelo local; modo manual si la IA no está disponible; límite de gasto del juego desatendido (D-077).
 - Montar el contexto de la IA (D-078): para las tareas acotadas, prepararlo de forma determinista a partir de la escena y actualizarlo con cada evento; para las abiertas, dar a la IA las herramientas MCP de solo lectura de los servidores. La IA nunca escribe: Mythos aplica lo que el DJ acepta.
@@ -65,6 +69,7 @@ Sistema de juego propio para Foundry VTT: pieza propia y cliente de Mythos, que 
 - Modo solitario con IA como narradora: se resuelve con el juego desatendido (D-045).
 - ¿Embebe los servidores o los lanza como procesos?
 - Plataforma por la que se distribuyen las sagas y las contribuciones (D-087).
+- Cómo pasa un personaje de una campaña a la siguiente con sus insignias: cada campaña es una rama de la saga (D-059) y lo jugado solo vuelve como contribución (D-056, D-087). Posible vía: que una campaña parta de otra (D-129).
 
 Después del MVP (D-101):
 

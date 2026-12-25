@@ -2,7 +2,7 @@
 
 ## Propósito
 
-Memoria narrativa de los **personajes con nombre** de una saga a los que se hace seguimiento (D-025), PJs y PNJs, sean de la especie que sean: información rica y capacidad de establecer relaciones complejas (D-010). Capa de mundo físico, agnóstico de reglas (D-011). Gens es una especialización de Census (D-025), pero tiene su propio eje de niveles: no hereda el de Census (D-029).
+Memoria narrativa de los **personajes con nombre** de una saga a los que se hace seguimiento (D-025), PJs y PNJs, sean de la especie que sean, con capacidad de establecer relaciones complejas (D-010). Guarda lo que no depende de las reglas del juego: su identidad y su recorrido vital, descrito en insignias (D-127). Capa de mundo físico, agnóstico de reglas (D-011). Gens es una especialización de Census (D-025), pero tiene su propio eje de niveles: no hereda el de Census (D-029).
 
 ## Quién entra en Gens (D-025)
 
@@ -11,6 +11,7 @@ Memoria narrativa de los **personajes con nombre** de una saga a los que se hace
 - Al ponerse el **foco** en un PNJ de Census: se le asigna automáticamente un nombre, se crea su entrada en Gens y se crea en Nexus la relación entre su entrada de Census y la de Gens.
 - El foco lo pone el DJ, humano o IA. El nombre lo genera Cultus a partir de la cultura del PNJ (D-026).
 - Todo personaje de Gens tiene también entrada en Census, incluidos los presentes desde el comienzo (D-026).
+- La creación la dirige el DJ y la orquesta Mythos en un mismo evento: entrada de Census si no existe, nota de Gens y relación `same_being` de Nexus. Lo relevante del trasfondo de la hoja de Codex se convierte en `intel` de Vigil, tramas de Chronicon, relaciones de Nexus e insignias Experience (D-128).
 - Las características y los roles de un personaje son los de su entrada en Census. Su pertenencia a una cultura, a una religión y a organizaciones son relaciones de Nexus (D-023, D-039, D-050). Por eso las normas de su cultura le afectan igual que a cualquier miembro de Census (D-027, D-043).
 
 ## Niveles (D-029, D-035)
@@ -18,10 +19,16 @@ Memoria narrativa de los **personajes con nombre** de una saga a los que se hace
 En la nota, el nivel va en `detail` (`recognized`, `distinguished`, `immortal`; D-089).
 
 - **1 · Recognized**: el personaje recibe un nombre. Los PJs y los PNJs de Census que reciben el foco tienen nombre en Gens y se hace seguimiento de su historia: son susceptibles de recibir insignias.
-- **2 · Distinguished**: recibe insignias por su historia y sus logros (D-036).
+- **2 · Distinguished**: recibe insignias por su historia y sus logros (D-036). Las de la familia Arc no cuentan (D-129).
 - **3 · Immortal**: el personaje (NFT principal) y sus insignias (SBT vinculados a él) se llevan a blockchain, como servicio bajo demanda. Puede ser un PJ, ligado a su jugador, o un PNJ, a iniciativa del DJ. Excepción a D-029: no mide detalle, sino perdurabilidad y propiedad. Como en todos los ejes, exige haber pasado por los niveles 1 y 2. A la cadena van hechos e insignias, no la geografía de Pharos. Las insignias registran momentos, así que ninguna queda invalidada por cambios posteriores en la bóveda. El personaje inmortalizado queda vinculado a su saga, en su salón de la fama, y da a su jugador participación en los derechos de la saga (D-057). Fuera del MVP (D-008).
 
-## Insignias (D-036, D-125, D-126)
+## Nota del personaje (D-127)
+
+- En `gens/characters/`. Propiedades: `kind` (`pc` o `npc`, obligatoria), `detail`, `label_detail` y `labels`.
+- Descripción libre y opcional; en un PNJ, lo que ayude a interpretarlo con cualquier sistema. Secciones: solo **Labels** e **History**.
+- El **recorrido vital** son sus insignias ordenadas por su momento: se calcula y no se guarda. Un momento anterior a la campaña es una insignia con un `when` anterior.
+
+## Insignias (D-036, D-125, D-126, D-129)
 
 - Los personajes se construyen a base de experiencias, descritas en insignias: batallas, lugares visitados, relaciones, cualquier momento que el jugador decida registrar, también negativo. En una línea de tiempo, cuentan quién fue el personaje.
 - Registran un momento, no un estado vigente; el estado vive donde corresponde (Nexus, etiquetas, Codex).
@@ -83,13 +90,33 @@ Reflejan la relación del personaje con la sociedad en la que vive, así que exi
 - **Mastery**: alcanza la maestría en una habilidad plenamente desarrollada, con una obra maestra. Da acceso a trabajos mejor remunerados.
 - **Business**: es propietario de un negocio, que le da una fuente de recursos fija. Depende del lugar y exige una inversión de capital.
 - **Leadership**: se convierte en líder reconocido de un movimiento político, con seguidores fieles, capacidad de convocatoria y opinión respetada en ciertas esferas. Exige un acto relevante por la causa. Depende de una relación de Nexus.
-- **Legacy**: dispone de un PNJ heredero. Exige una propiedad en común (ilustrativo: una vivienda familiar). Al morir, sus insignias se conservan cerradas y el heredero recibe insignias nuevas y posesiones, a discreción del DJ (D-038).
+- **Legacy**: dispone de un PNJ heredero. Exige una propiedad en común (ilustrativo: una vivienda familiar). El heredero consta como una relación narrativa de Nexus. Al morir el personaje, sus insignias se conservan y el heredero recibe insignias nuevas y posesiones, a discreción del DJ (D-038, D-130).
 
 En Venture, Cause y Partnership, el DJ decide cuánto se arriesga y si hay tirada. Si falla, los recursos se pierden y no hay insignia.
 
+### Arc (D-129)
+
+Abren y cierran cada etapa del personaje. Sin `grade`, no consumen ni se consumen.
+
+- **Prologue**: en su primera sesión en una campaña; da contexto a su llegada.
+- **Epilogue**: cuando termina su papel, por fin de campaña, retirada o muerte.
+- Puede haber varios pares; un arco es lo que queda entre los dos y se calcula. Tras un Epilogue, no recibe insignias hasta un nuevo Prologue; Mythos avisa, sin bloquear.
+
+## Muerte (D-130)
+
+- Etiqueta dinámica reservada `life` (`alive`, `dead`); sin ella, está vivo. La cambia un evento, también para volver a la vida. Codex no la cambia por su cuenta: lo decide el DJ.
+- Mythos recuerda al DJ lo pendiente (Epilogue, cuerpo, relaciones, posesiones, heredero), sin automatismos.
+
+## Catálogo MCP (D-131)
+
+- **Condiciones**: `gens.label(character, name)`, `gens.labeled(character, label)`, `gens.alive(character)`.
+- **Efectos**: `gens.set_label(character, name, value)`.
+- **Operación** (Mythos y el DJ): `create_character`, `edit_character`, `grant_badge(character, name, type, description, when?, consumes?, about?)`.
+- **Lectura** (Mythos y la IA): `characters(kind?, alive?)`, `profile(character)`, `badges(character, type?, available?)`, `history(character)`.
+
 ## Responsabilidades (según notas)
 
-- Voz, motivaciones, manías, qué temen, qué desean. Sus secretos son información restringida de Vigil (D-052).
+- Identidad y recorrido vital de los personajes (D-127). Sus secretos son información restringida de Vigil (D-052).
 - Etiquetas: eje común Identity, Impressionist, Realist (D-029, D-030). Nivel en `label_detail`; estáticas en `labels` (D-089).
 - Renderizaciones para jugadores bajo demanda (servicio común de imágenes, D-019).
 
@@ -99,7 +126,7 @@ En Venture, Cause y Partnership, el DJ decide cuánto se arriesga y si hay tirad
 - Dónde está un personaje → **Nexus** (D-112, D-121); la posición calculada de un PNJ, de **Census** (D-032).
 - Criaturas sin seguimiento → **Census**.
 - Objetos → **Inventarium**.
-- Estadísticas y su resolución → **Codex** (D-011, D-024).
+- Estadísticas y su resolución, y los ganchos, motivaciones y trasfondo que pida cada sistema → **Codex** (D-011, D-024, D-127).
 - Relaciones con otras entidades (personas, criaturas, lugares, objetos, culturas) → **Nexus** (D-014).
 - Qué sabe cada personaje y sus secretos → **Vigil** (D-052).
 - Idioma, religión y generación de nombres → **Cultus** (D-022).
@@ -107,8 +134,6 @@ En Venture, Cause y Partnership, el DJ decide cuánto se arriesga y si hay tirad
 
 ## Preguntas abiertas
 
-- Secciones del cuerpo de la nota del personaje (voz, motivaciones, manías, temores, deseos) (D-089).
-- Catálogo de consultas y herramientas MCP (D-083).
 - Después del MVP: tipos de insignia creados por el DJ, insignias para personajes niños y Scars (D-036).
 - Qué hechos se llevan a la cadena (D-035).
 - Si un personaje inmortalizado paga hacia la saga cuando se licencia por separado (D-057).

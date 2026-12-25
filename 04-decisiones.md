@@ -171,12 +171,13 @@ Chronicon registra el evento; Nexus guarda el cambio de la relación con una ref
 - El foco lo pone el **DJ**, sea humano o IA.
 - Todo personaje de Gens tiene también entrada en Census, incluidos los que forman parte de la historia desde el comienzo.
 - El nombre que recibe un PNJ al ponerse en foco lo genera **Cultus** a partir de su cultura.
-- La entrada en Census es **obligatoria**: la herramienta que crea un personaje de Gens crea también su entrada en Census si no existe, y la validación avisa si un personaje no la tiene.
+- La entrada en Census es **obligatoria**: al crear un personaje de Gens, Mythos crea también su entrada en Census si no existe (D-128), y la validación avisa si un personaje no la tiene.
 - Si el personaje no existía en Census (ilustrativo: un PJ), su entrada se crea en nivel Basic con las características que fijen el jugador y el DJ. El DJ puede promocionarla a Behavioral y asignarle roles, como a cualquier criatura (D-031). Así conviven en Census individuos de distintos niveles.
 - El **`id` de Census es la identidad del personaje en las comprobaciones de Cultus** (D-043). Las consultas de Nexus siguen la relación Census↔Gens: una relación registrada con el `id` de Gens cuenta igual que si se hubiera registrado con el de Census.
 **Consecuencias.** Toda entrada de Gens tiene su relación Census↔Gens en Nexus. El foco no se dispara de forma automática por interacción con los PJs: es una acción explícita del DJ, que Mythos debe ofrecer como herramienta; en el juego desatendido, la usa la IA de Mythos (D-045).
 *Traza (2026-11-16): la entrada en Census es obligatoria y se crea con el personaje si no existe; los PJ entran en nivel Basic; el `id` de Census es la identidad del personaje en las comprobaciones de Cultus.*
 *Traza (2026-11-16): el modo solitario se resuelve con el juego desatendido: en él, el foco lo pone la IA de Mythos (D-045).*
+*Traza (2026-12-25): la creación del personaje y de su entrada en Census la orquesta Mythos, no la herramienta de Gens (D-128).*
 
 ### D-027 · Las invariantes son de Cultus
 **Decisión.** Las **invariantes** son normas que impone una cultura. No son imposibilidades: pueden transgredirse, pero la transgresión es tan rara como indique la cultura y tiene consecuencias. Ejemplo ilustrativo: en una cultura monógama, una familia polígama es muy rara y probablemente oculta su relación, porque descubrirla le traería problemas con la justicia. Las invariantes viven en **Cultus**, no en Nexus. Su efecto se deja sentir sobre todo en Census: al crear un individuo a partir de sus características y su cultura, se aplican las invariantes.
@@ -291,7 +292,7 @@ Reglas:
 **Contexto.** D-029 dejó por definir el eje propio de Gens. Como servicio del modelo de negocio (visión, «Personajes inmortalizados»), se quiere dar perdurabilidad y propiedad a los personajes más allá de la campaña y de la cuenta del DJ.
 **Decisión.**
 - **1 · Recognized**: el personaje recibe un nombre. Los PJs y los PNJs de Census que reciben el foco (D-025, D-026) tienen nombre en Gens y se hace seguimiento de su historia: son susceptibles de recibir insignias.
-- **2 · Distinguished**: el personaje recibe insignias por su historia y sus logros (D-036).
+- **2 · Distinguished**: el personaje recibe insignias por su historia y sus logros (D-036). Las de la familia Arc no cuentan (D-129).
 - **3 · Immortal**: el personaje y sus insignias se llevan a blockchain. El personaje es el NFT principal y sus insignias, *soulbound tokens* (SBT, intransferibles) vinculados a él. Es un servicio bajo demanda. Se puede inmortalizar un PJ, ligado a su jugador, o un PNJ, a iniciativa del DJ.
 - El nivel 3 es una excepción a D-029: no mide detalle, sino perdurabilidad y propiedad. Sí respeta que no se pueden saltar niveles: para inmortalizar un personaje, este tiene que haber pasado antes por los niveles 1 y 2 de Gens.
 - A la cadena se llevan **hechos e insignias** (D-036).
@@ -302,6 +303,7 @@ Reglas:
 *Traza (2026-10-14): también se pueden inmortalizar PNJs; el personaje es el NFT principal y sus insignias, SBT vinculados a él; la definición de insignia pasa a D-036.*
 *Traza (2026-10-14): se recogen los niveles 1 y 2, Recognized y Distinguished.*
 *Traza (2026-10-17): se resuelve cómo conviven los personajes inmortalizados con las sagas: vinculados a ellas, salón de la fama y participación en sus derechos (D-057). Desaparece la referencia al marketplace (D-002).*
+*Traza (2026-12-25): las insignias de la familia Arc no elevan el nivel (D-129).*
 
 ### D-036 · Insignias
 **Contexto.** D-035 dejó la insignia por definir.
@@ -309,7 +311,7 @@ Reglas:
 - Los personajes se construyen a base de **experiencias, descritas en insignias**. Muestran lo que no es estadística ni texto de trasfondo: el recorrido vital del personaje (batallas, lugares visitados, relaciones con otros personajes) y, en general, cualquier momento que el jugador decida registrar, también negativo (ilustrativo: «Perdió la mano»).
 - Las insignias de un personaje, en una línea de tiempo, cuentan su historia: para saber quién fue no hay que revisar las sesiones grabadas.
 - Registra un **momento** de la historia del personaje, no un estado vigente. Ejemplo ilustrativo: «Nombrado capitán», no «Es capitán»; perder el rango sería otra insignia, que no anula la anterior.
-- Dos familias: **Prowess** (de logro: la solidez interior del personaje) y **Standing** (de rango: su posición en la sociedad en la que vive). En el MVP, los tipos los fija Openlore:
+- Tres familias: **Prowess** (de logro: la solidez interior del personaje), **Standing** (de rango: su posición en la sociedad en la que vive) y **Arc** (el principio y el final de cada etapa, D-129). En el MVP, los tipos los fija Openlore. Los de Prowess y Standing:
 
 | Familia | Tipo (`type`) | `grade` | Consume | Exige además |
 |---|---|---|---|---|
@@ -347,6 +349,7 @@ Reglas:
 *Traza (2026-10-16): las pruebas secretas de Achievement son información restringida de Vigil (D-052).*
 *Traza (2026-10-19): la línea de tiempo usa el modelo de tiempo de D-060.*
 *Traza (2026-12-24): Standing incorpora Work, Talent, Speciality, Venture, Mastery y Business; cada insignia se consume una sola vez; Merit y Champion dejan de recibirse al terminar una campaña; Scars queda como nombre reservado, fuera del MVP; la insignia puede enlazar otras entidades y su formato lo fija D-125.*
+*Traza (2026-12-25): se añade la familia Arc (D-129).*
 
 ### D-037 · Juego individual entre sesiones
 **Contexto.** Hay jugadores para los que el rol es un pasatiempo de mesa y otros que lo usan para crear historias fantásticas (visión, «Para quién»). Estos últimos necesitan seguir desarrollando a sus personajes sin esperar a la siguiente reunión.
@@ -366,12 +369,13 @@ Reglas:
 ### D-038 · Legacy y herencia
 **Contexto.** La insignia Legacy (D-036) contempla que un PNJ herede al personaje cuando muere. Las insignias no se invalidan ni se transfieren (D-035, D-036).
 **Decisión.**
-- Cuando un personaje muere, sus insignias se conservan como registro de su historia y quedan cerradas: no recibe más.
-- Obtener Legacy significa disponer de un PNJ heredero (ilustrativo: un hijo del matrimonio del personaje u otro PNJ unido a él por un vínculo Partnership).
+- Cuando un personaje muere, sus insignias se conservan como registro de su historia. Lo que cierra la etapa es su Epilogue, no la muerte (D-129).
+- Obtener Legacy significa disponer de un PNJ heredero (ilustrativo: un hijo del matrimonio del personaje u otro PNJ unido a él por un vínculo Partnership). Consta como una relación narrativa de Nexus (D-130).
 - El heredero no recibe las insignias del fallecido: recibe **insignias nuevas** que recogen la herencia. Ningún token se mueve.
 - Las posesiones heredadas siguen las reglas de Inventarium y Nexus (cambio de inventario, D-034).
 - Todo queda a discreción del DJ: qué insignias nuevas recibe el heredero y qué posesiones hereda.
 **Consecuencias.** La herencia es compatible con los *soulbound tokens*. El heredero, si no lo era ya, pasa a tener entrada en Gens.
+*Traza (2026-12-25): la etapa la cierra Epilogue y no la muerte (D-129); el heredero consta en Nexus (D-130).*
 
 ### D-039 · Modelo de relación de Nexus: participantes, posiciones y organizaciones
 **Contexto.** D-014 definía extremos dirigidos o mutuos y dejaba abiertas las relaciones con más de dos extremos y los grupos.
@@ -1255,7 +1259,7 @@ En el juego desatendido (D-045), el flujo es el mismo con la IA como DJ, y el re
 - **Efectos**: no son expresiones, sino **llamadas declaradas a las herramientas de escritura** de cada servidor, con sus argumentos (ilustrativo: `nexus.set_label([[relación]], tension, hostile)`, `vigil.grant_knowledge([[intel]], scene.attended, witnessed)`, `inventarium.move([[copa]], [[inventario]])`, `census.activate_agenda([[asedio]], replace, until: [[fin_del_asedio]])`). El catálogo de efectos es el de las herramientas MCP de escritura. Mythos los aplica mediante un evento; la IA nunca escribe (D-062, D-078).
 - **Referencias de contexto** (ilustrativo: `scene.attended`, `event.when`, `now`, `member` en las invariantes de Cultus, D-043; `actor`, quien provoca una transición de Inventarium o, para el enrutador de Pharos, quien viaja, D-095, D-123), para que un efecto se refiera, por ejemplo, a los asistentes de la escena sin enumerarlos.
 - **En la nota** (D-053), cada condición o efecto ocupa una línea de su sección, con enlaces de Obsidian para el grafo y los *backlinks*. Una línea que el servidor no sabe leer se trata como una **nota para el DJ** y no se evalúa; la validación avisa, sin bloquear.
-**Consecuencias.** Precisa D-071: su lenguaje de expresiones deja de ser solo de Codex. Las máquinas de estados de Inventarium (D-034) y los modificadores de agenda (D-082) usan este lenguaje. El catálogo de Chronicon lo fija D-084; el de Vigil, D-088; el de Cultus, D-090, y el de Nexus, D-091. Quedan abiertos: el catálogo de consultas y herramientas de los demás servidores (el de Pharos lo fija D-102 y el de Inventarium, D-124); la comparación de etiquetas ordinales, que depende de la jerarquía de etiquetas (D-029, D-030). El `constrains` de Cultus, que necesitaba contar elementos, lo resuelve D-043 con `nexus.count`.
+**Consecuencias.** Precisa D-071: su lenguaje de expresiones deja de ser solo de Codex. Las máquinas de estados de Inventarium (D-034) y los modificadores de agenda (D-082) usan este lenguaje. El catálogo de Chronicon lo fija D-084; el de Vigil, D-088; el de Cultus, D-090, y el de Nexus, D-091. Quedan abiertos: el catálogo de consultas y herramientas de los demás servidores (el de Pharos lo fija D-102; el de Inventarium, D-124, y el de Gens, D-131); la comparación de etiquetas ordinales, que depende de la jerarquía de etiquetas (D-029, D-030). El `constrains` de Cultus, que necesitaba contar elementos, lo resuelve D-043 con `nexus.count`.
 *Traza (2026-11-08): el catálogo de Chronicon lo fija D-084.*
 *Traza (2026-11-08): el catálogo de Vigil lo fija D-088.*
 *Traza (2026-11-16): el `constrains` de Cultus queda resuelto con la referencia `member` y la consulta `nexus.count` (D-043).*
@@ -1264,6 +1268,7 @@ En el juego desatendido (D-045), el flujo es el mismo con la IA como DJ, y el re
 *Traza (2026-12-05): se añade la referencia de contexto `traveller` (D-095).*
 *Traza (2026-12-05): el catálogo de Pharos lo fija D-102.*
 *Traza (2026-12-24): `actor` sustituye a `traveller` (D-123); el catálogo de Inventarium lo fija D-124.*
+*Traza (2026-12-25): el catálogo de Gens lo fija D-131.*
 
 ### D-084 · Catálogo MCP de Chronicon
 **Contexto.** D-083 dejó abierto el catálogo de consultas y herramientas de cada servidor para el lenguaje común, empezando por Chronicon.
@@ -1353,10 +1358,11 @@ En el juego desatendido (D-045), el flujo es el mismo con la IA como DJ, y el re
   - Además, `grant_knowledge`, `publish` y `disclose`.
 - **Consultas de lectura**, para Mythos y la IA, no usables en condiciones:
   - `what_knows(holder, about?, at?)`, `who_knows(intel | entity, at?)`, `public_intel(place, at?)`.
-  - `player_view(player)`: el reparto entre pantalla compartida y cuaderno del personaje, nunca con `accuracy` (D-075).
+  - `player_view(character)`: el reparto entre pantalla compartida y cuaderno del personaje, nunca con `accuracy` (D-075).
   - `knowledge_gap(a, b)`: alimenta los avisos narrativos de Mythos (D-040).
 - **Toda escritura se aplica mediante un evento** (D-062). Ese evento queda en la entrada de `known_by` (o en el historial de `public_in` y de la restricción) y da su momento, heredado de su escena (D-064). `at` consulta esa cronología en vectums (D-060).
 **Consecuencias.** Se cierra la marca de tiempo de `known_by`: no tiene campo propio. Los cambios de `public_in` y de `restricted` tienen historial en el cuerpo de la nota, con su evento (D-053). La IA solo recibe las consultas de solo lectura (D-078). Las demás consultas se añadirán cuando hagan falta.
+*Traza (2026-12-25): `player_view` recibe el personaje, porque los jugadores no están en la bóveda (D-108).*
 
 ### D-089 · Diccionario común de propiedades
 **Contexto.** D-053 exige que cada propiedad tenga un único tipo en toda la bóveda de una saga y dejaba el diccionario por definir; hasta ahora los nombres de las propiedades de las decisiones eran provisionales (D-064, D-079, D-080, D-086). Había propiedades sin nombre, nombres con dos sentidos, valores que YAML lee como booleanos, valores de enumeración en castellano y campos anidados sin repartir entre el frontmatter y el cuerpo.
@@ -1376,7 +1382,7 @@ En el juego desatendido (D-045), el flujo es el mismo con la IA como DJ, y el re
   - `detail`: el nivel del eje propio de cada servidor del mundo físico (D-029), en sus entidades principales y en los personajes de Gens. Se guarda, para que se lea sin Openlore; la validación avisa si contradice el contenido de la nota, y el servidor lo actualiza cuando un evento eleva el nivel (D-082).
   - `label_detail`: el nivel del eje de etiquetas (`identity`, `impressionist`, `realist`), en las entidades principales del mundo físico y en las relaciones de Nexus.
   - `labels`: las etiquetas estáticas (D-030). Las dinámicas van en el cuerpo: su valor vigente, en la sección **Labels**; sus cambios, en **History**.
-  - `kind`: subtipo dentro de una enumeración cerrada que fija Openlore (trama, relación de Nexus, agenda). `type` se reserva para el vocabulario libre de subtipo: el tipo de relación de Nexus (D-014), el tipo de lugar y de área de Pharos (D-093) y el tipo de insignia de Gens, cuyos valores fija Openlore en el MVP (D-036).
+  - `kind`: subtipo dentro de una enumeración cerrada que fija Openlore (trama, relación de Nexus, agenda, personaje). `type` se reserva para el vocabulario libre de subtipo: el tipo de relación de Nexus (D-014), el tipo de lugar y de área de Pharos (D-093) y el tipo de insignia de Gens, cuyos valores fija Openlore en el MVP (D-036).
   - No hay propiedad de tipo de entidad: se deduce de la ruta de la nota.
 - **Subcarpetas.** Como el `id` es la ruta (D-053), mover una nota cambia su `id` y rompe los enlaces. Por eso las subcarpetas de un servidor solo se basan en el **tipo de entidad**, que no cambia, y nunca en propiedades editables (tipo de relación, clase, estado). Nexus: `nexus/relations/`, plana, con todas las relaciones, y `nexus/types/`, con las plantillas de tipo (D-040). Pharos: `pharos/places/`, `pharos/connections/` y `pharos/areas/` (D-093). Inventarium: `inventarium/inventories/`, con los inventarios y sus líneas de nivel 1, e `inventarium/objects/`, con los objetos de nivel 2 y 3. Vigil: sin subcarpetas, porque solo tiene un tipo de entidad. Gens: `gens/characters/` y `gens/badges/<personaje>/`; la carpeta por personaje es una excepción, segura porque una insignia nunca cambia de personaje (D-125). Semillas: `seminarium/<rama>/` y `seminarium/<rama>/<semilla>/`, porque sus códigos no cambian (D-110).
 - **Referencias**: `parent` es solo derivación (D-051). La referencia de pertenencia (D-065) se llama `container` cuando el contenedor es del mismo tipo (lugar, escena, trama); si no, lleva el nombre del contenedor: `scene`, `plot`, `inventory` y `holder`.
@@ -1390,6 +1396,7 @@ En el juego desatendido (D-045), el flujo es el mismo con la IA como DJ, y el re
 *Traza (2026-12-23): se fijan el formato de States (D-120) y la sección Spot de las ubicaciones (D-121).*
 *Traza (2026-12-24): se fijan las subcarpetas de Inventarium; Vigil no tiene.*
 *Traza (2026-12-24): se fijan las subcarpetas de Gens y el formato de las insignias (D-125).*
+*Traza (2026-12-25): `kind` vale también para el personaje de Gens (D-127).*
 
 ### D-090 · Catálogo MCP de Cultus
 **Contexto.** D-083 dejó abierto el catálogo de consultas y herramientas de cada servidor; D-084 y D-088 fijaron los de Chronicon y Vigil. Las decisiones de Cultus mencionaban herramientas sueltas (D-043, D-048, D-049, D-051), y D-076 decía que el generador de nombres usa la IA internamente, aunque la IA vive en Mythos (D-066, D-077).
@@ -1957,7 +1964,7 @@ Ilustrativo:
 - **Propiedades**:
   - `holder`: el personaje.
   - `type`: el tipo de insignia (D-036).
-  - `grade`: su nivel, 1, 2 o 3. Lo escribe Gens según el tipo.
+  - `grade`: su nivel, 1, 2 o 3. Lo escribe Gens según el tipo. Las de Arc no lo tienen (D-129).
   - `when`, o `when_from` y `when_to` si es impreciso: el momento vivido, en vectums de la saga. Mythos propone el de la escena; puede ser anterior a la campaña.
   - `consumes`, opcional: las insignias que gastó para obtenerse.
   - `about`, opcional: las entidades de las que trata, incluido el evento de Chronicon.
@@ -1996,6 +2003,7 @@ Contuvo el asalto hasta que cruzó el último refugiado.
 ```
 
 **Consecuencias.** Corrige D-036, D-065 y D-089. La insignia es una nota autosuficiente que no cambia, así que se puede acuñar tal cual como SBT (D-035).
+*Traza (2026-12-25): las insignias de la familia Arc no tienen `grade` (D-129).*
 
 ### D-126 · Concesión de insignias en el MVP
 **Contexto.** Las insignias las mostraba Epos, que está fuera del MVP (D-101). Además, algunas describen algo que también está en la hoja mecánica (ilustrativo: un Talent y una habilidad).
@@ -2004,3 +2012,72 @@ Contuvo el asalto hasta que cruzó el último refugiado.
 - **Coherencia con Codex**, cuando hay una conexión lógica y a discreción del DJ: al conceder una insignia, Mythos ofrece el cambio en la hoja mecánica; al mejorar una habilidad en la hoja, ofrece la insignia. Si el DJ acepta, ambos van en el mismo evento. Nunca bloquea.
 - **Entrega**: Mythos envía al jugador por Telegram el nombre, el tipo, el nivel y la descripción de la insignia, nunca sus enlaces, que pueden llevar a algo oculto (D-103).
 **Consecuencias.** Corrige D-103. Una vista de las insignias en Opsis queda para después.
+
+### D-127 · Nota del personaje
+**Contexto.** Quedaban abiertas las secciones de la nota del personaje. Cada juego de rol trae sus propios ganchos y motivaciones en su hoja, y pedirlos otra vez en Gens duplicaría el trabajo del jugador. Además, nada en la nota distinguía un PJ de un PNJ, aunque de ello depende si una escena está en cámara (D-079) y qué personajes deben tener ubicación (D-112).
+**Decisión.**
+- **Criterio**: Gens guarda lo que no depende de las reglas del juego: la identidad del personaje y su recorrido vital, descrito en insignias (D-036). Los ganchos, las motivaciones y el trasfondo que pida un sistema van en su hoja de Codex (D-011, D-072).
+- **Propiedades**: las comunes (`detail`, `label_detail`, `labels`) y `kind`, obligatoria: `pc` o `npc`. El DJ puede cambiarla. Quién lleva cada PJ sigue en la configuración local de Mythos (D-108).
+- **Descripción**: libre y opcional. En un PNJ puede recoger lo que ayude a interpretarlo con cualquier sistema.
+- **Secciones**: solo **Labels** e **History**. Ninguna que haya que rellenar.
+- **Recorrido vital**: las insignias del personaje ordenadas por su momento. Se calcula y no se guarda en la nota (D-065). Un momento anterior a la campaña es una insignia con un `when` anterior.
+**Consecuencias.** Corrige D-089. Cómo se visualiza el recorrido vital se decide al diseñar Mythos y Epos.
+
+### D-128 · Creación de un personaje
+**Contexto.** D-026 encargaba a la herramienta de Gens crear también la entrada de Census, pero cada servidor solo escribe en su carpeta (D-016). Además, cada campaña puede jugar la saga con reglas distintas (D-071): el trasfondo que solo está en una hoja de Codex se pierde al cambiar de sistema.
+**Decisión.**
+- La dirige el **DJ**, y **Mythos la orquesta** mediante un evento, todo o nada: la entrada de Census si no existe, la nota de Gens y la relación de Nexus entre ambas.
+- Esa relación es estructural, de tipo `same_being`, con las posiciones `creature` y `character`. Hay una por personaje y no se cierra nunca. Es una plantilla de tipo de serie, que Mythos copia al crear la saga, como `location` (D-112).
+- **Nombre**: el de un PNJ lo propone Cultus (D-026); el de un PJ lo escriben el jugador y el DJ.
+- **Trasfondo**: lo relevante de la hoja de Codex se convierte en hechos de Openlore, que no dependen del juego:
+
+| En el trasfondo | En Openlore |
+|---|---|
+| Algo que se sabe o se oculta | `intel` de Vigil, con quién la conoce |
+| Un asunto por resolver | Trama de Chronicon |
+| Un vínculo, conflicto o tensión | Relación de Nexus |
+| Un momento vivido | Insignia Experience, con un `when` anterior |
+
+- Las notas de color se quedan en la hoja. Qué es relevante lo decide el DJ.
+- Con IA, Mythos sugiere esos hechos a partir de la hoja y el DJ los acepta, edita o descarta (D-076). Sin IA, los crea el DJ. Puede hacerse por partes, también después de crear el personaje.
+- Si la hoja cambia después, los hechos no cambian solos: en la historia mandan los hechos de Openlore.
+**Consecuencias.** Corrige D-026. La herramienta que crea la entrada de Census se decide con el catálogo de Census (D-083).
+
+### D-129 · Prologue y Epilogue
+**Contexto.** Las insignias cuentan momentos sueltos y ninguna daba contexto a la llegada de un personaje a una campaña ni contaba su final. Un personaje puede volver a utilizarse en el futuro, así que su historia no debe cerrarse para siempre.
+**Decisión.**
+- **Arc** es la tercera familia de insignias (D-036), con dos tipos: `prologue` y `epilogue`. No tienen `grade`, no consumen nada y no se pueden consumir.
+- **Prologue**: se concede en la primera sesión del personaje en una campaña y da contexto a su llegada. Si se incorpora más tarde, en la suya.
+- **Epilogue**: se concede cuando termina su papel, por fin de campaña, retirada o muerte.
+- Un personaje puede tener varios pares. Un **arco** es lo que queda entre los dos: se calcula por el momento de cada insignia y no se guarda.
+- Tras un Epilogue, no recibe insignias hasta un nuevo Prologue. Lo vivido entre ambos se puede contar después, con su propio `when`.
+- Son opcionales y a discreción del DJ, como todas. Mythos las ofrece en su momento y avisa si falta la pareja, sin bloquear.
+- No elevan al personaje a Distinguished (D-035): si lo hicieran, todo PJ alcanzaría ese nivel en su primera sesión.
+**Consecuencias.** Corrige D-035, D-036, D-038 y D-125. Queda abierto cómo pasa un personaje de una campaña a la siguiente: cada campaña es una rama de la saga (D-059) y lo jugado solo vuelve como contribución (D-056, D-087).
+
+### D-130 · Muerte de un personaje
+**Contexto.** Ninguna decisión decía cómo se registra la muerte de un personaje.
+**Decisión.**
+- Etiqueta dinámica reservada **`life`**, con `alive` y `dead`, en la nota de Gens (D-030). Sin ella, está vivo. La cambia un evento, también para volver a la vida.
+- Codex no la cambia por su cuenta: quedarse sin puntos de vida no es morir hasta que lo decide el DJ.
+- Al registrar la muerte, Mythos recuerda al DJ lo que puede quedar pendiente: Epilogue, dónde está el cuerpo, relaciones por cerrar, posesiones y heredero. Nada es automático.
+- El **heredero** de Legacy consta como una relación narrativa de Nexus (D-038).
+**Consecuencias.** Corrige D-038. Queda abierto en Census si las criaturas usan la misma etiqueta y qué pasa con las etiquetas que tenían al recibir el foco.
+
+### D-131 · Catálogo MCP de Gens
+**Contexto.** D-083 dejó abierto el catálogo de cada servidor.
+**Decisión.** Nombres provisionales.
+- **Consultas para condiciones**, de solo lectura:
+  - `gens.label(character, name)` y `gens.labeled(character, label)`.
+  - `gens.alive(character)`: si está vivo (D-130).
+- **Herramienta de escritura usable como efecto**: `gens.set_label(character, name, value)`, que también cambia `life`.
+- **Herramientas de operación**, para Mythos y el DJ:
+  - `create_character` y `edit_character`. La creación completa la orquesta Mythos (D-128).
+  - `grant_badge(character, name, type, description, when?, consumes?, about?)`. No es un efecto: conceder insignias lo decide siempre el DJ (D-036).
+- **Consultas de lectura**, para Mythos y la IA:
+  - `characters(kind?, alive?)`, `profile(character)` e `history(character)`.
+  - `badges(character, type?, available?)`: el recorrido vital, ordenado por momento (D-127); con `available`, solo las que quedan por consumir.
+- No hay condiciones sobre insignias, porque no son fuente de verdad (D-036).
+- Toda escritura se aplica mediante un evento (D-062). La IA solo recibe las consultas de solo lectura (D-078).
+
+**Consecuencias.** Cierra el catálogo de Gens que dejaba abierto D-083 y, con él, Gens para el MVP.

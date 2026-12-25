@@ -40,7 +40,7 @@ Lista común a toda la bóveda de una saga: fija el nombre, el tipo y el formato
 | `label_detail` | texto | `identity`, `impressionist`, `realist` | Lugar, criatura, objeto, personaje, relación de Nexus | D-029, D-030 |
 | `labels` | lista | Etiquetas estáticas. Las dinámicas, en Labels y History. | Lugar, conexión y área de Pharos, criatura, objeto, personaje, relación de Nexus | D-030, D-093, D-094 |
 | `type` | texto | Vocabulario libre de subtipo, con sugerencia de los ya usados. | Relación de Nexus, lugar, área, insignia | D-014, D-040, D-093, D-125 |
-| `kind` | texto | Enumeración cerrada propia de cada tipo de entidad (ver más abajo). | Trama, relación de Nexus, agenda | D-039, D-080, D-082 |
+| `kind` | texto | Enumeración cerrada propia de cada tipo de entidad (ver más abajo). | Trama, relación de Nexus, agenda, personaje | D-039, D-080, D-082, D-127 |
 | `parent` | enlace | Entidad del mismo tipo de la que deriva. | Cultura, idioma, religión, rol | D-051 |
 | `container` | enlace | Contenedor del mismo tipo. | Lugar, escena, trama | D-065 |
 
@@ -76,13 +76,14 @@ Lo que abarca un área no es una propiedad: es una relación estructural de Nexu
 
 ### Gens
 
-El personaje, solo las comunes (`detail`, `label_detail`, `labels`).
+El personaje lleva, además, las comunes (`detail`, `label_detail`, `labels`).
 
 | Propiedad | Tipo | Valores o formato | Entidad | Origen |
 |---|---|---|---|---|
+| `kind` | texto | `pc`, `npc`. Obligatoria. | Personaje | D-127 |
 | `holder` | enlace | El personaje. | Insignia | D-065, D-125 |
-| `type` | texto | `experience`, `achievement`, `merit`, `champion`, `work`, `talent`, `community`, `speciality`, `venture`, `cause`, `partnership`, `mastery`, `business`, `leadership`, `legacy`; en el MVP, solo estos. | Insignia | D-036, D-125 |
-| `grade` | número | Nivel: 1, 2 o 3, según el tipo; lo escribe Gens. | Insignia | D-036, D-125 |
+| `type` | texto | `experience`, `achievement`, `merit`, `champion`, `work`, `talent`, `community`, `speciality`, `venture`, `cause`, `partnership`, `mastery`, `business`, `leadership`, `legacy`, `prologue`, `epilogue`; en el MVP, solo estos. | Insignia | D-036, D-125, D-129 |
+| `grade` | número | Nivel: 1, 2 o 3, según el tipo; lo escribe Gens. `prologue` y `epilogue` no lo llevan. | Insignia | D-036, D-125, D-129 |
 | `when` | vectum | Momento vivido. | Insignia | D-060, D-125 |
 | `when_from`, `when_to` | vectum | Intervalo, si es impreciso. | Insignia | D-060, D-125 |
 | `consumes` | lista de enlaces | Insignias que gastó; opcional. | Insignia | D-036, D-125 |
@@ -206,6 +207,7 @@ El personaje, solo las comunes (`detail`, `label_detail`, `labels`).
 | `condition` (etiqueta reservada) | `intact`, `damaged`, `ruined` | Labels (lugar y conexión de Pharos) | D-098 |
 | `light` (etiqueta reservada) | `dark`, `dim`, `moderate`, `bright`: luz ambiental | Labels (lugar de Pharos) | D-098, D-122 |
 | `light` | `dim`, `moderate`, `bright`: luz que da el estado | States | D-120, D-122 |
+| `life` (etiqueta reservada) | `alive`, `dead`; sin ella, `alive` | Labels (personaje) | D-130 |
 | `state` (etiqueta reservada) | Nombre de uno de los estados de States (vocabulario libre) | Labels (objeto de nivel 3) | D-120 |
 | modo de la ubicación (inicio de la línea) | `in`, `on`, `attached`, `under` | Spot | D-121 |
 
@@ -248,6 +250,7 @@ El personaje, solo las comunes (`detail`, `label_detail`, `labels`).
 | Agenda | **Slots** (`from` · `to` · `place` · `activity` · `mode`, opcional: modos de viaje separados por comas); **History** | D-082, D-095 |
 | Inventario | **Items** (`name` · `quantity`); **History** | D-034 |
 | Objeto de nivel 3 | **States** (una línea por estado: nombre y propiedades `light`, `blocks`); **Transitions** (opcional; una línea por transición: nombre, origen `→` destino, con varios orígenes separados por comas o `any`; debajo, líneas `if` y `do`); **Labels**; **History** | D-034, D-120, D-123 |
+| Personaje | **Labels**; **History** | D-030, D-127 |
 | Insignia | **History** (una sola línea: el evento de concesión); la descripción es obligatoria | D-125 |
 | Hoja mecánica | Secciones del paquete; **History** | D-072 |
 | Tablero | **Moves** (`seq` · `turn` · `character` · `x` · `y`, en metros del plano del lugar) | D-067, D-072, D-106 |
@@ -260,7 +263,6 @@ Carpeta común `attachments/` en la raíz; la ruta refleja el `id` del dueño y 
 ## Pendiente
 
 - Columnas de **Rolls**.
-- Secciones de los personajes de Gens.
 - Roles de una criatura: propiedad de Census o relación de Nexus.
 - Características de un individuo: frontmatter, como extensión de la saga, o cuerpo.
 - Tipo de `labels` si la jerarquía de etiquetas hace de ellas entidades.

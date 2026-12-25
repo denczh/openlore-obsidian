@@ -57,7 +57,7 @@ id: chronicon/plots/sucesion
 aliases:
   - La sucesión
 kind: plot
-conflict: "[[nexus/disputa_por_el_trono]]"
+conflict: "[[nexus/relations/disputa_por_el_trono]]"
 cast:
   - "[[gens/characters/el_rey]]"
   - "[[gens/characters/la_regente]]"
@@ -124,7 +124,7 @@ El rey, ya enfermo, recibe en audiencia. La regente intenta que firme un decreto
 
 | participant | attendance | match | condition | if_missing |
 |---|---|---|---|---|
-| [[gens/characters/el_rey]] | required | identity | vivo | branch |
+| [[gens/characters/el_rey]] | required | identity | `gens.alive([[gens/characters/el_rey]])` | branch |
 | [[gens/characters/la_regente]] | required | identity | en palacio | wait |
 | [[census/roles/guardia_de_palacio]] | optional | role | de servicio | |
 
@@ -226,3 +226,4 @@ Nombres provisionales.
 - Plataforma por la que se distribuyen las sagas y las contribuciones (D-087).
 - Clima: subsistema por definir; ¿Chronicon solo registra los eventos climáticos con peso narrativo?
 - Visualización de la hoja del director en Mythos (más adelante).
+- Cómo pasa un personaje de una campaña a la siguiente con sus insignias: cada campaña es una rama de la saga (D-059) y lo jugado solo vuelve como contribución (D-056, D-087). Posible vía: que una campaña parta de otra (D-129).

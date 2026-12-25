@@ -4,7 +4,7 @@
 |---|---|
 | **Openlore** | El proyecto y el sistema en su conjunto. |
 | **Pharos** | Servidor MCP de localizaciones: lugares, mapas, conexiones y rutas. Mundo físico. |
-| **Gens** | Servidor MCP de personajes: personajes con nombre de una saga a los que se hace seguimiento, PJs y PNJs de cualquier especie, con información rica y memoria narrativa (D-025). Mundo físico. |
+| **Gens** | Servidor MCP de personajes: personajes con nombre de una saga a los que se hace seguimiento, PJs y PNJs de cualquier especie. Guarda su identidad y su recorrido vital, descrito en insignias, sin depender de las reglas del juego (D-025, D-127). Mundo físico. |
 | **Census** | Servidor MCP de población y criaturas: características por lugar, roles, individuos y agendas (D-031, D-032). Antes llamado Bestiarium (D-021). Mundo físico. |
 | **Cultus** | Servidor MCP de culturas: idiomas, religiones, nombres, invariantes, otros rasgos culturales y las reglas sencillas que rigen idiomas y religiones (D-022, D-023, D-048). Da tonos, no profundidad. Abstracto. |
 | **Inventarium** | Servidor MCP de objetos: sus características. Dónde está cada uno y quién lo posee son relaciones de Nexus (D-014). Mundo físico. |
@@ -65,7 +65,7 @@
 | **Léxico** | Palabras de un idioma establecidas en juego, con su significado. Solo se añade; da coherencia a los nombres generados (D-049). |
 | **Dialecto** | Idioma derivado de otro: hereda su léxico y sus variables (D-049, D-051). |
 | **Derivación** | Relación por la que una cultura, un idioma, una religión o un rol de Census hereda de otro de su mismo tipo (`parent`) y sustituye, añade o quita (sección Removed) lo que lo distingue. No es evolución en el tiempo (D-047, D-051). No confundir con el *derivado libre* de los derechos (D-056). |
-| **Foco** | Acción del DJ (humano o IA) por la que un PNJ de Census pasa a ser personaje con seguimiento: recibe un nombre generado por Cultus, entrada en Gens y relación Census↔Gens en Nexus (D-025, D-026). También se pone el foco en un lugar, por ejemplo para generarle un inventario (D-034). |
+| **Foco** | Acción del DJ (humano o IA) por la que un PNJ de Census pasa a ser personaje con seguimiento: recibe un nombre generado por Cultus, entrada en Gens y relación Census↔Gens (`same_being`) en Nexus (D-025, D-026, D-128). También se pone el foco en un lugar, por ejemplo para generarle un inventario (D-034). |
 | **Entidad principal** | La entidad de cada servidor que tiene nivel de detalle: el lugar en Pharos, la criatura en Census, el objeto en Inventarium (D-029). |
 | **Nivel de detalle** | Grado de desarrollo de una entidad principal; se asigna entidad por entidad, no por servidor ni para todo el sistema. Cada servidor del mundo físico tiene un eje propio y todos comparten el eje de etiquetas; cada nivel se construye sobre el anterior (D-029). Excepción: el nivel 3 de Gens no mide detalle (D-035). |
 | **Topological / Schematic / Cartographic** | Niveles de detalle de Pharos: conexiones y pertenencia sin mapa; mapa con posiciones relativas; coordenadas y polígonos a escala (D-029). |
@@ -82,9 +82,11 @@
 | **Basic / Behavioral / Agentive** | Niveles de detalle de una criatura de Census: solo características; con roles; con agenda, apta para simulación con agentes (D-029, D-031). |
 | **Recognized / Distinguished / Immortal** | Niveles de Gens: con nombre y seguimiento; con insignias; llevado a blockchain (D-035). |
 | **Immortal** | Nivel 3 de Gens: el personaje (NFT principal) y sus insignias (SBT vinculados a él) se llevan a blockchain. Puede ser un PJ o un PNJ. Servicio bajo demanda, fuera del MVP (D-035). Queda vinculado a su saga, en su salón de la fama (D-057). |
-| **Insignia** | Nota de Gens que describe una experiencia de un personaje (batalla, lugar visitado, relación…) en un momento concreto. Tiene tipo y nivel (`grade`, de 1 a 3) y no cambia. Es de la familia Prowess o de Standing; opcional (D-036, D-125). |
+| **Insignia** | Nota de Gens que describe una experiencia de un personaje (batalla, lugar visitado, relación…) en un momento concreto. Tiene tipo y nivel (`grade`, de 1 a 3) y no cambia. Es de la familia Prowess, Standing o Arc, que no tiene nivel; opcional (D-036, D-125, D-129). |
+| **Recorrido vital** | Las insignias de un personaje ordenadas por su momento: cuentan quién fue. Se calcula, no se guarda (D-127). |
 | **Prowess** | Familia de insignias de logro: Experience, Achievement, Merit, Champion. Reflejan la solidez interior del personaje (D-036). |
 | **Standing** | Familia de insignias de rango: Work, Talent, Community, Speciality, Venture, Cause, Partnership, Mastery, Business, Leadership, Legacy. Reflejan su posición en la sociedad (D-036). |
+| **Arc** | Familia de insignias que abren y cierran cada etapa de un personaje: Prologue, al llegar a una campaña, y Epilogue, al terminar su papel. Un arco es lo que queda entre las dos; puede haber varios (D-129). |
 | **Scars** | Nombre reservado para las insignias de estado, fuera del MVP (D-036). |
 | **Consumir** | Usar insignias de nivel inferior para obtener una de nivel superior. Cada una se consume una sola vez, y no cambia ni desaparece (D-036). |
 | **Legacy** | Insignia Standing que da al personaje un PNJ heredero; al morir, el heredero recibe insignias nuevas y posesiones a discreción del DJ (D-038). |
@@ -96,7 +98,7 @@
 | **Acción estructurada** | Traducción de una acción declarada: un mensaje JSON con el actor, la escena y uno o varios pasos, cada uno con un tipo de acción del catálogo de Codex y sus parámetros. La produce la IA de Mythos o, en modo manual, el DJ en Mythos (D-066, D-070). |
 | **Paso** | Parte de una acción estructurada: un tipo de acción con sus parámetros. Entre dos pasos hay un punto de interrupción (D-070). |
 | **Hoja mecánica** | Nota de Codex con las estadísticas y el historial del estado mecánico de un personaje en una campaña; vinculada a su entidad por Nexus (D-072). |
-| **Paquete de reglas** | Catálogo de un sistema de juego: datos en YAML, fuera de la bóveda, que Codex instala y la saga referencia; cada campaña fija su versión (D-071). |
+| **Paquete de reglas** | Catálogo de un sistema de juego: datos en YAML, fuera de la bóveda, que Codex instala y cada campaña referencia, con su versión fijada (D-071). |
 | **Primitiva** | Mecánica especial implementada en el núcleo de Codex (ilustrativo: dados de Esperanza y Miedo), que los paquetes de reglas combinan (D-071). |
 | **Tipo de acción** | Entrada del catálogo de Codex (`action_type`), con sus parámetros en JSON Schema (D-067, D-070). |
 | **Acción libre** | Acción declarada que no está en el catálogo de Codex; la resuelve el DJ (D-066). |

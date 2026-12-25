@@ -90,3 +90,4 @@ Las invariantes son normas que impone una cultura y viven en Cultus. Pueden tran
 - Coste de generar todos los individuos de una zona grande cuando el DJ quiere simular su población entera.
 - Cómo se representan en la bóveda una población, un rol y un individuo (la agenda, en D-082 y D-089).
 - Catálogo de consultas y herramientas MCP; incluye `census.characteristic(entity, name)`, que usan las invariantes de Cultus (D-043).
+- Si las criaturas usan la etiqueta reservada `life` de Gens y qué pasa con las etiquetas que tenían al recibir el foco (D-130).
