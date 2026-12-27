@@ -143,7 +143,7 @@ El rey, ya enfermo, recibe en audiencia. La regente intenta que firme un decreto
 - Registro atómico de un hecho; su contenido principal es la descripción. Ocurre siempre dentro de una escena; lo que sucede «fuera de escena» va en una escena fuera de cámara.
 - **Programado** (`planned`; ocurre si se da el resultado de su escena que lo incluye) o **registrado** (lo añade el DJ, también los triviales).
 - **El estado del sistema solo cambia a través de eventos.** Chronicon registra el evento; cada servidor guarda el cambio con referencia a él: Nexus las relaciones (D-014), el servidor de la entidad las etiquetas dinámicas (D-030), Inventarium los cambios de inventario (D-034). Excepción: el historial de posiciones en el tablero virtual referencia la escena y el turno, no un evento (D-067).
-- Puede activar **agendas eventuales** de Census, en modo `insert` o `replace`, hasta un vectum o hasta otro evento; el titular de la agenda es el objetivo (D-082).
+- Puede activar **agendas eventuales** de Census, con `insert`, que compite con la rutina según la prioridad de sus franjas, o `replace`, que la sustituye, hasta un vectum o hasta otro evento; el titular de la agenda es el objetivo (D-082, D-137).
 - Afecta a varias tramas, que se calculan: la de su escena, las de las escenas que la contienen y las de las escenas que lo usan en sus condiciones.
 - Quién conoce un evento lo registra Vigil (D-052).
 
@@ -183,7 +183,7 @@ El rey muere de su larga enfermedad.
 ## Condiciones, efectos y determinismo (D-062, D-063)
 
 - **Lenguaje común** (D-083): las condiciones son expresiones booleanas en el lenguaje de Codex extendido, sobre consultas de solo lectura de cada servidor (ilustrativo: `chronicon.outcome([[escena]]) == decree_refused`, `nexus.label([[relación]], tension) >= hostile`), combinadas con `and`, `or` y `not`. Los efectos son llamadas declaradas a las herramientas de escritura de cada servidor (ilustrativo: `vigil.grant_knowledge([[intel]], scene.attended, witnessed)`). Referencias de contexto: `scene.attended`, `event.when`, `now`. Una línea por condición o efecto; una línea ilegible es una nota para el DJ.
-- Condiciones evaluables, no prosa; efectos declarados en el guion o, en las acciones no previstas, decididos por el DJ, o por la IA en el juego desatendido (D-068); azar solo con tiradas de Codex registradas en el evento.
+- Condiciones evaluables, no prosa; efectos declarados en el guion o, en las acciones no previstas, decididos por el DJ, o por la IA en el juego desatendido (D-068); el azar del juego, solo con tiradas de Codex registradas en el evento (D-063).
 - Testigos: un efecto `grant_knowledge` declarado por el autor para los presentes; Vigil no deduce (D-052).
 - **Prioridad entre tramas** (D-081): hay conflicto cuando un personaje participa en dos escenas que se solapan y ambas pueden activarse (no las anidadas, ni la agenda de Census). Criterios en cascada:
   1. La escena en curso gana.

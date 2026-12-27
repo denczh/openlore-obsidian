@@ -38,4 +38,5 @@
 - Ayuda de otros personajes que añade dados a la tirada de un actor: la acción estructurada solo tiene un `actor` (D-070, D-073). Después del prototipo.
 - Tablero: modalidades (cuadrícula, hexágonos…), reglas comunes o de cada sistema, construcción cuando el lugar no tiene plano (D-067).
 - Forma concreta del vínculo estadísticas↔entidad en Nexus (D-014).
+- Cómo combate un conjunto de criaturas, que es una sola nota de Census (ilustrativo: seis lobos): hoja mecánica y posiciones en el tablero (D-067, D-072, D-132).
 - Un mismo personaje en dos campañas con paquetes de reglas distintos (D-071, D-072). Aplazado (D-117).

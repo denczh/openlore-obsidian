@@ -60,7 +60,7 @@ El administrador del puerto cobra sobornos de un gremio rival.
 
 - **Relaciones secretas** (D-039): `intel` restringida que oculta la relación de Nexus (`conceals`).
 - **Secretos de un lugar**: los datos son de Pharos; quién los conoce, de Vigil. Si lo secreto es la existencia de un lugar o una conexión, va en `conceals`.
-- **Transgresiones secretas** (D-043): Census genera una `intel` restringida que conocen los implicados.
+- **Transgresiones secretas** (D-043): al aceptar el DJ la propuesta de Census, Mythos crea una `intel` restringida, con los implicados en `about` y sin conocedores hasta que uno de ellos recibe el foco (D-138).
 - **Pruebas secretas de Achievement** (D-036): `intel` restringida que nadie conoce hasta que se supera o un personaje la descubre y la revela a otros personajes.
 - **Retos opcionales** (D-045): información pública por lugar y lo que sabe el personaje.
 - **PNJs narrados por IA**: Mythos pasa a la IA lo que sabe el PNJ (D-004).

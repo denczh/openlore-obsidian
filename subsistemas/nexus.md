@@ -26,7 +26,7 @@ Reglas:
 
 ## Clases de relación (D-039)
 
-- **Estructurales** (`kind: structural`): las crea el propio sistema (Census↔Gens, de tipo `same_being`, con `creature` y `character`, plantilla de serie, D-025, D-128; estadísticas de Codex, D-011; inventario↔dueño, D-034; características↔lugar, D-031). Pueden no tener descripción.
+- **Estructurales** (`kind: structural`): las crea el propio sistema (Census↔Gens, de tipo `same_being`, con `creature` y `character`, plantilla de serie, D-025, D-128; estadísticas de Codex, D-011; inventario↔dueño, D-034; criatura↔residencia, D-136). Pueden no tener descripción.
 - **Narrativas** (`kind: narrative`): forman parte de la historia.
 
 Las estructurales se pueden filtrar en las consultas y en el grafo.
@@ -47,6 +47,7 @@ Las relaciones llevan etiquetas del eje común Identity, Impressionist, Realist 
 - **Relaciones derivadas** (ilustrativo: primos): se calculan en la consulta; no se guardan ni son hechos canónicos (D-092).
 - **Herramientas**: ver el catálogo MCP (D-091).
 - **Ubicación** (D-112, D-121): relación estructural `location` (`occupant`, `reference`), plantilla de serie, para PJ, objetos con `id`, inventarios y PNJ cuya posición fija el DJ. La referencia es un lugar, una conexión (en tránsito), un objeto o un personaje. La sección opcional **Spot** precisa el modo (`in`, `on`, `attached`, `under`), `part`, `wall` y `x`, `y`, `z` en metros. Pharos calcula el lugar y el punto.
+- **Residencia, trabajo y pertenencia** (D-136): relaciones estructurales, plantillas de serie: `residence` (`resident`, `lodging`), `workplace` (`worker`, `workplace`), `culture_membership` (`member`, `culture`) y `religion_membership` (`member`, `religion`). Varias criaturas pueden compartir la misma (ilustrativo: una familia); quien cambia causa baja y abre la suya. Una sola residencia vigente por criatura.
 - **Avisos narrativos** (PNJs aislados, tensiones sin eventos, ocasiones para ofrecer insignias Partnership o Leadership, D-036): Nexus aporta las consultas; Mythos presenta los avisos al DJ.
 
 ## Relaciones derivadas (D-092)
@@ -62,7 +63,7 @@ Las relaciones llevan etiquetas del eje común Identity, Impressionist, Realist 
 Nombres provisionales.
 
 - **Consultas para condiciones** (D-083): `nexus.label(relation, name)` (por ahora solo `==` y `!=`), `nexus.labeled(relation, label)`, `nexus.active(relation)`, `nexus.related(a, b, type?)` (también tipos derivados), `nexus.member(entity, relation, position?)` (participación directa) y `nexus.count(entity, type, position)` (D-043).
-- **Escritura usable como efecto**: `nexus.set_label(relation, name, value)`, `nexus.add_participant(relation, entity, position)`, `nexus.remove_participant(relation, entity)`, `nexus.open(relation)`, `nexus.close(relation)` y `nexus.locate(occupant, reference, spot?)` (D-121). Un efecto no crea relaciones, salvo `nexus.locate`: las del guion se escriben de antemano con `lifecycle: latent` y un efecto las abre.
+- **Escritura usable como efecto**: `nexus.set_label(relation, name, value)`, `nexus.add_participant(relation, entity, position)`, `nexus.remove_participant(relation, entity)`, `nexus.open(relation)`, `nexus.close(relation)`, `nexus.locate(occupant, reference, spot?)` (D-121) y `nexus.lodge(residents, lodging)` (D-141). Un efecto no crea relaciones, salvo `nexus.locate` y `nexus.lodge`: las del guion se escriben de antemano con `lifecycle: latent` y un efecto las abre.
 - **Operación** (Mythos y el DJ): `create_relation(type, kind, participants, description?, labels?)`, también para las estructurales; `edit_relation`; `create_type`, `edit_type`, `suggest_types(text)`; y las de escritura.
 - **Lectura** (Mythos y la IA): `get_relations(entity, type?, kind?, at?, derived?)`, `members(relation, at?, indirect?)`, `memberships(entity, indirect?)`, `path_between(a, b, max_depth?)`, `neighborhood(entity, depth, kind?)`, `history(relation)`; avisos `isolated(scope)`, `stale_labels(range)` y `new_bonds(since)`.
 - Toda escritura, incluida la creación, se aplica mediante un evento (D-062), que queda en History.

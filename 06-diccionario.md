@@ -1,6 +1,6 @@
 # Openlore — Diccionario de propiedades
 
-*Actualizado: 2026-12-24. Lo fija D-089; 04-decisiones.md prevalece sobre este documento.*
+*Actualizado: 2026-12-27. Lo fija D-089; 04-decisiones.md prevalece sobre este documento.*
 
 Lista común a toda la bóveda de una saga: fija el nombre, el tipo y el formato de cada propiedad del frontmatter, sea cual sea el servidor (D-053), y los encabezados fijos del cuerpo de cada tipo de nota. Mythos escribe el diccionario efectivo (núcleo y extensiones) en `.obsidian/types.json` de cada bóveda.
 
@@ -14,7 +14,7 @@ Lista común a toda la bóveda de una saga: fija el nombre, el tipo y el formato
 - **Valores de enumeración**: inglés, minúsculas, `snake_case`; nunca `true`, `false`, `yes`, `no` ni `null` como texto.
 - Una propiedad opcional vacía se omite.
 - El tipo de entidad no es una propiedad: se deduce de la ruta.
-- **Subcarpetas**: solo por tipo de entidad, nunca por propiedades editables, porque el `id` es la ruta. Nexus: `nexus/relations/` y `nexus/types/`. Pharos: `pharos/places/`, `pharos/connections/` y `pharos/areas/`. Inventarium: `inventarium/inventories/` e `inventarium/objects/`. Vigil: ninguna. Gens: `gens/characters/` y `gens/badges/<personaje>/`, excepción por personaje (D-125). Semillas: `seminarium/<rama>/` y `seminarium/<rama>/<semilla>/` (D-110).
+- **Subcarpetas**: solo por tipo de entidad, nunca por propiedades editables, porque el `id` es la ruta. Nexus: `nexus/relations/` y `nexus/types/`. Pharos: `pharos/places/`, `pharos/connections/` y `pharos/areas/`. Inventarium: `inventarium/inventories/` e `inventarium/objects/`. Census: `census/characteristics/`, `census/households/`, `census/populations/`, `census/roles/`, `census/creatures/` y `census/agendas/` (D-132). Vigil: ninguna. Gens: `gens/characters/` y `gens/badges/<personaje>/`, excepción por personaje (D-125). Semillas: `seminarium/<rama>/` y `seminarium/<rama>/<semilla>/` (D-110).
 
 ## Tipos y formatos
 
@@ -91,10 +91,16 @@ El personaje lleva, además, las comunes (`detail`, `label_detail`, `labels`).
 
 ### Census
 
+La criatura lleva, además, las comunes: `detail` y `label_detail`, obligatorias, y `labels` (D-132).
+
 | Propiedad | Tipo | Valores o formato | Entidad | Origen |
 |---|---|---|---|---|
 | `parent` | enlace | Rol superior. | Rol | D-051 |
-| `holder` | enlace | Titular: individuo, rol o lugar de Census, o personaje de Gens. | Agenda | D-082 |
+| `place` | enlace | Lugar de Pharos que describe. Obligatoria. | Población | D-134 |
+| `residents` | número | Estimación de la gente que vive allí y no tiene nota propia; opcional. Los habitantes actuales se calculan. | Población | D-134 |
+| `roles` | lista de enlaces | Sus roles, por orden: el primero es el principal. | Criatura | D-132, D-135 |
+| `quantity` | número | Cuántos seres representa, si es un conjunto. | Criatura | D-132 |
+| `holder` | enlace | Titular: criatura o rol de Census, o lugar de Pharos; nunca la nota de Gens. | Agenda | D-082, D-137 |
 | `kind` | texto | `base`, `eventual` | Agenda | D-082 |
 
 ### Inventarium
@@ -207,7 +213,9 @@ El personaje lleva, además, las comunes (`detail`, `label_detail`, `labels`).
 | `condition` (etiqueta reservada) | `intact`, `damaged`, `ruined` | Labels (lugar y conexión de Pharos) | D-098 |
 | `light` (etiqueta reservada) | `dark`, `dim`, `moderate`, `bright`: luz ambiental | Labels (lugar de Pharos) | D-098, D-122 |
 | `light` | `dim`, `moderate`, `bright`: luz que da el estado | States | D-120, D-122 |
-| `life` (etiqueta reservada) | `alive`, `dead`; sin ella, `alive` | Labels (personaje) | D-130 |
+| `life` (etiqueta reservada) | `alive`, `dead`; sin ella, `alive` | Labels (personaje; criatura sin entrada en Gens, salvo un conjunto) | D-130, D-139 |
+| `purpose` | `emergency`, `commitment`, `work`, `rest`, `family`, `community`, `leisure`, de mayor a menor prioridad; escala cerrada | Slots | D-137 |
+| `merge` | `insert`, `replace` | Activations | D-137 |
 | `state` (etiqueta reservada) | Nombre de uno de los estados de States (vocabulario libre) | Labels (objeto de nivel 3) | D-120 |
 | modo de la ubicación (inicio de la línea) | `in`, `on`, `attached`, `under` | Spot | D-121 |
 
@@ -216,7 +224,7 @@ El personaje lleva, además, las comunes (`detail`, `label_detail`, `labels`).
 - `#` es el nombre real; la descripción es el texto entre el título y la primera sección.
 - Secciones `##` con encabezado fijo en inglés, en tipo oración, solo letras ASCII y espacios.
 - Columnas de tabla con nombres del diccionario; condiciones, efectos y resultados en listas, una línea por elemento (D-083).
-- Una celda con varios valores los separa con comas; los enlaces se escriben completos (ilustrativo: `applies_to` y `exemptions` de Invariants, D-043).
+- Una celda con varios valores los separa con comas; los enlaces se escriben completos (ilustrativo: `applies_to` y `exemptions` de Invariants, D-043). Los grupos de una característica se escriben `característica: grupo`, también en `requires` (D-133).
 
 ### Secciones comunes
 
@@ -246,8 +254,12 @@ El personaje lleva, además, las comunes (`detail`, `label_detail`, `labels`).
 | Idioma | **Affixes** (`affix` · `placement` · `name_kind` · `sex` · `weight`; varias filas por caso, afijo vacío = sin afijo); **Lexicon** (`word` · `meaning` · `event` opcional, solo se añade) | D-049 |
 | Religión | **Figures** (`name` · `domain`); **Clergy** (texto); **Name elements** (`element` · `placement`) | D-050 |
 | Invariante | **Constrains** (lista, lenguaje común) | D-043, D-083 |
-| Registro de características del lugar (Census) | **Invariants** (`culture` · `invariant` · `prevalence`): cambio local de `prevalence` | D-043 |
-| Agenda | **Slots** (`from` · `to` · `place` · `activity` · `mode`, opcional: modos de viaje separados por comas); **History** | D-082, D-095 |
+| Característica | **Groups** (`group` · `description` · `requires`) | D-133 |
+| Hogar | **Members** (`member_kind` · `min` · `max` · `requires`); **Bonds** (`type` · `position` · `member_kind`) | D-133 |
+| Población | **Characteristics** (`characteristic` · `group` · `weight` · `requires`); **Invariants** (`culture` · `invariant` · `prevalence`): cambio local de `prevalence`; **History** | D-043, D-134 |
+| Rol | **Conditions** (lista, lenguaje común); **Removed** | D-051, D-135 |
+| Criatura | **Characteristics** (`characteristic` · `group`); **Labels**; **History** | D-030, D-132 |
+| Agenda | **Slots** (`from` · `to` · `duration` · `purpose` · `place` · `activity` · `mode`; `place` es un enlace, el nombre de un tipo de relación de Nexus o vacío; `duration` y `mode`, opcionales; `mode`, modos de viaje separados por comas); **Activations** (solo en una eventual: `event` · `merge` · `until` · `until_event`); **History** | D-082, D-095, D-137 |
 | Inventario | **Items** (`name` · `quantity`); **History** | D-034 |
 | Objeto de nivel 3 | **States** (una línea por estado: nombre y propiedades `light`, `blocks`); **Transitions** (opcional; una línea por transición: nombre, origen `→` destino, con varios orígenes separados por comas o `any`; debajo, líneas `if` y `do`); **Labels**; **History** | D-034, D-120, D-123 |
 | Personaje | **Labels**; **History** | D-030, D-127 |
@@ -263,8 +275,5 @@ Carpeta común `attachments/` en la raíz; la ruta refleja el `id` del dueño y 
 ## Pendiente
 
 - Columnas de **Rolls**.
-- Roles de una criatura: propiedad de Census o relación de Nexus.
-- Características de un individuo: frontmatter, como extensión de la saga, o cuerpo.
 - Tipo de `labels` si la jerarquía de etiquetas hace de ellas entidades.
-- Subcarpetas de Census.
 - Plantilla de tipo de Nexus con nombre fijo para lo que abarca un área (D-093).

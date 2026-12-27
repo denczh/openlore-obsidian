@@ -18,6 +18,10 @@ Aplicación de escritorio que sirve de orquestador de todos los servidores al **
 - Con IA: narración a partir del estado estructurado, sugerencias al DJ. Al narrar un PNJ, la IA recibe lo que sabe ese PNJ (Vigil, D-052).
 - Registrar en Vigil a los nuevos conocedores cuando se revela información, también entre jugadores (D-052).
 - Orquestar la creación de un personaje (D-128): en un mismo evento, su entrada de Census si no existe, su nota de Gens y la relación `same_being`; ayudar al DJ a convertir el trasfondo relevante de la hoja en hechos de Vigil, Chronicon y Nexus y en insignias.
+- Al poner el foco en un PNJ (D-025), pasar sus etiquetas de Census a Gens en el mismo evento (D-139) y ofrecer registrarlo como conocedor de las transgresiones secretas en las que está implicado (D-138).
+- Presentar las propuestas de individuos y familias que genera Census y, al aceptarlas, escribirlas en un solo evento: notas, relaciones y resta de residentes. Mostrar cuántas notas se crearán y pedir confirmación a partir de 100 criaturas (D-138, D-140).
+- Pedir un lugar al crear cualquier criatura (D-136) y mostrar dónde está y su recorrido, con su nombre propio si lo tiene (D-132), y los habitantes actuales de cada lugar (D-134).
+- Avisar de los problemas de las agendas: sin ruta, sin la relación que pide un lugar relativo o con franjas sin tipo (D-137).
 - Conceder insignias (D-126): avisar si no se cumplen las reglas de su tipo, sin bloquear; ofrecer el cambio relacionado en la hoja de Codex y, al mejorar una habilidad, la insignia; enviarla al jugador por Telegram. Si un personaje se renombra, renombrar su carpeta de insignias (D-125).
 - Ofrecer Prologue en la primera sesión de un personaje en la campaña y Epilogue cuando termina su papel, y avisar si falta la pareja (D-129).
 - Al registrar la muerte de un personaje, recordar al DJ lo pendiente: Epilogue, cuerpo, relaciones, posesiones y heredero, sin automatismos (D-130).

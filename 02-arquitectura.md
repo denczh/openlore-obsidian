@@ -49,7 +49,7 @@ Fichas de cada subsistema en `subsistemas/`; de las aplicaciones (Mythos, Epos y
 
 - El mundo se define **con antelación** mediante reglas codificadas en el sistema. Eso libera al máster de esfuerzo mental durante la partida para canalizarlo hacia la narración; el peso se desplaza hacia los jugadores, que toman la iniciativa.
 - Historias **emergentes**: en un mundo con dinámicas internas, los personajes exploran y se descubren sin ser arrastrados por una trama y un timing.
-- PNJs con **rutinas**: los jugadores no conocen su ubicación; en cualquier momento pueden entrar en rango de detección y producirse un avistamiento o encuentro. Las rutinas son agendas de Census; la posición de cada PNJ se calcula cuando hace falta y no es un hecho canónico (D-032).
+- PNJs con **rutinas**: los jugadores no conocen su ubicación; en cualquier momento pueden entrar en rango de detección y producirse un avistamiento o encuentro. Las rutinas son agendas de Census; la posición de cada PNJ se calcula cuando hace falta, a partir de su agenda o de su residencia, y no es un hecho canónico (D-032, D-136, D-137).
 - **El tiempo salta entre escenas**, no es continuo. Las escenas se sugieren al director o este las establece según las condiciones (ubicación, situación de PJs y PNJs, eventos posibles). Posible modo de tiempo real para escenas donde importe. El tiempo de juego es un entero en **vectums**, 1000 por día, sobre un único eje por saga: el 0 lo fija su creador y cada campaña registra su inicio (D-060).
 - **Eventos climáticos** activables y configurables. El subsistema de clima está por definir.
 - **Encuentros**, gestionados por Chronicon (D-012). Por ahora solo hay encuentros por agenda: se producen cuando la ruta o la posición calculada de un PNJ con agenda coincide con la de los PJs, sin azar. No aparecen PNJ de la nada (D-085).
@@ -64,7 +64,7 @@ No todos crean igual: un mundo rico puede tener zonas muy desarrolladas junto a 
 - **Gens**: Recognized → Distinguished → Immortal (D-035). Excepción: su nivel 3 no mide detalle, sino perdurabilidad y propiedad, aunque exige haber pasado por los niveles 1 y 2.
 - **Etiquetas** (Pharos, Gens, Census, Inventarium y relaciones de Nexus): Identity → Impressionist → Realist. Las dinámicas tienen historial (D-030).
 
-En todos los ejes no se pueden saltar niveles: no hay Realist sin Impressionist. El nivel puede subir durante el juego por un evento. El nivel se asigna entidad por entidad, no para todo el sistema ni para un servidor: una ciudad central en la saga puede estar en Cartographic y el resto del mundo en Topological.
+En todos los ejes no se pueden saltar niveles: no hay Realist sin Impressionist. El nivel puede subir durante el juego por un evento; en Census sigue al contenido de la nota y también puede bajar (D-135). El nivel se asigna entidad por entidad, no para todo el sistema ni para un servidor: una ciudad central en la saga puede estar en Cartographic y el resto del mundo en Topological.
 
 El nivel de detalle orienta a la IA sobre cuánto puede generar o improvisar; lo que se establezca en juego se registra como hecho canónico (D-004).
 

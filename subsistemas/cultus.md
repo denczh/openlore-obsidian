@@ -43,7 +43,7 @@ Las culturas del mundo y lo que las define. Capa abstracta (D-023).
   - `exemptions`: excepciones legítimas por rol, como enlaces separados por comas. Una excepción legítima no es una transgresión.
   - A un individuo sin roles (nivel Basic) no le alcanzan `applies_to` ni `exemptions` expresados por rol; sí los expresados por grupos de características.
 - **Dónde actúa**:
-  - Al generar individuos en Census: se genera y se comprueba; si no cumple y el sorteo de `prevalence` no da la transgresión, se genera de nuevo. Una transgresión trae sus consecuencias; ilustrativo: una relación secreta (D-039). Las entradas creadas a mano (ilustrativo: un PJ) no pasan por el sorteo.
+  - Al generar individuos en Census: primero se sortea con `prevalence` si transgrede la norma y después se busca uno que la cumpla o la incumpla. Census propone la transgresión y sus consecuencias (ilustrativo: una relación secreta, D-039), y Mythos las escribe cuando el DJ las acepta (D-138). Las entradas creadas a mano (ilustrativo: un PJ) no pasan por el sorteo.
   - En una relación entre miembros de culturas distintas, cada uno se comprueba contra las normas de su cultura; si chocan, resuelve el DJ (D-047).
   - Al editar, con `check_invariants`, que avisa al DJ y nunca bloquea (D-004).
   - En la narración, como avisos narrativos en Mythos (D-040).
@@ -92,7 +92,7 @@ La religión da un tono de creencia, no una teología.
   - Una invariante con `source` religioso puede apuntar a la religión; `condemns` inspira invariantes, pero no las genera.
   - `clergy` sugiere un rol de Census.
   - `generate_text` puede usar el idioma litúrgico y las figuras.
-- La religión de un individuo se trata como la cultura: característica estadística del registro por lugar y relación de pertenencia en Nexus (D-031).
+- La religión de un individuo se trata como la cultura: característica estadística de la población de un lugar y relación de pertenencia en Nexus (D-031).
 - Si una figura llega a actuar en la historia, es un personaje de Gens enlazado a su religión mediante Nexus.
 
 ## Herencia (D-051)
@@ -123,11 +123,11 @@ Nombres provisionales.
 - Idiomas.
 - Religiones.
 - Nombres, generados a partir del idioma y la religión. Genera el nombre de un PNJ cuando el DJ pone el foco en él (D-026).
-- Nombres de lugares, propuestos a partir de la cultura de la zona; el lugar es de Pharos (D-048). `place_culture(place)` da la cultura mayoritaria del registro de Census del lugar, subiendo por la jerarquía de Pharos si no lo tiene, y su primer idioma `primary`; el DJ puede elegir otros.
+- Nombres de lugares, propuestos a partir de la cultura de la zona; el lugar es de Pharos (D-048). `place_culture(place)` da la cultura mayoritaria de la población del lugar, subiendo por la jerarquía de Pharos si no define la característica `culture` (D-134), y su primer idioma `primary`; el DJ puede elegir otros.
 - Otros rasgos culturales: costumbres, arte… (D-023, D-046).
 - Reglas sencillas que rigen los idiomas y las religiones (D-023, D-048).
 - **Invariantes**: normas que impone cada cultura. Pueden transgredirse, pero la transgresión es tan rara como indique la cultura y tiene consecuencias (D-027). Ver «Modelo de las invariantes» (D-043).
-- Qué combinaciones de características de Census son posibles en cada cultura, expresadas como invariantes (D-043); la cultura asociada interviene en el rol (D-031).
+- Qué combinaciones de características de Census son posibles en cada cultura, expresadas como invariantes (D-043); la cultura puede ser una condición de un rol (D-031, D-135).
 
 ## Qué NO hace
 

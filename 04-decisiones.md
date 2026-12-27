@@ -69,7 +69,7 @@ Formato: **D-XXX · Título** — contexto, decisión, consecuencias. Este docum
 
 ### D-014 · Nexus: servidor de relaciones entre entidades
 **Contexto.** D-010 y D-011 dejaron abierto un sistema transversal de relaciones entre entidades de servidores distintos. Las relaciones contienen información rica (historial) y son dinámicas.
-**Decisión.** Toda relación entre entidades vive en **Nexus**, un servidor nuevo de la capa abstracta, salvo la jerarquía y las conexiones espaciales, que son de Pharos (D-028), las referencias que definen una cultura, que son de Cultus (D-041), y quién conoce qué, que es de Vigil (D-052). Cada relación es una entidad con:
+**Decisión.** Toda relación entre entidades vive en **Nexus**, un servidor nuevo de la capa abstracta, salvo la jerarquía y las conexiones espaciales, que son de Pharos (D-028), las referencias que definen una cultura, que son de Cultus (D-041), el lugar que describe una población, que es de Census (D-134), y quién conoce qué, que es de Vigil (D-052). Cada relación es una entidad con:
 - `id`, como toda entidad de Openlore.
 - Un tipo **libre** (`type`), sin catálogo cerrado: pueden surgir tipos nuevos en cualquier momento y existir relaciones únicas.
 - **Participantes**, cada uno con su posición (D-039).
@@ -85,6 +85,7 @@ Chronicon registra el evento; Nexus guarda el cambio de la relación con una ref
 *Traza (2026-10-16): se añade la excepción de quién conoce qué, estructura propia de Vigil (D-052).*
 *Traza (2026-10-19): el historial usa el modelo de tiempo de juego de D-060.*
 *Traza (2026-11-09): toda entrada del historial referencia su evento (D-062); el tipo libre va en `type` (D-089).*
+*Traza (2026-12-27): se añade la excepción del lugar que describe una población, propiedad de Census (D-134).*
 
 ### D-015 · Vigil es una especialización de Nexus
 *Sustituida por D-033.*
@@ -160,10 +161,11 @@ Chronicon registra el evento; Nexus guarda el cambio de la relación con una ref
 ### D-025 · De Census a Gens: un PNJ en foco pasa a ser personaje
 **Contexto.** Quedaba abierto el criterio entre personaje (Gens) y criatura (Census), y si una entidad puede tener entrada en ambos.
 **Decisión.** Gens recoge los personajes con nombre que forman parte de una saga y a los que se hace seguimiento: los que forman parte de la historia desde el comienzo y los que han interactuado con los PJs. Cuando se pone el foco en un PNJ de Census:
-1. Se le asigna automáticamente un nombre.
+1. Cultus propone un nombre y el DJ lo acepta o escribe otro (D-026).
 2. Se crea su entrada en Gens.
 3. Se crea en Nexus una relación entre la entrada de Census y la de Gens.
-**Consecuencias.** Census guarda también PNJs individuales. Una entidad no se mueve de servidor: la entrada de Census se conserva y queda vinculada a la de Gens. Concreta que Gens es una especialización de Census.
+**Consecuencias.** Census guarda también PNJs individuales. Una entidad no se mueve de servidor: la entrada de Census se conserva, con el mismo nombre descriptivo y el mismo `id` (D-132), y queda vinculada a la de Gens, a la que pasan sus etiquetas (D-139). Concreta que Gens es una especialización de Census.
+*Traza (2026-12-27): el nombre es una propuesta que el DJ puede cambiar; la nota de Census no cambia de nombre (D-132) y sus etiquetas pasan a Gens (D-139).*
 
 ### D-026 · Precisiones sobre el foco y las entradas en Census
 **Contexto.** D-025 dejó abiertos quién pone el foco, si los personajes presentes desde el comienzo tienen entrada en Census y quién genera el nombre.
@@ -196,7 +198,7 @@ Chronicon registra el evento; Nexus guarda el cambio de la relación con una ref
 **Contexto.** No todos crean y juegan igual (ver «Para quién» en la visión). Un mundo rico puede tener zonas muy desarrolladas junto a otras apenas esbozadas.
 **Decisión.** Cada servidor del mundo físico tiene un eje de detalle propio, y todos comparten un eje común de etiquetas. En todos los ejes, cada nivel se construye sobre el anterior: para tener un nivel hay que pasar por los anteriores (por ejemplo, no hay nivel Realist sin Impressionist).
 
-El nivel de detalle se asigna **entidad por entidad**: no es una configuración del sistema completo ni de un servidor. Se asigna a la **entidad principal** de cada servidor: el lugar en Pharos, la criatura en Census, el objeto en Inventarium. Las demás entidades de un servidor (características y roles de Census, inventarios de Inventarium) no tienen nivel propio. Ejemplo ilustrativo: en Pharos, una ciudad donde transcurre gran parte de una saga puede estar en nivel Cartographic mientras el resto del mundo sigue en Topological. Una entidad puede tener más nivel que la que la contiene (una ciudad Cartográfica dentro de una región Topológica). En todos los ejes, el nivel de una entidad puede subir durante el juego por un evento (ilustrativo: un encantamiento convierte un objeto simple en un objeto con estados).
+El nivel de detalle se asigna **entidad por entidad**: no es una configuración del sistema completo ni de un servidor. Se asigna a la **entidad principal** de cada servidor: el lugar en Pharos, la criatura en Census, el objeto en Inventarium. Las demás entidades de un servidor (características y roles de Census, inventarios de Inventarium) no tienen nivel propio. Ejemplo ilustrativo: en Pharos, una ciudad donde transcurre gran parte de una saga puede estar en nivel Cartographic mientras el resto del mundo sigue en Topological. Una entidad puede tener más nivel que la que la contiene (una ciudad Cartográfica dentro de una región Topológica). En todos los ejes, el nivel de una entidad puede subir durante el juego por un evento (ilustrativo: un encantamiento convierte un objeto simple en un objeto con estados). En Census, el nivel sigue al contenido de la nota y también puede bajar (D-135).
 - **Pharos**: 1 Topological, 2 Schematic, 3 Cartographic.
 - **Census**: 1 Basic, 2 Behavioral, 3 Agentive.
 - **Inventarium**: 1 Inventory, 2 Singular, 3 Interactive (D-034).
@@ -212,6 +214,7 @@ En Pharos, Schematic tiene coordenadas en metros, pero aproximadas y en un **pla
 *Traza (2026-11-09): el nivel va en `detail` y el de etiquetas, en `label_detail` (D-089).*
 *Traza (2026-12-05): en el MVP, Pharos tiene Topological y Schematic, este solo como datos (D-097, D-099); entran los tres niveles de etiquetas (D-098).*
 *Traza (2026-12-22): se precisa la diferencia entre Schematic (metros aproximados en un plano local) y Cartographic (sistema global y preciso) (D-118).*
+*Traza (2026-12-27): en Census, el nivel sigue al contenido y también puede bajar (D-135).*
 
 ### D-030 · Etiquetas: entidades del mundo físico y relaciones de Nexus; estáticas y dinámicas
 **Decisión.**
@@ -229,18 +232,18 @@ En Pharos, Schematic tiene coordenadas en metros, pero aproximadas y en un **pla
 ### D-031 · Census: características, roles y criaturas
 **Contexto.** D-025 dejó abierto si Census guarda tipos además de individuos. Los niveles de detalle de Census (D-029) lo concretan.
 **Decisión.** Census guarda entidades de definición (características y roles) y su entidad principal, la criatura:
-- Un **registro de características por lugar**: información estadística agregada (edad, sexo, estructura del hogar, profesión, renta…), con características base y otras que pueden definirse. Cada característica se divide en grupos definidos arbitrariamente. El vínculo con el lugar de Pharos es una relación de Nexus.
-- **Roles**: entidades vinculadas a zonas de Pharos mediante Nexus. Cada combinación de grupos de características corresponde al menos a un rol, y varias combinaciones pueden apuntar al mismo. Un rol da rasgos comunes a quienes lo comparten, aunque tengan procedencias distintas, y permite al DJ pedir o interpretar rápidamente un personaje de ese tipo. Un individuo puede tener varios roles a la vez. Los roles pueden ser tan específicos como quiera el creador, cada uno con su definición, sus detalles y su agenda (ilustrativo: en lugar de un solo «aristócrata», «familia real», «alta nobleza», «príncipes», «infanzones»). Los roles pueden formar una **jerarquía**: un rol inferior se deriva de uno superior según la regla común de herencia (D-051). El rol viene dado por las características y por la cultura asociada. Las características mandan sobre el rol: un rol no puede contradecirlas (un esclavo no se vuelve aristócrata por encontrar un cofre de oro).
-- **Criaturas** (individuos o personajes): la entidad principal de Census, la que tiene nivel de detalle (D-029). Toda criatura forma parte siempre de una población. Las criaturas se crean bajo demanda a partir de la distribución de la población; existen al menos las que ya tienen entrada en Gens. El DJ puede generar todos los individuos de una zona si quiere simular su población entera, pero no es automático.
+- **Poblaciones**: información estadística agregada de la gente de un lugar (edad, sexo, profesión, renta…), con características base y otras que pueden definirse. Cada característica se divide en grupos definidos arbitrariamente y comunes a la saga (D-133). La población enlaza a su lugar de Pharos con `place` (D-134).
+- **Roles**: entidades con condiciones, entre ellas la zona, que dicen quién puede tenerlos (D-135). Un rol da rasgos comunes a quienes lo comparten, aunque tengan procedencias distintas, y permite al DJ pedir o interpretar rápidamente un personaje de ese tipo. Un individuo puede tener varios roles a la vez. Los roles pueden ser tan específicos como quiera el creador, cada uno con su definición, sus detalles y su agenda (ilustrativo: en lugar de un solo «aristócrata», «familia real», «alta nobleza», «príncipes», «infanzones»). Los roles pueden formar una **jerarquía**: un rol inferior se deriva de uno superior según la regla común de herencia (D-051). Las características y la cultura asociada dicen qué roles encajan y mandan sobre el rol: un rol nunca las cambia (un esclavo no se vuelve aristócrata por encontrar un cofre de oro). Si no encajan, Mythos avisa, sin bloquear (D-135).
+- **Criaturas** (individuos o personajes): la entidad principal de Census, la que tiene nivel de detalle (D-029). Toda criatura forma parte siempre de una población: la del lugar donde está (D-134). Las criaturas se crean bajo demanda a partir de la distribución de la población; existen al menos las que ya tienen entrada en Gens. El DJ puede generar todos los individuos de una zona si quiere simular su población entera, pero no es automático.
 
 Niveles de una criatura:
-- **1 · Basic**: solo tiene características, con valores posibles en la zona de Pharos donde vive (edad, profesión, cultura…).
-- **2 · Behavioral**: el DJ la promociona cuando quiere y le asigna uno o varios roles. Requiere que su zona tenga roles definidos; si no los tiene, el DJ los crea antes.
+- **1 · Basic**: solo tiene características (edad, profesión…). Las de las criaturas que genera Census salen de las proporciones de la población (D-138); a mano, el DJ puede crear a cualquiera.
+- **2 · Behavioral**: el DJ la promociona cuando quiere y le asigna uno o varios roles. El rol puede existir ya o crearlo el DJ en el momento (D-135).
 - **3 · Agentive**: la criatura tiene una agenda base efectiva, propia o de su rol (D-032, D-082). Las agendas se crean de forma incremental: cuando un rol recibe una agenda base, los individuos de nivel 2 con ese rol pasan a nivel 3 y pueden entrar en una simulación.
 
 El nivel es siempre de cada criatura, nunca de una zona: que una zona tenga roles o agendas definidos no obliga a que sus habitantes suban de nivel, y el DJ puede mantener un individuo en nivel 1.
 
-La cultura aparece en Census de dos formas: como característica del registro por lugar, que recoge su distribución estadística (qué proporción de la población es de cada cultura), y, para cada individuo concreto, como relación de pertenencia en Nexus (D-023). Lo mismo vale para la religión (D-050). Afecta a Census: para una cultura dada habrá combinaciones de características posibles y otras no. Los roles no son invariantes (D-027): describen, no prescriben, y no llevan sanción.
+La cultura aparece en Census de dos formas: como característica de la población de un lugar, que recoge su distribución estadística (qué proporción de la población es de cada cultura), y, para cada individuo concreto, como relación de pertenencia en Nexus (D-023). Lo mismo vale para la religión (D-050). Afecta a Census: para una cultura dada habrá combinaciones de características posibles y otras no. Los roles no son invariantes (D-027): describen, no prescriben, y no llevan sanción.
 **Consecuencias.** Census pasa de «criaturas» a población y criaturas. Las combinaciones permitidas de características se expresan como invariantes de Cultus (D-043).
 *Traza (2026-10-13): el nivel de detalle es de cada criatura, no de la zona; los requisitos de promoción son roles (nivel 2) y agendas (nivel 3), que se crean de forma incremental; se elimina la pregeneración automática de todos los individuos de una zona; toda criatura forma parte siempre de una población; los roles pueden ser muy específicos y se menciona la jerarquía de roles como idea en estudio.*
 *Traza (2026-10-14): las invariantes pasan a ser de Cultus (D-027).*
@@ -249,16 +252,18 @@ La cultura aparece en Census de dos formas: como característica del registro po
 *Traza (2026-10-16): la religión se trata igual que la cultura (D-050).*
 *Traza (2026-10-16): la jerarquía de roles deja de estar en estudio y sigue la regla común de herencia (D-051).*
 *Traza (2026-11-08): una criatura es Agentive cuando tiene una agenda base efectiva, propia o de su rol (D-082).*
+*Traza (2026-12-27): el registro de características pasa a llamarse población y enlaza a su lugar (D-134); los grupos son comunes a la saga (D-133); la zona es una condición del rol, no hace falta un rol por combinación y basta con tener uno para ser Behavioral (D-135); las proporciones solo limitan a las criaturas que genera Census (D-138).*
 
 ### D-032 · Agendas de PNJs en Census; posiciones calculadas
 **Contexto.** La ficha de Gens dejaba abierto si las rutinas de PNJs eran de Gens o de Chronicon.
-**Decisión.** Las **agendas** (horas, lugares y actividades) son entidades de Census, vinculadas a un individuo, un rol, un lugar o un personaje de Gens, y se crean de forma incremental (D-082). Una criatura de nivel 2 con una agenda base efectiva, propia o de su rol, pasa a nivel 3 (Agentive, D-031). Si tiene varios roles con agenda, su agenda combina las de cada rol según reglas de prioridad. Las criaturas con agenda pueden entrar en un modelo basado en agentes (ABM) que represente la actividad de una zona; no hace falta que estén todos sus habitantes. La posición de un PNJ se **calcula** cuando hace falta (por ejemplo, al saltar a una escena); no es un hecho canónico. Excepción: si tiene una ubicación vigente en Nexus, esta prevalece (D-121). Los eventos de Chronicon afectan a las agendas activando agendas eventuales que se imponen a la vigente o la sustituyen (D-082).
+**Decisión.** Las **agendas** (horas, lugares y actividades) son entidades de Census, vinculadas a una criatura, un rol o un lugar, y se crean de forma incremental (D-082). Una criatura de nivel 2 con una agenda base efectiva, propia o de su rol, pasa a nivel 3 (Agentive, D-031). Si coinciden varias agendas, decide la prioridad de cada franja (D-137). Después del MVP (D-140), las criaturas con agenda pueden entrar en un modelo basado en agentes (ABM) que represente la actividad de una zona; no hace falta que estén todos sus habitantes. La posición de un PNJ se **calcula** cuando hace falta (por ejemplo, al saltar a una escena); no es un hecho canónico. Excepción: si tiene una ubicación vigente en Nexus, esta prevalece (D-121). Sin agenda, está en su residencia (D-136). Los eventos de Chronicon afectan a las agendas activando agendas eventuales que compiten con la rutina según su prioridad o la sustituyen (D-082, D-137).
 **Consecuencias.** Las rutinas no son de Gens ni de Chronicon. El efecto de los eventos sobre las agendas y la reubicación de los individuos al cambiar de agenda los fija D-082. Las horas de las agendas se expresan en vectums (D-060). Los agentes usan el enrutador de Pharos. La posición de los PJ sí es canónica y vive en Nexus (D-112).
 *Traza (2026-10-13): las agendas se definen por rol y de forma incremental; la simulación incluye solo a las criaturas con agenda.*
 *Traza (2026-10-19): los eventos declaran su efecto sobre las agendas (D-062); el tiempo de las agendas se expresa en vectums (D-060).*
 *Traza (2026-11-08): las agendas son entidades vinculadas a individuo, rol, lugar o personaje de Gens; los eventos activan agendas eventuales; la reubicación la fija D-082.*
 *Traza (2026-12-19): posición de los PJ en Nexus (D-112).*
 *Traza (2026-12-23): la ubicación que fija el DJ a un PNJ prevalece sobre la posición calculada (D-121).*
+*Traza (2026-12-27): el titular de una agenda es la entrada de Census, no la de Gens; la combinación la decide la prioridad de cada franja (D-137); sin agenda, la criatura está en su residencia (D-136); la simulación con agentes queda para después del MVP (D-140).*
 
 ### D-033 · Vigil no es una especialización de Nexus
 **Contexto.** D-015 hacía de Vigil una especialización de Nexus.
@@ -388,7 +393,7 @@ Reglas:
 - Solo pueden participar en una relación las entidades con `id` (D-017).
 - Las relaciones **no tienen nivel de detalle**. Llevan etiquetas (D-030), y el nivel de una etiqueta es independiente del nivel de detalle de cualquier entidad.
 - Si una relación no es simétrica (ilustrativo: A ama a B y B solo lo tolera), se modela con una o dos relaciones dirigidas.
-- Hay dos clases de relación (`kind`): **estructurales** (`structural`), las que crea el propio sistema (Census↔Gens, D-025; estadísticas de Codex, D-011; inventario↔dueño, D-034; características↔lugar, D-031), y **narrativas** (`narrative`). Las estructurales pueden no tener descripción y se pueden filtrar en las consultas y en el grafo.
+- Hay dos clases de relación (`kind`): **estructurales** (`structural`), las que crea el propio sistema (Census↔Gens, D-025; estadísticas de Codex, D-011; inventario↔dueño, D-034; criatura↔residencia, D-136), y **narrativas** (`narrative`). Las estructurales pueden no tener descripción y se pueden filtrar en las consultas y en el grafo.
 - Existen **relaciones secretas**, a las que los jugadores no tienen acceso.
 **Consecuencias.** Quedan resueltos el nombre del campo para las relaciones mutuas y las relaciones con más de dos extremos. El historial de una relación recoge también las altas y bajas de participantes (D-014). Qué es secreto y quién lo conoce lo modela Vigil (D-052); la protección técnica consiste en que lo secreto no sale de Mythos (D-044).
 *Traza (2026-10-16): el modelo de los secretos pasa a Vigil (D-052).*
@@ -396,6 +401,7 @@ Reglas:
 *Traza (2026-10-28): la protección de lo secreto deja de ser criptográfica: no sale de Mythos (D-044).*
 *Traza (2026-11-09): toda alta o baja referencia su evento (D-062); la clase de relación va en `kind` y las posiciones, en la sección Participants (D-089).*
 *Traza (2026-11-28): mínimo de un participante solo en las relaciones vigentes; se admiten las relaciones de un solo participante (D-061).*
+*Traza (2026-12-27): el lugar de una población deja de ser una relación (D-134); el ejemplo pasa a ser la residencia (D-136).*
 
 ### D-040 · Funcionamiento de Nexus
 **Decisión.**
@@ -455,16 +461,16 @@ Reglas:
   - `exemptions`: excepciones por rol, como lista de enlaces a roles separados por comas en la celda.
 - Una **excepción legítima** (`exemptions`; ilustrativo: la familia real puede ser polígama) no es una **transgresión**.
 - La invariante actúa en tres momentos:
-  1. Al generar individuos en Census, se cumple salvo con la frecuencia que marque `prevalence`. Si sale una transgresión, se generan también sus consecuencias (ilustrativo: una relación secreta, D-039).
+  1. Al generar individuos en Census, se cumple salvo con la frecuencia que marque `prevalence`. Si sale una transgresión, la propuesta incluye o señala también sus consecuencias (ilustrativo: una relación secreta, D-039), y Mythos las escribe cuando el DJ la acepta (D-138).
   2. Al editar, `check_invariants` avisa al DJ y nunca bloquea (D-004).
   3. En la narración, Mythos presenta las transgresiones como avisos narrativos (D-040).
 - Las combinaciones de características no posibles en una cultura (D-031) también se expresan como invariantes.
-- Cultus da por defecto la frecuencia de transgresión (`prevalence`); Census puede cambiarla para un lugar concreto, en la sección **Invariants** del registro de características del lugar (`culture` · `invariant` · `prevalence`). Solo se cambia `prevalence`. El cambio vale para el lugar y los que contiene (D-028), salvo que alguno tenga el suyo. Es distinto de derivar una cultura (D-051): derivar dice que una gente es distinta; el cambio local, que en un sitio se comporta distinto (ilustrativo: un puerto de paso donde se relaja la norma para todas las culturas presentes).
+- Cultus da por defecto la frecuencia de transgresión (`prevalence`); Census puede cambiarla para un lugar concreto, en la sección **Invariants** de la población del lugar (`culture` · `invariant` · `prevalence`). Solo se cambia `prevalence`. El cambio vale para el lugar y los que contiene (D-028), salvo que alguno tenga el suyo. Es distinto de derivar una cultura (D-051): derivar dice que una gente es distinta; el cambio local, que en un sitio se comporta distinto (ilustrativo: un puerto de paso donde se relaja la norma para todas las culturas presentes).
 - **`constrains`** son condiciones del lenguaje común (D-083), una por línea, que deben cumplirse todas. La referencia de contexto **`member`** representa a cada miembro del ámbito de la norma; el sistema la evalúa para cada uno, con el `id` de su entrada en Census (D-026). Ilustrativo: `nexus.count(member, type: marriage, position: spouse) <= 1`.
 - Una línea que el servidor no sabe leer es una nota para el DJ (D-083): se admiten **invariantes solo narrativas**, que dan tono sin comprobarse.
 - **Ámbito**: la adopción lleva una columna opcional **`applies_to`** con los roles o grupos de características a los que se limita la norma. Si se omite, la norma se aplica a todos los miembros de la cultura. Es una lista separada por comas en la celda: los roles, como enlaces; los grupos, como `característica: grupo` (ilustrativo: `sex: female`). Basta con cumplir uno de los elementos; un ámbito más complejo se escribe en `constrains`.
 - A un individuo sin roles (nivel Basic) no le alcanzan `applies_to` ni `exemptions` expresados por rol: queda fuera de las normas limitadas a un rol y no puede acogerse a una excepción por rol. Sí le alcanzan los expresados por grupos de características.
-- **Generación**: Census genera al individuo y comprueba la norma; si no la cumple y el sorteo de `prevalence` no le da la transgresión, lo genera de nuevo. El sorteo solo se aplica a los individuos que genera Census: una entrada creada a mano (ilustrativo: la de un PJ) solo pasa por `check_invariants`, que avisa sin bloquear.
+- **Generación**: Census sortea primero, con `prevalence`, si el individuo transgrede la norma y después busca uno que la cumpla o la incumpla (D-138). El sorteo solo se aplica a los individuos que genera Census: una entrada creada a mano (ilustrativo: la de un PJ) solo pasa por `check_invariants`, que avisa sin bloquear.
 - En una relación entre miembros de culturas distintas, cada uno se comprueba contra las normas de su propia cultura; si chocan, resuelve el DJ (D-047).
 - **Transgresiones existentes**: se calculan y no se guardan; no son hechos canónicos (como las relaciones derivadas, D-040, o las posiciones, D-032). El hecho canónico es el dato que incumple la norma. La consulta `transgressions(scope)` de Cultus evalúa las normas sobre los individuos existentes de un ámbito (cultura, lugar o individuo) y devuelve **siempre todas**, con su norma, gravedad y visibilidad. `check_invariants` es la misma evaluación para un individuo al editarlo.
 - El DJ puede marcar una transgresión como **conocida** para que deje de aparecer en los avisos narrativos, y volver a marcarla como desconocida. La marca es de la campaña: se guarda en la sección **Acknowledged** de la nota de campaña (D-086) y la gestiona Mythos con `acknowledge_transgression(member, invariant)` y `unacknowledge_transgression(member, invariant)`. Mythos cruza la lista de Cultus con esas marcas; al consultar puede mostrarlas todas, indicando cuáles son conocidas. Una marca cuya transgresión ya no existe la señala la validación.
@@ -480,6 +486,7 @@ Reglas:
 *Traza (2026-11-16): la religión concreta de una norma religiosa va en la columna opcional `religion`, que limita la norma a los fieles de esa religión.*
 *Traza (2026-11-16): el cambio local de `prevalence` se guarda en el registro de características del lugar y vale también para los lugares contenidos.*
 *Traza (2026-11-16): las transgresiones se calculan con `transgressions(scope)`; el DJ puede marcarlas como conocidas en la nota de campaña (D-086).*
+*Traza (2026-12-27): el sorteo de `prevalence` se hace antes de generar al individuo, para que se cumpla la frecuencia; Census propone y Mythos escribe las consecuencias (D-138); el registro de características pasa a llamarse población (D-134).*
 
 ### D-044 · Epos: aplicación de jugador conectada a Mythos por P2P
 **Contexto.** D-037 define una aplicación de jugador independiente de Mythos, pero no dice cómo se juega con ella durante la sesión, cómo llegan las propuestas al DJ ni cómo se protegen los secretos.
@@ -553,10 +560,11 @@ Reglas:
 - A partir de ellas, una **IA crea combinaciones creíbles**: nombres de personajes y de lugares, o texto inventado que suene a ese idioma.
 - El DJ que quiera más puede diseñar por su cuenta, más allá de las reglas sencillas de Openlore. Cultus no lo impide, pero tampoco lo modela.
 - Lo que genere la IA y quede establecido en juego se registra como hecho canónico (D-004; ilustrativo: el nombre de un PNJ). El texto de ambientación no es canónico salvo que se registre.
-- Cultus también propone nombres de lugares a partir de la cultura de la zona, igual que con los PNJ (D-026). El lugar sigue siendo de Pharos. La consulta `place_culture(place)` da la cultura y el idioma de un lugar: la cultura con mayor proporción en el registro de características de Census del lugar o, si no lo tiene, del primer lugar que lo contiene y lo tiene (D-028); el idioma es el primero `primary` de esa cultura. Si no hay registro, no devuelve nada. El DJ puede indicar siempre otra cultura o idioma.
+- Cultus también propone nombres de lugares a partir de la cultura de la zona, igual que con los PNJ (D-026). El lugar sigue siendo de Pharos. La consulta `place_culture(place)` da la cultura y el idioma de un lugar: la cultura con mayor proporción en la población del lugar o, si no define la característica `culture`, en la del contenedor más cercano que la defina (D-028, D-134); el idioma es el primero `primary` de esa cultura. Si ninguna la define, no devuelve nada. El DJ puede indicar siempre otra cultura o idioma.
 **Consecuencias.** Las reglas de idiomas y religiones de D-023 son reglas sencillas. Las variables del idioma y de la religión se fijan en D-049 y D-050.
 *Traza (2026-10-16): se fijan las variables del idioma (D-049) y de la religión (D-050).*
 *Traza (2026-11-16): se añade `place_culture` para obtener la cultura y el idioma con que se nombra un lugar.*
+*Traza (2026-12-27): `place_culture` busca la característica `culture` de la población, con su herencia (D-134).*
 
 ### D-049 · Idioma
 **Contexto.** D-048 deja el idioma en unas pocas variables que dan tono.
@@ -605,12 +613,13 @@ Reglas:
   - Una invariante con `source` religioso puede apuntar a la religión (D-043). `condemns` inspira invariantes, pero no las genera.
   - `clergy` sugiere un rol de Census.
   - `generate_text` puede usar el idioma litúrgico y las figuras.
-- La religión de un individuo se trata como la cultura: característica estadística del registro por lugar y, para cada individuo, relación de pertenencia en Nexus (D-031).
+- La religión de un individuo se trata como la cultura: característica estadística de la población de un lugar y, para cada individuo, relación de pertenencia en Nexus (D-031).
 - El idioma litúrgico es de la religión, no de la cultura (D-042).
 - Las figuras solo dan tono. Si una figura llega a actuar en la historia, es un personaje de Gens enlazado a su religión mediante Nexus.
 - No hace teología ni cosmología detallada (D-048). La magia o los poderes divinos con efecto mecánico son de Codex (D-024); las intervenciones divinas como sucesos de la historia, de Chronicon.
 **Consecuencias.** Las religiones minoritarias de un lugar se expresan en la distribución de Census, igual que las culturas.
 *Traza (2026-11-09): se fijan los nombres de los campos y los valores de `structure` según el diccionario; las figuras, el clero y los elementos de nombre van en el cuerpo (D-089).*
+*Traza (2026-12-27): el registro de características pasa a llamarse población (D-134).*
 
 ### D-051 · Herencia por derivación
 **Contexto.** Las culturas podían derivarse de una cultura madre (D-041), pero la regla de herencia no estaba definida. Los idiomas y las religiones necesitan lo mismo (dialectos, sectas, herejías), y la jerarquía de roles de Census (D-031) plantea las mismas preguntas.
@@ -622,12 +631,14 @@ Reglas:
 - **Listas de elementos con identidad** (ilustrativo: `invariants`, `figures`, entradas del `lexicon`, `languages`, `religions`): se combinan por clave; la hija puede añadir, quitar o modificar un elemento concreto (ilustrativo: la misma invariante con otra `prevalence`).
 - **Quitar**: la nota derivada lleva una sección **Removed** (`field` · `key`). `field` es la propiedad o sección de la que se quita (ilustrativo: `invariants`, `kinship`, `Figures`, `Lexicon`); `key`, el elemento (un enlace, el nombre de una figura, una palabra del léxico). Con `key` vacía se anula el campo entero heredado. Añadir es poner solo lo nuevo; modificar, poner una fila con la misma clave.
 - La tabla **Affixes** del idioma es una lista simple: si la hija la define, sustituye la tabla entera.
+- **Roles**: la descripción se acumula, primero la del superior y después la del inferior, que manda si se contradicen. Las condiciones y la agenda base propias sustituyen a las heredadas, y Removed solo anula (D-135).
 - La cadena puede tener varios niveles y no admite ciclos.
 - La **versión efectiva** se calcula y no se guarda: `resolve(id)` devuelve la entidad con todo lo heredado: toma lo de la madre, quita lo que indica Removed, añade lo de la hija y sustituye lo que coincide en la clave. Census, el generador de nombres y Mythos trabajan siempre con ella. Mythos muestra al DJ la versión efectiva y marca qué viene de la madre.
 - Derivar es una relación fija, no una evolución en el tiempo (D-047).
 **Consecuencias.** La nota de una entidad derivada solo contiene lo que la distingue de su madre. Las palabras establecidas en un dialecto se añaden solo al dialecto (D-049). La jerarquía de roles de Census deja de estar en estudio (D-031).
 *Traza (2026-11-09): lo que no se hereda incluye el nombre real, que es el título y va en `aliases` (D-053, D-089).*
 *Traza (2026-11-16): se añade la sección Removed para quitar elementos heredados o anular un campo; Affixes se sustituye entera.*
+*Traza (2026-12-27): excepción de los roles: su descripción se acumula (D-135).*
 
 ### D-052 · Modelo de Vigil: información y quién la conoce
 **Contexto.** D-033 dejó abierta la naturaleza de Vigil. Varias decisiones le encargan trabajo: relaciones secretas (D-039), transgresiones secretas (D-043), pruebas secretas de Achievement (D-036) e información pública de los retos (D-045).
@@ -648,7 +659,7 @@ Reglas:
 - Aplicaciones:
   - Relación secreta (D-039): `intel` restringida que oculta la relación (`conceals`).
   - Secreto de un lugar: los datos son de Pharos; quién los conoce, de Vigil. Si lo secreto es la existencia de un lugar o una conexión, va en `conceals`.
-  - Transgresión secreta (D-043): Census genera una `intel` restringida que conocen los implicados.
+  - Transgresión secreta (D-043): al aceptar el DJ la propuesta de Census, Mythos crea una `intel` restringida, con los implicados en `about` y sin conocedores. Cuando uno de ellos recibe el foco, Mythos ofrece registrarlo (D-138).
   - Prueba secreta de Achievement (D-036): `intel` restringida que nadie conoce hasta que se supera o un personaje la descubre y la revela a otros personajes.
   - Retos (D-045): `public_intel(place)` y `what_knows(pj)`.
   - PNJs narrados por IA: Mythos pasa a la IA lo que sabe el PNJ (D-004).
@@ -664,6 +675,7 @@ Reglas:
 *Traza (2026-11-08): `restricted` se limita a la información y se añade `conceals` para las entidades secretas; el momento de cada entrada de `known_by` es el de su evento; lo que sabe una organización lo sabe quien es o ha sido miembro desde que lo supo (antes, solo los miembros actuales); el registro tiene tres vías explícitas (D-063, D-075); las herramientas pasan a D-088.*
 *Traza (2026-11-09): los valores de `accuracy` son `accurate`, `partial` e `inaccurate`; el enunciado es la descripción de la nota; columnas de Known by según el diccionario (D-089).*
 *Traza (2026-12-06): en el MVP, la vista por jugador se reparte entre Foundry VTT, para lo no restringido, y Telegram, para lo restringido (D-103).*
+*Traza (2026-12-27): la `intel` de una transgresión secreta la crea Mythos y no tiene conocedores hasta que un implicado recibe el foco (D-138).*
 
 ### D-053 · Formato de nota común: markdown compatible con Obsidian
 **Contexto.** D-016 y D-018 hacen de la bóveda Obsidian el almacenamiento canónico, pero no fijan el formato de las notas. Obsidian solo maneja bien propiedades planas: con listas de objetos, el panel de propiedades no las edita bien y los enlaces que contienen no cuentan para el grafo ni los backlinks. Openlore debe facilitar la vida a los DJs, y que una saga sea un repositorio de archivos legible y navegable, en un formato abierto y no cerrado, es una prioridad del proyecto. Obsidian y markdown se consideran el estándar.
@@ -673,7 +685,7 @@ Reglas:
 - **Cuerpo**: lo estructurado (listas de elementos con varios campos) y los historiales, en secciones con encabezados fijos en inglés, como listas o tablas que el servidor sabe leer.
 - Los campos que enumeran las decisiones de cada servidor son el **modelo lógico**; la nota los reparte entre frontmatter y cuerpo según esta regla.
 - **Nombre de archivo legible**: el nombre de la entidad en minúsculas, en ASCII y con guiones bajos (ilustrativo: un personaje «Orrik de Issardi» → `orrik_de_issardi.md`). Las tildes y diacríticos se quitan; los nombres en otros alfabetos (cirílico, cuneiforme…) se transcriben con una transcripción internacional (ilustrativo: Ж → `zh`). El nombre es único dentro de su carpeta: una saga es una obra de autor, no una base de datos, y se evita repetir nombres.
-- **Nombre real**: el nombre de la entidad tal cual, con tildes o en su alfabeto original, es el título de la nota y va en la propiedad `aliases` de Obsidian, para que la búsqueda y las sugerencias de enlaces lo encuentren (ilustrativo: «Orrik de Issardi» en `orrik_de_issardi.md`).
+- **Nombre real**: el nombre de la entidad tal cual, con tildes o en su alfabeto original, es el título de la nota y va en la propiedad `aliases` de Obsidian, para que la búsqueda y las sugerencias de enlaces lo encuentren (ilustrativo: «Orrik de Issardi» en `orrik_de_issardi.md`). Una criatura de Census sin nombre propio lleva uno descriptivo (D-132).
 - **Enlaces con ruta**: los servidores escriben siempre los enlaces con la ruta desde la raíz de la bóveda (ilustrativo: `[[cultus/cultures/issardi]]`), así que una región, su cultura y su idioma pueden llamarse igual. El `id` es esa ruta sin extensión y es único en la saga. Si el nombre de la entidad cambia, se renombra el archivo y Obsidian actualiza los enlaces; el `id` del frontmatter se corrige también, y la validación avisa si no coincide con la ruta.
 - **Diccionario común de propiedades**: cada propiedad tiene un único tipo en toda la bóveda de la saga, sea cual sea el servidor. Lo fija D-089, con la tabla completa en `06-diccionario.md`.
 - No se usan las **claves reservadas** de Obsidian (`tags`, `aliases`, `cssclasses`) para otros fines. Las etiquetas estáticas de Openlore (D-030) van en `labels` (D-089).
@@ -691,6 +703,7 @@ Reglas:
 *Traza (2026-12-05): la carpeta de adjuntos la fija D-100.*
 *Traza (2026-12-06): los actores de Foundry VTT no forman parte de la bóveda: son copias, y su único vínculo es el `id` de la hoja de Codex que guardan en sus datos internos (D-104, D-107).*
 *Traza (2026-12-13): excepciones de nombre y de `id` en la carpeta de semillas (D-110).*
+*Traza (2026-12-27): nombres descriptivos para las criaturas sin nombre propio (D-132).*
 
 ### D-054 · Sagas colaborativas y jerárquicas
 **Contexto.** El modelo de negocio se centra en la creación de mundos complejos (D-002). Openlore quiere que sus sagas estén abiertas a la colaboración y a la extensión, para crear riqueza narrativa sin fin.
@@ -826,7 +839,7 @@ Reglas:
   - **Programado**: viene del guion; ocurre si se da el resultado de su escena que lo incluye (D-079). **Registrado**: lo añade el DJ, también los triviales (ilustrativo: la llegada de los PJs a una ciudad).
 - **El estado del sistema solo cambia a través de eventos.** Escenas y eventos tienen como resultado un cambio de estado (nuevas `intel` en Vigil, relaciones de Nexus, etiquetas dinámicas, objetos que cambian de inventario…), pero los cambios de una escena son los de sus eventos. Chronicon registra el evento y cada servidor guarda el cambio con referencia a él (D-014, D-030, D-034). Excepción: el historial de posiciones en el tablero virtual referencia la escena y el turno o, sin turnos, la escena y el orden, no un evento (D-067, D-106).
 - **Condiciones y efectos** de tramas, escenas y eventos se expresan sobre las etiquetas dinámicas (D-030) y el estado de los demás servidores (ilustrativo: la condición es la `tension` de un conflicto; el efecto, cambiarla). Es el mismo patrón que la máquina de estados de Inventarium (D-034). Los efectos en otros servidores de un resultado mecánico de Codex los declara la escena, condicionados a ese resultado; con DJ humano, siempre los aprueba él (D-068, D-071).
-- Un evento puede activar **agendas eventuales** de Census (D-032), que se imponen a la vigente (`insert`) o la sustituyen (`replace`) durante un tiempo (D-082).
+- Un evento puede activar **agendas eventuales** de Census (D-032), que compiten con la rutina según su prioridad (`insert`) o la sustituyen (`replace`) durante un tiempo (D-082, D-137).
 **Consecuencias.** Los historiales de los demás servidores siguen referenciando solo eventos. Los campos del evento los fija D-064, y los de la escena y las subescenas, D-079. El efecto sobre las agendas lo fija D-082 y el lenguaje común de condiciones y efectos, D-083.
 *Traza (2026-10-20): los campos del evento los fija D-064; las referencias a escena y trama las guarda la parte hija (D-065).*
 *Traza (2026-10-28): toda batalla es una escena; las escenas se crean sobre la marcha.*
@@ -837,6 +850,7 @@ Reglas:
 *Traza (2026-11-08): el efecto de los eventos sobre las agendas lo fija D-082.*
 *Traza (2026-11-08): el lenguaje común de condiciones y efectos lo fija D-083.*
 *Traza (2026-12-06): sin turnos, el historial de posiciones referencia la escena y el orden (D-106).*
+*Traza (2026-12-27): una agenda `insert` compite con la rutina según la prioridad de sus franjas (D-137).*
 
 ### D-063 · Determinismo narrativo
 **Contexto.** El diseño de Chronicon es central para que una IA pueda actuar de DJ y narrar de forma autónoma. Las tramas tienen que estar bien definidas; los personajes deben actuar según su agenda (Census), pero adaptándola de forma coherente a la secuencia de eventos; y Vigil debe registrar lo que presencian y los secretos que van conociendo. La historia debe contarse de la forma más determinista posible, y el sistema debe cambiar de forma previsible según las acciones de los personajes.
@@ -844,7 +858,7 @@ Reglas:
 1. Las condiciones son evaluables, no prosa: la IA no juzga si se cumplen (D-083).
 2. Los efectos de lo que está en el guion se declaran de antemano: la IA narra, no decide qué cambia (D-004). Los efectos de las acciones libres o no previstas los decide el DJ, con los mecánicos de Codex; en el juego desatendido los decide la IA y se revisan como propuesta (D-037, D-068).
 3. Si una escena o un evento declara como efecto `grant_knowledge` para sus presentes, el registro en Vigil es explícito porque lo decidió el autor. Vigil sigue sin deducir quién estaba presente (D-052).
-4. El azar es explícito: lo resuelve Codex con tiradas que quedan registradas en el evento. Los dados pueden venir de fuera de Codex (en el MVP, de Foundry VTT, D-105); Codex aplica los modificadores y resuelve.
+4. El azar del juego es explícito: lo resuelve Codex con tiradas que quedan registradas en el evento. El de la creación del mundo (generar criaturas) es de Census, como propuesta que el DJ acepta (D-138). Los dados pueden venir de fuera de Codex (en el MVP, de Foundry VTT, D-105); Codex aplica los modificadores y resuelve.
 5. Una regla de prioridad decide entre tramas que se disputan a un mismo personaje en el mismo momento (D-081).
 6. Tras cada evento se reevalúan las condiciones de las tramas activas. De ahí salen las sugerencias al DJ, la **hoja del director** (`what_next`): qué viene a continuación, quién y dónde. Chronicon hace las consultas y Mythos la presenta.
 7. Lo imprevisto se registra como eventos libres y las tramas se reevalúan. Determinista no significa dirigista: ante las mismas acciones, el mundo responde igual.
@@ -857,6 +871,7 @@ Chronicon **no fuerza nada, sugiere**: el DJ, humano o IA, decide.
 *Traza (2026-11-08): se añade el punto 8: un programa no garantiza su ejecución; si surge un camino no previsto, decide el DJ.*
 *Traza (2026-11-08): la regla de prioridad entre tramas la fija D-081.*
 *Traza (2026-12-06): los dados de una tirada pueden venir de fuera de Codex; Codex aplica los modificadores y resuelve (D-105).*
+*Traza (2026-12-27): se distingue el azar del juego, de Codex, del de la creación del mundo, de Census (D-138).*
 
 ### D-064 · Campos del evento
 **Contexto.** D-062 define el evento y deja abiertos sus campos.
@@ -899,13 +914,13 @@ Chronicon **no fuerza nada, sugiere**: el DJ, humano o IA, decide.
 - **Pharos**: cada lugar enlaza al lugar que lo contiene (`container`). Un lugar está dentro de un único lugar; solo el de más arriba de la jerarquía no tiene contenedor.
 - **Chronicon**: el evento enlaza su escena (`scene`); la subescena, su escena contenedora (`container`); la escena, su trama (`plot`); la subtrama, su trama madre (`container`, D-080). Las tramas de una escena contenedora y las de un evento se calculan (D-079).
 - **Inventarium**: cada objeto de nivel 2 o 3 enlaza a su único inventario (`inventory`, D-034).
-- **Census**: cada agenda enlaza a su titular (`holder`, D-082).
+- **Census**: cada agenda enlaza a su titular (`holder`, D-082, D-137).
 - **Gens**: cada insignia enlaza a su personaje (`holder`, D-125).
 - La propiedad se llama `container` cuando el contenedor es del mismo tipo; si no, lleva el nombre del contenedor (D-089).
 - La dirección inversa la muestran los *backlinks* y el grafo de Obsidian, y el servidor la calcula al consultar (ilustrativo: `events_of(scene)`, `plot_graph(plot)`), como las relaciones derivadas de Nexus (D-040).
 - Las **aristas del grafo de una trama** viven en las condiciones de cada nodo (ilustrativo: «puede ocurrir si la escena X terminó con el resultado Y»). La trama no guarda la lista de sus nodos: su grafo se calcula. No es causalidad (D-064): es una condición del guion.
 - Es el mismo criterio que `parent` en la herencia por derivación (D-051).
-- No afecta a las referencias que **definen** una entidad, que no son de pertenencia: los participantes de una relación de Nexus (D-039), las referencias que definen una cultura (D-041) y `known_by` de Vigil (D-052).
+- No afecta a las referencias que **definen** una entidad, que no son de pertenencia: los participantes de una relación de Nexus (D-039), las referencias que definen una cultura (D-041), el lugar que describe una población (D-134) y `known_by` de Vigil (D-052).
 **Consecuencias.** Hay una sola fuente de verdad. Las notas de los contenedores no crecen al añadir hijos, lo que simplifica la fusión de ramas (D-037, D-059). Inventarium sigue la misma regla: los objetos de nivel 2 y 3 enlazan a su inventario; las líneas de nivel 1, sin identidad, son contenido del propio inventario (D-034).
 *Traza (2026-10-20): un lugar está dentro de un único lugar.*
 *Traza (2026-10-20): Inventarium sigue la misma regla (D-034).*
@@ -913,9 +928,10 @@ Chronicon **no fuerza nada, sugiere**: el DJ, humano o IA, decide.
 *Traza (2026-11-08): se añaden las agendas de Census, que enlazan a su titular (D-082).*
 *Traza (2026-11-09): se fijan los nombres de las referencias de pertenencia (D-089).*
 *Traza (2026-12-24): se añaden las insignias de Gens, que enlazan a su personaje (D-125).*
+*Traza (2026-12-27): se añade el lugar que describe una población (D-134).*
 
 ### D-066 · Acción declarada: la IA traduce, Codex resuelve
-**Contexto.** Mythos puede usar IA para resolver las acciones de los jugadores, no solo para apoyar al DJ (D-006). La IA no puede ser fuente de verdad (D-004) y el azar solo entra por Codex (D-063).
+**Contexto.** Mythos puede usar IA para resolver las acciones de los jugadores, no solo para apoyar al DJ (D-006). La IA no puede ser fuente de verdad (D-004) y el azar del juego solo entra por Codex (D-063).
 **Decisión.**
 - El jugador narra lo que hace su personaje: es la **acción declarada**. Mythos la transcribe de voz a texto para el registro (D-068).
 - La IA de Mythos la traduce a una **acción estructurada**: el tipo de acción del catálogo de Codex, el actor, los objetivos y los objetos, referenciados por su `id` (D-017), en uno o varios pasos (ilustrativo: desenvainar y atacar).
@@ -930,6 +946,7 @@ Chronicon **no fuerza nada, sugiere**: el DJ, humano o IA, decide.
 *Traza (2026-10-31): la acción declarada se narra y se transcribe; el mismo mecanismo sirve para el juego desatendido; con DJ humano, la acción estructurada se le presenta para aprobarla.*
 *Traza (2026-11-01): el formato de la acción estructurada lo fija D-070; en el modo manual, la compone el DJ en Mythos y no hay transcripción.*
 *Traza (2026-12-06): en el MVP, el jugador declara en la llamada y el DJ la transcribe en Mythos (D-105).*
+*Traza (2026-12-27): se precisa que es el azar del juego (D-138).*
 
 ### D-067 · Codex ejecutable
 **Contexto.** Para resolver acciones declaradas (D-066), Codex no puede ser solo texto de reglas.
@@ -1231,24 +1248,25 @@ En el juego desatendido (D-045), el flujo es el mismo con la IA como DJ, y el re
 ### D-082 · Agendas como entidades y su modificación por eventos
 **Contexto.** D-032 define las agendas por rol y dice que los eventos de Chronicon las alteran; D-062 deja abierto el detalle. Para que una IA pueda dirigir, los PNJ tienen que adaptar su rutina a la secuencia de eventos de forma coherente y determinista (D-063).
 **Decisión.**
-- **Las agendas son entidades de Census**, cada una con su `id` y su nota (ilustrativo: `census/agendas/`). Una agenda es un conjunto de **franjas** dentro del ciclo de 1000 vectums (D-060), cada una con su intervalo, su lugar y su actividad, en la sección **Slots** del cuerpo (`from`, `to`, `place`, `activity`; D-089).
-- Cada agenda **enlaza a su titular** (`holder`): un individuo, un rol o un lugar de Census, o un personaje de Gens. La lista de agendas de un titular se calcula (D-065). Una agenda de lugar afecta a las criaturas con agenda que están en él, y se acumula por la jerarquía de Pharos (D-028).
+- **Las agendas son entidades de Census**, cada una con su `id` y su nota (ilustrativo: `census/agendas/`). Una agenda es un conjunto de **franjas** dentro del ciclo de 1000 vectums (D-060), cada una con su ventana, su prioridad, su lugar y su actividad, en la sección **Slots** del cuerpo (D-137).
+- Cada agenda **enlaza a su titular** (`holder`): una criatura o un rol de Census, o un lugar de Pharos; nunca la nota de Gens (D-137). La lista de agendas de un titular se calcula (D-065). Una agenda de lugar afecta a las criaturas con agenda que están en él al activarse o llegan mientras dura, hasta que termina, aunque salgan, y se acumula por la jerarquía de Pharos (D-028).
 - Dos tipos (`kind`):
-  - **Agenda base** (`base`): siempre activa para su titular.
+  - **Agenda base** (`base`): siempre activa para su titular. Una por titular; un lugar no puede tenerla (D-137).
   - **Agenda eventual** (`eventual`): solo está activa cuando la activa un evento, y caduca.
 - **Modificador de agenda**: un evento declara en **Effects** (D-064) que activa una agenda eventual, con:
   - `agenda`: la agenda entrante. Su titular es el objetivo del modificador.
-  - `mode`: `insert` (sus franjas se imponen a la agenda vigente en su intervalo; fuera de ellas, sigue la vigente) o `replace` (sustituye por completo la agenda vigente mientras dura).
-  - Duración: hasta un vectum fijo o hasta que ocurra otro evento (ilustrativo: «hasta que se levante el asedio»).
-- **Combinación**: la agenda efectiva se calcula aplicando, por orden, la agenda base y los modificadores de lugar, de rol e individuales. Cada `insert` se superpone a lo anterior y cada `replace` lo reinicia: lo más concreto gana. A igual nivel, gana el modificador del evento más reciente. La asistencia a una escena se impone a todo (D-081).
+  - `merge`: `insert` (sus franjas compiten con las demás según su `purpose`) o `replace` (anula las capas anteriores mientras dura).
+  - Duración: hasta un vectum fijo (`until`) o hasta que ocurra otro evento (`until_event`; ilustrativo: «hasta que se levante el asedio»).
+- **Combinación**: las capas son, por orden, la agenda base y los modificadores de lugar, de rol e individuales. Entre franjas abiertas gana la de mayor `purpose`; a igual prioridad, la de la capa más concreta y, a igual capa, la del evento más reciente. Un `replace` anula las capas anteriores (D-137). La asistencia a una escena se impone a todo (D-081).
 - **No hay modificadores permanentes.** Un cambio permanente es un cambio en Census mediante un evento: otro rol para la criatura, o una nueva agenda base (ilustrativo: tras una catástrofe, el artesano pasa a ser refugiado).
-- **Registro**: Chronicon declara el modificador en el evento; cuando el evento ocurre, Census guarda el modificador activo con referencia al evento (D-062).
-- **Reubicación**: cada vez que cambia la agenda efectiva de un individuo, sea por un modificador o por el paso de una franja a otra, si su posición calculada está en un lugar y la nueva franja lo sitúa en otro, recalcula su posición desde ese momento y sigue la ruta del enrutador de Pharos hasta el nuevo lugar, con el tiempo de viaje que da Pharos. Si está asistiendo a una escena, emprende el camino cuando termina su asistencia. Las posiciones siguen siendo calculadas, no canónicas (D-032). Cada franja puede indicar los modos de viaje (`mode`), que se pasan al enrutador; si no, se usa el modo por defecto de la saga. Sigue la ruta sin bloqueos (D-095); si no la hay, se queda donde está y Mythos avisa al DJ. Si un evento cambia una conexión o una barrera de la ruta durante el viaje, la ruta se recalcula desde el siguiente lugar (D-095).
+- **Registro**: Chronicon declara el modificador en el evento; cuando el evento ocurre, Census lo guarda en la agenda eventual, en la sección **Activations**, con referencia al evento (D-062, D-137).
+- **Reubicación**: la criatura elige la franja abierta más prioritaria y sigue hasta su lugar la ruta sin bloqueos del enrutador de Pharos (D-095), con el tiempo de viaje que da Pharos; lo que hace a continuación empieza cuando llega, no a una hora fija. Vuelve a decidir en cada lugar del camino. Si está asistiendo a una escena, emprende el camino cuando termina su asistencia. Cada franja puede indicar los modos de viaje (`mode`), que se pasan al enrutador; si no, se usa el modo por defecto de la saga. Si no hay ruta, descarta la franja, pasa a la siguiente y Mythos avisa al DJ. Las posiciones siguen siendo calculadas, no canónicas (D-032). El detalle, en D-137.
 - **Nivel Agentive**: una criatura pasa a nivel 3 cuando tiene una agenda base efectiva, propia o de su rol (D-031).
-**Consecuencias.** Se cierra el detalle del efecto de los eventos sobre las agendas (D-032, D-062). Las agendas eventuales se pueden reutilizar. Quedan abiertos los lugares relativos de las franjas (ilustrativo: «su casa») y cómo se combinan las agendas base de varios roles de una misma criatura.
+**Consecuencias.** Se cierra el detalle del efecto de los eventos sobre las agendas (D-032, D-062). Las agendas eventuales se pueden reutilizar. Los lugares relativos de las franjas (ilustrativo: «su casa») y la combinación de las agendas de varios roles los fija D-137.
 *Traza (2026-11-09): el titular va en `holder`, el tipo en `kind` y las franjas, en la sección Slots (D-089).*
 *Traza (2026-12-05): columna opcional `mode` en Slots; sin ruta, el individuo se queda donde está y Mythos avisa; la ruta se recalcula en el siguiente lugar si cambia durante el viaje (D-095).*
 *Traza (2026-12-24): el individuo sigue la ruta sin bloqueos (D-095).*
+*Traza (2026-12-27): prioridad por franja y ventanas en lugar de horas exactas; `merge` sustituye a `mode` para `insert` y `replace`; el titular es una criatura, un rol o un lugar de Pharos; las activaciones se guardan en la agenda eventual; sin ruta, se pasa a la siguiente franja (D-137).*
 
 ### D-083 · Lenguaje común de condiciones y efectos
 **Contexto.** Varios servidores declaran condiciones y efectos: las escenas y los eventos de Chronicon (D-064, D-079), las máquinas de estados de Inventarium (D-034), los modificadores de agenda de Census (D-082) y el `constrains` de las invariantes de Cultus (D-043). Codex ya tiene un lenguaje de expresiones limitado para sus fórmulas (D-071). Para que la historia sea determinista, las condiciones tienen que ser evaluables y no prosa (D-063).
@@ -1256,10 +1274,10 @@ En el juego desatendido (D-045), el flujo es el mismo con la IA como DJ, y el re
 - **Condiciones**: expresiones booleanas en el **lenguaje de expresiones de Codex (D-071), extendido** a todos los servidores. Openlore tiene una sola sintaxis, limitada, sin bucles, que siempre termina.
   - Operan sobre **consultas de solo lectura** que expone cada servidor (ilustrativo: `chronicon.outcome([[escena]]) == decree_refused`, `chronicon.occurred([[evento]])`, `nexus.label([[relación]], tension) >= hostile`, `vigil.knows([[personaje]], [[intel]])`, `inventarium.state([[cofre]]) == open`, `now >= 41000`).
   - Se combinan con `and`, `or` y `not`.
-- **Efectos**: no son expresiones, sino **llamadas declaradas a las herramientas de escritura** de cada servidor, con sus argumentos (ilustrativo: `nexus.set_label([[relación]], tension, hostile)`, `vigil.grant_knowledge([[intel]], scene.attended, witnessed)`, `inventarium.move([[copa]], [[inventario]])`, `census.activate_agenda([[asedio]], replace, until: [[fin_del_asedio]])`). El catálogo de efectos es el de las herramientas MCP de escritura. Mythos los aplica mediante un evento; la IA nunca escribe (D-062, D-078).
+- **Efectos**: no son expresiones, sino **llamadas declaradas a las herramientas de escritura** de cada servidor, con sus argumentos (ilustrativo: `nexus.set_label([[relación]], tension, hostile)`, `vigil.grant_knowledge([[intel]], scene.attended, witnessed)`, `inventarium.move([[copa]], [[inventario]])`, `census.activate_agenda([[asedio]], replace, until_event: [[fin_del_asedio]])`). El catálogo de efectos es el de las herramientas MCP de escritura. Mythos los aplica mediante un evento; la IA nunca escribe (D-062, D-078).
 - **Referencias de contexto** (ilustrativo: `scene.attended`, `event.when`, `now`, `member` en las invariantes de Cultus, D-043; `actor`, quien provoca una transición de Inventarium o, para el enrutador de Pharos, quien viaja, D-095, D-123), para que un efecto se refiera, por ejemplo, a los asistentes de la escena sin enumerarlos.
 - **En la nota** (D-053), cada condición o efecto ocupa una línea de su sección, con enlaces de Obsidian para el grafo y los *backlinks*. Una línea que el servidor no sabe leer se trata como una **nota para el DJ** y no se evalúa; la validación avisa, sin bloquear.
-**Consecuencias.** Precisa D-071: su lenguaje de expresiones deja de ser solo de Codex. Las máquinas de estados de Inventarium (D-034) y los modificadores de agenda (D-082) usan este lenguaje. El catálogo de Chronicon lo fija D-084; el de Vigil, D-088; el de Cultus, D-090, y el de Nexus, D-091. Quedan abiertos: el catálogo de consultas y herramientas de los demás servidores (el de Pharos lo fija D-102; el de Inventarium, D-124, y el de Gens, D-131); la comparación de etiquetas ordinales, que depende de la jerarquía de etiquetas (D-029, D-030). El `constrains` de Cultus, que necesitaba contar elementos, lo resuelve D-043 con `nexus.count`.
+**Consecuencias.** Precisa D-071: su lenguaje de expresiones deja de ser solo de Codex. Las máquinas de estados de Inventarium (D-034) y los modificadores de agenda (D-082) usan este lenguaje. El catálogo de Chronicon lo fija D-084; el de Vigil, D-088; el de Cultus, D-090, y el de Nexus, D-091. Quedan abiertos: el catálogo de consultas y herramientas de los demás servidores (el de Pharos lo fija D-102; el de Inventarium, D-124; el de Gens, D-131, y el de Census, D-141); la comparación de etiquetas ordinales, que depende de la jerarquía de etiquetas (D-029, D-030). El `constrains` de Cultus, que necesitaba contar elementos, lo resuelve D-043 con `nexus.count`.
 *Traza (2026-11-08): el catálogo de Chronicon lo fija D-084.*
 *Traza (2026-11-08): el catálogo de Vigil lo fija D-088.*
 *Traza (2026-11-16): el `constrains` de Cultus queda resuelto con la referencia `member` y la consulta `nexus.count` (D-043).*
@@ -1269,6 +1287,7 @@ En el juego desatendido (D-045), el flujo es el mismo con la IA como DJ, y el re
 *Traza (2026-12-05): el catálogo de Pharos lo fija D-102.*
 *Traza (2026-12-24): `actor` sustituye a `traveller` (D-123); el catálogo de Inventarium lo fija D-124.*
 *Traza (2026-12-25): el catálogo de Gens lo fija D-131.*
+*Traza (2026-12-27): el catálogo de Census lo fija D-141; en el ejemplo, `until` pasa a `until_event` (D-137).*
 
 ### D-084 · Catálogo MCP de Chronicon
 **Contexto.** D-083 dejó abierto el catálogo de consultas y herramientas de cada servidor para el lenguaje común, empezando por Chronicon.
@@ -1353,7 +1372,7 @@ En el juego desatendido (D-045), el flujo es el mismo con la IA como DJ, y el re
   - `vigil.disclose(intel)`: levanta la restricción; deja de ser secreta para todos los jugadores.
   - Un efecto **no crea información**, igual que no crea escenas (D-084): la información del guion se escribe de antemano en `vigil/`, sin conocedores, y los efectos la conceden.
 - **Herramientas de operación**, para Mythos y el DJ, no usables como efectos:
-  - `record_intel(statement, about?, conceals?, accuracy, restricted, public_in?)`: información improvisada o generada por Census en una transgresión (D-043).
+  - `record_intel(statement, about?, conceals?, accuracy, restricted, public_in?)`: información improvisada o la de una transgresión que propone Census y registra Mythos (D-043, D-138).
   - `edit_intel(intel, …)`: enunciado, `about`, `conceals` y `accuracy`. `known_by` no se edita: solo crece.
   - Además, `grant_knowledge`, `publish` y `disclose`.
 - **Consultas de lectura**, para Mythos y la IA, no usables en condiciones:
@@ -1363,6 +1382,7 @@ En el juego desatendido (D-045), el flujo es el mismo con la IA como DJ, y el re
 - **Toda escritura se aplica mediante un evento** (D-062). Ese evento queda en la entrada de `known_by` (o en el historial de `public_in` y de la restricción) y da su momento, heredado de su escena (D-064). `at` consulta esa cronología en vectums (D-060).
 **Consecuencias.** Se cierra la marca de tiempo de `known_by`: no tiene campo propio. Los cambios de `public_in` y de `restricted` tienen historial en el cuerpo de la nota, con su evento (D-053). La IA solo recibe las consultas de solo lectura (D-078). Las demás consultas se añadirán cuando hagan falta.
 *Traza (2026-12-25): `player_view` recibe el personaje, porque los jugadores no están en la bóveda (D-108).*
+*Traza (2026-12-27): la información de una transgresión la registra Mythos (D-138).*
 
 ### D-089 · Diccionario común de propiedades
 **Contexto.** D-053 exige que cada propiedad tenga un único tipo en toda la bóveda de una saga y dejaba el diccionario por definir; hasta ahora los nombres de las propiedades de las decisiones eran provisionales (D-064, D-079, D-080, D-086). Había propiedades sin nombre, nombres con dos sentidos, valores que YAML lee como booleanos, valores de enumeración en castellano y campos anidados sin repartir entre el frontmatter y el cuerpo.
@@ -1384,11 +1404,11 @@ En el juego desatendido (D-045), el flujo es el mismo con la IA como DJ, y el re
   - `labels`: las etiquetas estáticas (D-030). Las dinámicas van en el cuerpo: su valor vigente, en la sección **Labels**; sus cambios, en **History**.
   - `kind`: subtipo dentro de una enumeración cerrada que fija Openlore (trama, relación de Nexus, agenda, personaje). `type` se reserva para el vocabulario libre de subtipo: el tipo de relación de Nexus (D-014), el tipo de lugar y de área de Pharos (D-093) y el tipo de insignia de Gens, cuyos valores fija Openlore en el MVP (D-036).
   - No hay propiedad de tipo de entidad: se deduce de la ruta de la nota.
-- **Subcarpetas.** Como el `id` es la ruta (D-053), mover una nota cambia su `id` y rompe los enlaces. Por eso las subcarpetas de un servidor solo se basan en el **tipo de entidad**, que no cambia, y nunca en propiedades editables (tipo de relación, clase, estado). Nexus: `nexus/relations/`, plana, con todas las relaciones, y `nexus/types/`, con las plantillas de tipo (D-040). Pharos: `pharos/places/`, `pharos/connections/` y `pharos/areas/` (D-093). Inventarium: `inventarium/inventories/`, con los inventarios y sus líneas de nivel 1, e `inventarium/objects/`, con los objetos de nivel 2 y 3. Vigil: sin subcarpetas, porque solo tiene un tipo de entidad. Gens: `gens/characters/` y `gens/badges/<personaje>/`; la carpeta por personaje es una excepción, segura porque una insignia nunca cambia de personaje (D-125). Semillas: `seminarium/<rama>/` y `seminarium/<rama>/<semilla>/`, porque sus códigos no cambian (D-110).
+- **Subcarpetas.** Como el `id` es la ruta (D-053), mover una nota cambia su `id` y rompe los enlaces. Por eso las subcarpetas de un servidor solo se basan en el **tipo de entidad**, que no cambia, y nunca en propiedades editables (tipo de relación, clase, estado). Nexus: `nexus/relations/`, plana, con todas las relaciones, y `nexus/types/`, con las plantillas de tipo (D-040). Pharos: `pharos/places/`, `pharos/connections/` y `pharos/areas/` (D-093). Inventarium: `inventarium/inventories/`, con los inventarios y sus líneas de nivel 1, e `inventarium/objects/`, con los objetos de nivel 2 y 3. Census: `census/characteristics/`, `census/households/`, `census/populations/`, `census/roles/`, `census/creatures/` y `census/agendas/` (D-132). Vigil: sin subcarpetas, porque solo tiene un tipo de entidad. Gens: `gens/characters/` y `gens/badges/<personaje>/`; la carpeta por personaje es una excepción, segura porque una insignia nunca cambia de personaje (D-125). Semillas: `seminarium/<rama>/` y `seminarium/<rama>/<semilla>/`, porque sus códigos no cambian (D-110).
 - **Referencias**: `parent` es solo derivación (D-051). La referencia de pertenencia (D-065) se llama `container` cuando el contenedor es del mismo tipo (lugar, escena, trama); si no, lleva el nombre del contenedor: `scene`, `plot`, `inventory` y `holder`.
 - **Cuerpo**: el título (`#`) es el nombre real; la descripción es el texto entre el título y la primera sección. Las secciones son de nivel `##`, con encabezado fijo en inglés, en tipo oración (solo la primera letra en mayúscula), con letras ASCII y espacios. Las tablas usan como columnas nombres del diccionario. Las condiciones, los efectos y los resultados van en listas, una línea por elemento (D-083). Toda nota con historial tiene una sola sección **History**: una tabla con `event` y `change`, cuyo momento es el del evento (D-088).
 - La tabla completa del núcleo, los valores de las enumeraciones y los encabezados de cada tipo de entidad están en `06-diccionario.md`, que forma parte del contrato de los servidores.
-**Consecuencias.** Los nombres de las propiedades de D-064, D-079, D-080 y D-086 dejan de ser provisionales. Se resuelven la clave de las etiquetas de D-053 y el reparto entre frontmatter y cuerpo de los campos anidados de Cultus, Nexus, Census, Inventarium y Codex. Los campos que las decisiones llaman `statement` son la descripción del cuerpo. Todo historial referencia su evento (D-014, D-039, D-062). Quedan abiertos: si la asignación de roles a una criatura es una propiedad de Census o una relación de Nexus; si las características de un individuo van en el frontmatter, como extensión de la saga, o en el cuerpo; el tipo de `labels` si la jerarquía de etiquetas hace de ellas entidades; y las subcarpetas concretas de Census.
+**Consecuencias.** Los nombres de las propiedades de D-064, D-079, D-080 y D-086 dejan de ser provisionales. Se resuelven la clave de las etiquetas de D-053 y el reparto entre frontmatter y cuerpo de los campos anidados de Cultus, Nexus, Census, Inventarium y Codex. Los campos que las decisiones llaman `statement` son la descripción del cuerpo. Todo historial referencia su evento (D-014, D-039, D-062). Los roles de una criatura son una propiedad de Census y sus características van en el cuerpo (D-132). Queda abierto el tipo de `labels` si la jerarquía de etiquetas hace de ellas entidades.
 *Traza (2026-11-28): las subcarpetas solo se basan en el tipo de entidad; se fijan las de Nexus.*
 *Traza (2026-11-29): `type` es el vocabulario libre de subtipo también para lugares y áreas de Pharos; se fijan las subcarpetas de Pharos (D-093).*
 *Traza (2026-12-05): la nota de saga la fija D-096.*
@@ -1397,6 +1417,7 @@ En el juego desatendido (D-045), el flujo es el mismo con la IA como DJ, y el re
 *Traza (2026-12-24): se fijan las subcarpetas de Inventarium; Vigil no tiene.*
 *Traza (2026-12-24): se fijan las subcarpetas de Gens y el formato de las insignias (D-125).*
 *Traza (2026-12-25): `kind` vale también para el personaje de Gens (D-127).*
+*Traza (2026-12-27): se fijan las subcarpetas de Census, los roles como propiedad y las características en el cuerpo (D-132).*
 
 ### D-090 · Catálogo MCP de Cultus
 **Contexto.** D-083 dejó abierto el catálogo de consultas y herramientas de cada servidor; D-084 y D-088 fijaron los de Chronicon y Vigil. Las decisiones de Cultus mencionaban herramientas sueltas (D-043, D-048, D-049, D-051), y D-076 decía que el generador de nombres usa la IA internamente, aunque la IA vive en Mythos (D-066, D-077).
@@ -1425,7 +1446,7 @@ En el juego desatendido (D-045), el flujo es el mismo con la IA como DJ, y el re
   - `nexus.set_label(relation, name, value)`.
   - `nexus.add_participant(relation, entity, position)` y `nexus.remove_participant(relation, entity)`: las altas y bajas (D-039).
   - `nexus.open(relation)` y `nexus.close(relation)`: pasan `lifecycle` a `ongoing` y a `ended`.
-  - Un efecto **no crea relaciones**, igual que no crea escenas ni información (D-084, D-088): las relaciones del guion se escriben de antemano en `nexus/` con `lifecycle: latent`, y un efecto las abre (ilustrativo: la alianza que se sella en el desenlace). Excepción: `nexus.locate(occupant, reference, spot?)`, que mueve la ubicación de una entidad o la crea si no la tiene (D-121).
+  - Un efecto **no crea relaciones**, igual que no crea escenas ni información (D-084, D-088): las relaciones del guion se escriben de antemano en `nexus/` con `lifecycle: latent`, y un efecto las abre (ilustrativo: la alianza que se sella en el desenlace). Excepciones: `nexus.locate(occupant, reference, spot?)`, que mueve la ubicación de una entidad o la crea si no la tiene (D-121), y `nexus.lodge(residents, lodging)`, que hace lo mismo con la residencia de una o varias criaturas (D-136, D-141).
 - **Herramientas de operación**, para Mythos y el DJ, no usables como efectos:
   - `create_relation(type, kind, participants, description?, labels?)`. Las relaciones estructurales también las crea Mythos con esta herramienta (ilustrativo: Census↔Gens al poner el foco, D-026), porque cada servidor solo escribe en su carpeta (D-016).
   - `edit_relation(relation, …)`: tipo, clase, descripción y etiquetas estáticas. Los participantes no se editan: se dan de alta o de baja.
@@ -1441,6 +1462,7 @@ En el juego desatendido (D-045), el flujo es el mismo con la IA como DJ, y el re
 **Consecuencias.** Se cierra el catálogo de Nexus que dejaba abierto D-083. La IA solo recibe las consultas de solo lectura (D-078). Las demás consultas se añadirán cuando hagan falta.
 *Traza (2026-11-28): `nexus.related` y `get_relations` cubren las relaciones derivadas (D-092).*
 *Traza (2026-12-23): se añade `nexus.locate`, el único efecto que puede crear una relación (D-121).*
+*Traza (2026-12-27): se añade `nexus.lodge` como segunda excepción (D-141).*
 
 ### D-092 · Relaciones derivadas
 **Contexto.** D-040 decidió que las relaciones derivadas se calculan en la consulta y no se guardan, y D-091 las dejó sin herramienta hasta decidir dónde se definen sus reglas.
@@ -1478,8 +1500,9 @@ En el juego desatendido (D-045), el flujo es el mismo con la IA como DJ, y el re
 - **Lo político**: el territorio es un área; la entidad política como actor es una organización de Nexus (D-039); quién gobierna un área es una relación de Nexus entre la organización y el área; la población y los tipos de gente (características y roles) son de Census (D-031).
 - **Zona** (D-054, D-055): un **área con encargo**, de cualquier `type`, no necesariamente política. El encargo va en la nota del área.
 - **Ruta comercial**: un área cuyos componentes son conexiones, sin orden de paso.
-**Consecuencias.** Pharos depende de Nexus para las áreas, que el enrutador no usa, y para las ubicaciones (D-121). Precisa D-028, D-054 y D-055. Quedan abiertos: la plantilla de tipo de Nexus con nombre fijo que Pharos reconoce para la extensión de un área; si el registro de características de Census se vincula también a áreas (D-031); si `public_in` de Vigil admite áreas (D-052); los itinerarios con orden de paso, cuando se trabajen las agendas de viaje (D-082); los campos del encargo (D-055).
+**Consecuencias.** Pharos depende de Nexus para las áreas, que el enrutador no usa, y para las ubicaciones (D-121). Precisa D-028, D-054 y D-055. Quedan abiertos: la plantilla de tipo de Nexus con nombre fijo que Pharos reconoce para la extensión de un área; si `public_in` de Vigil admite áreas (D-052); los itinerarios con orden de paso, cuando se trabajen las agendas de viaje (D-082); los campos del encargo (D-055).
 *Traza (2026-12-23): Pharos lee también de Nexus las ubicaciones (D-121).*
+*Traza (2026-12-27): las poblaciones de Census son solo de lugares; la de un área se calcula (D-134).*
 
 ### D-094 · Modelo de la conexión
 **Contexto.** D-028 hace de las conexiones estructura propia de Pharos, pero no fijaba su forma. Una conexión puede ser secreta (`conceals` de Vigil la enlaza, D-052), cambiar durante el juego (un puente que se derrumba, D-030) y tener puertas o cierres de Inventarium (D-034). El enrutador (D-060, D-082, D-085) necesita su tiempo de viaje.
@@ -1519,13 +1542,14 @@ En el juego desatendido (D-045), el flujo es el mismo con la IA como DJ, y el re
 - **Quién usa cada una**: el DJ ve las dos. Los PNJ con agenda (D-082) y `pharos.reachable` (D-102) usan la ruta sin bloqueos: `shortest` si no tiene ninguno o, si no, `clear`.
 - **Grupos y casos sin viajero.** En un grupo, basta con que un miembro cumpla la condición de las barreras o de lo oculto. Sin viajero, solo cuenta el estado del mundo, sin conexiones ocultas.
 - **Criterio.** En las dos rutas, la de menor duración total. Los empates se deshacen por número de conexiones y después por orden de `id` (D-063). La duración incluye los descansos. Se usa el estado del mundo en el momento de salida; si un evento cambia una conexión o una barrera de la ruta durante el viaje, la ruta se recalcula desde el siguiente lugar.
-- **Sin ruta sin bloqueos.** Un PNJ se queda donde está y Mythos avisa al DJ, con los bloqueos que lo impiden.
+- **Sin ruta sin bloqueos.** Un PNJ descarta esa franja de su agenda y pasa a la siguiente; si no puede llegar a ningún sitio, se queda donde está (D-137). Mythos avisa al DJ, con los bloqueos que lo impiden.
 - **En tránsito.** Durante un tramo, el viajero está en tránsito por la conexión. Pharos da la ruta con sus tiempos; la posición la calcula Census (D-082) y el encuentro, Chronicon (D-085).
 - **Niveles.** La consulta es la misma en todos los niveles; cómo aporta la geometría en Schematic y Cartographic se decide con las coordenadas.
 - **Fuera por ahora**: otros criterios de ruta (evitar un área, la más segura).
 **Consecuencias.** Se cierra la pregunta abierta de D-094, que se corrige: una conexión nunca une un lugar con uno de sus contenedores. Precisa D-082, D-083 y D-085. El modo por defecto va en los ajustes de Pharos (D-096). La tensión entre «sin conexión no hay movimiento» (D-094) y las redes de calles del nivel Cartographic queda aplazada con ese nivel (D-097).
 *Traza (2026-12-05): el modo por defecto va en los ajustes de Pharos (D-096); Cartographic queda fuera del MVP (D-097).*
 *Traza (2026-12-24): `route` devuelve la ruta más corta con los bloqueos temporales señalados y una alternativa sin bloqueos; `actor` sustituye a `traveller` y las transiciones de una barrera se encadenan (D-123).*
+*Traza (2026-12-27): sin ruta, el PNJ pasa a la siguiente franja de su agenda (D-137).*
 
 ### D-096 · Nota de saga y ajustes por servidor
 **Contexto.** Faltaba dónde guardar los metadatos de una saga (D-089) y el modo de viaje por defecto del enrutador (D-095). Los metadatos de la saga no son de ningún servidor (D-016).
@@ -1870,7 +1894,7 @@ Ilustrativo:
 - **Origen**: en un plano, la esquina inferior izquierda, con `y` hacia arriba. En un muro o un objeto se mide desde la izquierda, visto de frente; un valor negativo mide desde el extremo contrario.
 - **Cadena**: el lugar se calcula siguiendo las referencias, sin ciclos. Lo ubicado respecto a algo se mueve con ello.
 - **Inventarios**: `inventory` sigue siendo obligatorio (D-034). El inventario se ubica con `location`; la del objeto es opcional y solo precisa. Sin ella, el objeto está donde su inventario. Al cambiar de inventario, el mismo evento cierra o cambia su ubicación. Si se contradicen, la validación avisa, sin bloquear.
-- **PNJ**: su posición se calcula (D-032), salvo que tenga una ubicación vigente, que prevalece. Al cerrarla, vuelve el cálculo desde ese lugar.
+- **PNJ**: su posición se calcula por su agenda o, sin ella, por su residencia (D-032, D-136), salvo que tenga una ubicación vigente, que prevalece. Al cerrarla, vuelve el cálculo desde ese lugar.
 - **Tablero**: durante la escena manda el tablero (D-106). La ubicación da la posición inicial y, al terminar, un evento la actualiza con la última.
 - **Reparto**: Nexus guarda; Pharos calcula el lugar y el punto en el plano. Lo ubicado respecto a un objeto toma el punto de ese objeto. Sin coordenadas, se usa el centro del lugar.
 - Catálogo, nombres provisionales: `nexus.locate(occupant, reference, spot?)`, como efecto, que mueve o crea la relación; `pharos.position(entity)` y `pharos.occupants(place)`, de lectura.
@@ -1883,6 +1907,7 @@ Ilustrativo, una antorcha cuya referencia es una sala:
 ```
 
 **Consecuencias.** Corrige D-032, D-091, D-093, D-099, D-102, D-111, D-112 y D-119, que añade `name` a los tramos. Dónde está algo no dice de quién es: la posesión es otra relación.
+*Traza (2026-12-27): un PNJ sin agenda ni ubicación está en su residencia (D-136).*
 
 ### D-122 · Luz
 **Contexto.** D-099 dejó las luces solo en Foundry hasta modelar las fuentes de luz, y D-098 dejó `light` fuera del MVP.
@@ -2041,7 +2066,8 @@ Contuvo el asalto hasta que cruzó el último refugiado.
 - Las notas de color se quedan en la hoja. Qué es relevante lo decide el DJ.
 - Con IA, Mythos sugiere esos hechos a partir de la hoja y el DJ los acepta, edita o descarta (D-076). Sin IA, los crea el DJ. Puede hacerse por partes, también después de crear el personaje.
 - Si la hoja cambia después, los hechos no cambian solos: en la historia mandan los hechos de Openlore.
-**Consecuencias.** Corrige D-026. La herramienta que crea la entrada de Census se decide con el catálogo de Census (D-083).
+**Consecuencias.** Corrige D-026. La herramienta que crea la entrada de Census es `create_creature` (D-141).
+*Traza (2026-12-27): la herramienta de Census la fija D-141.*
 
 ### D-129 · Prologue y Epilogue
 **Contexto.** Las insignias cuentan momentos sueltos y ninguna daba contexto a la llegada de un personaje a una campaña ni contaba su final. Un personaje puede volver a utilizarse en el futuro, así que su historia no debe cerrarse para siempre.
@@ -2062,7 +2088,8 @@ Contuvo el asalto hasta que cruzó el último refugiado.
 - Codex no la cambia por su cuenta: quedarse sin puntos de vida no es morir hasta que lo decide el DJ.
 - Al registrar la muerte, Mythos recuerda al DJ lo que puede quedar pendiente: Epilogue, dónde está el cuerpo, relaciones por cerrar, posesiones y heredero. Nada es automático.
 - El **heredero** de Legacy consta como una relación narrativa de Nexus (D-038).
-**Consecuencias.** Corrige D-038. Queda abierto en Census si las criaturas usan la misma etiqueta y qué pasa con las etiquetas que tenían al recibir el foco.
+**Consecuencias.** Corrige D-038. Si las criaturas usan la misma etiqueta y qué pasa con las que tenían al recibir el foco lo fija D-139.
+*Traza (2026-12-27): la pregunta abierta sobre las criaturas la cierra D-139.*
 
 ### D-131 · Catálogo MCP de Gens
 **Contexto.** D-083 dejó abierto el catálogo de cada servidor.
@@ -2081,3 +2108,205 @@ Contuvo el asalto hasta que cruzó el último refugiado.
 - Toda escritura se aplica mediante un evento (D-062). La IA solo recibe las consultas de solo lectura (D-078).
 
 **Consecuencias.** Cierra el catálogo de Gens que dejaba abierto D-083 y, con él, Gens para el MVP.
+
+### D-132 · Entidades de Census y sus notas
+**Contexto.** D-031 define qué guarda Census, pero no cómo se representa en la bóveda. D-089 dejó pendientes sus subcarpetas, la asignación de roles y las características de un individuo.
+**Decisión.**
+- Seis tipos de entidad, cada uno con su subcarpeta plana (D-089): **característica** (`census/characteristics/`), **hogar** (`census/households/`), **población** (`census/populations/`), **rol** (`census/roles/`), **criatura** (`census/creatures/`) y **agenda** (`census/agendas/`). Census no tiene nota de ajustes.
+- **Criatura**: un ser concreto, persona, animal o monstruo, o un conjunto de seres intercambiables.
+  - Frontmatter: `detail` y `label_detail`, obligatorias; `labels`; `roles`, lista ordenada de enlaces; `quantity`, solo en un conjunto.
+  - Secciones: **Characteristics** (`characteristic` · `group`), **Labels** e **History**.
+  - Fuera de la nota: residencia, ubicación, cultura y religión, que son relaciones de Nexus, y la agenda, que tiene su nota. La posición y la población se calculan.
+- **Especie y tipo**: la especie es la característica `species`; un tipo de criatura con rasgos o rutina comunes es un rol. No hay una entidad de especie.
+- **Animales y monstruos** son criaturas como las demás, con las características que tengan sentido. Sin cultura, no se les aplican invariantes ni Cultus propone su nombre.
+- **Nombre**: hasta recibir el foco, uno descriptivo, que propone Mythos con el rol o el oficio y el lugar, y un número si se repite (ilustrativo: «Herrera del puerto 2»). Ningún servidor deduce nada de él. Al recibir el foco, la nota de Census no cambia de nombre ni de `id`: el nombre propio vive en Gens y Mythos lo muestra siguiendo `same_being`. Quien nace como personaje lleva el mismo nombre en las dos notas.
+- **Conjuntos**: comparten características, roles, agenda, residencia y ubicación; lo que varía se omite.
+  - Están en un solo sitio; si se separan, el conjunto se divide.
+  - Separar a uno crea su nota, con los datos y las relaciones de residencia, ubicación, cultura y religión del conjunto, y resta 1 a `quantity`, en el mismo evento. Es obligatorio para ponerle el foco o para que le pase algo solo a él.
+  - Las bajas restan de `quantity`. Con 0, la nota se conserva.
+  - Las invariantes se comprueban una vez.
+  - Si los miembros tienen cada uno su nota, el grupo es una organización de Nexus (D-039).
+**Consecuencias.** Corrige D-025, D-031, D-053 y D-089. No cambia Gens. Queda abierto en Codex cómo combate un conjunto: su hoja mecánica y su posición en el tablero (D-067, D-072).
+
+### D-133 · Características y hogares
+**Contexto.** D-031 divide las características en grupos, pero no dice dónde se definen. Si cada lugar tuviera los suyos, una norma como `sex: female` (D-043) no se podría comprobar en toda la saga.
+**Decisión.**
+- **Característica**: un rasgo por el que se clasifica a la población, común a toda la saga. Sin propiedades propias; sección **Groups** (`group` · `description` · `requires`).
+- Cualquiera puede añadir características y grupos; Census sugiere los existentes antes. Se citan por su nombre corto, no con un enlace (ilustrativo: `age: adult`). La validación avisa de los nombres que no existen.
+- **De serie**, que Mythos copia al crear la saga:
+
+| Característica | Grupos |
+|---|---|
+| `species` | `human` |
+| `sex` | `female`, `male` |
+| `age` | `child`, `adolescent`, `adult`, `elderly` |
+| `occupation` | ninguno: los añade la saga |
+| `wealth` | `poor`, `modest`, `wealthy` |
+| `culture`, `religion` | las entidades de Cultus, enlazadas, o `none` |
+| `household` | los hogares, enlazados |
+
+- Los grupos se pueden cambiar. Los nombres `species`, `sex`, `culture`, `religion` y `household` no, porque los usan los servidores.
+- `culture`, `religion` y `household` solo aparecen en la población. En el individuo son relaciones de Nexus.
+- **`requires`**: qué grupos exige otro grupo, con el formato de `applies_to` (ilustrativo: `age: adult, age: elderly`). Los de una misma característica son alternativas; los de características distintas deben cumplirse todos. Solo limita al generador, no al DJ. Expresa lo que no tiene sentido en ese mundo; lo que una cultura prohíbe es una invariante.
+- **Hogar**: un tipo de familia, con las secciones **Members** (`member_kind` · `min` · `max` · `requires`) y **Bonds** (`type` · `position` · `member_kind`), que usan los parentescos de Nexus (D-092). Ilustrativo:
+
+```markdown
+## Members
+| member_kind | min | max | requires |
+|---|---|---|---|
+| partner | 2 | 2 | age: adult |
+| child | 1 | 4 | age: child, age: adolescent |
+
+## Bonds
+| type | position | member_kind |
+|---|---|---|
+| marriage | spouse | partner |
+| parentage | parent | partner |
+| parentage | child | child |
+| siblinghood | sibling | child |
+```
+
+- Un vínculo sin participantes suficientes no se crea.
+- Hogares de serie: persona sola, pareja, pareja con hijos, y un progenitor con hijos. Cada saga añade los suyos.
+**Consecuencias.** Corrige D-031. `kinship` de Cultus (D-042) orienta al DJ, pero Census no lo lee.
+
+### D-134 · Población
+**Contexto.** D-031 habla de un registro de características por lugar y de poblaciones, sin decir si son lo mismo ni con qué formato. La población debe reflejar a quienes están en un lugar en cada momento.
+**Decisión.**
+- **Población** es el nombre del registro de características de un lugar. Como máximo una por lugar, opcional. El lugar raíz tiene siempre una, aunque esté vacía: la crea Mythos con él.
+- Propiedades: `place`, el lugar que describe, y `residents`, opcional. Secciones: **Characteristics** (`characteristic` · `group` · `weight` · `requires`), **Invariants** (D-043) e **History**.
+- `place` es una propiedad y no una relación de Nexus, porque define la población y no cambia (D-065).
+- **`residents`**: estimación de la gente que vive allí y no tiene nota propia. No incluye a los lugares contenidos con población propia. Solo cambia si un residente pasa a tener nota, y entonces Census resta 1 en el mismo evento, o si un evento afecta a la gente anónima. Nunca por un viaje.
+- **`inhabitants`**: los habitantes actuales. Se calcula y no se guarda: `residents`, más las criaturas con nota que están allí, más los habitantes de los lugares contenidos con población propia. Cuenta a todas las criaturas vivas, también animales, con desglose por especie. Si falta algún `residents`, es un mínimo.
+- **La población de una criatura** es la del lugar donde está (D-136) o la del contenedor más cercano que la tenga. En una conexión, la del contenedor común más cercano de sus extremos.
+- **Proporciones**: `weight` es relativo y no tiene que sumar 100. Describen a los residentes sin nota, no a la fauna. Un grupo que no aparece no se da entre ellos.
+  - Una fila con `requires` sustituye a la general del mismo grupo cuando se cumple. Si hay varias, gana la que exige más; en caso de empate, la primera. La validación avisa de los ciclos.
+  - La proporción de `household` es de hogares, no de personas.
+- **Herencia por característica**: la que falta se toma del contenedor más cercano que la tenga; la que se define sustituye entera a la heredada. `residents` no se hereda.
+- La población **describe, no obliga**: el DJ puede crear a mano a cualquiera, y quien se muda no cambia de características.
+- **Áreas**: las poblaciones son solo de lugares. La de un área se calcula con los lugares que abarca, sin contar a nadie dos veces.
+- Los cambios de `residents` y de las proporciones los hace un evento. Las idas y venidas no se anotan.
+**Consecuencias.** Se mantiene que toda criatura forma parte siempre de una población (D-031). Corrige D-014, D-031, D-039, D-048, D-065 y D-093.
+
+### D-135 · Roles
+**Contexto.** D-031 define el rol, pero deja abierto cómo se asigna y exige uno por cada combinación de características, inviable a mano.
+**Decisión.**
+- El rol es una nota con su descripción (posición social, costumbres, afinidades), `parent` y las secciones **Conditions** y **Removed**.
+- **Asignación**: solo a criaturas, en su propiedad `roles`. El orden importa: el primero es el principal (D-137). La hace un evento.
+- **Conditions**: quién puede tenerlo, en el lenguaje común (D-083), con la referencia `member`; deben cumplirse todas. Ilustrativo:
+
+```markdown
+## Conditions
+- census.characteristic(member, age) == adult
+- census.lives_in(member, [[pharos/places/villa_del_puerto]])
+- nexus.member(member, [[nexus/relations/guardia_del_puerto]])
+```
+
+- Las condiciones no asignan el rol: sirven para sugerirlo y para generar individuos. Si el DJ lo asigna a quien no las cumple, Mythos avisa sin bloquear. Quien deja de cumplirlas no lo pierde.
+- La zona es una condición más: no hay relación de Nexus entre rol y zona. La pertenencia a una organización también es una condición; el rol no se asigna a organizaciones.
+- **Un rol derivado cuenta como su superior** en condiciones, invariantes y participantes por rol.
+- **Herencia** (D-051): la descripción se acumula, primero la del superior y después la del inferior, que manda si se contradicen. Las condiciones y la agenda base propias sustituyen a las heredadas. Removed solo anula (`Conditions` o `agenda`, con `key` vacía).
+- **Nivel**: sigue al contenido y Census lo actualiza, también a la baja. Sin roles, Basic; con roles y sin agenda base, Behavioral; con roles y agenda base, propia o de un rol, Agentive.
+**Consecuencias.** Corrige D-029, D-031 y D-051.
+
+### D-136 · Residencia, lugar de trabajo y localización
+**Contexto.** Una criatura debe poder localizarse en todo momento. D-032 no dice dónde está quien no tiene agenda ni ubicación.
+**Decisión.**
+- Relaciones estructurales de Nexus, plantillas de serie como `location` (D-112). Los nombres son provisionales:
+
+| Tipo | Posiciones | Qué es |
+|---|---|---|
+| `residence` | `resident`, `lodging` | Dónde se aloja ahora, aunque sea temporal |
+| `workplace` | `worker`, `workplace` | Dónde trabaja |
+| `culture_membership` | `member`, `culture` | Cultura a la que pertenece |
+| `religion_membership` | `member`, `religion` | Religión a la que pertenece |
+
+- **Residencia**: una sola vigente por criatura; `lodging` es un lugar o un objeto (ilustrativo: un barco). Al cambiar de alojamiento, un evento da de baja el anterior y de alta el nuevo; su historial es el registro de alojamientos.
+- **Relaciones compartidas**: varias criaturas pueden compartir la misma relación de cualquiera de estos tipos. Una familia comparte residencia, cultura y religión. Quien cambia, causa baja y abre la suya.
+- **Localización**: se toma lo primero que exista:
+  1. `location` (D-112, D-121);
+  2. la agenda (D-137);
+  3. `residence`;
+  4. el lugar raíz; la validación avisa.
+- Mythos pide un lugar al crear cualquier criatura. En un PJ basta con su `location`.
+**Consecuencias.** Corrige D-032, D-091 y D-121.
+
+### D-137 · Agendas: prioridad por tipo y ventanas
+**Contexto.** D-082 combina agendas enteras por capas, con horas exactas. Así no se puede decir que unas horas extras pesan más que el ocio, pero menos que una emergencia, ni tener en cuenta el tiempo de viaje entre una actividad y la siguiente. Quedaban abiertos además dónde se guarda un modificador activo, los lugares relativos y la combinación de varios roles.
+**Decisión.**
+- **Franja** (sección **Slots**): `from` · `to` · `duration` · `purpose` · `place` · `activity` · `mode`.
+- **`purpose`** da la prioridad. Lista cerrada, de mayor a menor:
+
+| Valor | Qué es |
+|---|---|
+| `emergency` | Peligro o urgencia |
+| `commitment` | Obligación puntual e ineludible |
+| `work` | Obligación profesional |
+| `rest` | Dormir, recuperarse |
+| `family` | Hogar y cuidados |
+| `community` | Vida social, cívica o religiosa |
+| `leisure` | Ocio |
+
+  Dice cuánto importa, no qué se hace. Sin él se trata como `leisure` y la validación avisa.
+- **A igual `purpose`**: gana la agenda eventual sobre la base; entre eventuales, individual, de rol y de lugar, por ese orden, y a igual nivel la del evento más reciente; entre bases, la propia y después las de los roles, en el orden de `roles`.
+- **Ventana**: `from` y `to` marcan cuándo se puede hacer. `duration`, opcional, es el tiempo que necesita desde que llega; sin ella, se queda hasta el cierre. Una ventana puede cruzar la medianoche.
+- **Decisión**: la criatura elige la franja abierta de mayor prioridad y va por la ruta más rápida sin bloqueos (D-095). Vuelve a decidir cuando se abre, termina o se cierra una franja, cuando un evento activa o termina una agenda, al acabar una escena a la que asistía y al llegar a cada lugar del camino.
+  1. Sale con antelación para llegar a tiempo solo si interrumpe algo menos importante.
+  2. A igual prioridad, termina lo que está haciendo.
+  3. Si no puede llegar antes del cierre, o no hay ruta, descarta la franja y pasa a la siguiente. Sin ruta, Mythos avisa. Si no puede llegar a ningún sitio, se queda donde está.
+  4. Si la interrumpen, puede retomarla mientras siga abierta.
+  5. Sin nada abierto, va a su residencia.
+- **`place`** admite un enlace; el nombre de un tipo de relación de Nexus (ilustrativo: `residence`, `workplace`), que se resuelve para cada criatura, o nada, si se hace donde esté. Con varias relaciones de ese tipo, la más cercana por la ruta y después por orden de `id`. Sin ninguna, descarta la franja y Mythos avisa.
+- **Titular** (`holder`): una criatura de Census, un rol o un lugar de Pharos. Nunca la nota de Gens: la agenda de un personaje es la de su entrada en Census. Una sola agenda base por titular. Un lugar solo tiene agendas eventuales.
+- **Activaciones**: van en la agenda eventual, sección **Activations** (`event` · `merge` · `until` · `until_event`), una fila por activación, que no se borra. Empieza con su evento y termina en `until` o cuando ocurre `until_event`; uno de los dos es obligatorio. Si está activa, se calcula.
+  - `merge: insert`: sus franjas compiten con las demás según su `purpose`.
+  - `merge: replace`: anula las capas anteriores (base, lugar, rol, individual, por ese orden) mientras dura.
+- **Agenda de un lugar**: afecta a quien está allí al activarse y a quien llega mientras dura, y sigue afectándole hasta que termina, aunque salga.
+- La asistencia a una escena se impone a todo (D-081), y una `location` vigente fija la posición (D-121).
+- **Simulación**: la posición se calcula desde el último punto seguro: una escena a la que asistió, una ubicación cerrada o, si no hay, su creación. Es determinista y sin azar. Census puede guardar resultados intermedios, que no son canónicos.
+**Consecuencias.** Corrige D-032, D-062, D-082, D-083 y D-095. Fuera del MVP: ir al lugar más cercano de una clase y seguir a otra criatura.
+
+### D-138 · Generación de individuos y familias
+**Contexto.** D-043 sortea transgresiones en Census, pero D-063 reserva el azar a Codex. El sorteo actual se hace solo si el individuo incumple la norma, así que da menos transgresores que `prevalence`. Además, Census no puede escribir en Nexus ni en Vigil (D-016).
+**Decisión.**
+- **Dos azares**: el del juego lo resuelve Codex; el de la creación del mundo, Census, sin tiradas.
+- Census devuelve una **propuesta** y no escribe nada. El DJ la acepta, la cambia o pide otra. Al aceptarla, Mythos lo escribe todo en un evento: notas, relaciones y la resta en `residents`. **History** anota de qué población salió. No se guarda la semilla.
+- **Individuo**: el DJ indica el lugar y, si quiere, un rol, características y cuántos. Census sortea el resto con las proporciones de la población, primero lo que otros grupos exigen, y descarta lo que incumpla las condiciones del rol. Si ningún grupo encaja, omite la característica. Tras varios intentos sin éxito, avisa.
+- **Familia**: se sortea un hogar. Especie, cultura, religión, renta y residencia son comunes; el resto, de cada miembro. También se genera la familia de una criatura existente, incluido un PJ, respetando los parientes que tenga.
+- **Transgresiones**: por cada norma que le afecta, Census sortea primero con `prevalence` si la transgrede y después busca a alguien que la cumpla o la incumpla. No se sortean las excepciones legítimas ni las normas solo narrativas. En una familia, se comprueba cada miembro con los parentescos propuestos.
+  - Sobre características, la transgresión sale ya en la propuesta.
+  - Sobre relaciones, la propuesta la señala y el DJ la concreta o la descarta.
+  - Si es secreta, Mythos crea la `intel` restringida, con los implicados en `about` y sin conocedores; si lo secreto es una relación, va en `conceals`. Cuando un implicado recibe el foco, Mythos ofrece registrarlo como conocedor.
+- Al generar una criatura con rol, Mythos pide los lugares relativos que necesita su agenda.
+**Consecuencias.** Corrige D-043, D-052, D-063, D-066 y D-088.
+
+### D-139 · Etiquetas y muerte de las criaturas
+**Contexto.** D-130 dejó abierto si las criaturas usan `life` y qué pasa con sus etiquetas al recibir el foco.
+**Decisión.**
+- Las criaturas usan la etiqueta reservada `life` con las reglas de D-130. Los conjuntos no: sus muertes restan de `quantity`.
+- **Un solo sitio por ser**: las etiquetas viven en Census hasta que recibe el foco y, desde entonces, solo en Gens. En el mismo evento, Mythos copia a Gens las vigentes, estáticas y dinámicas, y las retira de Census, cuyo `label_detail` queda en `identity`. El History de Census se conserva, con una línea que indica el traspaso.
+- Quien nace como personaje solo tiene etiquetas en Gens. Las consultas de Census siguen `same_being`. Si hay etiquetas en las dos notas, la validación avisa y manda Gens.
+- **Un muerto**, criatura o personaje, no cuenta en `inhabitants`, no sigue su agenda, queda donde murió salvo que se ubique el cuerpo y no puede cubrir un papel por rol. Conserva su nota, sus roles y sus relaciones.
+**Consecuencias.** Cierra la pregunta de D-130, sin cambiarla.
+
+### D-140 · Alcance de Census en el MVP
+**Decisión.**
+- **Dentro**: generar individuos y familias; calcular dónde está una criatura y quién está en un lugar en un momento; encuentros con los PJ (D-085).
+- **Zona entera**: sin función propia; es pedir tantos individuos como `residents`. Mythos muestra cuántas notas se crearán y, a partir de 100 criaturas, pide confirmación, sin bloquear.
+- **Fuera**: criaturas que reaccionan unas a otras o cambian su conducta por su cuenta, encuentros entre PNJ sin PJ, simulación continua en segundo plano, generación de fauna, y notas propias para las especies.
+**Consecuencias.** La simulación basada en agentes de D-031 y D-032 queda para después del MVP. Por medir en la implementación: el coste de calcular quién está en un lugar con miles de criaturas con agenda.
+
+### D-141 · Catálogo MCP de Census
+**Contexto.** D-083 dejó abierto el catálogo de cada servidor, y D-128, la herramienta que crea la entrada de Census de un personaje.
+**Decisión.** Nombres provisionales. Las consultas admiten también el `id` de Gens (D-026), y `lives_in`, `present`, `inhabitants`, `population` y `creatures`, también un área.
+- **Consultas para condiciones**, de solo lectura: `census.characteristic(creature, name)` (D-043), `census.has_role(creature, role)`, `census.lives_in(creature, place)`, `census.present(creature, place)`, `census.inhabitants(place)`, `census.label(creature, name)`, `census.labeled(creature, label)` y `census.alive(creature)`.
+- **Efectos**: `activate_agenda(agenda, merge, until? | until_event?)`, `end_agenda(agenda)`, `assign_role(creature, role)`, `remove_role(creature, role)`, `set_characteristic(creature, name, group)`, `set_label(creature, name, value)`, `adjust_residents(place, amount)` y `adjust_quantity(creature, amount)`. Si la criatura tiene el foco, se usa `gens.set_label`.
+- **Operación**, para Mythos y el DJ: `create_*` y `edit_*` de características, hogares, poblaciones, roles, criaturas y agendas; `split(creature, quantity)`; `hand_over_labels(creature)`. `create_creature` es la que usa Mythos al crear un personaje (D-128).
+- **Lectura y generación**, para Mythos y la IA:
+  - `generate(place, count?, role?, characteristics?, household?, relative_of?)`: propuestas; no escribe.
+  - `whereabouts(creature, at?)`: dónde está y de dónde sale el dato.
+  - `itinerary(creature, from, to)`: su recorrido, con el origen de cada franja.
+  - `population(place)`, `creatures(place?, role?, characteristics?, at?)`, `profile(creature)`, `history(creature)`, `resolve(role)`, `suggest_roles(creature)` y `suggest_characteristics(text)`.
+- **En Nexus**, un efecto nuevo: `nexus.lodge(residents, lodging)`, que cambia la residencia de una o varias criaturas y crea la relación si no existe.
+- Toda escritura se aplica mediante un evento (D-062). La IA solo recibe las consultas de lectura y generación (D-078).
+**Consecuencias.** Cierra el catálogo de Census que dejaba abierto D-083 y, con él, Census para el MVP. Corrige D-083 y D-091.

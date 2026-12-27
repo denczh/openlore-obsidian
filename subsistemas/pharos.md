@@ -48,7 +48,7 @@ Tres tipos de entidad, cada uno con su carpeta:
 - **Bloqueos temporales**: `access: blocked` y barreras que el viajero no puede pasar. El sentido único, los modos y la falta de conexión no se ignoran nunca; lo oculto que el viajero no conoce no aparece ni se señala.
 - **Uso**: el DJ ve las dos rutas; los PNJ con agenda y `pharos.reachable` usan la ruta sin bloqueos.
 - **Criterio**: menor duración, empates por número de conexiones y por `id`; descansos incluidos; estado en la salida, con recálculo en el siguiente lugar si cambia durante el viaje.
-- **Sin ruta sin bloqueos**: el PNJ se queda donde está y Mythos avisa, con los bloqueos. **En tránsito**: en la conexión; la posición la calcula Census y el encuentro, Chronicon.
+- **Sin ruta sin bloqueos**: el PNJ pasa a la siguiente franja de su agenda, o se queda donde está si no puede llegar a ningún sitio (D-137), y Mythos avisa, con los bloqueos. **En tránsito**: en la conexión; la posición la calcula Census y el encuentro, Chronicon.
 - Fuera por ahora: otros criterios (evitar un área, la más segura).
 
 ## Ajustes (D-096)
@@ -126,7 +126,7 @@ Los niveles bajos no son un «modo improvisación»: permiten que un mundo rico 
 - Qué ocurre en un lugar → **Chronicon**.
 - Guardar dónde está un personaje, un objeto o un inventario → **Nexus** (D-112, D-121).
 - Relaciones de un lugar con otras entidades que pueden cambiar (quién habita, qué hay) → **Nexus** (D-014). La contención y las conexiones espaciales sí son de Pharos (D-028). Lo que abarca un área y quién la gobierna también son relaciones de Nexus (D-093).
-- Población y tipos de gente de un territorio → **Census** (D-031).
+- Población y tipos de gente de un territorio → **Census** (D-031). La de un área se calcula con sus lugares (D-134).
 - Quién ha visto o sabe qué de un lugar → **Vigil** (D-052).
 - Reglas de movimiento o de acciones → **Codex**.
 
@@ -141,5 +141,5 @@ Los niveles bajos no son un «modo improvisación»: permiten que un mundo rico 
 - Aplazado con Cartographic (D-097): coordenadas a escala y ampliación hasta escala de edificio; modelo propio o basado en OpenStreetMap; redes de calles frente a «sin conexión no hay movimiento» (D-094, D-095).
 - Cómo se obtiene la geometría, ahora que Foundry no es su editor (D-099, D-114).
 - Plantilla de tipo de Nexus con nombre fijo para lo que abarca un área (D-093).
-- Si el registro de características de Census se vincula también a áreas (D-031) y si `public_in` de Vigil admite áreas (D-052).
+- Si `public_in` de Vigil admite áreas (D-052).
 - Itinerarios con orden de paso, cuando se trabajen las agendas de viaje (D-082).

@@ -8,7 +8,7 @@ Memoria narrativa de los **personajes con nombre** de una saga a los que se hace
 
 - Personajes que forman parte de la historia desde el comienzo.
 - PNJs que han interactuado con los PJs.
-- Al ponerse el **foco** en un PNJ de Census: se le asigna automáticamente un nombre, se crea su entrada en Gens y se crea en Nexus la relación entre su entrada de Census y la de Gens.
+- Al ponerse el **foco** en un PNJ de Census: recibe un nombre, que propone Cultus y el DJ puede cambiar, se crea su entrada en Gens y se crea en Nexus la relación entre su entrada de Census y la de Gens. Recibe las etiquetas que tenía en Census, incluida `life` (D-139).
 - El foco lo pone el DJ, humano o IA. El nombre lo genera Cultus a partir de la cultura del PNJ (D-026).
 - Todo personaje de Gens tiene también entrada en Census, incluidos los presentes desde el comienzo (D-026).
 - La creación la dirige el DJ y la orquesta Mythos en un mismo evento: entrada de Census si no existe, nota de Gens y relación `same_being` de Nexus. Lo relevante del trasfondo de la hoja de Codex se convierte en `intel` de Vigil, tramas de Chronicon, relaciones de Nexus e insignias Experience (D-128).

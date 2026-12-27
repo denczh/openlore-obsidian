@@ -2,92 +2,164 @@
 
 *Antes llamado Bestiarium (D-021).*
 
-*Estado: ficha de propósito; contenido y niveles de detalle definidos (D-029, D-031, D-032); aplicación de las invariantes de Cultus (D-027, D-043); formato de la agenda (D-082, D-089).*
+*Estado: cerrado para el MVP. Contenido y niveles (D-029, D-031, D-032); entidades y notas (D-132); características y hogares (D-133); población (D-134); roles (D-135); residencia y localización (D-136); agendas (D-082, D-137); generación (D-043, D-138); etiquetas y muerte (D-139); alcance (D-140); catálogo MCP (D-141).*
 
 ## Propósito
 
-La población y las criaturas del mundo: características agregadas por lugar, roles y criaturas, incluidos PNJs sin seguimiento. La **entidad principal** es la criatura (D-029, D-031). Cuando se pone el foco en un PNJ, se crea su entrada en Gens, vinculada a la de Census mediante Nexus (D-025); la entrada de Census se conserva. Todo personaje de Gens tiene entrada en Census (D-026). Capa de mundo físico, agnóstico de reglas (D-011).
+La población y las criaturas del mundo: cómo es la gente de cada lugar, qué roles existen, qué criaturas concretas hay, dónde están y qué hacen. La **entidad principal** es la criatura (D-029, D-031). Cuando se pone el foco en un PNJ, se crea su entrada en Gens, vinculada a la de Census mediante Nexus (D-025); la entrada de Census se conserva. Todo personaje de Gens tiene entrada en Census (D-026). Capa de mundo físico, agnóstico de reglas (D-011).
 
-## Qué guarda (D-031)
+## Entidades (D-132)
 
-- **Registro de características por lugar**: información estadística agregada vinculada a un lugar de Pharos (el vínculo es una relación de Nexus). Hay características base y pueden definirse otras: edad, sexo, estructura del hogar, profesión, renta… Cada característica se divide en grupos definidos arbitrariamente (p. ej. edad: niño, adolescente, adulto…), y esa división tiene consecuencias en el nivel siguiente.
-- **Roles**: rasgos comunes a quienes comparten rol, aunque tengan procedencias distintas. Vinculados a zonas de Pharos mediante Nexus. Pueden ser tan específicos como quiera el creador, cada uno con su definición, sus detalles y su agenda. Ejemplo ilustrativo: «aristócrata», o bien varios grados de aristocracia («familia real», «alta nobleza», «príncipes», «infanzones»).
-  - **Jerarquía de roles**: un rol inferior se deriva de uno superior con `parent` (ilustrativo: «infanzones» de «aristócrata»), según la regla común de herencia (D-051). Hereda todo (definición, detalles, agenda…) salvo lo que sobrescribe o quita en su sección **Removed**; un solo rol superior; sin ciclos. La versión efectiva se calcula con `resolve(id)`.
-- **Agendas**: entidades con `id`, cada una con sus franjas en el ciclo de 1000 vectums (sección **Slots**: `from`, `to`, `place`, `activity` y, opcional, `mode`) y enlazada a su titular (`holder`): un individuo, un rol o un lugar, o un personaje de Gens (D-032, D-082). **Base** (`kind: base`, siempre activa) o **eventual** (`kind: eventual`, la activa un evento de Chronicon y caduca).
-- **Criaturas** (individuos o personajes): la entidad principal, creadas bajo demanda a partir de la distribución de la población.
-
-## Niveles de detalle (D-029)
-
-El nivel es de cada criatura, nunca de una zona (D-029, D-031). En la nota, va en `detail` (`basic`, `behavioral`, `agentive`; D-089).
-
-| Nivel | Qué es | Requisito |
+| Entidad | Carpeta | Qué es |
 |---|---|---|
-| 1 · Basic | La criatura solo tiene características, con valores posibles en su zona (edad, profesión, cultura…). Para una cultura dada, unas combinaciones de grupos son posibles y otras no. | Características definidas en la zona. |
-| 2 · Behavioral | El DJ la promociona y le asigna uno o varios roles (ilustrativo: soldado y devoto de una religión). El rol informa de su posición social, su rutina, sus afinidades. | Roles definidos en la zona; si no los hay, el DJ los crea antes. |
-| 3 · Agentive | La criatura tiene agenda: acciones y movimientos con horario. Si tiene varios roles con agenda, se combinan según reglas de prioridad. Puede entrar en una simulación basada en agentes (ABM). | Una agenda base efectiva, propia o de su rol (D-082). Al crear la agenda base de un rol, los individuos de nivel 2 con ese rol pasan a nivel 3. |
+| **Característica** | `census/characteristics/` | Un rasgo por el que se clasifica a la población y sus grupos |
+| **Hogar** | `census/households/` | Un tipo de familia y cómo se compone |
+| **Población** | `census/populations/` | Cómo es la gente de un lugar |
+| **Rol** | `census/roles/` | Lo que comparten quienes ocupan un mismo papel |
+| **Criatura** | `census/creatures/` | Un ser concreto, o un conjunto de seres intercambiables |
+| **Agenda** | `census/agendas/` | Qué hace su titular, dónde y con qué prioridad |
 
-Que una zona tenga roles o agendas no obliga a que sus habitantes suban de nivel: el DJ puede mantener un individuo en nivel 1.
+Las carpetas son planas. Census no tiene nota de ajustes.
+
+## Criatura (D-132)
+
+- **Frontmatter**: `detail` y `label_detail` (obligatorias), `labels`, `roles` (lista ordenada) y `quantity` (solo en un conjunto).
+- **Secciones**: **Characteristics** (`characteristic` · `group`), **Labels** e **History**.
+- **Fuera de la nota**: residencia, ubicación, cultura y religión (Nexus) y agenda (su propia nota). La posición y la población se calculan.
+- **Especie y tipo**: la especie es la característica `species`; un tipo de criatura con rasgos o rutina comunes es un rol.
+- **Animales y monstruos** son criaturas como las demás, con las características que tengan sentido. Sin cultura, no se les aplican invariantes ni Cultus propone su nombre.
+- **Nombre**: descriptivo hasta recibir el foco (ilustrativo: «Herrera del puerto 2»); ningún servidor deduce nada de él. Al recibir el foco, ni el nombre ni el `id` de esta nota cambian: el nombre propio vive en Gens.
+- **Conjunto** (`quantity`): comparte características, roles, agenda, residencia y ubicación, y está en un solo sitio. Separar a uno crea su nota y resta 1; es obligatorio para ponerle el foco o para que le pase algo solo a él. Las bajas restan. Si cada miembro tiene su nota, el grupo es una organización de Nexus (D-039).
+
+## Niveles de detalle (D-029, D-135)
+
+El nivel es de cada criatura, nunca de una zona (D-029, D-031). Va en `detail`, sigue al contenido de la nota y Census lo actualiza, también a la baja.
+
+| Nivel | Qué tiene la criatura |
+|---|---|
+| 1 · Basic | Solo características |
+| 2 · Behavioral | Uno o varios roles (ilustrativo: soldado y devoto de una religión), sin agenda base |
+| 3 · Agentive | Roles y una agenda base, propia o de un rol: se puede calcular qué hace y dónde está |
+
+Que una zona tenga roles o agendas no obliga a que sus habitantes suban de nivel: lo decide el DJ al asignar los roles.
 
 Además, el eje común de etiquetas: Identity, Impressionist, Realist (D-029, D-030).
 
-### Reglas (D-031, D-032)
+## Características y hogares (D-133)
 
-- Las características mandan: determinan los roles, y un rol no puede contradecirlas.
-- El rol viene dado por las características y por la cultura asociada.
-- La cultura aparece de dos formas: como característica del registro por lugar (su distribución estadística: qué proporción de la población es de cada cultura) y, para cada individuo concreto, como relación de pertenencia en Nexus (D-023, D-031). La religión se trata igual (D-050).
+- Comunes a toda la saga. Sección **Groups** (`group` · `description` · `requires`). Se citan por su nombre corto (ilustrativo: `age: adult`).
+- **De serie**: `species`, `sex`, `age`, `occupation` (sin grupos), `wealth`, `culture`, `religion` y `household`. Cada saga añade las suyas y cambia los grupos; los nombres `species`, `sex`, `culture`, `religion` y `household` son fijos.
+- `culture`, `religion` y `household` solo aparecen en la población; en el individuo son relaciones de Nexus (D-023, D-031, D-050).
+- **`requires`**: qué otros grupos exige un grupo. Limita al generador, no al DJ. Expresa lo que no tiene sentido en ese mundo; lo que una cultura prohíbe es una invariante.
+- **Hogar**: secciones **Members** (`member_kind` · `min` · `max` · `requires`) y **Bonds** (`type` · `position` · `member_kind`), con los parentescos de Nexus (D-092). De serie: persona sola, pareja, pareja con hijos, y un progenitor con hijos.
+
+## Población (D-134)
+
+- Como máximo una por lugar; `place` enlaza al lugar. El lugar raíz tiene siempre una, aunque esté vacía.
+- **`residents`** (guardado): estimación de la gente que vive allí y no tiene nota propia, sin contar los lugares contenidos con población propia. No cambia por un viaje: solo si un residente pasa a tener nota o si un evento afecta a la gente anónima.
+- **`inhabitants`** (calculado): `residents`, más las criaturas vivas con nota que están allí, más los habitantes de los lugares contenidos con población propia. Si falta algún dato, es un mínimo.
+- **Toda criatura forma parte siempre de una población**: la del lugar donde está ahora o la del contenedor más cercano que la tenga (D-031).
+- **Characteristics** (`characteristic` · `group` · `weight` · `requires`): proporciones relativas de los residentes sin nota. Una fila con `requires` sustituye a la general del mismo grupo cuando se cumple.
+- **Herencia por característica**: la que falta se toma del contenedor más cercano; la que se define sustituye entera a la heredada.
+- **Invariants**: cambio local de `prevalence` (D-043).
+- Describe, no obliga: el DJ puede crear a mano a cualquiera.
+- La población de un **área** se calcula con los lugares que abarca.
+
+## Roles (D-051, D-135)
+
+- La descripción recoge posición social, costumbres y afinidades. Pueden ser tan específicos como quiera el creador (ilustrativo: «aristócrata», o bien «familia real», «alta nobleza», «infanzones»).
+- **Asignación**: solo a criaturas, en `roles`, mediante un evento. El primero es el principal.
+- **Conditions**: quién puede tenerlo (características, zona, pertenencia a una organización…). Lo permiten, no lo asignan; si no se cumplen, Mythos avisa sin bloquear.
+- **Jerarquía** con `parent`: un rol derivado cuenta como su superior. La descripción se acumula; las condiciones y la agenda base propias sustituyen a las heredadas; **Removed** solo anula. La versión efectiva se calcula con `resolve(role)`.
 - Los roles no son invariantes (D-027): describen, no prescriben, y no llevan sanción.
-- Toda criatura forma parte siempre de una población (D-031).
-- Las criaturas se crean bajo demanda; existen al menos las que tienen entrada en Gens. El DJ puede generar todos los individuos de una zona si quiere simular su población entera, pero no es automático.
-- Las agendas se crean de forma incremental; la simulación incluye solo a las criaturas con agenda (D-032).
-- La posición de un PNJ se calcula a partir de su agenda cuando hace falta; no es un hecho canónico (D-032).
-- Los eventos de Chronicon activan **agendas eventuales** (D-082): `insert` (se imponen a la vigente en sus franjas) o `replace` (la sustituyen), hasta un vectum o hasta otro evento. Census guarda el modificador activo con referencia al evento.
-- **Agenda efectiva** (calculada): agenda base, luego modificadores de lugar, de rol e individuales; lo más concreto gana y, a igual nivel, el evento más reciente. La asistencia a una escena se impone a todo (D-081).
+
+## Dónde está una criatura (D-136)
+
+Se toma lo primero que exista:
+
+1. su `location` en Nexus (D-112, D-121);
+2. su agenda;
+3. su `residence`: dónde se aloja ahora, aunque sea temporal;
+4. el lugar raíz, con aviso de la validación.
+
+Residencia, lugar de trabajo, cultura y religión son relaciones de Nexus (`residence`, `workplace`, `culture_membership`, `religion_membership`) que varias criaturas pueden compartir, como una familia. Mythos pide un lugar al crear cualquier criatura.
+
+## Agendas (D-082, D-137)
+
+- **Titular** (`holder`): una criatura, un rol o un lugar de Pharos; nunca la nota de Gens. **Base** (`kind: base`), una por titular y nunca de un lugar, o **eventual** (`kind: eventual`), que activa un evento y caduca.
+- **Slots**: `from` · `to` · `duration` · `purpose` · `place` · `activity` · `mode`. `from` y `to` son la ventana en la que se puede hacer; `duration`, lo que necesita desde que llega.
+- **Prioridad** (`purpose`), de mayor a menor: `emergency`, `commitment`, `work`, `rest`, `family`, `community`, `leisure`. A igual prioridad: eventual sobre base; entre eventuales, individual, de rol y de lugar, y después la más reciente; entre bases, la propia y después las de los roles, en su orden.
+- **Decisión**: elige la franja abierta más prioritaria y va por la ruta más rápida sin bloqueos (D-095). Vuelve a decidir al abrirse, terminar o cerrarse una franja, al cambiar sus agendas, al acabar una escena y en cada lugar del camino.
+  - Sale con antelación solo si interrumpe algo menos importante; a igual prioridad, termina lo que hace.
+  - Si no puede llegar a tiempo o no hay ruta, descarta la franja y pasa a la siguiente; sin ruta, Mythos avisa.
+  - Sin nada abierto, va a su residencia.
+- **`place`**: un enlace, el nombre de un tipo de relación (`residence`, `workplace`…) o vacío, si se hace donde esté.
+- **Activations** (`event` · `merge` · `until` · `until_event`): `insert` compite según su prioridad; `replace` anula las capas anteriores mientras dura.
+- La agenda de un lugar afecta a quien está allí al activarse o llega mientras dura, hasta que termina, aunque salga.
+- Asistir a una escena se impone a todo (D-081).
 - No hay modificadores permanentes: un cambio permanente es otro rol o una nueva agenda base, mediante un evento.
-- **Ubicación fijada**: si un PNJ tiene una ubicación vigente en Nexus, prevalece sobre la agenda; al cerrarla, vuelve el cálculo desde ese lugar (D-121).
-- **Reubicación**: cada vez que cambia la agenda efectiva (por un modificador o por el paso de una franja a otra), quien según ella debe estar en otro lugar recalcula su posición desde ese momento y sigue la ruta de Pharos, con su tiempo de viaje y los modos de la franja (`mode`) o, si no los indica, el modo por defecto de la saga. Si asiste a una escena, sale al terminar su asistencia. Usa la ruta sin bloqueos; si no la hay, se queda donde está y Mythos avisa al DJ; si la ruta cambia durante el viaje, se recalcula desde el siguiente lugar (D-095).
+- La posición es una simulación determinista desde el último punto seguro; no es un hecho canónico (D-032).
 
-## Invariantes de Cultus (D-027, D-043)
+## Generación (D-138)
 
-Las invariantes son normas que impone una cultura y viven en Cultus. Pueden transgredirse, pero la transgresión es tan rara como indique la cultura y tiene consecuencias. Census es donde más se dejan sentir: se aplican al crear individuos.
+- Census devuelve **propuestas** y no escribe nada. Al aceptarlas, Mythos lo escribe todo en un evento.
+- El azar de la creación es de Census; el del juego, de Codex (D-063).
+- **Individuos**: a partir de las proporciones de la población, con lo que fije el DJ y las condiciones del rol.
+- **Familias**: a partir de un hogar; comparten especie, cultura, religión, renta y residencia. También la familia de una criatura que ya existe.
 
-- Al generar una criatura, Census consulta su cultura (relación de Nexus, D-023) y las invariantes que esa cultura adopta.
-- Por cada invariante:
-  - Si la criatura tiene un rol exento (`exemptions`), la norma no se le aplica: es una **excepción legítima**, no una transgresión (ilustrativo: la familia real puede ser polígama).
-  - Si no, la norma se cumple, salvo con la probabilidad que marca `prevalence`.
-  - Si sale una **transgresión**, se generan también sus consecuencias según `visibility` (ilustrativo: la segunda relación de matrimonio se crea en Nexus marcada como secreta, D-039).
-- Census puede cambiar la `prevalence` de una invariante para un lugar concreto (ilustrativo: un puerto fronterizo donde la norma se rompe más a menudo). Cultus da el valor por defecto; Census manda en su lugar. El cambio va en la sección **Invariants** del registro de características del lugar (`culture` · `invariant` · `prevalence`), solo afecta a `prevalence` y vale también para los lugares contenidos, salvo que alguno tenga el suyo (D-043).
-- Las combinaciones de características no posibles en una cultura se expresan como invariantes sobre características de Census (ilustrativo: una profesión vedada a un grupo), con su `prevalence` y sus excepciones (D-031, D-043).
-- Si el DJ crea o edita una criatura a mano, `check_invariants` le avisa de una transgresión y nunca bloquea (D-004). Las entradas creadas a mano no pasan por el sorteo de `prevalence`.
-- A un individuo sin roles (nivel Basic) no le alcanzan `applies_to` ni `exemptions` expresados por rol; sí los expresados por grupos de características (D-043).
-- Todo personaje de Gens tiene entrada en Census, obligatoria; un PJ entra en nivel Basic y el DJ puede promocionarlo y asignarle roles. El `id` de Census es su identidad en las comprobaciones de Cultus (D-026).
-- Las transgresiones aparecen en Mythos como avisos narrativos (D-040) y conectan con Vigil (una `intel` restringida que conocen los implicados, D-052) y Chronicon (qué pasa si se descubre).
+## Invariantes de Cultus (D-027, D-043, D-138)
+
+Las invariantes son normas que impone una cultura y viven en Cultus. Pueden transgredirse, pero la transgresión es tan rara como indique la cultura y tiene consecuencias. Census las aplica al generar criaturas:
+
+- Por cada norma que le afecta, Census sortea primero con `prevalence` si la transgrede y después busca a alguien que la cumpla o la incumpla.
+- Un rol exento (`exemptions`) es una **excepción legítima**, no una transgresión, y no se sortea.
+- Una transgresión sobre características sale ya en la propuesta; sobre relaciones, la propuesta la señala y el DJ la concreta o la descarta.
+- Si es secreta, Mythos crea la `intel` restringida, sin conocedores hasta que un implicado reciba el foco (D-052).
+- Las combinaciones de características no posibles en una cultura se expresan como invariantes (D-031, D-043).
+- Una criatura creada a mano no pasa por el sorteo: `check_invariants` avisa y nunca bloquea (D-004).
+- A un individuo sin roles no le alcanzan `applies_to` ni `exemptions` expresados por rol; sí los expresados por grupos de características (D-043).
+- El `id` de Census es la identidad del personaje en las comprobaciones de Cultus (D-026).
+- Las transgresiones aparecen en Mythos como avisos narrativos (D-040).
+
+## Etiquetas y muerte (D-139)
+
+- Las etiquetas viven en Census hasta que la criatura recibe el foco y, desde entonces, solo en Gens.
+- Las criaturas usan la etiqueta reservada `life` (D-130); los conjuntos restan de `quantity`.
+- Un muerto no cuenta en `inhabitants`, no sigue su agenda, queda donde murió salvo que se ubique el cuerpo y no cubre papeles por rol.
+
+## Alcance en el MVP (D-140)
+
+- **Dentro**: generar individuos y familias, calcular dónde está una criatura y quién está en un lugar, y encuentros con los PJ (D-085).
+- **Zona entera**: es pedir tantos individuos como `residents`; a partir de 100 criaturas, Mythos pide confirmación.
+- **Fuera**: criaturas que reaccionan unas a otras, encuentros entre PNJ sin PJ, simulación continua, generación de fauna y notas de especie.
+
+## Catálogo MCP (D-141)
+
+Nombres provisionales. Las consultas admiten también el `id` de Gens.
+
+- **Condiciones**: `census.characteristic(creature, name)`, `census.has_role(creature, role)`, `census.lives_in(creature, place)`, `census.present(creature, place)`, `census.inhabitants(place)`, `census.label(creature, name)`, `census.labeled(creature, label)`, `census.alive(creature)`.
+- **Efectos**: `activate_agenda(agenda, merge, until? | until_event?)`, `end_agenda(agenda)`, `assign_role(creature, role)`, `remove_role(creature, role)`, `set_characteristic(creature, name, group)`, `set_label(creature, name, value)`, `adjust_residents(place, amount)`, `adjust_quantity(creature, amount)`.
+- **Operación** (Mythos y el DJ): `create_*` y `edit_*` de sus seis entidades, `split(creature, quantity)`, `hand_over_labels(creature)`.
+- **Lectura y generación** (Mythos y la IA): `generate(place, count?, role?, characteristics?, household?, relative_of?)`, `whereabouts(creature, at?)`, `itinerary(creature, from, to)`, `population(place)`, `creatures(place?, role?, characteristics?, at?)`, `profile(creature)`, `history(creature)`, `resolve(role)`, `suggest_roles(creature)`, `suggest_characteristics(text)`.
 
 ## Responsabilidades
 
-- Características, roles, agendas y criaturas.
+- Características, hogares, poblaciones, roles, criaturas y agendas.
+- Posición calculada de las criaturas.
 - Renderizaciones para jugadores bajo demanda (servicio común de imágenes, D-019).
 
 ## Qué NO hace
 
 - Personajes con nombre y seguimiento → **Gens** (D-025).
-- Dónde está un lugar o cómo se llega → **Pharos** (los agentes usan su enrutador).
+- Dónde está un lugar o cómo se llega → **Pharos** (las criaturas usan su enrutador).
 - Objetos → **Inventarium**.
-- Relaciones (pertenencia a una cultura, criatura↔lugar, población↔lugar…) → **Nexus** (D-014).
+- Relaciones (cultura, religión, residencia, lugar de trabajo, parentesco, organizaciones…) → **Nexus** (D-014, D-136).
 - Definir qué combinaciones permite cada cultura y las demás invariantes → **Cultus** (D-023, D-043). Census las aplica.
-- Estadísticas → **Codex** (D-011).
+- Estadísticas y tiradas → **Codex** (D-011, D-063).
+- Quién conoce un secreto → **Vigil** (D-052).
 - Cuándo y cómo se produce un encuentro → **Chronicon** (D-012, D-085).
 
 ## Preguntas abiertas
 
-- ¿Guarda también especies o tipos de criatura, además de poblaciones e individuos?
-- Lista de características base.
-- Dónde y cómo se definen los roles y las reglas de prioridad entre agendas.
-- Cómo se combinan las agendas base de varios roles de una misma criatura (D-032, D-082).
-- Lugares relativos en las franjas de una agenda (ilustrativo: «su casa»; D-082).
-- Asignación de roles a una criatura: ¿propiedad de Census o relación de Nexus (D-014, D-089)?
-- Características de un individuo: ¿en el frontmatter, como extensión del diccionario declarada por la saga, o en el cuerpo (D-089)?
-- Cuando una criatura se traslada (un PNJ que se muda, un PJ que viaja), ¿cambia de población como un objeto cambia de inventario?
-- Coste de generar todos los individuos de una zona grande cuando el DJ quiere simular su población entera.
-- Cómo se representan en la bóveda una población, un rol y un individuo (la agenda, en D-082 y D-089).
-- Catálogo de consultas y herramientas MCP; incluye `census.characteristic(entity, name)`, que usan las invariantes de Cultus (D-043).
-- Si las criaturas usan la etiqueta reservada `life` de Gens y qué pasa con las etiquetas que tenían al recibir el foco (D-130).
+- Por medir en la implementación: el coste de calcular quién está en un lugar con miles de criaturas con agenda (D-140).
+- Después del MVP: simulación basada en agentes, encuentros entre PNJ, notas de especie, generación de fauna, ir al lugar más cercano de una clase y seguir a otra criatura (D-137, D-140).
