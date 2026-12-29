@@ -837,7 +837,7 @@ Reglas:
 - El **evento** es una entidad de Chronicon: el registro atómico de un hecho, con una descripción como contenido principal.
   - Ocurre siempre dentro de una escena. Lo que sucede «fuera de escena» ocurre en una escena fuera de cámara (ilustrativo: el rey muere de una larga enfermedad).
   - **Programado**: viene del guion; ocurre si se da el resultado de su escena que lo incluye (D-079). **Registrado**: lo añade el DJ, también los triviales (ilustrativo: la llegada de los PJs a una ciudad).
-- **El estado del sistema solo cambia a través de eventos.** Escenas y eventos tienen como resultado un cambio de estado (nuevas `intel` en Vigil, relaciones de Nexus, etiquetas dinámicas, objetos que cambian de inventario…), pero los cambios de una escena son los de sus eventos. Chronicon registra el evento y cada servidor guarda el cambio con referencia a él (D-014, D-030, D-034). Excepción: el historial de posiciones en el tablero virtual referencia la escena y el turno o, sin turnos, la escena y el orden, no un evento (D-067, D-106).
+- **El estado del sistema solo cambia a través de eventos.** Escenas y eventos tienen como resultado un cambio de estado (nuevas `intel` en Vigil, relaciones de Nexus, etiquetas dinámicas, objetos que cambian de inventario…), pero los cambios de una escena son los de sus eventos. Chronicon registra el evento y cada servidor guarda el cambio con referencia a él (D-014, D-030, D-034). Excepción: los movimientos y el orden de actuación del tablero referencian la escena y el turno o, sin turnos, la escena y su secuencia, no un evento (D-067, D-106, D-146).
 - **Condiciones y efectos** de tramas, escenas y eventos se expresan sobre las etiquetas dinámicas (D-030) y el estado de los demás servidores (ilustrativo: la condición es la `tension` de un conflicto; el efecto, cambiarla). Es el mismo patrón que la máquina de estados de Inventarium (D-034). Los efectos en otros servidores de un resultado mecánico de Codex los declara la escena, condicionados a ese resultado; con DJ humano, siempre los aprueba él (D-068, D-071).
 - Un evento puede activar **agendas eventuales** de Census (D-032), que compiten con la rutina según su prioridad (`insert`) o la sustituyen (`replace`) durante un tiempo (D-082, D-137).
 **Consecuencias.** Los historiales de los demás servidores siguen referenciando solo eventos. Los campos del evento los fija D-064, y los de la escena y las subescenas, D-079. El efecto sobre las agendas lo fija D-082 y el lenguaje común de condiciones y efectos, D-083.
@@ -851,6 +851,7 @@ Reglas:
 *Traza (2026-11-08): el lenguaje común de condiciones y efectos lo fija D-083.*
 *Traza (2026-12-06): sin turnos, el historial de posiciones referencia la escena y el orden (D-106).*
 *Traza (2026-12-27): una agenda `insert` compite con la rutina según la prioridad de sus franjas (D-137).*
+*Traza (2026-12-29): la excepción del tablero incluye el orden de actuación (D-146).*
 
 ### D-063 · Determinismo narrativo
 **Contexto.** El diseño de Chronicon es central para que una IA pueda actuar de DJ y narrar de forma autónoma. Las tramas tienen que estar bien definidas; los personajes deben actuar según su agenda (Census), pero adaptándola de forma coherente a la secuencia de eventos; y Vigil debe registrar lo que presencian y los secretos que van conociendo. La historia debe contarse de la forma más determinista posible, y el sistema debe cambiar de forma previsible según las acciones de los personajes.
@@ -894,7 +895,7 @@ Chronicon **no fuerza nada, sugiere**: el DJ, humano o IA, decide.
   - **Declaration**: la narración del jugador, transcrita, cuando el evento resuelve una acción declarada (D-068). En el modo manual no hay transcripción (D-066): esta sección y la narración del resultado solo se rellenan si el DJ las escribe.
   - **Circumstances**: las circunstancias relevantes de la resolución (D-068).
   - **Effects**: los efectos declarados, incluidos `grant_knowledge` y los efectos sobre agendas (D-062, D-063).
-  - **Rolls**: las tiradas de Codex que lo resolvieron (D-063): por cada paso de la acción estructurada, el tipo de acción, los parámetros, los modificadores aplicados y el resultado (D-070), con el paquete de reglas y su versión (D-071), y el origen de los dados: `codex`, `foundry` o `manual` (D-105).
+  - **Rolls**: las tiradas de Codex que lo resolvieron (D-063): por cada paso de la acción estructurada, el tipo de acción, los parámetros, los modificadores aplicados y el resultado (D-070), con el paquete de reglas y su versión (D-071), y el origen de los dados: `view`, `manual` o `codex`. El registro lo redacta Codex, Mythos le añade el origen y Chronicon lo guarda (D-145).
 - Un evento programado no tiene condiciones propias: ocurre si se da el resultado de su escena que lo incluye (D-079). Cuando ocurre, `status` pasa a `occurred`. **Effects** se queda como registro de lo que estaba previsto; los cambios aplicados viven en cada servidor, que referencia el evento (D-062).
 - **Sin participantes ni tramas propios**: quién estaba lo dice la escena (`attended`) y a quién afecta, sus **Effects**. Sus tramas se calculan (D-079).
 - **Sin causalidad**: el evento no tiene un campo de causas. Si se quiere indicar una causa, se cuenta en la descripción.
@@ -906,6 +907,7 @@ Chronicon **no fuerza nada, sugiere**: el DJ, humano o IA, decide.
 *Traza (2026-11-08): el evento hereda de su escena momento, lugar, sesión y trama, y puede sobrescribir `when` y `where`; `scene` pasa a obligatorio; se quitan `plots`, `participants`, `session` y las secciones Participants y Conditions (D-079).*
 *Traza (2026-11-09): los nombres de las propiedades dejan de ser provisionales: los fija el diccionario (D-089).*
 *Traza (2026-12-06): Rolls registra el origen de los dados (D-105).*
+*Traza (2026-12-29): el registro de Rolls lo redacta Codex al terminar la resolución (D-145).*
 
 ### D-065 · Las referencias de pertenencia las guarda la parte hija
 **Contexto.** Varios servidores tienen entidades propias que pertenecen a otras del mismo servidor: lugares dentro de lugares en Pharos (D-028); eventos dentro de escenas y de tramas, y escenas dentro de tramas, en Chronicon (D-061, D-062). Una doble referencia (de la hija al contenedor y del contenedor a la hija) puede contradecirse.
@@ -951,20 +953,21 @@ Chronicon **no fuerza nada, sugiere**: el DJ, humano o IA, decide.
 ### D-067 · Codex ejecutable
 **Contexto.** Para resolver acciones declaradas (D-066), Codex no puede ser solo texto de reglas.
 **Decisión.**
-- Codex es **ejecutable**. Por cada sistema de juego tiene un **catálogo de tipos de acción**, cada uno con sus parámetros (declarados con JSON Schema, D-070), precondiciones, fórmula de tirada, fuentes de modificadores y efectos.
-- Herramientas (nombres provisionales): `list_action_types(system)`; `propose(action)`, que valida la acción y devuelve la tirada con sus modificadores sin tirar; `resolve(action, proposal)`, que tira; y `turn_order(scene)`.
-- **Validación por escena**: si la acción implica un personaje o un objeto que no pertenece a la escena, la respuesta es negativa. Un personaje pertenece a la escena si es participante (D-062); un objeto, si está en el inventario de un participante o del lugar de la escena, lo que se calcula con Inventarium y Nexus (D-034).
-- **Tablero virtual**: bajo demanda, Mythos muestra el lugar en un tablero con la posición de los personajes, sobre todo en batallas. El tablero es de Codex: sus reglas pueden ser comunes o propias de cada sistema, con distintas modalidades (ilustrativo: cuadrícula, hexágonos). Se construye consultando el plano del lugar en Pharos. Las posiciones son estado mecánico de Codex. Su historial solo se añade y cada entrada referencia la escena y el turno, no un evento: es una excepción a D-062, porque un movimiento en el tablero es un detalle mecánico de la escena, no un hecho narrativo. Junto con los eventos de Chronicon, permite reproducir la escena paso a paso.
+- Codex es **ejecutable**. Por cada sistema de juego tiene un **catálogo de tipos de acción**, cada uno con sus parámetros (declarados con JSON Schema, D-070), precondiciones, fórmula de tirada, fuentes de modificadores, efectos y los datos de otros servidores que necesita (D-142).
+- Herramientas (nombres provisionales): `describe`, `resolve`, `values`, `change`, `who_acts` y `apply` (D-144). `resolve` valida la acción, propone la tirada y la resuelve; los dados vienen de fuera o los tira Codex, si se le pide.
+- **Validación por escena**: si la acción implica un personaje o un objeto que no pertenece a la escena, la respuesta es negativa. Un personaje pertenece a la escena si es participante (D-062); un objeto, si está en el inventario de un participante o del lugar de la escena, lo que se calcula con Inventarium y Nexus (D-034). Codex no los consulta: recibe esos datos en la llamada (D-142).
+- **Tablero virtual**: bajo demanda, Mythos muestra el lugar en un tablero con la posición de los personajes, sobre todo en batallas. El tablero es de Codex: sus reglas pueden ser comunes o propias de cada sistema, con distintas modalidades (ilustrativo: cuadrícula, hexágonos). Se construye a partir del plano del lugar en Pharos, que consulta Mythos (D-142). Las posiciones son estado mecánico de Codex. Su historial solo se añade y cada entrada referencia la escena y el turno, no un evento: es una excepción a D-062, porque un movimiento en el tablero es un detalle mecánico de la escena, no un hecho narrativo. Junto con los eventos de Chronicon, permite reproducir la escena paso a paso.
 - Los modificadores de un objeto o de un personaje son estadísticas de Codex vinculadas por Nexus (D-011).
 - Codex guarda el **estado mecánico mutable** (ilustrativo: puntos de vida, recursos), con historial en el que solo se añade y referencia al evento que causó cada cambio (D-062).
 - Las reglas son deterministas; el azar queda registrado en el evento, en la sección **Rolls** (D-063, D-064).
-- Los **turnos y la iniciativa** son de Codex, porque cada sistema los maneja de forma distinta y el juego desatendido los necesita. Con DJ humano, Codex los propone y el DJ puede alterarlos o ignorarlos. Codex informa también de las reacciones que las reglas permiten a un personaje; el DJ decide si se usan.
+- Los **turnos y la iniciativa** son de Codex, porque cada sistema los maneja de forma distinta y el juego desatendido los necesita. Con DJ humano, Codex los propone y el DJ puede alterarlos o ignorarlos (D-146). Codex informa también de las reacciones que las reglas permiten a un personaje, dentro de la resolución (D-144); el DJ decide si se usan.
 
 **Consecuencias.** Precisa D-007 y D-024. El formato del catálogo lo fija D-071 y los primeros sistemas, D-073. Quedan abiertos las modalidades del tablero y si sus reglas son comunes o de cada sistema y cómo se construye el tablero cuando el lugar no tiene plano.
 *Traza (2026-10-31): se añade el tablero virtual, con las posiciones como estado mecánico de Codex; los turnos y la iniciativa pasan a ser de Codex; `validate` y `preview` se funden en `propose` y se añade `turn_order`; el historial de posiciones referencia la escena y el turno, como excepción a D-062.*
 *Traza (2026-11-01): el catálogo se compone de tipos de acción, con los parámetros en JSON Schema (D-070); `list_actions` pasa a `list_action_types`; el formato del catálogo lo fija D-071; los primeros sistemas, D-073.*
 *Traza (2026-11-08): con subescenas, un personaje pertenece a la subescena si es su participante o se ha incorporado a ella (D-079).*
 *Traza (2026-12-06): en el MVP, el tablero es Foundry VTT: el puente lee los movimientos de los tokens y Mythos los registra como posiciones `x`, `y` en píxeles del plano; no hay turnos ni iniciativa formales y Codex no usa las posiciones para resolver (D-106).*
+*Traza (2026-12-29): nuevas herramientas y ciclo de resolución: `resolve` tira o acepta dados de fuera (D-144); Codex recibe en la llamada los datos de otros servidores (D-142); el orden de actuación lo fija D-146.*
 
 ### D-068 · Resolución de acciones en sesión
 **Contexto.** D-066 y D-067 reparten el trabajo entre la IA y Codex, pero falta el flujo de la sesión y el control del DJ sobre él.
@@ -976,21 +979,25 @@ Chronicon **no fuerza nada, sugiere**: el DJ, humano o IA, decide.
 5. **Interrupción**: en su panel de control, el DJ recibe:
    - la tirada con sus modificadores, que puede modificar a su criterio, o
    - una acción o un evento que toma preferencia sobre la acción del personaje: una reacción por regla (Codex) o narrativa (la IA, a partir de lo que sabe el PNJ en Vigil, `what_knows`). Esa acción sigue este mismo flujo.
+   Una reacción por regla es una elección dentro de la misma resolución (D-144); otra acción que toma preferencia es una interrupción (D-145). El panel tiene siempre los botones de cancelar e interrumpir.
 6. **Propuesta de resolución**: cuando el DJ acepta la tirada, con sus cambios si los hay, se presenta en la pantalla compartida con los jugadores (D-044).
 7. **Tiempo de descuento**: el jugador puede manifestar que quiere ajustar algo; el DJ lo rechaza, o lo aprueba y lo introduce él.
 8. **Tirada**: el Epos del jugador implicado muestra un botón para tirar; la tirada la ejecuta Codex y la pantalla compartida puede mostrar una animación de los dados.
 9. **Narración**: según la situación, narra el resultado de la acción el DJ o el jugador. Los efectos de juego los decide el DJ; Chronicon le sugiere los efectos en otros servidores que la escena declara para el resultado mecánico (D-071). A su discreción, el DJ registra la narración con el botón correspondiente y se transcribe de voz a texto. En el juego desatendido, narra y decide la IA.
 10. **Registro**: Chronicon registra el evento con la narración del jugador, la del resultado si el DJ la ha registrado, las tiradas y las circunstancias relevantes (D-064); cada servidor guarda su cambio (D-062).
 
-Si la acción estructurada tiene varios pasos (D-070), los puntos 4 a 8 se repiten para cada paso que exija tirada, con un punto de interrupción entre pasos. Los pasos sin tirada los aplica Codex directamente. En el punto 5, el DJ puede aceptar la acción estructurada tal cual, eliminar pasos (ilustrativo: con un botón en cada paso) o fusionarlos en una sola tirada.
+Si la acción estructurada tiene varios pasos (D-070), los puntos 4 a 8 se repiten para cada paso que exija tirada, con un punto de interrupción entre pasos. Los pasos sin tirada los resuelve Codex directamente. Todos los cambios se aplican al final, en un solo evento (D-145). En el punto 5, el DJ puede aceptar la acción estructurada tal cual, eliminar pasos (ilustrativo: con un botón en cada paso) o fusionarlos en una sola tirada.
 
 En el juego desatendido (D-045), el flujo es el mismo con la IA como DJ, y el resultado es una propuesta (D-037).
+
+Las llamadas a Codex siguen el ciclo de D-144.
 
 **Consecuencias.** La propuesta de resolución no es una propuesta del juego entre sesiones (D-037). Mythos necesita transcripción de voz a texto, salvo en el modo manual, que no la tiene (D-066), el panel de control para la tirada propuesta y las interrupciones, y una ventana de tirada en la pantalla compartida; Epos, un botón de tirada. Los efectos de las acciones no previstas los decide el DJ; en el juego desatendido, la IA (D-063). El **registro de la sesión** no es un almacén aparte (D-018): se compone con los eventos de la sesión en Chronicon (D-060) y la historia mecánica de Codex, que referencian los mismos eventos o, en el caso de las posiciones, la escena y el turno (D-067). La voz se captura en la aplicación de cada persona (D-074).
 *Traza (2026-10-31): el flujo empieza con la intención del jugador y la valoración del DJ; la narración se transcribe de voz a texto; Codex propone la tirada y el DJ la acepta o modifica antes de presentarla; la IA propone narración y efectos; el evento registra ambas narraciones y las circunstancias; el juego desatendido sigue el mismo flujo; el registro de la sesión se compone con Chronicon y Codex, sin almacén aparte.*
 *Traza (2026-11-01): la narración del resultado la hace el DJ o el jugador, según la situación, y el DJ decide los efectos y si se registra la narración; la IA ya no propone narración ni efectos, salvo en el juego desatendido, donde narra y decide.*
 *Traza (2026-11-01): con varios pasos, el flujo se repite para cada paso con tirada; el DJ puede aceptar la acción estructurada tal cual, eliminar pasos o fusionarlos (D-070); Chronicon sugiere los efectos en otros servidores declarados en la escena (D-071); la captura de la voz la fija D-074.*
 *Traza (2026-12-06): en el MVP, sin Epos, el flujo es el de D-105; este sigue siendo el de después del MVP.*
+*Traza (2026-12-29): las llamadas a Codex siguen el ciclo de D-144; el cierre, la cancelación y la interrupción, los de D-145.*
 
 ### D-069 · Red: estrella P2P con libp2p, sin servidores externos
 **Contexto.** D-044 define la conexión remota entre Epos y Mythos y dejaba la tecnología por decidir. Los jugadores quieren poder enviarse mensajes sin que el DJ los lea, y Openlore no quiere depender de servidores externos: el DJ y los jugadores deben estar conectados directamente.
@@ -1017,12 +1024,12 @@ En el juego desatendido (D-045), el flujo es el mismo con la IA como DJ, y el re
   - `structured_action`: una acción estructurada válida.
   - `clarification`: una pregunta para el DJ (D-068).
   - `free_action`: la acción no está en el catálogo, con su descripción, para que la resuelva el DJ (D-066).
-- Una `structured_action` es **una sola acción declarada** que se resuelve en uno o varios **pasos**, en orden. Cada paso aplica un tipo de acción (`action_type`) con sus parámetros (`params`). Entre un paso y el siguiente hay un punto de interrupción. Cada paso con tirada pasa por el flujo de resolución; los pasos sin tirada los aplica Codex directamente. El DJ puede eliminar pasos o fusionarlos (D-068). Si un paso depende del resultado de otro, lo resuelven las reglas del catálogo; la acción solo dice qué se intenta y en qué orden.
+- Una `structured_action` es **una sola acción declarada** que se resuelve en uno o varios **pasos**, en orden. Cada paso aplica un tipo de acción (`action_type`) con sus parámetros (`params`). Entre un paso y el siguiente hay un punto de interrupción. Cada paso con tirada pasa por el flujo de resolución; los pasos sin tirada los resuelve Codex directamente. El DJ puede eliminar pasos o fusionarlos (D-068). Si un paso depende del resultado de otro, lo resuelven las reglas del catálogo; la acción solo dice qué se intenta y en qué orden.
 - Campos de la `structured_action`:
   - `schema_version`: versión del formato.
-  - `system`: sistema de juego.
   - `scene`: `id` de la escena de Chronicon; Codex valida contra ella (D-067).
-  - `actor`: `id` del personaje (Gens o Census).
+  - `actor`: `id` del personaje que declara la acción (Gens o Census).
+  - `participants`: los demás personajes que intervienen, cada uno con su `id` (`character`) y su papel (`role`). Los papeles los define cada tipo de acción (ilustrativo: `helper`; D-144).
   - `steps`: lista ordenada de pasos, cada uno con `action_type` y `params`. Los parámetros los define el catálogo para cada tipo; las referencias a entidades van siempre por `id` (D-017).
   - `declared_adjustments`: ajustes que el jugador anuncia al declarar la acción (ilustrativo: gastar un recurso; D-068).
   - `source`: `ai` o `manual`.
@@ -1034,9 +1041,9 @@ En el juego desatendido (D-045), el flujo es el mismo con la IA como DJ, y el re
   "kind": "structured_action",
   "structured_action": {
     "schema_version": 1,
-    "system": "daggerheart",
     "scene": "chronicon/scenes/interrogatorio_en_la_posada",
     "actor": "gens/characters/orrik_de_issardi",
+    "participants": [],
     "steps": [
       { "action_type": "presence_check",
         "params": { "target": "gens/characters/ladron_de_la_posada", "intent": "intimidate" } },
@@ -1053,17 +1060,18 @@ En el juego desatendido (D-045), el flujo es el mismo con la IA como DJ, y el re
 - La acción no se guarda como nota. Lo que queda en la bóveda es el evento (D-064): la sección **Rolls** recoge, por cada paso, el tipo de acción, los parámetros, los modificadores aplicados y el resultado, de modo que la resolución es reproducible.
 
 **Consecuencias.** Se resuelve el formato que dejaba abierto D-066. Precisa D-067: el catálogo se compone de tipos de acción y sus parámetros se declaran con JSON Schema; el formato de las fórmulas y de los efectos lo fija D-071. JSON encaja con JSON Schema, con serde en Rust, con MCP y con el uso de herramientas de los modelos de IA.
+*Traza (2026-12-29): se quita `system`, porque las reglas de la campaña solo las dice la nota de sistema (D-072); se añade `participants` (D-144).*
 
 ### D-071 · Catálogo declarativo en paquetes de reglas
 **Contexto.** D-067 dejó abierto el formato de las fórmulas y los efectos del catálogo de Codex; D-070 fijó que los parámetros se declaran con JSON Schema.
 **Decisión.**
 - El catálogo es **declarativo**. Las fórmulas usan un **lenguaje de expresiones limitado**: notación de dados, aritmética, comparaciones y referencias a estadísticas y parámetros. Sin bucles ni código arbitrario: es seguro de evaluar y siempre termina.
 - Las mecánicas especiales (ilustrativo: dados de Esperanza y Miedo, dados que explotan) son **primitivas** versionadas del núcleo de Codex, que el catálogo combina. Una primitiva nueva es una contribución al código de Codex, no a una saga.
-- Cada tipo de acción define sus **resultados graduados**.
+- Cada tipo de acción define sus **resultados graduados**, su correspondencia con el resultado común, los datos de otros servidores que necesita y los papeles de sus participantes (D-142, D-144).
 - Los **efectos** del catálogo son solo **mecánicos**, sobre el estado de Codex. Los efectos de un resultado mecánico en otros servidores los declara la **escena de Chronicon** (D-062) y, cuando hay DJ humano, siempre los aprueba él (D-068).
-- Cada **modificador** declara su fuente: estadística, objeto (D-011), condición mecánica o entorno. Para el entorno, Codex traduce etiquetas de Pharos a modificadores (ilustrativo: `dark` da desventaja); la regla vive en Codex y la etiqueta en Pharos (D-011).
+- Cada **modificador** declara su fuente: estadística, objeto (D-011), condición mecánica o entorno. Para el entorno, Codex traduce etiquetas de Pharos, que recibe en la llamada (D-142), a modificadores (ilustrativo: `dark` da desventaja); la regla vive en Codex y la etiqueta en Pharos (D-011).
 - El catálogo de un sistema es un **paquete de reglas** reutilizable que Codex instala y que cada campaña referencia en su nota de sistema (D-072): campañas de una misma saga pueden jugarse con reglas distintas. Es un conjunto de **datos en YAML**, no de notas: excepción a D-053. El estado mecánico de una campaña (estadísticas de los personajes, estado mutable, posiciones) sigue como notas en `codex/` dentro de la bóveda (D-016, D-053).
-- El paquete declara también, de forma neutral, la **presentación** de la hoja de cada sistema de juego: grupos, orden, etiquetas y controles (ilustrativo: casillas para los Puntos de Golpe, un contador de Esperanza). Sirve a cualquier vista: Opsis, Epos o Mythos (D-114).
+- El paquete declara también los **contadores** que muestra la vista, con su nombre, su valor, su mínimo y su máximo (ilustrativo: la Esperanza; D-143), y las instrucciones que usa (D-144).
 - Cada campaña fija la **versión** del paquete. La sección **Rolls** del evento registra el paquete y su versión, para que la resolución sea reproducible (D-064, D-070).
 - Openlore incluye mecánicas de juego como cualquier VTT; cada paquete se ajusta a la licencia de su sistema.
 
@@ -1073,6 +1081,7 @@ En el juego desatendido (D-045), el flujo es el mismo con la IA como DJ, y el re
 *Traza (2026-12-06): el paquete puede declarar la correspondencia con los campos del actor de un sistema de Foundry (D-107).*
 *Traza (2026-12-20): se quita la correspondencia con los campos de un sistema de Foundry: D-107 queda sustituida por D-114.*
 *Traza (2026-12-21): el paquete declara de forma neutral la presentación de la hoja (D-114).*
+*Traza (2026-12-29): el paquete declara contadores en lugar de la presentación de la hoja (D-143), y los datos, papeles e instrucciones que usa (D-142, D-144).*
 
 ### D-072 · Estado mecánico de la campaña en `codex/`
 **Contexto.** D-071 saca de la bóveda las reglas de Codex, pero el estado mecánico de una campaña sigue como notas en `codex/` (D-016, D-053). Falta fijar su estructura.
@@ -1082,15 +1091,16 @@ En el juego desatendido (D-045), el flujo es el mismo con la IA como DJ, y el re
   - las estadísticas, como propiedades planas del frontmatter (D-053), cuyos nombres y tipos declara el paquete como extensión del diccionario (D-089); lo que no sea plano (ilustrativo: una lista de capacidades con sus usos) va en el cuerpo;
   - en la sección **History** del cuerpo, el historial del estado mecánico mutable (puntos de vida, recursos, condiciones), en el que solo se añade y cada entrada referencia su evento (D-067);
   - el vínculo con su entidad (un personaje de Gens, una criatura de Census, un objeto de Inventarium u otra) es una relación estructural de Nexus (D-011, D-039). Las estadísticas dependen de las reglas del juego; por eso viven en Codex.
-- **Tablero**, una nota por escena (ilustrativo: `codex/boards/<escena>.md`): enlaza su escena (`scene`) y guarda en la sección **Moves** la tabla de movimientos con orden, turno, personaje y posición (`seq`, `turn`, `character`, `x`, `y`). La posición está en metros del plano del lugar (D-099, D-118); `turn` queda vacío mientras no haya turnos (D-106). Las entradas referencian la escena y el turno o el orden, no un evento (D-067).
+- **Tablero**, una nota por escena (ilustrativo: `codex/boards/<escena>.md`): enlaza su escena (`scene`) y guarda en la sección **Moves** la tabla de movimientos con orden, turno, personaje y posición (`seq`, `turn`, `character`, `x`, `y`). La posición está en metros del plano del lugar (D-099, D-118); `turn` queda vacío si el juego no tiene orden de actuación. Si lo tiene, se guarda también en esta nota (D-146). Las entradas referencian la escena y el turno o el orden, no un evento (D-067).
 
-**Consecuencias.** La hoja mecánica es la parte de Codex de la hoja de personaje que muestra Epos (D-044); en el MVP, se muestra como copia en un actor de Foundry VTT (D-103, D-115). Las notas siguen el formato común (D-053); los nombres de las propiedades dependen de cada paquete de reglas.
+**Consecuencias.** La hoja mecánica es la parte de Codex de la hoja de personaje que muestra Epos (D-044); en el MVP no se muestra en la vista, que solo recibe los contadores (D-143). Las notas siguen el formato común (D-053); los nombres de las propiedades dependen de cada paquete de reglas.
 *Traza (2026-11-09): se fijan los nombres de la nota de sistema, el enlace del tablero a su escena y las secciones History y Moves; las estadísticas son una extensión del diccionario (D-089).*
 *Traza (2026-12-06): las columnas de Moves pasan a ser `seq`, `turn`, `character`, `x` e `y`, con la posición en píxeles del plano en lugar de la casilla (D-106); en el MVP, la hoja se muestra como copia en Foundry (D-103).*
 *Traza (2026-12-20): la nota de sistema guarda también el estado mecánico de la campaña que no es de ningún personaje, con su sección History.*
 *Traza (2026-12-20): la copia en Foundry la fija D-115; D-107 queda sustituida.*
 *Traza (2026-12-21): el vínculo con la entidad vale para cualquier entidad con estadísticas, también objetos; las estadísticas viven en Codex porque dependen de las reglas.*
 *Traza (2026-12-22): la posición del tablero pasa a metros del plano; antes, píxeles (D-118).*
+*Traza (2026-12-29): la nota de tablero guarda el orden de actuación (D-146); la hoja no se copia en Foundry (D-143).*
 
 ### D-073 · Primeros sistemas: Daggerheart y Year Zero Engine
 **Contexto.** D-067 dejó abierto qué sistema soporta Codex primero. El sistema elegido condiciona el primer paquete de reglas y las primitivas del núcleo (D-071).
@@ -1098,11 +1108,12 @@ En el juego desatendido (D-045), el flujo es el mismo con la IA como DJ, y el re
 - El **primer** paquete de reglas es **Daggerheart**. Pone a prueba el diseño: los dados de Esperanza y Miedo como primitiva, los resultados graduados, los movimientos del DJ tras una tirada con Miedo como reacciones (D-068) y un orden de turnos sin iniciativa clásica (D-067).
 - El **segundo** es el **Year Zero Engine**, probado con una aventura de **Tales from the Loop**. Es un sistema muy distinto de Daggerheart: reserva de d6 en la que se cuentan los seises, forzar la tirada con un coste, estados en lugar de puntos de vida y un DJ que no tira. Sirve para validar que el formato de los paquetes es general antes de darlo por estable.
 - Los dos quedan sujetos a la revisión de sus licencias (D-071).
-- El **prototipo del MVP** solo usa **Daggerheart**; el Year Zero Engine queda para después del prototipo, con forzar la tirada y la ayuda entre personajes. En Daggerheart, la ayuda a un aliado y los demás ajustes sencillos los declara el jugador y los introduce el DJ en Mythos (D-116).
+- El **prototipo del MVP** solo usa **Daggerheart**; el Year Zero Engine queda para después del prototipo, con forzar la tirada. En Daggerheart, la ayuda a un aliado va en `participants` (D-144); los demás ajustes sencillos los declara el jugador y los introduce el DJ en Mythos, salvo gastar un contador (D-116, D-143).
 
-**Consecuencias.** El Year Zero Engine plantea casos que el diseño todavía no cubre: forzar la tirada es una decisión del jugador después de tirar, con un coste mecánico (D-068); la ayuda de otros personajes añade dados a la tirada de un actor, y la acción estructurada solo tiene un `actor` (D-070). La mecánica del Year Zero Engine tiene su propia licencia; el contenido propio de Tales from the Loop (ambientación, aventuras) no forma parte de ella.
+**Consecuencias.** El Year Zero Engine prueba dos casos que cubre D-144: forzar la tirada, una decisión del jugador después de tirar, con un coste mecánico, y la ayuda de otros personajes. La mecánica del Year Zero Engine tiene su propia licencia; el contenido propio de Tales from the Loop (ambientación, aventuras) no forma parte de ella.
 *Traza (2026-12-20): el prototipo del MVP solo usa Daggerheart; el Year Zero Engine pasa a después del prototipo.*
 *Traza (2026-12-20): en Daggerheart, la ayuda a un aliado entra en el prototipo como ajuste que introduce el DJ (D-116).*
+*Traza (2026-12-29): la ayuda va en `participants`; forzar la tirada y la ayuda quedan cubiertas por D-144.*
 
 ### D-074 · Captura de la voz
 **Contexto.** D-068 transcribe de voz a texto las narraciones del jugador y del DJ, y dejaba abierto desde dónde se captura la voz: el software de terceros, Epos o Mythos.
@@ -1162,13 +1173,14 @@ En el juego desatendido (D-045), el flujo es el mismo con la IA como DJ, y el re
 ### D-078 · Montaje del contexto de la IA
 **Contexto.** La IA de Mythos necesita datos de los servidores para sus tareas (D-066, D-068, D-075, D-076). Unas son acotadas: se sabe de antemano qué datos necesitan. Otras son abiertas: no se puede prever qué hará falta.
 **Decisión.**
-- **Tareas acotadas** (interpretar acciones declaradas, sugerir reacciones, sugerir `intel`): Mythos **prepara el contexto** de forma determinista y lo entrega en una sola llamada. Ilustrativo, para interpretar una acción: la escena con sus participantes, lugar y momento (Chronicon), las etiquetas del lugar (Pharos), la hoja mecánica del actor (Codex), los objetos de los presentes (Inventarium y Nexus), lo que sabe el actor (Vigil) y los esquemas de los tipos de acción (D-070). Las únicas herramientas que recibe la IA son esos esquemas, que dan forma a su respuesta.
+- **Tareas acotadas** (interpretar acciones declaradas, sugerir reacciones, sugerir `intel`): Mythos **prepara el contexto** de forma determinista y lo entrega en una sola llamada. Ilustrativo, para interpretar una acción: la escena con sus participantes, lugar y momento (Chronicon), las etiquetas del lugar (Pharos), la hoja mecánica del actor (Codex), los objetos de los presentes (Inventarium y Nexus), lo que sabe el actor (Vigil) y los esquemas de los tipos de acción (D-070). Los datos que declara cada tipo de acción (D-142) se suman a ese contexto. Las únicas herramientas que recibe la IA son esos esquemas, que dan forma a su respuesta.
 - **Tareas abiertas** (consultas del DJ, preparación de escenas, PNJ e inventarios; D-076): la IA **llama directamente a las herramientas MCP** de consulta de los servidores y recibe además el contexto de la escena como punto de partida.
 - La IA solo tiene acceso a herramientas **de solo lectura**. Nunca escribe en los servidores: lo que el DJ acepta lo aplica Mythos mediante un evento (D-062, D-076).
 - El contexto de la escena se prepara al empezarla y se actualiza solo cuando hay un evento, que es el único momento en que cambia el estado (D-062). Así puede reutilizarse entre llamadas.
 - En el juego desatendido rige lo mismo; la parte abierta queda sujeta al límite de gasto (D-077).
 
 **Consecuencias.** Las tareas acotadas son rápidas, baratas, predecibles y reproducibles, y solo envían al proveedor lo que necesitan (D-077). Las abiertas conservan la flexibilidad que piden las consultas del DJ. Mythos necesita saber qué datos requiere cada tarea acotada y mantener esa preparación cuando cambian los servidores. Cada servidor tiene que distinguir sus herramientas de consulta de las de escritura.
+*Traza (2026-12-29): se suman al contexto los datos que declara cada tipo de acción (D-142).*
 
 ### D-079 · Campos de la escena y subescenas
 **Contexto.** D-062 dejó abiertos los campos de la escena. Al definirlos, escena y evento compartían muchos campos (momento, lugar, trama, sesión, participantes, condiciones). Además, una misma situación puede reunir a personajes de tramas distintas (ilustrativo: en la muerte del rey, el príncipe y la reina lloran, un aristócrata susurra algo a un sirviente y un espía disfrazado de guardia esconde una copa envenenada).
@@ -1643,8 +1655,8 @@ En el juego desatendido (D-045), el flujo es el mismo con la IA como DJ, y el re
 **Contexto.** Sin Epos (D-101), los jugadores necesitan otro medio para ver el juego, su hoja de personaje y lo que sabe su personaje.
 **Decisión.**
 - Los jugadores entran en **Foundry VTT** con su navegador. En el MVP, Foundry es la **vista de jugadores** y sustituye a la pantalla compartida (D-044). La conversación de voz va por **StreamYard**, software de terceros del que no se usa la API ni la grabación (D-074).
-- **Mythos es la fuente de verdad.** Por el puente (D-104), escribe en Foundry una copia de la hoja de cada personaje como actor.
-- Mythos detecta de forma automática los cambios que un jugador hace en su hoja de Foundry, en los campos que Opsis le habilita (D-114), los **registra** sin intervención del DJ y le **avisa**. Cada cambio entra mediante un evento en la escena en curso (D-062, D-079), así que el DJ puede revertirlo con otro evento.
+- **Mythos es la fuente de verdad.** Por el puente (D-104), escribe en Foundry los contadores de cada personaje en su actor, no su hoja (D-143).
+- Mythos detecta de forma automática los cambios que un jugador hace en los contadores que Opsis le habilita (D-114, D-143), los **registra** sin intervención del DJ y le **avisa**. Cada cambio entra mediante un evento en la escena en curso (D-062, D-079), así que el DJ puede revertirlo con otro evento. Dentro de una resolución, el cambio forma parte de ella (D-145).
 - Si un mismo dato ha cambiado en Mythos y en Foundry desde la última sincronización, prevalece Mythos y avisa al DJ.
 - **Telegram**, para lo que es de un solo jugador: un bot del DJ que maneja Mythos. Cada jugador inicia la conversación con el bot al unirse a la campaña, porque un bot de Telegram no puede escribir primero. Mythos envía a cada jugador:
   - lo restringido que conoce su personaje, cuando el DJ lo registra en Vigil (`grant_knowledge`), sin `accuracy` (D-075);
@@ -1656,13 +1668,14 @@ En el juego desatendido (D-045), el flujo es el mismo con la IA como DJ, y el re
 *Traza (2026-12-06): solo se sincronizan y registran los campos que declara la correspondencia del paquete de reglas (D-107).*
 *Traza (2026-12-20): los jugadores solo cambian en Foundry los campos que Opsis habilita (D-114); en el prototipo, Foundry no muestra información de Vigil (D-115).*
 *Traza (2026-12-24): Telegram entrega también las insignias (D-126).*
+*Traza (2026-12-29): Foundry recibe los contadores del personaje, no su hoja (D-143); un cambio dentro de una resolución forma parte de ella (D-145).*
 
 ### D-104 · Puente entre Foundry VTT y Mythos
 **Contexto.** D-099 y D-101 fijaron la integración con Foundry por JSON manual. Para las hojas de los jugadores (D-103) y la resolución de acciones (D-105), Mythos necesita leer y escribir en Foundry sin que el DJ intervenga. Foundry no tiene una API nativa para aplicaciones externas.
 **Decisión.**
 - El **módulo puente** forma parte de Opsis, el sistema de juego propio de Foundry (D-113, D-114). Solo actúa en el cliente del DJ, su navegador, y habla con Mythos por **WebSocket** dentro del ordenador del DJ, sin servidores externos.
 - **Lee** las tiradas, los movimientos y los cambios que Opsis habilita a los jugadores, mediante los avisos de Foundry.
-- **Escribe** la copia de la hoja de cada personaje (D-103).
+- **Escribe** los contadores de cada personaje y el estado de la campaña (D-143).
 - Cada actor guarda en sus datos internos de Foundry (*flags*) el `id` de su entidad de Gens o Census (D-115); Mythos llega a su hoja mecánica por el vínculo de D-072.
 - **Sube** a Foundry, bajo demanda, las imágenes y la geometría de Pharos (D-099, D-115).
 - Foundry se aloja en un **alojamiento en la nube** (ilustrativo: The Forge). El puente funciona igual, porque actúa en el navegador del DJ. Foundry solo se usa en sesión, con Mythos conectado: los jugadores no lo abren entre sesiones (D-114).
@@ -1671,6 +1684,7 @@ En el juego desatendido (D-045), el flujo es el mismo con la IA como DJ, y el re
 *Traza (2026-12-06): se añade el permiso de acceso a la red local de Chrome; en el MVP, el servidor WebSocket del puente vive en el plugin de Obsidian (D-109).*
 *Traza (2026-12-20): el módulo puente pasa a formar parte de Opsis (D-114); el actor guarda el `id` de su entidad en lugar del de su hoja mecánica (D-115).*
 *Traza (2026-12-21): Foundry solo se usa en sesión, con Mythos conectado; se quitan la comparación al reconectar y los cambios entre sesiones; el puente sube imágenes y geometría (D-114).*
+*Traza (2026-12-29): el puente escribe contadores, no la hoja; los mensajes los fija D-143.*
 
 ### D-105 · Resolución de acciones en el MVP
 **Contexto.** El flujo de D-068 cuenta con Epos para capturar la voz del jugador y para tirar. En el MVP no hay Epos (D-101) y los jugadores tiran en Foundry VTT (D-103).
@@ -1685,19 +1699,23 @@ En el juego desatendido (D-045), el flujo es el mismo con la IA como DJ, y el re
 8. La narración y el registro son los de D-068, sin capturar la voz del jugador: si narra el jugador, el DJ registra la narración.
 
 Si la acción estructurada tiene varios pasos con tirada, los puntos 3 a 7 se repiten para cada uno.
+
+Las llamadas a Codex siguen el ciclo de D-144. La acción termina en un solo evento y el panel del DJ tiene siempre los botones de cancelar e interrumpir (D-145).
 **Consecuencias.** D-068 sigue siendo el flujo de después del MVP. La sección **Declaration** del evento recoge la transcripción del DJ (D-064). Los dados llegan de fuera de Codex: lo recogen D-063 y el origen de los dados en **Rolls** (D-064).
 *Traza (2026-12-20): con Opsis, Mythos envía la tirada al jugador como un botón y recibe el resultado identificado; desaparecen el aviso del DJ al jugador, la búsqueda de la última tirada y el aviso de fórmula distinta (D-116).*
+*Traza (2026-12-29): las llamadas a Codex siguen el ciclo de D-144; se añaden el evento único y los botones de cancelar e interrumpir (D-145).*
 
 ### D-106 · Tablero en el MVP: Foundry VTT y posiciones en Codex
 **Contexto.** D-067 hace del tablero algo de Codex, construido a partir del plano de Pharos y con turnos que propone Codex. En el MVP, el tablero es Foundry VTT (D-101) y el puente puede leerlo (D-104).
 **Decisión.**
 - Los tokens se mueven en Foundry, tanto los de los jugadores como los del DJ.
-- El puente lee los movimientos de los tokens cuyo actor tiene `id` de Openlore (D-104). Mythos los registra automáticamente en la sección **Moves** de la nota de tablero de la escena en curso (D-072), sin intervención del DJ, como los cambios de hoja (D-103). Los tokens sin `id` se ignoran.
+- El puente lee los movimientos de los tokens cuyo actor tiene `id` de Openlore (D-104). Mythos los registra automáticamente en la sección **Moves** de la nota de tablero de la escena en curso (D-072), sin intervención del DJ, como los cambios de los contadores (D-103). Los tokens sin `id` se ignoran.
 - Una posición es `x`, `y` en metros del plano del lugar de la escena de juego (D-099). Traducirla desde y hacia la escena de Foundry es cosa de Opsis (D-118).
-- En el MVP **no hay turnos ni iniciativa formales**: Codex no propone turnos y el DJ lleva el protagonismo de la escena. Las entradas de Moves llevan su orden dentro de la escena (`seq`) y `turn` queda vacío.
+- **Orden de actuación**: si el juego lo tiene, lo lleva Codex y lo gestiona el DJ desde Mythos, también en el MVP (D-146). Las entradas de Moves llevan su secuencia dentro de la escena (`seq`); `turn` queda vacío si no hay orden.
 - En el MVP, Codex **no usa las posiciones para resolver**: el alcance lo decide el DJ. Encaja con las bandas de alcance de Daggerheart y las zonas de Year Zero Engine (D-073).
-**Consecuencias.** D-067 y D-072 se aplican al MVP con estos cambios. `turn_order` y las modalidades del tablero quedan fuera del MVP. La iniciativa de Year Zero Engine la lleva el DJ, fuera del sistema.
+**Consecuencias.** D-067 y D-072 se aplican al MVP con estos cambios. Las modalidades del tablero quedan fuera del MVP.
 *Traza (2026-12-22): la posición pasa a metros del plano; la traducción a Foundry es de Opsis (D-118).*
+*Traza (2026-12-29): el orden de actuación entra en el MVP si el juego lo tiene (D-146); antes no había turnos ni iniciativa.*
 
 ### D-107 · Correspondencia entre Codex y los sistemas de Foundry VTT
 *Sustituida por D-114.*
@@ -1708,9 +1726,9 @@ Si la acción estructurada tiene varios pasos con tirada, los puntos 3 a 7 se re
 ### D-108 · Los jugadores en la configuración local de Mythos
 **Contexto.** D-105 necesita saber qué usuario de Foundry VTT es cada jugador y D-103, su chat de Telegram. D-086 dice que los jugadores y sus personajes tienen su propio dueño, pero ninguna decisión dice cuál.
 **Decisión.**
-- Los **jugadores** de una campaña, sus **datos de contacto** (usuario de Foundry y chat de Telegram) y **qué personaje lleva cada uno** viven en la **configuración local de Mythos**, fuera de la bóveda, como la clave de IA (D-077). En el MVP, es un archivo de configuración de Mythos en la carpeta del usuario, no en `.obsidian/`, que está dentro de la bóveda (D-109).
+- Los **jugadores** de una campaña, sus **datos de contacto** (usuario en la vista y chat de Telegram) y **qué personaje lleva cada uno** viven en la **configuración local de Mythos**, fuera de la bóveda, como la clave de IA (D-077). En el MVP, es un archivo de configuración de Mythos en la carpeta del usuario, no en `.obsidian/`, que está dentro de la bóveda (D-109).
 - No forman parte de la rama de la campaña ni de las contribuciones a la saga (D-059, D-087).
-**Consecuencias.** Mythos usa esta correspondencia para leer la tirada del jugador habilitado (D-105), enviarle sus mensajes (D-103) y saber de quién es cada cambio en Foundry. Los datos personales no salen del ordenador del DJ. Qué jugador llevó cada personaje no queda en la historia de la campaña; cuando el nivel Immortal de Gens, fuera del MVP, necesite ligar un PJ a su jugador (D-035), habrá que decidir dónde se registra.
+**Consecuencias.** Mythos usa esta correspondencia para leer la tirada del jugador habilitado (D-105), enviarle sus mensajes (D-103) y saber de quién es cada cambio en la vista. Los datos personales no salen del ordenador del DJ. Qué jugador llevó cada personaje no queda en la historia de la campaña; cuando el nivel Immortal de Gens, fuera del MVP, necesite ligar un PJ a su jugador (D-035), habrá que decidir dónde se registra.
 *Traza (2026-12-06): en el MVP, la configuración local es un archivo en la carpeta del usuario, fuera de `.obsidian/` (D-109).*
 
 ### D-109 · Mythos como plugin de Obsidian en el MVP
@@ -1782,13 +1800,14 @@ Si la acción estructurada tiene varios pasos con tirada, los puntos 3 a 7 se re
 **Contexto.** D-103, D-104 y D-107 suponen un sistema de Foundry VTT de terceros para cada juego (para Daggerheart, el de Foundryborne). Adaptarse a él obliga a separar los valores que calcula el sistema, desactivar sus automatismos y validar sus campos, y deja el puente con Mythos atado al modelo y al ritmo de otros.
 **Decisión.**
 - **Opsis** es un sistema de juego propio para Foundry VTT, hecho desde cero. En el MVP sustituye a los sistemas de Foundry de terceros.
-- Es **genérico**: sirve de puente entre varios sistemas de juego dentro de Foundry y Openlore. No es solo de Codex: muestra datos de varios servidores (ilustrativo: hojas de Codex, personajes de Gens, criaturas de Census, planos de Pharos, lo no restringido de Vigil).
+- Es **genérico**: sirve de puente entre varios sistemas de juego dentro de Foundry y Openlore. No es solo de Codex: muestra datos de varios servidores (ilustrativo: contadores de Codex, personajes de Gens, criaturas de Census, planos de Pharos, lo no restringido de Vigil).
 - **Principio de representación** (como en D-111): la entidad de Openlore es la fuente de verdad y Opsis la representa como puede; lo que no se puede representar se queda en Mythos. Los PNJ de Gens son personajes con nombre e importancia en Openlore, se representen como se representen en Foundry.
-- En el MVP se representan los **PJ** y, cuando interesa, **PNJ de Gens y criaturas de Census** (D-115). De Foundry a Openlore solo llegan las tiradas, los movimientos de los tokens y los cambios en los campos que Opsis habilita a los jugadores (D-103, D-114).
+- En el MVP se representan los **PJ** y, cuando interesa, **PNJ de Gens y criaturas de Census** (D-115). De Foundry a Openlore solo llegan las tiradas, los movimientos de los tokens y los cambios en los contadores que Opsis habilita a los jugadores (D-103, D-114, D-143).
 - Puede reutilizar piezas de sistemas de código abierto con licencia compatible (ilustrativo: Foundryborne, MIT) sin heredar su modelo.
 - El nombre viene de la *opsis* de la *Poética*, lo que se ve, de la misma familia que Mythos y Epos.
 **Consecuencias.** D-107 queda sustituida (D-114). El encaje de Opsis lo fija D-114; qué hace en el prototipo, D-115; las tiradas, D-116.
 *Traza (2026-12-20): los PNJ y las criaturas solo llegan a Foundry cuando interesa (D-115); de Foundry solo vuelven tiradas, movimientos y los campos habilitados (D-114); los abiertos se resuelven en D-114 a D-116.*
+*Traza (2026-12-29): Opsis muestra contadores, no la hoja (D-143).*
 
 ### D-114 · Encaje de Opsis: pieza propia y vista de Openlore
 **Contexto.** D-113 deja abiertos el encaje de Opsis en la arquitectura (parte de Mythos o pieza propia) y su relación con el puente de D-104 y D-109 y con Epos.
@@ -1797,13 +1816,14 @@ Si la acción estructurada tiene varios pasos con tirada, los puntos 3 a 7 se re
 - **Opsis es una pieza propia**, como Mythos y Epos: un sistema de juego de Foundry que es cliente de Mythos. No forma parte de Mythos.
 - **Foundry es una vista de Openlore.** Openlore es el sistema y la fuente de verdad: Opsis muestra lo que le envía Mythos y no tiene mecánicas ni automatismos propios. Las mecánicas de Foundry se incorporan poco a poco y solo las que interesen.
 - **Mythos dirige todo en Foundry.** Foundry solo se usa en sesión, con Mythos conectado; los jugadores no lo abren entre sesiones. Foundry no es editor de nada: los cambios se hacen en Mythos y Opsis actualiza la vista.
-- **Los jugadores no cambian libremente nada en Foundry.** Opsis puede habilitar a un jugador para cambiar algún valor, normalmente bajo el mandato de Mythos; lo demás es de solo lectura. Los cambios habilitados se registran como dice D-103.
-- **Valores calculados**: los calcula Mythos con Codex y los envía a Foundry. Opsis no calcula.
-- **Presentación de la hoja**: la declara de forma neutral el paquete de reglas (D-071); Mythos la envía con los valores y Opsis la dibuja.
+- **Los jugadores no cambian libremente nada en Foundry.** Opsis puede habilitar a un jugador para cambiar algún contador (D-143), normalmente bajo el mandato de Mythos; lo demás es de solo lectura. Los cambios habilitados se registran como dice D-103.
+- **Opsis no calcula.** Los valores calculados los da Codex y se ven en Mythos.
+- **Sin hoja de personaje**: Opsis muestra el token, el estado de la campaña y los contadores que indica Codex (D-143).
 - **El módulo puente forma parte de Opsis** (D-104): un solo paquete de Foundry. Solo el cliente del DJ habla con Mythos; lo que sale del cliente de un jugador (ilustrativo: el botón de una tirada, D-116) llega a Mythos a través de Foundry y del cliente del DJ.
-**Consecuencias.** Corrige D-101 (después del MVP, dos variantes), D-103 (solo los campos habilitados) y D-104 (el puente es parte de Opsis). Sustituye a D-107: sin sistemas de terceros, no hay correspondencia que declarar. Para las peticiones entre clientes, Foundry ofrece desde la v13 consultas entre usuarios (`CONFIG.queries`, `User#query`). Corrige también D-099 (Foundry deja de ser el editor de la geometría) y D-104 (sin cambios entre sesiones). La ficha de Opsis está en `aplicaciones/opsis.md`. Queda abierto qué valores puede habilitar Opsis a un jugador; se decide al diseñar la hoja de Daggerheart.
+**Consecuencias.** Corrige D-101 (después del MVP, dos variantes), D-103 (solo los campos habilitados) y D-104 (el puente es parte de Opsis). Sustituye a D-107: sin sistemas de terceros, no hay correspondencia que declarar. Para las peticiones entre clientes, Foundry ofrece desde la v13 consultas entre usuarios (`CONFIG.queries`, `User#query`). Corrige también D-099 (Foundry deja de ser el editor de la geometría) y D-104 (sin cambios entre sesiones). La ficha de Opsis está en `aplicaciones/opsis.md`. Queda abierto qué contadores tiene Daggerheart; se decide al diseñar su paquete de reglas.
 *Traza (2026-12-21): se puede cambiar de variante entre sesiones; Mythos dirige todo en Foundry, que solo se usa en sesión y no es editor de nada; Opsis puede habilitar valores a un jugador bajo el mandato de Mythos; ficha propia.*
 *Traza (2026-12-21): la presentación de la hoja la declara el paquete de reglas de forma neutral (D-071); los valores habilitables se deciden al diseñar la hoja de Daggerheart.*
+*Traza (2026-12-29): Foundry no muestra la hoja de personaje ni los valores calculados, solo contadores; el contrato entre Mythos y Opsis lo fija D-143.*
 
 ### D-115 · Opsis en el prototipo
 **Contexto.** D-113 deja abierto qué hace Opsis en el prototipo y qué datos toma de cada servidor.
@@ -1811,7 +1831,7 @@ Si la acción estructurada tiene varios pasos con tirada, los puntos 3 a 7 se re
 - **Lo mínimo imprescindible**: Foundry es una vista (D-114). Lo demás se añade cuando interese.
 - **Actores**: los PJ. Un PNJ de Gens o una criatura de Census solo llega a Foundry cuando interesa representarlo (ilustrativo: en una batalla): Mythos ofrece añadirlo en el momento y solo entonces se crea su actor.
 - Cada actor guarda en sus *flags* el `id` de su **entidad** de Gens o Census; Mythos llega a su hoja mecánica por el vínculo de D-072.
-- **Hoja**: las estadísticas y el estado de la hoja mecánica de Codex y los valores calculados que envía Mythos (D-114).
+- **Contadores** de cada personaje (D-143), en lugar de su hoja.
 - **Estado de la campaña** (D-072; ilustrativo: el Miedo de Daggerheart): visible para todos en Foundry. Mythos lo envía cuando cambia.
 - **Imágenes**: Mythos sube a Foundry los retratos y los fondos de `attachments/` bajo demanda, durante la partida (D-100).
 - **Geometría**: Mythos la sube con Opsis bajo demanda y de forma automática (D-099).
@@ -1819,18 +1839,20 @@ Si la acción estructurada tiene varios pasos con tirada, los puntos 3 a 7 se re
 - **Ocultación estricta** (D-052): a Foundry no llega nada restringido ni oculto por `conceals`. Si Foundry no permite mostrar algo a un solo usuario sin que llegue a los demás, no se muestra en Foundry. En el prototipo, Opsis no muestra información de Vigil; lo restringido sigue llegando por Telegram (D-103).
 **Consecuencias.** Corrige D-104 (el actor guarda el `id` de la entidad, no el de la hoja), D-113 (PNJ y criaturas solo cuando interesa) y D-099 (subida de la geometría). Queda por comprobar en la implementación la subida de archivos a Foundry alojado en la nube.
 *Traza (2026-12-23): se añaden las fuentes de luz (D-122).*
+*Traza (2026-12-29): los contadores sustituyen a la hoja (D-143).*
 
 ### D-116 · Tiradas con Opsis
 **Contexto.** D-105 supone un sistema de Foundry de terceros: el DJ dice al jugador qué tirada hacer, el jugador tira libremente y Mythos busca su última tirada. Con Opsis (D-113, D-114), Mythos puede ordenar las tiradas.
 **Decisión.**
 - **Todas las tiradas las ordena Mythos**: no hay tiradas libres en Foundry. Así no divergen los servidores y lo que pasa en Foundry.
-- **Tirada de un jugador**: cuando el DJ acepta la tirada en Mythos, Mythos envía al cliente del jugador un botón con la propuesta de resolución: la tirada y sus modificadores. El jugador solo pulsa el botón: los dados se lanzan en Foundry, con su animación, y se muestran en el chat. Mythos lee de Foundry el resultado identificado, incluidos los dados de Esperanza y Miedo, y actualiza Codex y los servidores afectados por la tirada (D-105).
-- **Tirada del DJ** (ilustrativo: un adversario): la ordena el DJ desde Mythos, con Codex, y se ejecuta en Foundry para que se vea en el chat.
-- En Daggerheart, el chat muestra si la tirada es **con Esperanza o con Miedo**, y Mythos lo lee.
-- **Ajustes del jugador** (ilustrativo: gastar Esperanza, ayudar a un aliado): el jugador los declara de palabra y el DJ los introduce en Mythos (`declared_adjustments`, D-070). Las mecánicas sencillas no tienen un flujo propio en Opsis ni en otra parte del sistema.
-- El origen de los dados en **Rolls** es `foundry` (D-064).
-**Consecuencias.** Corrige D-105: desaparecen el aviso del DJ al jugador, la búsqueda de la última tirada y el aviso de fórmula distinta. Precisa D-073: la ayuda a un aliado de Daggerheart entra en el prototipo como ajuste. Opsis implementa la tirada dual (Esperanza y Miedo) y puede reutilizar la de Foundryborne (D-113).
+- **Tirada de un jugador**: cuando el DJ acepta la tirada en Mythos, Mythos envía al cliente del jugador un botón con la propuesta de resolución: la tirada y sus modificadores. El jugador solo pulsa el botón: los dados se lanzan en Foundry, con su animación, y se muestran en el chat. Mythos lee de Foundry el valor de cada dado, Codex resuelve y Mythos ordena las escrituras (D-144, D-145).
+- **Tirada del DJ** (ilustrativo: un adversario): la ordena el DJ desde Mythos, con Codex, y se ejecuta en Foundry para que se vea en el chat. Si es oculta, la lanza Codex y no llega a Foundry (D-143).
+- **Resultado**: cuando Codex resuelve, Mythos envía al chat su texto (ilustrativo, en Daggerheart: con Esperanza o con Miedo). Opsis no lo interpreta.
+- **Ajustes del jugador**: los declara de palabra y el DJ los introduce en Mythos (`declared_adjustments`, D-070). La excepción es gastar un contador (ilustrativo: la Esperanza): el DJ lo habilita y el jugador lo cambia en Foundry (D-144). La ayuda de otro personaje va en `participants` (D-070). Las mecánicas sencillas no tienen un flujo propio en Opsis ni en otra parte del sistema.
+- El origen de los dados en **Rolls** es `view` (D-064).
+**Consecuencias.** Corrige D-105: desaparecen el aviso del DJ al jugador, la búsqueda de la última tirada y el aviso de fórmula distinta. Opsis no conoce la tirada de ningún juego: recibe dados genéricos, con su etiqueta y su color (D-143).
 *Traza (2026-12-21): el jugador lanza los dados en Foundry, con su animación; Mythos lee de Foundry el resultado, también la Esperanza y el Miedo, y actualiza Codex y los demás servidores afectados.*
+*Traza (2026-12-29): Opsis recibe dados genéricos y no implementa la tirada de ningún juego; el resultado lo envía Mythos después de resolver Codex; los contadores se gastan en Foundry; las tiradas ocultas las lanza Codex (D-143, D-144).*
 
 ### D-117 · Codex en el prototipo: aplazamientos
 **Contexto.** Codex tiene preguntas abiertas que no hacen falta resolver para el prototipo (D-071, D-072).
@@ -2310,3 +2332,85 @@ Contuvo el asalto hasta que cruzó el último refugiado.
 - **En Nexus**, un efecto nuevo: `nexus.lodge(residents, lodging)`, que cambia la residencia de una o varias criaturas y crea la relación si no existe.
 - Toda escritura se aplica mediante un evento (D-062). La IA solo recibe las consultas de lectura y generación (D-078).
 **Consecuencias.** Cierra el catálogo de Census que dejaba abierto D-083 y, con él, Census para el MVP. Corrige D-083 y D-091.
+
+### D-142 · Fronteras entre Mythos, Codex y la vista
+**Contexto.** D-066, D-067, D-105 y D-114 reparten el trabajo, pero dejaban nombres de juegos en Mythos y Opsis y no decían cómo obtiene Codex los datos de otros servidores.
+**Decisión.**
+- **Mythos** lleva el flujo, el panel del DJ y la IA; reúne los datos y ordena las escrituras. No sabe nada de ningún juego, ni su nombre: muestra lo que le da Codex, sin interpretarlo.
+- **Codex** es el único que conoce los juegos. No sabe qué vista hay ni usa IA. Lee su carpeta y sus paquetes; lo demás lo recibe en la llamada.
+- **La vista** dibuja, recoge gestos y lanza dados, sin interpretar nada. En el MVP es Opsis, y todo lo de Foundry queda en ella (D-118).
+- Cada tipo de acción declara los datos que necesita como consultas del lenguaje común (D-083). Mythos las ejecuta sin interpretarlas.
+- Si caben varias mecánicas, Codex las devuelve y elige el DJ.
+
+**Consecuencias.** Añadir un juego es añadir un paquete a Codex. Si hiciera falta ampliar Mythos, se extiende sin modificar lo que hay.
+
+### D-143 · Contrato de la vista
+**Contexto.** D-114 hace de Foundry una vista, pero faltaba fijar qué se intercambian Mythos y Opsis.
+**Decisión.** Nombres provisionales.
+- **De Mythos a la vista**:
+  - `show`: un elemento con su `id`: contadores, estado de la campaña, lugar (plano, muros, luces e imagen) o token, en metros.
+  - `remove`: el `id` de lo que deja de verse.
+  - `request_roll`: quién tira, qué dados (identificador, caras, etiqueta y color) y el texto de la propuesta.
+  - `cancel`: retira una petición pendiente. Un resultado que llega tarde se ignora.
+  - `message`: un texto para el chat.
+  - `enable`: qué contador puede cambiar un jugador y entre qué límites.
+- **De la vista a Mythos**:
+  - `roll_result`: la petición y el valor de cada dado.
+  - `token_moved`: el `id` de la entidad y su posición final, en metros.
+  - `value_changed`: el contador habilitado, antes y después.
+  - `error`: qué no ha podido hacer.
+- `show` envía siempre el elemento completo. Las imágenes van aparte. Al conectar, Mythos reenvía todo lo que debe verse.
+- **La vista no muestra la hoja de personaje.** Muestra el token, el estado de la campaña y **contadores** genéricos (nombre, valor, mínimo y máximo) que indica Codex. El jugador solo los cambia cuando el DJ lo habilita.
+- La vista devuelve el valor de cada dado. El resultado llega después, como `message`.
+- Las tiradas ocultas del DJ las lanza Codex y no llegan a la vista.
+- Mythos no rechaza movimientos; el DJ recoloca el token.
+
+**Consecuencias.** Corrige D-071, D-103, D-104 y D-113 a D-116. Cómo llegan los avisos de la vista es un detalle de implementación. La copia de la hoja que tenga el jugador queda fuera de Openlore.
+
+### D-144 · Contrato de Codex: ciclo de resolución
+**Contexto.** D-067 separaba proponer y resolver, y no cubría decidir después de tirar ni las acciones de varios.
+**Decisión.** Nombres provisionales.
+- **Herramientas**:
+  - `describe`: nombre del juego, tipos de acción con sus parámetros y los datos que necesitan, y contadores.
+  - `resolve`: la siguiente instrucción de una resolución.
+  - `values`: los valores calculados de un personaje.
+  - `change`: si un cambio manual es válido y qué hay que aplicar.
+  - `who_acts`: quién puede actuar (D-146).
+  - `apply`: escribe los cambios, citando su evento (D-145).
+- `resolve` devuelve una de cuatro instrucciones, que Mythos ejecuta sin entenderlas:
+  - **`roll`**: una o varias tiradas, cada una con quién la lanza, sus dados (identificador, caras, etiqueta y color) y su texto.
+  - **`choose`**: un formulario en JSON Schema y quién decide. Sirve para aceptar o ajustar la tirada, las reacciones y forzarla.
+  - **`show`**: un texto.
+  - **`done`**: los cambios, el registro y el resultado.
+- **Sin memoria**: Mythos envía cada vez la acción y todas las respuestas anteriores (dados y elecciones), y Codex recalcula.
+- **Dados**: vienen de la vista, del DJ o de Codex, si Mythos se lo pide.
+- **Elecciones**: se hacen en el panel del DJ, salvo las que gastan un contador, que el DJ habilita en la vista.
+- **Participantes**: la acción lleva `actor`, quien la declara, y `participants`, con papeles que define el tipo de acción (D-070).
+- **Resultado doble**: el propio del juego, solo para mostrarlo, y uno común, logrado o no logrado, que usan las escenas (D-079).
+- **Ampliación**: los campos nuevos son opcionales y cada paquete declara qué instrucciones usa.
+
+**Consecuencias.** Corrige D-067, D-068, D-070, D-073 y D-105. Forzar una tirada y la ayuda dejan de necesitar un flujo propio. La IA puede consultar `describe`, `values` y `who_acts`, pero no llama a `resolve` ni escribe (D-078). El prototipo no necesita comprobar las instrucciones, porque solo hay un paquete. Quedan abiertos los grados intermedios del resultado común y cómo nombra una escena un reto sin conocer el juego.
+
+### D-145 · Escritura, cancelación e interrupción
+**Contexto.** Faltaba fijar quién escribe el resultado de una resolución y qué pasa si se corta.
+**Decisión.**
+- `resolve` y `change` proponen. Codex solo escribe con `apply(event, changes)`, por orden de Mythos (D-016, D-062).
+- Una acción termina en **un solo evento**, con todos sus cambios: todos o ninguno.
+- Codex redacta el registro, Mythos añade el origen de cada dado (`view`, `manual` o `codex`) y Chronicon lo guarda en **Rolls** (D-064).
+- Un contador que cambia dentro de una resolución es una respuesta más. Fuera de ella, Codex lo valida y va en su propio evento.
+- Solo hay **una resolución abierta**. El panel del DJ tiene siempre dos botones:
+  - **Cancelar**: la resolución se descarta, sin evento, y los contadores vuelven a su valor.
+  - **Interrumpir** (ilustrativo: un ataque de oportunidad de un PJ durante la acción de un PNJ): los pasos terminados se cierran con su evento, se resuelve la otra acción y lo pendiente sigue como acción nueva. Un paso a medias conserva sus dados. Codex vuelve a validar y, si ya no es posible, decide el DJ.
+
+**Consecuencias.** No hay resoluciones anidadas. Lo ya cerrado al interrumpir solo se revierte con otro evento.
+
+### D-146 · Orden de actuación y posiciones
+**Contexto.** D-106 dejaba los turnos fuera del MVP, pero cada juego trae su orden, y algunos, sus propias posiciones.
+**Decisión.**
+- Cada paquete decide si hay orden de actuación. `who_acts` devuelve quién puede actuar o que no hay orden. El DJ lo gestiona desde Mythos y puede saltárselo.
+- El orden se guarda en la nota de tablero, sin evento. Su coste mecánico, si lo hay, sí va en un evento.
+- Si el orden necesita azar que no son dados (ilustrativo: cartas), lo resuelve Codex.
+- Mover un token no cambia el estado mecánico. Las posiciones propias de un juego (ilustrativo: zonas) son estado de Codex y las cambia el DJ.
+- La vista puede no representar nada de esto.
+
+**Consecuencias.** Corrige D-062, D-072 y D-106. Las posiciones propias de un juego no entran en el prototipo.

@@ -78,7 +78,7 @@ El rey agoniza sin haber proclamado heredero. La regente y el príncipe se dispu
 - **En cámara** (con PJs entre los asistentes): se resuelve jugando. **Fuera de cámara** (sin PJs): resultado por defecto, salvo que los PJs intervengan antes.
 - Asistir a una escena hace canónica una presencia que era una posición calculada (D-032).
 - Toda **batalla** es una escena; Mythos facilita crear escenas sobre la marcha. Mythos mantiene siempre una **escena en curso** en el tronco principal para registrar eventos; la historia previa va en escenas fuera de cámara del tronco.
-- La escena declara los efectos en otros servidores de los resultados mecánicos de Codex (ilustrativo: si la detección de la mentira tiene éxito, `grant_knowledge` sobre la coartada falsa). Con DJ humano, siempre los aprueba él (D-068, D-071).
+- La escena declara los efectos en otros servidores de los resultados mecánicos de Codex (ilustrativo: si la detección de la mentira tiene éxito, `grant_knowledge` sobre la coartada falsa). Usa el resultado común, logrado o no logrado, no el propio del juego (D-144). Con DJ humano, siempre los aprueba él (D-068, D-071).
 - Codex valida las acciones por la pertenencia a la escena; las posiciones en el tablero virtual son de Codex (D-067).
 
 ### Subescenas (D-079)
@@ -142,7 +142,7 @@ El rey, ya enfermo, recibe en audiencia. La regente intenta que firme un decreto
 
 - Registro atómico de un hecho; su contenido principal es la descripción. Ocurre siempre dentro de una escena; lo que sucede «fuera de escena» va en una escena fuera de cámara.
 - **Programado** (`planned`; ocurre si se da el resultado de su escena que lo incluye) o **registrado** (lo añade el DJ, también los triviales).
-- **El estado del sistema solo cambia a través de eventos.** Chronicon registra el evento; cada servidor guarda el cambio con referencia a él: Nexus las relaciones (D-014), el servidor de la entidad las etiquetas dinámicas (D-030), Inventarium los cambios de inventario (D-034). Excepción: el historial de posiciones en el tablero virtual referencia la escena y el turno, no un evento (D-067).
+- **El estado del sistema solo cambia a través de eventos.** Chronicon registra el evento; cada servidor guarda el cambio con referencia a él: Nexus las relaciones (D-014), el servidor de la entidad las etiquetas dinámicas (D-030), Inventarium los cambios de inventario (D-034). Excepción: los movimientos y el orden de actuación del tablero referencian la escena y el turno, no un evento (D-067, D-146).
 - Puede activar **agendas eventuales** de Census, con `insert`, que compite con la rutina según la prioridad de sus franjas, o `replace`, que la sustituye, hasta un vectum o hasta otro evento; el titular de la agenda es el objetivo (D-082, D-137).
 - Afecta a varias tramas, que se calculan: la de su escena, las de las escenas que la contienen y las de las escenas que lo usan en sus condiciones.
 - Quién conoce un evento lo registra Vigil (D-052).

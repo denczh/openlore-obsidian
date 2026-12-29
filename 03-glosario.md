@@ -95,7 +95,7 @@
 | **Juego desatendido** | Juego de un jugador entre sesiones, con Epos conectado al servidor de Mythos, que el DJ deja encendido, y la IA como DJ; sus cambios son propuestas (D-045). |
 | **Panel de control / pantalla compartida** | Los dos espacios del DJ en Mythos: el panel, con la información oculta, en su monitor; la pantalla, con la vista de jugadores, compartida con software de terceros (D-044). |
 | **Acción declarada** | Lo que el jugador dice que hace su personaje, desde Epos (D-066). |
-| **Acción estructurada** | Traducción de una acción declarada: un mensaje JSON con el actor, la escena y uno o varios pasos, cada uno con un tipo de acción del catálogo de Codex y sus parámetros. La produce la IA de Mythos o, en modo manual, el DJ en Mythos (D-066, D-070). |
+| **Acción estructurada** | Traducción de una acción declarada: un mensaje JSON con el actor, los demás participantes, la escena y uno o varios pasos, cada uno con un tipo de acción del catálogo de Codex y sus parámetros. La produce la IA de Mythos o, en modo manual, el DJ en Mythos (D-066, D-070). |
 | **Paso** | Parte de una acción estructurada: un tipo de acción con sus parámetros. Entre dos pasos hay un punto de interrupción (D-070). |
 | **Hoja mecánica** | Nota de Codex con las estadísticas y el historial del estado mecánico de un personaje en una campaña; vinculada a su entidad por Nexus (D-072). |
 | **Paquete de reglas** | Catálogo de un sistema de juego: datos en YAML, fuera de la bóveda, que Codex instala y cada campaña referencia, con su versión fijada (D-071). |
@@ -104,6 +104,9 @@
 | **Acción libre** | Acción declarada que no está en el catálogo de Codex; la resuelve el DJ (D-066). |
 | **Catálogo de tipos de acción** | Tipos de acción ejecutables de Codex para un sistema de juego, con parámetros, precondiciones, fórmula de tirada, modificadores y efectos (D-067). |
 | **Propuesta de resolución** | Tirada con sus modificadores que propone Codex, que el DJ acepta o modifica en su panel y que Mythos presenta en la pantalla compartida. No es una propuesta del juego entre sesiones (D-068). |
+| **Instrucción** | Lo que Codex pide a Mythos en cada paso de una resolución: `roll`, `choose`, `show` o `done`. Mythos la ejecuta sin interpretarla (D-144). |
+| **Resultado común** | Resultado de una resolución que no depende del juego, logrado o no logrado; lo usan las escenas (D-144). |
+| **Contador** | Valor de un personaje que muestra la vista, con nombre, mínimo y máximo (ilustrativo: la Esperanza). Lo indica Codex; el jugador lo cambia si el DJ lo habilita (D-143). |
 | **Tiempo de descuento** | Momento posterior a la propuesta de resolución en que el jugador puede pedir un ajuste, que el DJ rechaza o aprueba e introduce (D-068). |
 | **Tablero virtual** | Representación del lugar de una escena con la posición de los personajes, bajo demanda y sobre todo en batallas. Es de Codex y se construye a partir del plano del lugar en Pharos (D-067). En el MVP, es una escena de Foundry VTT (D-106). |
 | **Epos** | Aplicación de jugador, independiente de Mythos: interfaz para la hoja de personaje, no para el tablero. Siempre conectada a Mythos por P2P; entre sesiones permite el juego desatendido con la IA de Mythos (D-037, D-044, D-045). Fuera del MVP (D-101); después, variante excluyente con Foundry VTT y Opsis (D-114). |
@@ -129,8 +132,8 @@
 | **VTT** | Virtual tabletop (Foundry, Roll20…). |
 | **Foundry VTT** | VTT del MVP, con Opsis: vista de jugadores y tablero, y visor de la geometría Schematic de Pharos, que sube Mythos. Los jugadores y el DJ entran con el navegador (D-099, D-101, D-103). |
 | **Escena de Foundry** | Mapa de Foundry VTT: el plano de un lugar de Pharos, cuyo nombre es el `id` del lugar (D-099, D-106). No confundir con la escena de Chronicon, que es la unidad de juego. |
-| **Actor** | Ficha de un personaje o criatura en Foundry VTT. En el MVP es una copia de su hoja mecánica de Codex y guarda en sus datos internos el `id` de su entidad de Gens o Census; los PNJ y las criaturas solo tienen actor cuando Mythos los añade (D-103, D-104, D-115). |
+| **Actor** | Ficha de un personaje o criatura en Foundry VTT. En el MVP muestra los contadores de su hoja mecánica (D-143) y guarda en sus datos internos el `id` de su entidad de Gens o Census; los PNJ y las criaturas solo tienen actor cuando Mythos los añade (D-103, D-104, D-115). |
 | **Token** | Ficha que representa a un actor sobre una escena de Foundry. Sus movimientos son las posiciones del tablero en el MVP (D-106). |
 | **Sistema de Foundry** | Paquete de Foundry VTT que implementa un juego de rol concreto. Openlore usa el suyo, Opsis, en lugar de los de terceros (D-113, D-114). |
-| **Opsis** | Sistema de juego propio de Openlore para Foundry VTT, genérico: puente entre varios sistemas de juego dentro de Foundry y Openlore. Pieza propia y cliente de Mythos; hace de Foundry una vista de Openlore, sin mecánicas propias, e incluye el módulo puente. Representa lo que puede; lo demás queda en Mythos (D-113, D-114). Ficha en `aplicaciones/opsis.md`. |
-| **Módulo puente** | Parte de Opsis que actúa en el navegador del DJ y conecta Foundry con Mythos por WebSocket local: lee tiradas, movimientos y los cambios que Opsis habilita a los jugadores, y escribe la copia de las hojas (D-104, D-114). |
+| **Opsis** | Sistema de juego propio de Openlore para Foundry VTT, genérico: puente entre varios sistemas de juego dentro de Foundry y Openlore. Pieza propia y cliente de Mythos; hace de Foundry una vista de Openlore, sin mecánicas propias ni hoja de personaje, e incluye el módulo puente. Representa lo que puede; lo demás queda en Mythos (D-113, D-114). Ficha en `aplicaciones/opsis.md`. |
+| **Módulo puente** | Parte de Opsis que actúa en el navegador del DJ y conecta Foundry con Mythos por WebSocket local: lee tiradas, movimientos y los cambios que Opsis habilita a los jugadores, y escribe los contadores y el estado de la campaña (D-104, D-114, D-143). |

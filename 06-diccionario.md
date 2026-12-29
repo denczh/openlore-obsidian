@@ -241,7 +241,7 @@ La criatura lleva, además, las comunes: `detail` y `label_detail`, obligatorias
 | Lugar | **Plane** (`image`, `size` en metros: si es Schematic); **Shape** (`polygon`, `hole`, `point`, con coordenadas `x,y` en el plano de su contenedor; una línea por elemento); **Placement** (`anchor`, dos líneas: punto de su plano y punto correspondiente en el del contenedor; opcional); **Walls** (`wall`, `door`, `passage`: una línea por tramo, puntos `x,y` en metros del plano y propiedades `name`, `material`, `labels`, `thickness`, `height`, `blocks`, `one_side`, `connection`; si es Schematic); **Labels**; **History** | D-030, D-093, D-099, D-111, D-118, D-119 |
 | Conexión | **Travel** (`mode` · `duration` · `duration_back`; duración en vectums; `mode` es un vocabulario libre de la saga); **Path** (`line`, opcional); **Labels**; **History** | D-094, D-099 |
 | Área | **Labels**; **History** | D-093 |
-| Evento | **Declaration**, **Circumstances** (texto); **Effects** (lista); **Rolls** (por paso: tipo de acción, parámetros, modificadores y resultado; paquete y versión; origen de los dados: `codex`, `foundry` o `manual`, D-105) | D-064, D-070, D-071 |
+| Evento | **Declaration**, **Circumstances** (texto); **Effects** (lista); **Rolls** (por paso: tipo de acción, parámetros, modificadores y resultado; paquete y versión; origen de los dados: `view`, `manual` o `codex`, D-145) | D-064, D-070, D-071, D-145 |
 | Escena | **Participants** (`participant` · `attendance` · `match` · `condition` · `if_missing`); **Conditions**, **Outcomes**, **Mechanical effects** (listas) | D-079 |
 | Trama | **Aborted** (texto) | D-080 |
 | Nota de saga | **Epoch** (texto): qué representa el vectum 0 | D-060, D-096 |
