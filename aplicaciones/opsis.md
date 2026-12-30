@@ -16,8 +16,8 @@ Es una **pieza propia**, como Mythos y Epos, y cliente de Mythos; no forma parte
 ## Responsabilidades
 
 - **Contrato con Mythos** (D-143): recibe `show`, `remove`, `request_roll`, `cancel`, `message` y `enable`; devuelve `roll_result`, `token_moved`, `value_changed` y `error` (nombres provisionales). No conoce ningún juego (D-142).
-- **Actores** (D-115): los PJ; un PNJ de Gens o una criatura de Census solo cuando interesa representarlo (ilustrativo: en una batalla) y Mythos lo añade. Cada actor guarda en sus *flags* el `id` de su entidad de Gens o Census; Mythos llega a su hoja mecánica por la relación de Nexus (D-072).
-- **Contadores** (D-143): nombre, valor, mínimo y máximo de los que indica Codex para cada personaje (ilustrativo: la Esperanza), con un mecanismo igual para todos. Opsis no calcula ni muestra la hoja de personaje.
+- **Actores** (D-115): los PJ; un PNJ de Gens o una criatura de Census solo cuando interesa representarlo (ilustrativo: en una batalla) y Mythos lo añade. Cada actor guarda en sus *flags* el `id` de su entidad de Gens o Census; Mythos llega a su hoja mecánica por la entrada de Census (D-154).
+- **Contadores** (D-143, D-158): nombre, valor, mínimo y máximo de los que indica Codex para cada personaje (ilustrativo: la Esperanza), con un mecanismo igual para todos. Opsis no calcula ni muestra la hoja de personaje. Los contadores de los adversarios no llegan a la vista.
 - **Estado de la campaña** (D-072, D-115): lo muestra a todos (ilustrativo: el Miedo de Daggerheart); Mythos lo envía cuando cambia.
 - **Escenas, geometría e imágenes** (D-099, D-115): muestra las escenas que Mythos crea o actualiza bajo demanda a partir de Pharos, con sus muros, sin subir nunca como puerta secreta un tramo cuya conexión está oculta (D-115, D-118, D-119), y con las imágenes de `attachments/` que sube Mythos.
 - **Luces** (D-122): dibuja las fuentes de luz que envía Mythos, con su estado y su punto (sin coordenadas, en el centro del lugar), y la luz ambiental. Decide metros y aspecto; la fuente que lleva un personaje sigue a su token.
@@ -36,6 +36,5 @@ Es una **pieza propia**, como Mythos y Epos, y cliente de Mythos; no forma parte
 
 ## Preguntas abiertas
 
-- Qué contadores tiene Daggerheart: se decide al diseñar su paquete de reglas (D-143).
 - Cómo llegan a Mythos los avisos de Opsis: detalle de implementación (D-143).
 - Licencias: condiciones de Foundry para los sistemas y licencia de las piezas reutilizadas de Foundryborne (D-113).

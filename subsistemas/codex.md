@@ -1,47 +1,108 @@
 # Codex — Reglas
 
+*Estado: diseño cerrado para el MVP. Fronteras y ciclo de resolución (D-142 a D-146); capas y paquetes (D-147); dados (D-148); tipos de acción (D-149); vocabulario neutral, pruebas y perfiles (D-150 a D-153); hojas (D-154, D-155); Rolls (D-156); entorno y posiciones (D-157); Daggerheart (D-158); catálogo MCP (D-159).*
+
 ## Propósito
 
 Únicamente reglas **mecánicas** de cada juego de rol (D-007, D-024): sus estadísticas (D-011), tirar dados y aplicar reglas. Es **ejecutable** y **declarativo** (D-067, D-071): la IA de Mythos traduce lo que declara el jugador y Codex lo resuelve (D-066). Capa abstracta.
 
-## Responsabilidades
+Una misma saga se puede jugar con distintos juegos, cada campaña con el suyo: añadir un juego es añadir un paquete (D-071, D-142, D-153).
 
-- **Único que conoce los juegos** (D-142): no sabe qué vista hay ni usa IA. Lee su carpeta y sus paquetes; los datos de otros servidores los recibe en la llamada, según lo que declara cada tipo de acción.
-- **Catálogo de tipos de acción** por sistema de juego: parámetros (en JSON Schema, D-070), si exige tirada, precondiciones, fórmula de tirada, fuentes de modificadores y efectos (D-067).
-- Primeros paquetes: **Daggerheart** y, después, el **Year Zero Engine** con una aventura de Tales from the Loop (D-073).
-- **Paquetes de reglas** reutilizables, en YAML y fuera de la bóveda, que Codex instala y cada campaña referencia, con su versión fijada (D-071). El paquete declara también los contadores que muestra la vista (D-143) y las instrucciones que usa (D-144).
-- **Lenguaje de expresiones limitado** (dados, aritmética, comparaciones, referencias) y **primitivas** versionadas del núcleo para las mecánicas especiales (D-071). El lenguaje se extiende a las condiciones de todos los servidores (D-083).
-- **Resultados graduados** por tipo de acción; **efectos solo mecánicos**; modificadores declarados por fuente, incluido el entorno a partir de etiquetas de Pharos (D-071).
-- **Estado mecánico de la campaña** como notas en `codex/` (D-072): una nota de sistema con el paquete y su versión (`rules_package`, `rules_version`) y el estado mecánico de la campaña que no es de ningún personaje (ilustrativo: el Miedo de Daggerheart), con su **History**; una hoja mecánica por personaje, con estadísticas en el frontmatter, cuyos nombres y tipos declara el paquete como extensión del diccionario (D-089), e historial del estado mutable en la sección **History**; un tablero por escena, que enlaza su escena (`scene`), con la tabla de movimientos en la sección **Moves** (`seq`, `turn`, `character`, `x`, `y`).
-- Herramientas (nombres provisionales, D-144): `describe`, `resolve`, `values`, `change`, `who_acts` y `apply`.
-- **Ciclo de resolución** (D-144): `resolve` devuelve una instrucción, `roll`, `choose`, `show` o `done`, que Mythos ejecuta sin entenderla. Codex no recuerda nada entre llamadas: recibe la acción y todas las respuestas anteriores y recalcula. Forzar la tirada y las reacciones son un `choose`; la ayuda va en `participants`, con papeles que define el tipo de acción.
-- **Resultado doble** (D-144): el propio del juego, para mostrarlo, y uno común, logrado o no logrado, que usan las escenas.
-- **Escritura** (D-145): `resolve` y `change` solo proponen; Codex escribe con `apply`, por orden de Mythos y citando el evento. Redacta el registro de **Rolls**.
-- **Validación por escena**: respuesta negativa si la acción implica un personaje o un objeto que no pertenece a la escena. Un objeto pertenece a la escena si está en el inventario de un participante o del lugar de la escena (D-062, D-067).
-- **Turnos e iniciativa**, según cada sistema. Cada paquete decide si hay orden de actuación; `who_acts` dice quién puede actuar, y el DJ lo gestiona desde Mythos y puede saltárselo. Se guarda en la nota de tablero, sin evento (D-146).
-- **Tablero virtual**, bajo demanda y sobre todo en batallas, construido a partir del plano del lugar en Pharos; las posiciones de los personajes son estado mecánico de Codex, como `x`, `y` en metros del plano (D-118). En el MVP, el tablero es Foundry VTT y las posiciones llegan por el puente; Codex no las usa para resolver (D-106). Su historial referencia la escena y el turno, no un evento, como excepción a D-062 (D-067). Mover un token no cambia el estado mecánico; las posiciones propias de un juego (ilustrativo: zonas) son estado de Codex y las cambia el DJ, fuera del prototipo (D-146).
-- Modificadores de personajes y objetos: estadísticas de Codex vinculadas a sus entidades por Nexus (D-011).
-- **Estado mecánico mutable** (ilustrativo: puntos de vida, recursos), con historial en el que solo se añade y referencia al evento que causó cada cambio (D-062, D-067).
-- Reglas deterministas; las tiradas quedan registradas en la sección **Rolls** del evento (D-063, D-064). Los dados pueden venir de fuera: Mythos ordena cada tirada, que en el MVP se lanza en Foundry VTT, y Codex resuelve; si Mythos se lo pide, tira Codex (ilustrativo: una tirada oculta del DJ). No hay tiradas libres (D-105, D-116, D-144).
-- Informar de las reacciones que las reglas permiten a un personaje; el DJ decide si se usan (D-068).
+## Fronteras (D-142)
+
+- **Único que conoce los juegos**: no sabe qué vista hay ni usa IA.
+- Lee su carpeta y sus paquetes. Los datos de otros servidores los recibe en la llamada, según lo que declara cada tipo de acción.
+- `resolve` y `change` solo proponen; Codex escribe con `apply`, por orden de Mythos y citando el evento (D-145).
+
+## Capas y paquetes (D-147)
+
+- **Pila** de una campaña: un paquete base (el juego), paquetes de saga opcionales y las reglas de la campaña, opcionales. Está en `rules_packages`, en la nota de sistema.
+- **Paquete**: carpeta de YAML con `package.yaml`, instalada en la carpeta del usuario, con varias versiones a la vez. La campaña fija versiones exactas.
+- **Validación**: siempre al instalar y al asociar la pila; opcional, con casos de prueba, para desarrollar paquetes.
+- Si falta un paquete, la campaña se lee, pero no se resuelven acciones.
+
+## Dados y lenguaje (D-071, D-148)
+
+- Lenguaje de expresiones limitado y sin bucles, que se extiende a las condiciones de todos los servidores (D-083).
+- Grupos de dados con nombre y primitivas genéricas: `sum`, `highest`, `lowest`, `count` y `max_possible`. Ninguna lleva el nombre de un juego.
+- Solo hace falta código para un azar que no sean dados, una operación nueva o una interacción que no quepa en las instrucciones.
+
+## Tipos de acción y resolución (D-144, D-149)
+
+- Un tipo de acción declara `params`, `roles`, `needs`, `stages` y `outcomes`.
+- `resolve` devuelve una instrucción, `roll`, `choose`, `show` o `done`, que Mythos ejecuta sin entenderla, o `problem`, si la acción no es válida. Codex no recuerda nada entre llamadas: recibe la acción y todas las respuestas anteriores y recalcula.
+- **Validación por escena**: un personaje o un objeto que no pertenece a la escena da `problem`. Un objeto pertenece si está en el inventario de un participante o del lugar (D-062, D-067).
+- Los dados vienen de la vista, del DJ o de Codex, si Mythos se lo pide (D-116). No hay tiradas libres.
+- Las reacciones y forzar una tirada son un `choose`; la ayuda va en `participants`.
+- El DJ puede ajustar la tirada al aceptarla y fijar el resultado a mano.
+
+## Vocabulario neutral y saga (D-150 a D-153)
+
+- La saga describe lo que se intenta (**intenciones**) y cómo es cada ser (**Profile**) con palabras cerradas que cada paquete base traduce. Las listas están en `06-diccionario.md`.
+- Las **pruebas** de una escena (**Checks**, en Chronicon) usan esas intenciones y el resultado común: `success` o `failure`, con un matiz opcional.
+- A partir de un perfil, Codex propone una hoja y el DJ la acepta.
+- El guion nunca consulta valores de Codex. Puede usar los efectos neutrales `harm`, `recover` y, después del prototipo, `hinder`.
+- **Conjunto** de criaturas: una hoja y una ficha; cada paquete decide cómo combate, y Codex devuelve las bajas.
+- **Cambiar de juego** solo obliga a rehacer `codex/`.
+
+## Estado y notas (D-072, D-154)
+
+| Ruta | Qué es |
+|---|---|
+| `codex/system.md` | Pila de paquetes y estado mecánico de la campaña (ilustrativo: el Miedo de Daggerheart), con **History** |
+| `codex/house_rules.md` | Reglas de la campaña. Fuera del prototipo |
+| `codex/sheets/` | Hojas mecánicas, sin subcarpetas |
+| `codex/boards/` | Un tablero por escena |
+
+- **Hoja**: enlaza a su titular con `holder`, una criatura de Census o un objeto de Inventarium. Lleva `sheet_type` y, si parte de una ficha del catálogo, `entry`.
+- **Valores**: `base`, `current` y `derived`; los últimos se calculan y no se guardan. `values` da el total y su desglose.
+- **Secciones**: las que declara el paquete, **Equipment**, **Active effects**, **Changes** e **History**. Los ganchos, las motivaciones y el trasfondo son texto que lee el DJ (D-127, D-155).
+- **Contadores**: valores `current` que el paquete marca como visibles (D-143).
+- **Mejorar** la hoja es una acción sin tirada. Codex indica qué intenciones han mejorado, para las insignias (D-126, D-155).
+- Codex avisa al llegar a un límite, pero nunca decide una muerte (D-130).
+- El `codex/` de una campaña no viaja con las contribuciones (D-147).
+
+## Tablero, orden y entorno (D-106, D-146, D-157)
+
+- **Orden de actuación**, si el juego lo tiene: `who_acts` dice quién puede actuar, y el DJ lo gestiona desde Mythos y puede saltárselo.
+- Las posiciones del plano (`x`, `y`, en **Moves**) nunca se usan para resolver. Las propias de un juego (**Positions**) sí, si el paquete las declara. Los movimientos no llevan evento (D-067).
+- El tablero puede existir sin plano.
+- Del entorno, un paquete solo lee las etiquetas reservadas de Pharos: `light`, `condition` y `access`.
+
+## Registro (D-145, D-156)
+
+Codex redacta la sección **Rolls** del evento: una lista con el mismo formato para cualquier juego. Chronicon la guarda y solo entiende el resultado de las pruebas.
+
+## Prototipo: Daggerheart (D-158)
+
+- **Tipos de acción**: `action_roll`, `reaction_roll`, `attack`, `adversary_attack` y `take_damage`.
+- **Contadores**: Esperanza, estrés, puntos de golpe y ranuras de armadura de cada PJ; Miedo de la campaña. Los de los adversarios, solo en el panel del DJ.
+- **Hojas**: el DJ las crea a mano en Obsidian y Codex las valida; se mejoran con `change` (D-155).
+- **A mano**: conjuros y cartas de dominio, tiradas en grupo y en pareja, descansos, cuentas atrás, movimientos de muerte y subida de nivel guiada.
+- El paquete es privado y no se distribuye. El primero que se distribuye será el del **Year Zero Engine** (D-073, D-158).
+
+## Catálogo MCP (D-159)
+
+Nombres provisionales.
+
+- **Condiciones para el guion**: ninguna; se usa `chronicon.check`.
+- **Efectos**: `harm`, `recover` y, después del prototipo, `hinder`.
+- **Operación**: `resolve`, `change`, `apply`, `roll`; `create_sheet`, `suggest_sheet`; `record_move`, `set_order`; `install_package`, `set_packages`, `validate`.
+- **Lectura**: `describe`, `values`, `sheet`, `history`, `who_acts`, `translate`, `coverage`.
 
 ## Qué NO hace
 
 - Integración con VTT: Foundry VTT, con Opsis, es el visor y tablero de Mythos en el MVP y no forma parte de Codex (D-007, D-101, D-114). Codex indica qué contadores muestra la vista y Mythos los envía (D-143).
 - Datos narrativos → **Gens** (personajes), **Census** (población y criaturas), **Inventarium** (objetos).
+- Perfiles neutrales → **Census** e **Inventarium** (D-152); pruebas de una escena → **Chronicon** (D-151).
 - Reglas del mundo (idiomas, religiones…) → **Cultus** (D-023).
 - Traducir lo que declara el jugador a una acción estructurada → la IA de **Mythos** (D-066).
 
 ## Preguntas abiertas
 
-- Cómo añade una campaña sus reglas propias sobre un paquete (D-071). Fuera del prototipo: el DJ las incluye a mano (D-117).
-- Catálogo MCP de Codex para el MVP (D-083), a partir de las herramientas de D-144.
-- Grados intermedios del resultado común, y cómo nombra una escena un reto sin conocer el juego (D-144).
-- Qué contadores tiene Daggerheart (D-143).
-- Primitivas con nombre de un juego (D-071, D-073): pendientes de corregir.
-- Hoja de Daggerheart: incluye los ganchos, las motivaciones y el trasfondo de su sistema (D-127).
-- Revisión legal de las licencias de cada sistema (D-071).
-- Tablero: modalidades (cuadrícula, hexágonos…), reglas comunes o de cada sistema, construcción cuando el lugar no tiene plano (D-067).
-- Forma concreta del vínculo estadísticas↔entidad en Nexus (D-014).
-- Cómo combate un conjunto de criaturas, que es una sola nota de Census (ilustrativo: seis lobos): hoja mecánica y posiciones en el tablero (D-067, D-072, D-132).
-- Un mismo personaje en dos campañas con paquetes de reglas distintos (D-071, D-072). Aplazado (D-117).
+- Contrastar la lista de intenciones con más juegos (D-150).
+- Leer entero el SRD de Daggerheart al escribir su paquete (D-158).
+- Consulta a un abogado antes de publicar paquetes (D-158).
+- Después del prototipo: Year Zero Engine, paquetes de saga, reglas de la campaña, posiciones propias, modificadores del entorno, hojas de objetos, asistentes de creación y de subida de nivel, y copia de consulta de las estadísticas.
+- Tablero: modalidades (cuadrícula, hexágonos…) y si sus reglas son comunes o de cada sistema (D-067). Fuera del MVP.
+- Un mismo personaje en dos campañas con paquetes de reglas distintos. Aplazado (D-117).

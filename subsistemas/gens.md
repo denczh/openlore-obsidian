@@ -66,7 +66,7 @@ En la nota, el nivel va en `detail` (`recognized`, `distinguished`, `immortal`; 
 ### Concesión (D-126)
 
 - El DJ concede en Mythos, mediante un evento en la escena en curso.
-- Coherencia con Codex cuando hay conexión lógica, a discreción del DJ: Mythos ofrece el cambio en la hoja al conceder una insignia, y la insignia al mejorar una habilidad.
+- Coherencia con Codex cuando hay conexión lógica, a discreción del DJ: Mythos ofrece el cambio en la hoja al conceder una insignia, y la insignia al mejorar una habilidad, a partir de las intenciones que Codex dice que han mejorado (D-155).
 - El jugador la recibe por Telegram, sin enlaces.
 
 ### Prowess (de logro)

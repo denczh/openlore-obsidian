@@ -6,7 +6,11 @@ Aplicación de escritorio que sirve de orquestador de todos los servidores al **
 
 ## Responsabilidades previstas
 
-- **No conoce ningún juego**, ni su nombre (D-142): muestra lo que le da Codex, sin interpretarlo. Reúne los datos que declara cada tipo de acción y se los pasa a Codex, que no consulta otros servidores.
+- **No conoce ningún juego** (D-142): muestra lo que le da Codex, también el nombre del juego, sin interpretarlo ni decidir nada según ello. Reúne los datos que declara cada tipo de acción y se los pasa a Codex, que no consulta otros servidores.
+- **Paquetes de reglas** (D-147): asociar la pila a la campaña, avisar de los choques, de las instrucciones que no admite y del vocabulario de la saga que el paquete no cubre (D-153).
+- Traducir los `id` de Gens a los de Census antes de llamar a Codex, porque las hojas son de la criatura (D-149, D-154).
+- Asignar una acción a la prueba de la escena a la que responde, o darla por superada sin tirar, según decida el DJ (D-151).
+- Ofrecer la resta de las bajas de un conjunto en el mismo evento (D-153).
 - Cliente MCP de Pharos, Gens, Census, Inventarium, Codex, Chronicon, Nexus, Vigil y Cultus (D-010, D-014, D-022).
 - Mostrar el grafo de relaciones (Nexus).
 - Presentar escenas: lugar y presentes, en el **panel de control** del DJ y, sin lo restringido, en la **pantalla compartida** con los jugadores mediante software de terceros (D-044). En el MVP, la vista de jugadores es Foundry (D-103).
@@ -23,7 +27,7 @@ Aplicación de escritorio que sirve de orquestador de todos los servidores al **
 - Presentar las propuestas de individuos y familias que genera Census y, al aceptarlas, escribirlas en un solo evento: notas, relaciones y resta de residentes. Mostrar cuántas notas se crearán y pedir confirmación a partir de 100 criaturas (D-138, D-140).
 - Pedir un lugar al crear cualquier criatura (D-136) y mostrar dónde está y su recorrido, con su nombre propio si lo tiene (D-132), y los habitantes actuales de cada lugar (D-134).
 - Avisar de los problemas de las agendas: sin ruta, sin la relación que pide un lugar relativo o con franjas sin tipo (D-137).
-- Conceder insignias (D-126): avisar si no se cumplen las reglas de su tipo, sin bloquear; ofrecer el cambio relacionado en la hoja de Codex y, al mejorar una habilidad, la insignia; enviarla al jugador por Telegram. Si un personaje se renombra, renombrar su carpeta de insignias (D-125).
+- Conceder insignias (D-126): avisar si no se cumplen las reglas de su tipo, sin bloquear; ofrecer el cambio relacionado en la hoja de Codex y, al mejorar una habilidad, la insignia, según las intenciones que Codex dice que han mejorado (D-155); enviarla al jugador por Telegram. Si un personaje se renombra, renombrar su carpeta de insignias (D-125).
 - Ofrecer Prologue en la primera sesión de un personaje en la campaña y Epilogue cuando termina su papel, y avisar si falta la pareja (D-129).
 - Al registrar la muerte de un personaje, recordar al DJ lo pendiente: Epilogue, cuerpo, relaciones, posesiones y heredero, sin automatismos (D-130).
 - Componer el recorrido vital de un personaje a partir de sus insignias (D-127); su visualización está por diseñar.
@@ -38,7 +42,7 @@ Aplicación de escritorio que sirve de orquestador de todos los servidores al **
 - Mostrar las transgresiones de las normas culturales como avisos narrativos, cruzando `transgressions` de Cultus con las marcadas como conocidas en la sección **Acknowledged** de la nota de campaña; ofrecer marcarlas como conocidas o desconocidas y consultarlas todas (D-043, D-086).
 - Presentar al DJ la **hoja del director** (`what_next` de Chronicon): qué viene a continuación, quién y dónde (D-063). La forma de visualizarla está por definir.
 - Resolver las acciones de los jugadores (D-068): habilitar al jugador; transcribir de voz a texto las narraciones del jugador y del DJ para el registro, salvo en el modo manual (D-066); la voz del jugador la captura su Epos y la del DJ, Mythos; el audio se descarta tras transcribirlo (D-074); interpretar la acción declarada con IA o, en modo manual, ofrecer al DJ el formulario para componer la acción estructurada (D-066, D-070); presentar al DJ en su panel la acción estructurada, que puede aceptar tal cual, recortar eliminando pasos o fusionar en una sola tirada (D-070), y la tirada propuesta por Codex o la acción que toma preferencia; mostrar la propuesta de resolución en la pantalla compartida; registrar, a discreción del DJ, la narración del resultado; registrar el evento con los efectos que decide el DJ. En el juego desatendido, la IA narra y decide. En el MVP, sin Epos, el flujo es el de D-105: el DJ transcribe la declaración y el jugador tira en Foundry con el botón que le envía Mythos (D-116).
-- Ejecutar el **ciclo de resolución** de Codex (D-144): llamar a `resolve`, ejecutar sin entenderla la instrucción que devuelve (`roll`, `choose`, `show` o `done`) y repetir hasta `done`. Guarda la acción y las respuestas anteriores. Al terminar, registra un solo evento y ordena las escrituras. El panel tiene siempre los botones de **cancelar** e **interrumpir** (D-145).
+- Ejecutar el **ciclo de resolución** de Codex (D-144): llamar a `resolve`, ejecutar sin entenderla la instrucción que devuelve (`roll`, `choose`, `show` o `done`) y repetir hasta `done`. Si devuelve `problem`, mostrar el motivo y dejar que decida el DJ (D-149). Guarda la acción y las respuestas anteriores. Al terminar, registra un solo evento y ordena las escrituras. El panel tiene siempre los botones de **cancelar** e **interrumpir** (D-145).
 - Mostrar y gestionar el orden de actuación, si el juego lo tiene; el DJ puede saltárselo (D-146).
 - Mostrar bajo demanda el tablero virtual de Codex (D-067). En el MVP, el tablero es Foundry VTT: Mythos registra automáticamente los movimientos de los tokens en la nota de tablero de la escena en curso (D-106). Al terminar la escena, actualiza con un evento la ubicación de los personajes (D-121).
 - Usar **Foundry VTT**, con Opsis, como visor y tablero en el MVP, también de la geometría Schematic de Pharos (D-099, D-101, D-114).

@@ -36,7 +36,7 @@ La consistencia narrativa a largo plazo es el problema a resolver. La solución 
 El esquema muestra el diseño completo. **En el MVP no hay Epos** y Mythos usa **Foundry VTT** como visor y tablero (D-101): ver «Alcance del MVP».
 
 - **Cada subsistema es un servidor MCP independiente** con una API para consultar y crear objetos en él. Hoy son nueve (D-010, D-014, D-022); el número no está cerrado.
-- **Dos capas conceptuales** (D-011): arriba el **mundo físico** (Pharos, Gens, Census, Inventarium), abajo lo **abstracto** (Codex, Chronicon, Nexus, Vigil, Cultus; D-023). El mundo físico es agnóstico de reglas: las estadísticas viven en Codex.
+- **Dos capas conceptuales** (D-011): arriba el **mundo físico** (Pharos, Gens, Census, Inventarium), abajo lo **abstracto** (Codex, Chronicon, Nexus, Vigil, Cultus; D-023). El mundo físico es agnóstico de reglas: las estadísticas viven en Codex. Una misma saga se puede jugar con distintos juegos porque describe lo que se intenta y cómo es cada ser con un **vocabulario neutral**, que cada paquete de reglas traduce (D-147, D-150 a D-153).
 - **Mythos** es la aplicación de escritorio que sirve de orquestador de todo al director de juego humano. Puede incluir IA, que vive en Mythos: traduce las acciones de los jugadores y Codex las resuelve (D-066, D-067). Toda la información de la campaña, también los secretos, está en Mythos (D-044).
 - Una partida podría jugarse **en solitario con la IA como narrador** (ver preguntas abiertas).
 - **Epos**, la aplicación de jugador, queda fuera del MVP (D-101). Es independiente de Mythos: una interfaz para la hoja de personaje, no para el tablero. Se conecta en remoto a Mythos por P2P, en estrella, con libp2p y sin servidores externos (D-069); la vista de jugadores se ve en la pantalla que el DJ comparte con software de terceros. Entre sesiones, con el servidor de Mythos encendido, permite el juego desatendido con la IA de Mythos; los cambios son propuestas que el DJ acepta, como una PR (D-037, D-044, D-045).
@@ -101,7 +101,7 @@ Una pieza del sistema será un servidor de mapas detallados que permita renderiz
 - **Mythos como plugin de Obsidian** (D-109): en el MVP, Mythos es un plugin de escritorio sobre la bóveda de la campaña; lanza los servidores MCP, la transcripción y Git como procesos hijos, usa la API de Claude y guarda los secretos en la API de secretos de Obsidian. Después del MVP será una aplicación de escritorio.
 - **Puente** (D-104): Foundry se aloja en la nube y solo se usa en sesión, con Mythos conectado; el puente es parte de Opsis, actúa en el navegador del DJ y habla con Mythos por WebSocket local (D-114). Mythos envía los contadores de cada personaje, no su hoja, y el estado de la campaña (D-143); añade PNJ y criaturas cuando interesa y sube imágenes y geometría bajo demanda; registra automáticamente los cambios en los contadores que Opsis habilita a los jugadores, avisando al DJ (D-115).
 - **Resolución de acciones** (D-105, D-116): el DJ transcribe la declaración; Mythos ordena la tirada, que el jugador lanza en Foundry con un botón, y Codex resuelve. No hay tiradas libres.
-- **Fronteras** (D-142 a D-146): solo Codex conoce los juegos y solo Opsis conoce Foundry. Mythos reúne los datos, ejecuta las instrucciones de Codex sin interpretarlas y ordena las escrituras, un evento por acción.
+- **Fronteras** (D-142 a D-149): solo Codex conoce los juegos y solo Opsis conoce Foundry. Mythos reúne los datos, ejecuta las instrucciones de Codex sin interpretarlas y ordena las escrituras, un evento por acción.
 - **Sin Epos** (D-101). Quedan fuera del MVP con él la red P2P con libp2p (D-069), el juego entre sesiones y desatendido (D-037, D-045) y los retos opcionales (D-045). Su diseño se conserva para después del MVP.
 
 ## Fuera de alcance por ahora
@@ -124,8 +124,8 @@ Una pieza del sistema será un servidor de mapas detallados que permita renderiz
   P: ¿Capacidad de cada servidor o servicio común?
   R: Servicio común (D-019).
 - **Sistema de relaciones entre entidades**
-  P: Cómo se modelan las relaciones entre entidades de servidores distintos (posesión de un objeto por un personaje, estadísticas de Codex vinculadas a una criatura, etc.). Habrá varios tipos de relación.
-  R: Servidor propio, Nexus (D-014). Cada relación es una entidad con id, tipo libre, participantes con posición (puede ser n-aria, y una relación puede participar en otra; D-039) y una descripción de su origen; su estado es su conjunto de etiquetas dinámicas, con historial (D-030). Quién conoce qué no es de Nexus, sino de Vigil (D-052). Las invariantes no son de Nexus, sino de Cultus (D-027).
+  P: Cómo se modelan las relaciones entre entidades de servidores distintos (posesión de un objeto por un personaje, residencia de una criatura, etc.). Habrá varios tipos de relación.
+  R: Servidor propio, Nexus (D-014). Cada relación es una entidad con id, tipo libre, participantes con posición (puede ser n-aria, y una relación puede participar en otra; D-039) y una descripción de su origen; su estado es su conjunto de etiquetas dinámicas, con historial (D-030). Quién conoce qué no es de Nexus, sino de Vigil (D-052). Las invariantes no son de Nexus, sino de Cultus (D-027). Una hoja mecánica enlaza a su titular sin pasar por Nexus (D-154).
 - **¿Una sola bóveda?**
   P: Los enlaces de Obsidian no cruzan bóvedas, así que con una bóveda por servidor (D-005) el grafo no muestra las relaciones. ¿Se unifica todo en una bóveda?
   R: Sí: una bóveda por saga, con una carpeta por servidor (D-016). Queda abierto cómo se hace cumplir que cada servidor solo escriba en su carpeta.

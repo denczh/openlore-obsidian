@@ -2,7 +2,7 @@
 
 *Antes llamado Nexus (D-013).*
 
-*Estado: guion y crónica, campaña como rama de la saga (D-059); modelo de tiempo (D-060); trama y conflicto (D-061); escena y evento (D-062); determinismo narrativo (D-063); campos del evento (D-064); referencias de pertenencia en la parte hija (D-065); campos de la escena y subescenas (D-079); campos de la trama (D-080); prioridad entre tramas (D-081); efecto de los eventos sobre las agendas (D-082); catálogo MCP (D-084); encuentros por agenda (D-085); notas de campaña y de sesión (D-086); ramas con Git en Mythos (D-087); nombres de propiedades (D-089).*
+*Estado: guion y crónica, campaña como rama de la saga (D-059); modelo de tiempo (D-060); trama y conflicto (D-061); escena y evento (D-062); determinismo narrativo (D-063); campos del evento (D-064); referencias de pertenencia en la parte hija (D-065); campos de la escena y subescenas (D-079); campos de la trama (D-080); prioridad entre tramas (D-081); efecto de los eventos sobre las agendas (D-082); catálogo MCP (D-084); encuentros por agenda (D-085); notas de campaña y de sesión (D-086); ramas con Git en Mythos (D-087); nombres de propiedades (D-089); pruebas de la escena (D-151) y formato de Rolls (D-156).*
 
 ## Propósito
 
@@ -78,7 +78,7 @@ El rey agoniza sin haber proclamado heredero. La regente y el príncipe se dispu
 - **En cámara** (con PJs entre los asistentes): se resuelve jugando. **Fuera de cámara** (sin PJs): resultado por defecto, salvo que los PJs intervengan antes.
 - Asistir a una escena hace canónica una presencia que era una posición calculada (D-032).
 - Toda **batalla** es una escena; Mythos facilita crear escenas sobre la marcha. Mythos mantiene siempre una **escena en curso** en el tronco principal para registrar eventos; la historia previa va en escenas fuera de cámara del tronco.
-- La escena declara los efectos en otros servidores de los resultados mecánicos de Codex (ilustrativo: si la detección de la mentira tiene éxito, `grant_knowledge` sobre la coartada falsa). Usa el resultado común, logrado o no logrado, no el propio del juego (D-144). Con DJ humano, siempre los aprueba él (D-068, D-071).
+- **Pruebas** (D-151): la escena declara en **Checks** lo que se puede lograr en ella, con las intenciones sugeridas del vocabulario neutral (D-150), el oponente o la dificultad, y los efectos de cada resultado. Usa el resultado común, `success` o `failure`, con un matiz opcional (`benefit`, `cost`), no el propio del juego. Lo que la trama necesita depende solo de `success` o `failure`. Con DJ humano, los efectos siempre los aprueba él (D-068). El guion nunca consulta valores de Codex (D-153).
 - Codex valida las acciones por la pertenencia a la escena; las posiciones en el tablero virtual son de Codex (D-067).
 
 ### Subescenas (D-079)
@@ -95,7 +95,7 @@ El rey agoniza sin haber proclamado heredero. La regente y el príncipe se dispu
 
 - **Mínimo**: `id` y nombre real; descripción (cuerpo); `status` (como el evento); `when` (normalmente `when_from`/`when_to`); `where` (uno o varios lugares); `plot` (una sola trama; sin ella, tronco principal).
 - **Opcionales**: `container`, `participants`, `attended`, `outcome`, `phase` (`setup`, `development`, `climax`, `resolution`), `session`.
-- **Cuerpo**: descripción y secciones **Participants** (`attendance`, `match`, `condition`, `if_missing`), **Conditions** (cuándo se activa; aquí están las aristas del grafo), **Outcomes** (resultados con nombre, los eventos programados que ocurren con cada uno y el resultado por defecto) y **Mechanical effects** (D-071).
+- **Cuerpo**: descripción y secciones **Participants** (`attendance`, `match`, `condition`, `if_missing`), **Conditions** (cuándo se activa; aquí están las aristas del grafo), **Outcomes** (resultados con nombre, los eventos programados que ocurren con cada uno y el resultado por defecto) y **Checks** (D-151).
 - Sin **Rolls** y sin efectos propios: el estado lo cambian sus eventos.
 
 Ejemplo ilustrativo (nombres inventados; propiedades según el diccionario, D-089):
@@ -136,6 +136,11 @@ El rey, ya enfermo, recibe en audiencia. La regente intenta que firme un decreto
 
 - `decree_signed` (**default**): ocurre [[chronicon/events/firma_del_decreto]].
 - `decree_refused`: ocurre [[chronicon/events/destitucion_de_la_regente]].
+
+## Checks
+
+- `notice_the_illness`: notice | difficulty: moderate
+  - success: `vigil.grant_knowledge([[vigil/enfermedad_del_rey]], actor, witnessed)`
 ```
 
 ## Evento (D-062, D-064)
@@ -151,7 +156,7 @@ El rey, ya enfermo, recibe en audiencia. La regente intenta que firme un decreto
 
 - **Mínimo**: `id` y nombre real; descripción (cuerpo); `status` (`planned` en el guion; `occurred` o `registered` en la crónica; `cancelled`); `scene` (obligatorio).
 - **Hereda de su escena** el momento, el lugar, la sesión y la trama. **Opcionales** para sobrescribirlos: `when` (dentro del intervalo de la escena) y `where` (dentro o fuera del espacio de la escena; ilustrativo: una habitación contigua).
-- **Cuerpo**: descripción y secciones **Declaration** (narración del jugador, D-068), **Circumstances** (D-068), **Effects** y **Rolls**. En una acción resuelta en sesión, la descripción es la narración del resultado, si el DJ la ha registrado.
+- **Cuerpo**: descripción y secciones **Declaration** (narración del jugador, D-068), **Circumstances** (D-068), **Effects** y **Rolls**, una lista que redacta Codex y de la que Chronicon solo entiende el resultado de las pruebas (D-156). En una acción resuelta en sesión, la descripción es la narración del resultado, si el DJ la ha registrado.
 - Sin condiciones propias, sin participantes ni tramas, sin campo de causas (si hace falta, en la descripción) y sin `status` de propuesta (la propuesta es la rama, D-059).
 
 Ejemplo ilustrativo:
@@ -201,7 +206,7 @@ El rey muere de su larga enfermedad.
 
 Nombres provisionales.
 
-- **Consultas para condiciones** (D-083): `now`, `chronicon.status(x)`, `chronicon.occurred(x)`, `chronicon.active(x)`, `chronicon.outcome(scene)`, `chronicon.attended(scene, character)`, `chronicon.when(x)`.
+- **Consultas para condiciones** (D-083): `now`, `chronicon.status(x)`, `chronicon.occurred(x)`, `chronicon.active(x)`, `chronicon.outcome(scene)`, `chronicon.check(scene, name)` (D-151), `chronicon.attended(scene, character)`, `chronicon.when(x)`.
 - **Escritura usable como efecto**: solo `chronicon.cancel(x)` y `chronicon.abort(plot, reason)`.
 - **Operación** (Mythos y el DJ): `create_plot`, `create_scene`, `create_event`, `record_event`; `start_scene`, `end_scene(scene, outcome)`, `join_subscene(scene, character)`, `reabsorb(subscene)`; `advance_time(to)`, `start_session`, `end_session`.
 - **Lectura** (Mythos y la IA): `events_of(scene)`, `subscenes_of(scene)`, `scenes_of(plot)`, `plot_graph(plot)`; `timeline(entity | place | range)`; `what_next(context)`; `stalled_scenes()`, `conflicts(range)`.

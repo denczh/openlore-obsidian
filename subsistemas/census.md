@@ -2,7 +2,7 @@
 
 *Antes llamado Bestiarium (D-021).*
 
-*Estado: cerrado para el MVP. Contenido y niveles (D-029, D-031, D-032); entidades y notas (D-132); características y hogares (D-133); población (D-134); roles (D-135); residencia y localización (D-136); agendas (D-082, D-137); generación (D-043, D-138); etiquetas y muerte (D-139); alcance (D-140); catálogo MCP (D-141).*
+*Estado: cerrado para el MVP. Contenido y niveles (D-029, D-031, D-032); entidades y notas (D-132); características y hogares (D-133); población (D-134); roles (D-135); residencia y localización (D-136); agendas (D-082, D-137); generación (D-043, D-138); etiquetas y muerte (D-139); alcance (D-140); catálogo MCP (D-141); perfil neutral (D-152).*
 
 ## Propósito
 
@@ -24,12 +24,13 @@ Las carpetas son planas. Census no tiene nota de ajustes.
 ## Criatura (D-132)
 
 - **Frontmatter**: `detail` y `label_detail` (obligatorias), `labels`, `roles` (lista ordenada) y `quantity` (solo en un conjunto).
-- **Secciones**: **Characteristics** (`characteristic` · `group`), **Labels** e **History**.
+- **Secciones**: **Characteristics** (`characteristic` · `group`), **Profile**, opcional, **Labels** e **History**.
+- **Profile** (D-152): cómo es el ser para cualquier juego, con el vocabulario neutral (amenaza, táctica, tamaño, puntos fuertes y débiles…), sin estadísticas. Va normalmente en el rol y la criatura lo hereda; lo suyo sustituye a lo heredado.
 - **Fuera de la nota**: residencia, ubicación, cultura y religión (Nexus) y agenda (su propia nota). La posición y la población se calculan.
 - **Especie y tipo**: la especie es la característica `species`; un tipo de criatura con rasgos o rutina comunes es un rol.
 - **Animales y monstruos** son criaturas como las demás, con las características que tengan sentido. Sin cultura, no se les aplican invariantes ni Cultus propone su nombre.
 - **Nombre**: descriptivo hasta recibir el foco (ilustrativo: «Herrera del puerto 2»); ningún servidor deduce nada de él. Al recibir el foco, ni el nombre ni el `id` de esta nota cambian: el nombre propio vive en Gens.
-- **Conjunto** (`quantity`): comparte características, roles, agenda, residencia y ubicación, y está en un solo sitio. Separar a uno crea su nota y resta 1; es obligatorio para ponerle el foco o para que le pase algo solo a él. Las bajas restan. Si cada miembro tiene su nota, el grupo es una organización de Nexus (D-039).
+- **Conjunto** (`quantity`): comparte características, roles, agenda, residencia y ubicación, y está en un solo sitio. Separar a uno crea su nota y resta 1; es obligatorio para ponerle el foco o para que le pase algo solo a él. Las bajas restan; en un combate, Codex dice cuántas y Mythos ofrece la resta (D-153). Si cada miembro tiene su nota, el grupo es una organización de Nexus (D-039).
 
 ## Niveles de detalle (D-029, D-135)
 
@@ -70,6 +71,7 @@ Además, el eje común de etiquetas: Identity, Impressionist, Realist (D-029, D-
 - La descripción recoge posición social, costumbres y afinidades. Pueden ser tan específicos como quiera el creador (ilustrativo: «aristócrata», o bien «familia real», «alta nobleza», «infanzones»).
 - **Asignación**: solo a criaturas, en `roles`, mediante un evento. El primero es el principal.
 - **Conditions**: quién puede tenerlo (características, zona, pertenencia a una organización…). Lo permiten, no lo asignan; si no se cumplen, Mythos avisa sin bloquear.
+- **Profile**, opcional: el perfil neutral de quienes tienen el rol (D-152).
 - **Jerarquía** con `parent`: un rol derivado cuenta como su superior. La descripción se acumula; las condiciones y la agenda base propias sustituyen a las heredadas; **Removed** solo anula. La versión efectiva se calcula con `resolve(role)`.
 - Los roles no son invariantes (D-027): describen, no prescriben, y no llevan sanción.
 

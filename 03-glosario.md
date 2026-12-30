@@ -97,15 +97,24 @@
 | **Acción declarada** | Lo que el jugador dice que hace su personaje, desde Epos (D-066). |
 | **Acción estructurada** | Traducción de una acción declarada: un mensaje JSON con el actor, los demás participantes, la escena y uno o varios pasos, cada uno con un tipo de acción del catálogo de Codex y sus parámetros. La produce la IA de Mythos o, en modo manual, el DJ en Mythos (D-066, D-070). |
 | **Paso** | Parte de una acción estructurada: un tipo de acción con sus parámetros. Entre dos pasos hay un punto de interrupción (D-070). |
-| **Hoja mecánica** | Nota de Codex con las estadísticas y el historial del estado mecánico de un personaje en una campaña; vinculada a su entidad por Nexus (D-072). |
-| **Paquete de reglas** | Catálogo de un sistema de juego: datos en YAML, fuera de la bóveda, que Codex instala y cada campaña referencia, con su versión fijada (D-071). |
-| **Primitiva** | Mecánica especial implementada en el núcleo de Codex (ilustrativo: dados de Esperanza y Miedo), que los paquetes de reglas combinan (D-071). |
-| **Tipo de acción** | Entrada del catálogo de Codex (`action_type`), con sus parámetros en JSON Schema (D-067, D-070). |
+| **Hoja mecánica** | Nota de Codex con las estadísticas y el historial del estado mecánico de un personaje, una criatura o un objeto en una campaña. Enlaza a su titular, una criatura de Census o un objeto de Inventarium, con `holder` (D-072, D-154). |
+| **Paquete de reglas** | Carpeta de datos en YAML, fuera de la bóveda, que Codex instala y cada campaña referencia con su versión fijada. Es base o de saga (D-071, D-147). |
+| **Pila de paquetes** | Lista ordenada de los paquetes de una campaña, con sus versiones (`rules_packages`). Encima van las reglas de la campaña (D-147). |
+| **Paquete base** | Paquete de un juego, con la traducción del vocabulario neutral. Hay uno solo por campaña (D-147). |
+| **Paquete de saga** | Reglas propias de una saga para un juego concreto. Se puede quitar sin romper la saga (D-147, D-153). |
+| **Vocabulario neutral** | Palabras cerradas, fijadas por Openlore, con las que una saga describe lo que se intenta y cómo es cada ser sin conocer el juego. Cada paquete base las traduce (D-150). |
+| **Intención / familia** | Intención: lo que se busca con una acción (ilustrativo: `persuade`). Familia: grupo de intenciones que todo paquete base tiene que traducir (ilustrativo: `influence`) (D-150). |
+| **Prueba** | Algo que se puede lograr en una escena, con sus efectos según el resultado. Va en la sección **Checks**. No confundir con el reto opcional (D-151). |
+| **Matiz** | Añadido opcional del resultado común: `benefit` o `cost` (D-151). |
+| **Perfil** | Sección **Profile**: descripción de un ser o un objeto con el vocabulario neutral, sin estadísticas. Con ella, Codex propone su hoja (D-152). |
+| **Primitiva** | Operación genérica con dados implementada en el núcleo de Codex (ilustrativo: quedarse con los mayores), que los paquetes combinan. Nunca lleva el nombre de un juego (D-148). |
+| **Tipo de acción** | Entrada del catálogo de Codex (`action_type`): parámetros en JSON Schema, papeles, datos que necesita, etapas y resultados (D-067, D-070, D-149). |
+| **Etapa** | Parte de la resolución de un tipo de acción: preguntar, tirar o resolver. No confundir con el paso, que es de la acción (D-149). |
 | **Acción libre** | Acción declarada que no está en el catálogo de Codex; la resuelve el DJ (D-066). |
 | **Catálogo de tipos de acción** | Tipos de acción ejecutables de Codex para un sistema de juego, con parámetros, precondiciones, fórmula de tirada, modificadores y efectos (D-067). |
 | **Propuesta de resolución** | Tirada con sus modificadores que propone Codex, que el DJ acepta o modifica en su panel y que Mythos presenta en la pantalla compartida. No es una propuesta del juego entre sesiones (D-068). |
 | **Instrucción** | Lo que Codex pide a Mythos en cada paso de una resolución: `roll`, `choose`, `show` o `done`. Mythos la ejecuta sin interpretarla (D-144). |
-| **Resultado común** | Resultado de una resolución que no depende del juego, logrado o no logrado; lo usan las escenas (D-144). |
+| **Resultado común** | Resultado de una resolución que no depende del juego: `success` o `failure`, con un matiz opcional. Lo usan las pruebas de las escenas (D-144, D-151). |
 | **Contador** | Valor de un personaje que muestra la vista, con nombre, mínimo y máximo (ilustrativo: la Esperanza). Lo indica Codex; el jugador lo cambia si el DJ lo habilita (D-143). |
 | **Tiempo de descuento** | Momento posterior a la propuesta de resolución en que el jugador puede pedir un ajuste, que el DJ rechaza o aprueba e introduce (D-068). |
 | **Tablero virtual** | Representación del lugar de una escena con la posición de los personajes, bajo demanda y sobre todo en batallas. Es de Codex y se construye a partir del plano del lugar en Pharos (D-067). En el MVP, es una escena de Foundry VTT (D-106). |

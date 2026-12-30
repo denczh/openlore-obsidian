@@ -1,6 +1,6 @@
 # Inventarium — Objetos
 
-*Estado: ficha de propósito; niveles de detalle definidos (D-034); referencias de pertenencia en la parte hija (D-065); nombres de propiedades (D-089); estados (D-120), ubicación (D-121), fuentes de luz (D-122), transiciones (D-123) y catálogo MCP (D-124).*
+*Estado: ficha de propósito; niveles de detalle definidos (D-034); referencias de pertenencia en la parte hija (D-065); nombres de propiedades (D-089); estados (D-120), ubicación (D-121), fuentes de luz (D-122), transiciones (D-123), catálogo MCP (D-124) y perfil neutral (D-152).*
 
 ## Propósito
 
@@ -44,6 +44,10 @@ El nivel se asigna objeto por objeto y puede subir durante el juego por un event
 - Las tiradas no son condiciones: siguen el flujo de D-105 y el DJ lanza la transición según el resultado.
 - Inventarium devuelve los efectos y Mythos los aplica en un mismo evento, todos o ninguno.
 - Una transición puede lanzar otra; cada una, como mucho una vez por evento.
+
+## Perfil neutral (D-152)
+
+- Sección opcional **Profile** en los objetos de nivel 2 y 3: para qué sirve, calidad, peso, a qué intenciones ayuda, alcance y poderes, con el vocabulario neutral y sin estadísticas. Fuera del prototipo.
 
 ## Ubicación (D-121)
 
