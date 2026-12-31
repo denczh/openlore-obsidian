@@ -1,6 +1,6 @@
 # Nexus — Relaciones entre entidades
 
-*Estado: modelo de relación y funcionamiento definidos (D-014, D-039, D-040); formato de nota (D-089); catálogo MCP (D-091); propiedad, posesión y porte (D-161, D-162). Nexus era antes el nombre del servidor de tramas, hoy Chronicon (D-013).*
+*Estado: modelo de relación y funcionamiento definidos (D-014, D-039, D-040); formato de nota (D-089); catálogo MCP (D-091); propiedad, posesión y porte (D-161, D-162); **cerrado para el MVP** (D-164). Nexus era antes el nombre del servidor de tramas, hoy Chronicon (D-013).*
 
 ## Propósito
 
@@ -26,7 +26,7 @@ Reglas:
 
 ## Clases de relación (D-039)
 
-- **Estructurales** (`kind: structural`): las crea el propio sistema (Census↔Gens, de tipo `same_being`, con `creature` y `character`, plantilla de serie, D-025, D-128; propiedad y posesión, `ownership`, D-161; criatura↔residencia, D-136). Pueden no tener descripción.
+- **Estructurales** (`kind: structural`): las crea el propio sistema (Census↔Gens, de tipo `same_being`, con `creature` y `character`, plantilla de serie, D-025, D-128; propiedad y posesión, `ownership`, D-161; criatura↔residencia, D-136; lo que abarca un área, `area_extent`, D-093, D-164). Pueden no tener descripción.
 - **Narrativas** (`kind: narrative`): forman parte de la historia.
 
 Las estructurales se pueden filtrar en las consultas y en el grafo.
@@ -42,6 +42,8 @@ Las relaciones llevan etiquetas del eje común Identity, Impressionist, Realist 
 ## Funcionamiento (D-040)
 
 - **Vigencia**: una relación no se borra al terminar; se cierra. Su ciclo de vida es la etiqueta dinámica reservada `lifecycle`: `latent` (preparada en el guion), `ongoing` (vigente) y `ended` (terminada), con su historial. Solo las `ongoing` cuentan como vigentes.
+- **Plantillas de sistema** (D-164): `location`, `residence`, `workplace`, `culture_membership`, `religion_membership`, `same_being`, `ownership` y `area_extent`, con nombre y posiciones fijos porque los leen los servidores; la saga solo añade etiquetas sugeridas y sinónimos. Las de parentesco son editables (D-092).
+- **Áreas** (D-093, D-164): `area_extent`, con un `area` y sus `component` (lugares, conexiones o subáreas), una vigente por área, sin ciclos y sin etiquetas propias. Pharos calcula la pertenencia.
 - **Plantillas de tipo opcionales** (`nexus/types/`): posiciones (`positions`), sinónimos (en `aliases`) y etiquetas sugeridas (`suggested_labels`) de un tipo. Una herramienta sugiere los tipos ya usados antes de crear uno nuevo.
 - **Una nota por relación** en `nexus/relations/` (D-089), con los participantes enlazados en el frontmatter para el grafo de Obsidian. El historial va en el cuerpo de la nota y solo se añade (D-053).
 - **Relaciones derivadas** (ilustrativo: primos): se calculan en la consulta; no se guardan ni son hechos canónicos (D-092).
@@ -85,6 +87,6 @@ Nombres provisionales.
 - Jerarquía y conexiones entre lugares → **Pharos** (D-028).
 - Invariantes → **Cultus** (D-027).
 
-## Preguntas abiertas
+## Fuera del MVP (D-164)
 
-- Comparaciones ordinales de etiquetas en las condiciones: dependen de la jerarquía de etiquetas (D-029, D-030).
+- Comparaciones ordinales de etiquetas en las condiciones: esperan a la jerarquía de etiquetas (D-029, D-030). Hasta entonces, solo `==` y `!=`.

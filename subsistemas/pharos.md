@@ -25,7 +25,7 @@ Tres tipos de entidad, cada uno con su carpeta:
 | Área | `pharos/areas/` | Conjunto con nombre de lugares, conexiones u otras áreas, fuera de la jerarquía (ilustrativo: reino, costa, ruta comercial, franja de clima). Puede solaparse y anidarse. Subtipo libre en `type`. | Sus componentes y sus etiquetas |
 
 - **La jerarquía es solo geográfica física.** Lo que cambia o se solapa con ella va en áreas.
-- **Lo que abarca un área es una relación estructural de Nexus** (posiciones `area` y `component`): las fronteras cambian con altas y bajas de participantes, con su evento. Pharos calcula si un lugar está en un área: él, uno de sus contenedores o una subárea suya es componente.
+- **Lo que abarca un área es una relación estructural de Nexus**, `area_extent` (posiciones `area` y `component`, D-164): las fronteras cambian con altas y bajas de participantes, con su evento. Pharos calcula si un lugar está en un área: él, uno de sus contenedores o una subárea suya es componente.
 - **Lo político**: territorio = área; entidad política = organización de Nexus (D-039); gobierno = relación de Nexus organización↔área; población y roles = Census (D-031).
 - **Zona** (D-055): un área con encargo, no necesariamente política. El encargo va en la nota del área.
 - **Ruta comercial**: un área de conexiones, sin orden de paso.
@@ -140,6 +140,5 @@ Los niveles bajos no son un «modo improvisación»: permiten que un mundo rico 
 - Fuera del MVP (D-098): clima; existencia de un lugar (`lifecycle`) y propagación de los cambios; cambios de Travel como efecto; herramientas de operación.
 - Aplazado con Cartographic (D-097): coordenadas a escala y ampliación hasta escala de edificio; modelo propio o basado en OpenStreetMap; redes de calles frente a «sin conexión no hay movimiento» (D-094, D-095).
 - Cómo se obtiene la geometría, ahora que Foundry no es su editor (D-099, D-114).
-- Plantilla de tipo de Nexus con nombre fijo para lo que abarca un área (D-093).
 - Si `public_in` de Vigil admite áreas (D-052).
 - Itinerarios con orden de paso, cuando se trabajen las agendas de viaje (D-082).

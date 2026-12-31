@@ -1522,10 +1522,11 @@ Las llamadas a Codex siguen el ciclo de D-144.
   - No hay condiciones sobre los pasos intermedios (ilustrativo: distinguir medio hermanos).
 - **Naturaleza.** Una relación derivada no tiene `id`, nota, `lifecycle`, etiquetas ni historial: no puede ser participante de otra relación ni enlazarse. Si necesita historia propia (ilustrativo: la rivalidad entre dos primos), se crea una relación guardada de otro tipo.
 - **Uso.** `nexus.related(a, b, type)` acepta tipos derivados y se puede usar en condiciones: es determinista porque se calcula solo a partir de datos canónicos (D-063). `get_relations` las incluye con `derived` (D-091).
-- **Plantillas de parentesco de serie.** Openlore trae un juego básico de plantillas que Mythos copia en `nexus/types/` al crear una saga y que cada saga puede cambiar o quitar. Nombres provisionales:
+- **Plantillas de parentesco de serie.** Openlore trae un juego básico de plantillas que Mythos copia en `nexus/types/` al crear una saga y que cada saga puede cambiar o quitar; son plantillas editables, a diferencia de las plantillas de sistema (D-164). Nombres provisionales:
   - Guardados: `parentage` (`parent` / `child`), `siblinghood` (`sibling`), `marriage` (`spouse`). Los hermanos se guardan, no se derivan, porque a menudo no se conocen sus progenitores.
   - Derivados: `grandparentage` (`grandparent` / `grandchild`), `ancestry` (`ancestor` / `descendant`, con `+`), `cousinhood` (`cousin`) y `in_law` (cuñados: hermano del cónyuge o cónyuge del hermano, dos cadenas alternativas).
 **Consecuencias.** Se cierra la pregunta abierta de D-040 y D-091. Los términos de parentesco varían según la cultura; de momento las plantillas de serie no se vinculan con Cultus. La sección **Chains** no se llama «Derivation» para no confundirla con la derivación de D-051.
+*Traza (2026-12-31): las de parentesco son editables; las que leen los servidores son plantillas de sistema, con nombre y posiciones fijos (D-164).*
 
 ### D-093 · Primitivas de Pharos: lugar, conexión y área
 **Contexto.** D-028 y D-065 fijaron la jerarquía espacial y dónde se guarda la contención. Quedaban abiertos qué es un lugar, qué otras primitivas hacen falta, dónde van las divisiones políticas y las agrupaciones que no siguen la jerarquía (una costa, una ruta comercial) y qué es una «zona» en Pharos (D-031, D-054, D-055).
@@ -1537,16 +1538,17 @@ Las llamadas a Codex siguen el ciclo de D-144.
   - Su subtipo va en `type`, un vocabulario libre; Pharos sugiere los tipos ya usados antes de crear uno nuevo, como Nexus (D-040).
 - **Área**: conjunto con nombre de lugares, conexiones u otras áreas, fuera de la jerarquía (ilustrativo: un reino, una baronía, una costa, una ruta comercial, una franja de clima). Las áreas pueden solaparse y anidarse (un área es componente de otra).
   - Su nota tiene `id`, `aliases`, `type`, `labels`, la descripción y las secciones **Labels** e **History** (D-030, D-089), que recogen solo las etiquetas del área.
-  - **Lo que abarca es una relación estructural de Nexus** (D-039), n-aria, en la que el área participa con la posición `area` y sus componentes, con `component`. No es estructura propia de Pharos: no hay excepción a D-014.
+  - **Lo que abarca es una relación estructural de Nexus** (D-039), n-aria, de tipo `area_extent` (D-164), en la que el área participa con la posición `area` y sus componentes, con `component`. No es estructura propia de Pharos: no hay excepción a D-014.
   - Las fronteras cambian con altas y bajas de participantes, con su evento e historial en Nexus (D-039, D-062); como efectos, `nexus.add_participant` y `nexus.remove_participant` (D-091). La relación la crea Mythos con `create_relation`, como las demás relaciones estructurales (D-091).
   - Pharos **calcula** si un lugar está en un área: lo está si él, alguno de sus contenedores o una subárea de la que forma parte es componente del área.
   - En el nivel Topological, un área abarca lugares enteros: un lugar repartido entre dos áreas se divide en lugares menores o está en las dos.
 - **Lo político**: el territorio es un área; la entidad política como actor es una organización de Nexus (D-039); quién gobierna un área es una relación de Nexus entre la organización y el área; la población y los tipos de gente (características y roles) son de Census (D-031).
 - **Zona** (D-054, D-055): un **área con encargo**, de cualquier `type`, no necesariamente política. El encargo va en la nota del área.
 - **Ruta comercial**: un área cuyos componentes son conexiones, sin orden de paso.
-**Consecuencias.** Pharos depende de Nexus para las áreas, que el enrutador no usa, y para las ubicaciones (D-121). Precisa D-028, D-054 y D-055. Quedan abiertos: la plantilla de tipo de Nexus con nombre fijo que Pharos reconoce para la extensión de un área; si `public_in` de Vigil admite áreas (D-052); los itinerarios con orden de paso, cuando se trabajen las agendas de viaje (D-082); los campos del encargo (D-055).
+**Consecuencias.** Pharos depende de Nexus para las áreas, que el enrutador no usa, y para las ubicaciones (D-121). Precisa D-028, D-054 y D-055. Quedan abiertos: si `public_in` de Vigil admite áreas (D-052); los itinerarios con orden de paso, cuando se trabajen las agendas de viaje (D-082); los campos del encargo (D-055).
 *Traza (2026-12-23): Pharos lee también de Nexus las ubicaciones (D-121).*
 *Traza (2026-12-27): las poblaciones de Census son solo de lugares; la de un área se calcula (D-134).*
+*Traza (2026-12-31): la relación que recoge lo que abarca un área es `area_extent` (D-164).*
 
 ### D-094 · Modelo de la conexión
 **Contexto.** D-028 hace de las conexiones estructura propia de Pharos, pero no fijaba su forma. Una conexión puede ser secreta (`conceals` de Vigil la enlaza, D-052), cambiar durante el juego (un puente que se derrumba, D-030) y tener puertas o cierres de Inventarium (D-034). El enrutador (D-060, D-082, D-085) necesita su tiempo de viaje.
@@ -2772,3 +2774,19 @@ Contuvo el asalto hasta que cruzó el último refugiado.
 - Los modificadores que vienen de objetos en uso son `derived`: se calculan a partir del `gear` y de la ficha de cada objeto, y nunca se guardan. Las condiciones duraderas siguen en **Active effects**.
 - Catálogo de Codex: nueva lectura `check_gear(entity, gear)`, que devuelve `problem` con la corrección propuesta.
 **Consecuencias.** Corrige D-154 (Equipment; cualquier objeto que se usa mecánicamente puede tener hoja; la hoja mínima de objeto entra ya y la completa sigue para después) y D-159; precisa D-149. Queda abierto cómo pide Codex gastar munición y consumibles de nivel 1. Entra en el prototipo.
+
+### D-164 · Cierre de Nexus para el MVP
+**Contexto.** A Nexus le quedaban dos puntos: la plantilla con nombre fijo que Pharos reconoce para lo que abarca un área (D-093) y las comparaciones ordinales de etiquetas en las condiciones (D-091). Además, D-092 trataba todas las plantillas de serie como editables, aunque varias las leen los servidores.
+**Decisión.**
+- **`area_extent`**: relación estructural, plantilla de sistema, que recoge lo que abarca un área (D-093).
+  - Posiciones `area`, exactamente una, y `component`, cero o más. Una sola `area_extent` vigente por área; si hay más, la validación avisa.
+  - Componentes: lugares, conexiones u otras áreas (subáreas), siempre su nota de Pharos. Nunca objetos, seres, organizaciones ni relaciones.
+  - Sin ciclos: un área no puede ser componente de sí misma, directa ni indirectamente. La validación avisa y Pharos corta el recorrido, como en la cadena de ubicación (D-121). Precisa D-039 para este tipo.
+  - `lifecycle`: `latent` (una frontera preparada en el guion), `ongoing` y `ended` (el área deja de existir; su nota se conserva). Un área vigente sin componentes es válida.
+  - Sin etiquetas propias ni descripción obligatoria: las etiquetas del área van en su nota de Pharos.
+  - Mythos crea la nota del área y su `area_extent` en el mismo evento. Las fronteras cambian con `nexus.add_participant` y `nexus.remove_participant` (ilustrativo: una conquista, con una baja y un alta en el mismo evento). No hacen falta herramientas nuevas: `pharos.in_area`, `areas_of` (D-102) y `get_relations(…, at)` (D-091).
+  - Quién gobierna un área sigue siendo una relación narrativa de tipo libre entre la organización y el área (D-093).
+- **Plantillas de sistema y editables.** Las plantillas de serie que leen los servidores son **de sistema**: `location`, `residence`, `workplace`, `culture_membership`, `religion_membership`, `same_being`, `ownership` y `area_extent`. Su nombre y sus posiciones son fijos; la saga solo puede añadir etiquetas sugeridas y sinónimos para mostrar, y la validación avisa si se renombran o se quitan. Las de parentesco son **editables** (D-092).
+- **Comparaciones ordinales de etiquetas**: fuera del MVP. En las condiciones se comparan las etiquetas con `==` y `!=` (D-091); las de orden esperan a la jerarquía de etiquetas (D-029, D-030), que es transversal.
+- **El modelo de Nexus queda cerrado para el MVP.**
+**Consecuencias.** Corrige D-093 y precisa D-039 y D-092. Las demás cuestiones de Nexus las fijan D-014, D-039, D-040, D-091, D-092, D-161 y D-162.

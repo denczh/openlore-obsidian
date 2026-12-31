@@ -72,7 +72,7 @@ En la zona de preparación, cada nota lleva las propiedades de su tipo de entida
 | `barriers` | lista de enlaces | Objetos de Inventarium (puertas, cierres). | Conexión | D-094 |
 | `default_modes` | lista | Modos de viaje por defecto del enrutador. | Ajustes de Pharos | D-095, D-096 |
 
-Lo que abarca un área no es una propiedad: es una relación estructural de Nexus con las posiciones `area` y `component` (D-093).
+Lo que abarca un área no es una propiedad: es la relación estructural de Nexus `area_extent`, con las posiciones `area` y `component` (D-093, D-164).
 
 ### Gens
 
@@ -331,4 +331,3 @@ Carpeta común `attachments/` en la raíz; la ruta refleja el `id` del dueño y 
 
 - Contrastar las intenciones con más juegos (D-150).
 - Tipo de `labels` si la jerarquía de etiquetas hace de ellas entidades.
-- Plantilla de tipo de Nexus con nombre fijo para lo que abarca un área (D-093).
