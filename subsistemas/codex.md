@@ -59,6 +59,7 @@ Una misma saga se puede jugar con distintos juegos, cada campaña con el suyo: a
 - **Valores**: `base`, `current` y `derived`; los últimos se calculan y no se guardan. `values` da el total y su desglose.
 - **Secciones**: las que declara el paquete, **Active effects**, **Changes** e **History**. No hay Equipment (D-163). Los ganchos, las motivaciones y el trasfondo son texto que lee el DJ (D-127, D-155).
 - **Objetos en uso** (D-163): Mythos adjunta el `gear` de cada participante (modo, `part` y si está en uso, D-162). Los modificadores de los objetos en uso son `derived`. `check_gear(entity, gear)` comprueba las reglas del juego (dos manos, armas a la vez) y devuelve `problem` con la corrección propuesta.
+- **Suministros** (D-168): Mythos adjunta las líneas de nivel 1 de los inventarios del actor. Codex las asocia por su nombre a una ficha del catálogo, con la confirmación del DJ, en la sección **Supplies** de la nota de sistema, y propone gastarlas con `inventarium.remove_item`.
 - **Hoja mínima de objeto** (D-163): un objeto con `id` que se usa mecánicamente tiene hoja con `holder` y `entry`, y Changes si se aparta de la ficha; la propone `suggest_sheet` desde el Profile. Si sus estadísticas son únicas, hoja completa.
 - **Contadores**: valores `current` que el paquete marca como visibles (D-143).
 - **Mejorar** la hoja es una acción sin tirada. Codex indica qué intenciones han mejorado, para las insignias (D-126, D-155).
@@ -104,7 +105,6 @@ Nombres provisionales.
 ## Preguntas abiertas
 
 - Contrastar la lista de intenciones con más juegos (D-150).
-- Cómo pide Codex gastar munición y consumibles que son líneas de nivel 1 (D-163).
 - Leer entero el SRD de Daggerheart al escribir su paquete (D-158).
 - Consulta a un abogado antes de publicar paquetes (D-158).
 - Escribir el paquete de saga de Zetyar con sus reglas implementadas (D-166, D-167).

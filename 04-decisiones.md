@@ -2551,6 +2551,7 @@ Contuvo el asalto hasta que cruzó el último refugiado.
 **Consecuencias.** Corrige D-070, D-116, D-142 y D-144.
 *Traza (2026-12-31): Mythos adjunta también el `gear` de cada participante (D-163).*
 *Traza (2026-12-31): un paquete declara también pistas, umbrales, reacciones, acciones del DJ, marcas y usos limitados (D-167).*
+*Traza (2026-12-31): Mythos adjunta también los suministros del actor (D-168).*
 
 ### D-150 · Vocabulario neutral
 **Contexto.** Una saga debe poder jugarse con distintas reglas (D-071), así que necesita palabras propias para lo que se intenta y para cómo es cada ser.
@@ -2781,7 +2782,7 @@ Contuvo el asalto hasta que cruzó el último refugiado.
 - **Uso**: se deduce del modo. `held` y `worn` son en uso; cualquier otro, encima sin usar. La activación de un poder es el `state` del objeto (D-120).
 - **`part`**: texto libre, con un vocabulario sugerido: `right_hand`, `left_hand`, `both_hands`, `head`, `neck`, `torso`, `back`, `waist`, `arms`, `legs`, `feet`, `finger`. Las manos se escriben siempre así, y los paquetes solo basan reglas en ese vocabulario; una parte que no conocen es un `problem` (D-149).
 - **`reference`** admite también una criatura de Census y un conjunto.
-- Solo un objeto con `id` tiene porte o está en uso. Una línea de nivel 1 está encima de su portador sin más precisión; para usarla, se singulariza.
+- Solo un objeto con `id` tiene porte o está en uso. Una línea de nivel 1 está encima de su portador sin más precisión y no tiene porte ni uso; para usarla como objeto, se singulariza. Se puede gastar sin singularizarla (D-168).
 - **Coherencia**, sin bloquear: avisa y decide el DJ.
   - Las comprobaciones físicas las hace la validación de Mythos (ilustrativo: algo en `both_hands` y algo en `right_hand` del mismo ser).
   - Las de reglas las hace Codex con `check_gear` (D-163), tras cada `nexus.locate` sobre un ser con hoja y al resolver una acción. Devuelve `problem` con la corrección propuesta, que Mythos aplica con un evento si el DJ acepta.
@@ -2789,6 +2790,7 @@ Contuvo el asalto hasta que cruzó el último refugiado.
 - **Oculto**: la forma física, en la ubicación; que no se sepa, en Vigil, con una `intel` restringida con `conceals`, conocida por el portador (D-052). Se descubre con `vigil.grant_knowledge` según el resultado de la prueba (D-105). No hay modo ni etiqueta de ocultación.
 - **Catálogo de Inventarium**, nombres provisionales: `inventarium.has(being, object)` acepta cualquier ser y mira los inventarios de los que es poseedor efectivo; condición nueva `inventarium.uses(being, object)`, solo con ubicación directa `held` o `worn`; lectura nueva `gear(being)`: lo que lleva encima, con modo, `part` y si está en uso.
 **Consecuencias.** Corrige D-121 (modos y referencias) y D-124. Entra en el prototipo.
+*Traza (2026-12-31): una línea de nivel 1 se puede gastar sin singularizarla (D-168).*
 
 ### D-163 · Objetos en uso en Codex
 **Contexto.** La hoja mecánica tenía **Equipment** (`item` · `entry`) con lo que se usa (D-154). Con D-162, ese dato está en Nexus.
@@ -2798,7 +2800,8 @@ Contuvo el asalto hasta que cruzó el último refugiado.
 - **Hoja mínima de objeto**: un objeto con `id` que se usa mecánicamente tiene hoja en `codex/sheets/` con `holder` y `entry`, y **Changes** e **History** si se aparta de la ficha. La propone `suggest_sheet` a partir del nombre y el Profile (D-152) y la acepta el DJ. Viaja con el objeto. Si sus estadísticas son únicas, hoja completa, sin `entry`.
 - Los modificadores que vienen de objetos en uso son `derived`: se calculan a partir del `gear` y de la ficha de cada objeto, y nunca se guardan. Las condiciones duraderas siguen en **Active effects**.
 - Catálogo de Codex: nueva lectura `check_gear(entity, gear)`, que devuelve `problem` con la corrección propuesta.
-**Consecuencias.** Corrige D-154 (Equipment; cualquier objeto que se usa mecánicamente puede tener hoja; la hoja mínima de objeto entra ya y la completa sigue para después) y D-159; precisa D-149. Queda abierto cómo pide Codex gastar munición y consumibles de nivel 1. Entra en el prototipo.
+**Consecuencias.** Corrige D-154 (Equipment; cualquier objeto que se usa mecánicamente puede tener hoja; la hoja mínima de objeto entra ya y la completa sigue para después) y D-159; precisa D-149. Cómo se gastan la munición y los consumibles de nivel 1 lo fija D-168. Entra en el prototipo.
+*Traza (2026-12-31): el gasto de munición y consumibles de nivel 1 lo fija D-168.*
 
 ### D-164 · Cierre de Nexus para el MVP
 **Contexto.** A Nexus le quedaban dos puntos: la plantilla con nombre fijo que Pharos reconoce para lo que abarca un área (D-093) y las comparaciones ordinales de etiquetas en las condiciones (D-091). Además, D-092 trataba todas las plantillas de serie como editables, aunque varias las leen los servidores.
@@ -2858,3 +2861,15 @@ Contuvo el asalto hasta que cruzó el último refugiado.
 - **Prototipo**: todo entra, para jugar Zetyar con sus reglas. El paquete base de Daggerheart incluye sus cuentas atrás.
 
 **Consecuencias.** Corrige D-070, D-072, D-144, D-149, D-158 y D-160. Las reglas de Zetyar se escriben como paquete de saga junto con el paquete base de Daggerheart, a partir de la maqueta del marco y del SRD, nunca de memoria.
+
+### D-168 · Suministros: munición y consumibles de nivel 1
+**Contexto.** D-163 dejó abierto cómo gasta Codex la munición y los consumibles que son líneas de nivel 1 de un inventario, sin nota propia. Codex no las ve, porque Mythos solo le pasa el `gear`, y su nombre es texto libre. Singularizarlas una a una no tiene sentido.
+**Decisión.**
+- **Suministros**: Mythos adjunta en cada llamada a Codex las líneas de nivel 1 de los inventarios de los que el actor es poseedor efectivo (D-161), con el inventario, el nombre y la cantidad, igual que el `gear` (D-163).
+- **Qué es cada línea para el juego**: Codex la asocia por su nombre a una ficha del catálogo del paquete y la propone; el DJ la confirma una vez, y la asociación vale para toda la campaña, en la sección **Supplies** de `codex/system.md` (`name` · `entry`). Sin asociación confirmada, la línea no tiene efecto mecánico.
+- **Gasto**: usar un consumible es un tipo de acción cuyo parámetro puede ser un objeto con `id` o una línea (inventario y nombre); gastar munición lo declara el tipo de acción que la consume, si el juego la cuenta. En los dos casos, `done` propone `inventarium.remove_item(inventory, name, quantity)`, que Mythos aplica en el mismo evento si el DJ lo aprueba (D-167). Codex no escribe en Inventarium.
+- Si el juego no lleva la cuenta de algo, no se gasta: lo decide el paquete.
+- La validación avisa de nombres de línea casi iguales en una misma campaña, sin bloquear.
+- **Prototipo**: entra, con los consumibles del paquete de Daggerheart; qué consume munición se comprueba en su SRD al escribir el paquete.
+
+**Consecuencias.** Corrige D-149, D-162 y D-163. La asociación por nombre exige nombres de línea estables.

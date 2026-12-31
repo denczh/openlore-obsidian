@@ -274,7 +274,7 @@ La criatura lleva, además, las comunes: `detail` y `label_detail`, obligatorias
 | Insignia | **History** (una sola línea: el evento de concesión); la descripción es obligatoria | D-125 |
 | Objeto | **Profile**, en los de nivel 2 y 3 | D-152 |
 | Hoja mecánica | Secciones del paquete; **Active effects** (`effect` · `event`); **Changes** (`field` · `value`), en una hoja con `entry`; **History**. Hoja mínima de objeto: `holder`, `entry` y, si hace falta, Changes e History | D-072, D-154, D-163 |
-| Nota de sistema (Codex) | Secciones del paquete; **Marks** (`entity` · `mark` · `event`); **History** | D-072, D-167 |
+| Nota de sistema (Codex) | Secciones del paquete; **Marks** (`entity` · `mark` · `event`); **Supplies** (`name` · `entry`); **History** | D-072, D-167, D-168 |
 | Estado mecánico de la escena | **Order** (formato del paquete), si el juego tiene orden de actuación; **Positions** (`character` · `game_position`), si tiene posiciones propias; **Tracks** (`track` · `value`), si tiene pistas de escena | D-072, D-146, D-157, D-160, D-167 |
 
 
