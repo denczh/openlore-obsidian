@@ -1,6 +1,6 @@
 # Openlore — Diccionario de propiedades
 
-*Actualizado: 2026-12-30. Lo fija D-089; 04-decisiones.md prevalece sobre este documento.*
+*Actualizado: 2026-12-31. Lo fija D-089; 04-decisiones.md prevalece sobre este documento.*
 
 Lista común a toda la bóveda de una saga: fija el nombre, el tipo y el formato de cada propiedad del frontmatter, sea cual sea el servidor (D-053), y los encabezados fijos del cuerpo de cada tipo de nota. Mythos escribe el diccionario efectivo (núcleo y extensiones) en `.obsidian/types.json` de cada bóveda.
 
@@ -14,7 +14,7 @@ Lista común a toda la bóveda de una saga: fija el nombre, el tipo y el formato
 - **Valores de enumeración**: inglés, minúsculas, `snake_case`; nunca `true`, `false`, `yes`, `no` ni `null` como texto.
 - Una propiedad opcional vacía se omite.
 - El tipo de entidad no es una propiedad: se deduce de la ruta.
-- **Subcarpetas**: solo por tipo de entidad, nunca por propiedades editables, porque el `id` es la ruta. Nexus: `nexus/relations/` y `nexus/types/`. Pharos: `pharos/places/`, `pharos/connections/` y `pharos/areas/`. Inventarium: `inventarium/inventories/` e `inventarium/objects/`. Census: `census/characteristics/`, `census/households/`, `census/populations/`, `census/roles/`, `census/creatures/` y `census/agendas/` (D-132). Vigil: ninguna. Gens: `gens/characters/` y `gens/badges/<personaje>/`, excepción por personaje (D-125). Codex: `codex/sheets/`, plana, y `codex/boards/`, con las notas `system` y `house_rules` en `codex/` (D-154). Semillas: `seminarium/<rama>/` y `seminarium/<rama>/<semilla>/` (D-110).
+- **Subcarpetas**: solo por tipo de entidad, nunca por propiedades editables, porque el `id` es la ruta. Nexus: `nexus/relations/` y `nexus/types/`. Pharos: `pharos/places/`, `pharos/connections/` y `pharos/areas/`. Inventarium: `inventarium/inventories/` e `inventarium/objects/`. Census: `census/characteristics/`, `census/households/`, `census/populations/`, `census/roles/`, `census/creatures/` y `census/agendas/` (D-132). Vigil: ninguna. Gens: `gens/characters/` y `gens/badges/<personaje>/`, excepción por personaje (D-125). Codex: `codex/sheets/`, plana, y `codex/scenes/`, con las notas `system` y `house_rules` en `codex/` (D-154, D-160). Semillas: `seminarium/<rama>/` y `seminarium/<rama>/<semilla>/` (D-110).
 
 ## Tipos y formatos
 
@@ -117,7 +117,7 @@ La criatura lleva, además, las comunes: `detail` y `label_detail`, obligatorias
 | `holder` | enlace | Titular: criatura de Census u objeto de Inventarium; nunca la nota de Gens. Obligatoria. | Hoja mecánica | D-154 |
 | `sheet_type` | texto | Tipo de hoja, de los que declara el paquete. Obligatoria. | Hoja mecánica | D-154 |
 | `entry` | texto | Ficha del catálogo del paquete de la que parte; opcional. | Hoja mecánica | D-154 |
-| `scene` | enlace | Escena del tablero. | Tablero | D-067, D-072 |
+| `scene` | enlace | Escena cuyo estado mecánico guarda. | Estado mecánico de la escena | D-072, D-160 |
 | *(extensión)* | según el paquete | Estadísticas planas; en la nota de sistema, estado de la campaña. | Hoja mecánica, nota de sistema | D-072 |
 
 ### Chronicon
@@ -207,7 +207,7 @@ La criatura lleva, además, las comunes: `detail` y `label_detail`, obligatorias
 | `source` | `custom`, `law`, `religion` | Invariants | D-043 |
 | `prevalence` | `unheard_of` (0), `exceptional` (1/1000), `rare` (1/100), `uncommon` (1/20), `common` (1/5); escala cerrada | Invariants | D-043 |
 | `visibility` | `open`, `discreet`, `secret` | Invariants | D-043 |
-| `severity` | `none`, `mild`, `serious`, `severe` | Invariants | D-043 |
+| `severity` | `none`, `mild`, `serious`, `severe`; escala común: Codex usa las tres últimas en `codex.harm` y `codex.recover` (D-150) | Invariants | D-043, D-150 |
 | `placement` | `prefix`, `suffix`, `second_name` (este último solo en Name elements) | Name elements, Affixes | D-049, D-050 |
 | `name_kind` | `person`, `place` | Affixes | D-049 |
 | `lifecycle` (etiqueta reservada) | `latent`, `ongoing`, `ended` | Labels (relación de Nexus) | D-040 |
@@ -246,7 +246,7 @@ La criatura lleva, además, las comunes: `detail` y `label_detail`, obligatorias
 | Conexión | **Travel** (`mode` · `duration` · `duration_back`; duración en vectums; `mode` es un vocabulario libre de la saga); **Path** (`line`, opcional); **Labels**; **History** | D-094, D-099 |
 | Área | **Labels**; **History** | D-093 |
 | Evento | **Declaration**, **Circumstances** (texto); **Effects** (lista); **Rolls** (lista: `rules`, `step`, `roll`, `choice`, `modifiers`, `game_result`, `check`, `override`) | D-064, D-145, D-156 |
-| Escena | **Participants** (`participant` · `attendance` · `match` · `condition` · `if_missing`); **Conditions**, **Outcomes** (listas); **Checks** (lista: nombre, intenciones y `against` o `difficulty`; debajo, líneas `success`, `failure`, `benefit` y `cost` con sus efectos) | D-079, D-151 |
+| Escena | **Participants** (`participant` · `attendance` · `match` · `condition` · `if_missing`); **Conditions**, **Outcomes** (listas); **Checks** (lista: nombre, intenciones y `against` o `difficulty`; debajo, líneas `success`, `failure`, `benefit` y `cost` con sus efectos); **Moves** (`seq` · `character` · `x` · `y`, en metros del plano del lugar, D-160) | D-079, D-151, D-160 |
 | Trama | **Aborted** (texto) | D-080 |
 | Nota de saga | **Epoch** (texto): qué representa el vectum 0 | D-060, D-096 |
 | Campaña | **Frame** (texto): el marco, tono, temas y sensaciones; **Acknowledged** (`member` · `invariant`): transgresiones marcadas como conocidas; la escribe Mythos | D-043, D-054, D-086 |
@@ -271,7 +271,7 @@ La criatura lleva, además, las comunes: `detail` y `label_detail`, obligatorias
 | Objeto | **Profile**, en los de nivel 2 y 3 | D-152 |
 | Hoja mecánica | Secciones del paquete; **Equipment** (`item` · `entry`); **Active effects** (`effect` · `event`); **Changes** (`field` · `value`), en una hoja con `entry`; **History** | D-072, D-154 |
 | Reglas de la campaña | **Changes** (`field` · `value`); **Removed** | D-147 |
-| Tablero | **Moves** (`seq` · `turn` · `character` · `x` · `y`, en metros del plano del lugar); **Positions** (`character` · `game_position`), si el juego tiene posiciones propias | D-067, D-072, D-106, D-157 |
+| Estado mecánico de la escena | **Order** (formato del paquete), si el juego tiene orden de actuación; **Positions** (`character` · `game_position`), si tiene posiciones propias | D-072, D-146, D-157, D-160 |
 
 
 ## Vocabulario neutral (D-150)
@@ -301,7 +301,7 @@ Precisiones: `chase` es perseguir o huir; `fly` incluye la ingravidez; `drive`, 
 | Lista | Valores |
 |---|---|
 | `difficulty` | `easy`, `moderate`, `hard`, `very_hard`, `extreme` |
-| `severity` | `light`, `serious`, `severe` |
+| `severity` | `mild`, `serious`, `severe`, de la escala común `severity` (ver «Valores de enumeración en el cuerpo») |
 | `threat` | `harmless`, `ordinary`, `capable`, `dangerous`, `deadly`, `legendary` |
 | `tactic` | `soldier`, `brute`, `lurker`, `shooter`, `leader`, `support`, `schemer`, `solitary` |
 | `scale` | `tiny`, `small`, `medium`, `large`, `huge`, `colossal` |

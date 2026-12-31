@@ -52,7 +52,7 @@ Una misma saga se puede jugar con distintos juegos, cada campaña con el suyo: a
 | `codex/system.md` | Pila de paquetes y estado mecánico de la campaña (ilustrativo: el Miedo de Daggerheart), con **History** |
 | `codex/house_rules.md` | Reglas de la campaña. Fuera del prototipo |
 | `codex/sheets/` | Hojas mecánicas, sin subcarpetas |
-| `codex/boards/` | Un tablero por escena |
+| `codex/scenes/` | Estado mecánico de cada escena: orden de actuación y posiciones propias, si el juego los tiene (D-160) |
 
 - **Hoja**: enlaza a su titular con `holder`, una criatura de Census o un objeto de Inventarium. Lleva `sheet_type` y, si parte de una ficha del catálogo, `entry`.
 - **Valores**: `base`, `current` y `derived`; los últimos se calculan y no se guardan. `values` da el total y su desglose.
@@ -62,11 +62,11 @@ Una misma saga se puede jugar con distintos juegos, cada campaña con el suyo: a
 - Codex avisa al llegar a un límite, pero nunca decide una muerte (D-130).
 - El `codex/` de una campaña no viaja con las contribuciones (D-147).
 
-## Tablero, orden y entorno (D-106, D-146, D-157)
+## Escena, orden y entorno (D-106, D-146, D-157, D-160)
 
 - **Orden de actuación**, si el juego lo tiene: `who_acts` dice quién puede actuar, y el DJ lo gestiona desde Mythos y puede saltárselo.
-- Las posiciones del plano (`x`, `y`, en **Moves**) nunca se usan para resolver. Las propias de un juego (**Positions**) sí, si el paquete las declara. Los movimientos no llevan evento (D-067).
-- El tablero puede existir sin plano.
+- El mapa es el plano de Pharos y el tablero virtual es de la vista. Los movimientos en el plano los guarda la escena de Chronicon (**Moves**) y Codex nunca los usa (D-160).
+- La nota de estado mecánico de la escena guarda el orden (**Order**) y las posiciones propias de un juego (**Positions**), que Codex sí puede usar. No llevan evento (D-067). Puede existir sin plano.
 - Del entorno, un paquete solo lee las etiquetas reservadas de Pharos: `light`, `condition` y `access`.
 
 ## Registro (D-145, D-156)

@@ -78,8 +78,8 @@ El rey agoniza sin haber proclamado heredero. La regente y el príncipe se dispu
 - **En cámara** (con PJs entre los asistentes): se resuelve jugando. **Fuera de cámara** (sin PJs): resultado por defecto, salvo que los PJs intervengan antes.
 - Asistir a una escena hace canónica una presencia que era una posición calculada (D-032).
 - Toda **batalla** es una escena; Mythos facilita crear escenas sobre la marcha. Mythos mantiene siempre una **escena en curso** en el tronco principal para registrar eventos; la historia previa va en escenas fuera de cámara del tronco.
-- **Pruebas** (D-151): la escena declara en **Checks** lo que se puede lograr en ella, con las intenciones sugeridas del vocabulario neutral (D-150), el oponente o la dificultad, y los efectos de cada resultado. Usa el resultado común, `success` o `failure`, con un matiz opcional (`benefit`, `cost`), no el propio del juego. Lo que la trama necesita depende solo de `success` o `failure`. Con DJ humano, los efectos siempre los aprueba él (D-068). El guion nunca consulta valores de Codex (D-153).
-- Codex valida las acciones por la pertenencia a la escena; las posiciones en el tablero virtual son de Codex (D-067).
+- **Pruebas** (D-151): la escena declara en **Checks** lo que se puede lograr en ella, con las intenciones sugeridas del vocabulario neutral (D-150), el oponente o la dificultad, y los efectos de cada resultado. Usa el resultado común, `success` o `failure`, con un matiz opcional (`benefit`, `cost`), no el propio del juego. Lo que la trama necesita depende solo de `success` o `failure`. Con DJ humano, los efectos siempre los aprueba él (D-068). El guion nunca consulta valores de Codex (D-153). En los efectos, `actor` es quien intenta la prueba, sin los que ayudan (D-083).
+- Codex valida las acciones por la pertenencia a la escena. Los movimientos en el plano los guarda la escena (**Moves**), sin evento; el orden de actuación y las posiciones propias de un juego son de Codex (D-067, D-160).
 
 ### Subescenas (D-079)
 
@@ -95,7 +95,7 @@ El rey agoniza sin haber proclamado heredero. La regente y el príncipe se dispu
 
 - **Mínimo**: `id` y nombre real; descripción (cuerpo); `status` (como el evento); `when` (normalmente `when_from`/`when_to`); `where` (uno o varios lugares); `plot` (una sola trama; sin ella, tronco principal).
 - **Opcionales**: `container`, `participants`, `attended`, `outcome`, `phase` (`setup`, `development`, `climax`, `resolution`), `session`.
-- **Cuerpo**: descripción y secciones **Participants** (`attendance`, `match`, `condition`, `if_missing`), **Conditions** (cuándo se activa; aquí están las aristas del grafo), **Outcomes** (resultados con nombre, los eventos programados que ocurren con cada uno y el resultado por defecto) y **Checks** (D-151).
+- **Cuerpo**: descripción y secciones **Participants** (`attendance`, `match`, `condition`, `if_missing`), **Conditions** (cuándo se activa; aquí están las aristas del grafo), **Outcomes** (resultados con nombre, los eventos programados que ocurren con cada uno y el resultado por defecto) y **Checks** (D-151) y **Moves** (`seq`, `character`, `x`, `y`, en metros del plano; D-160).
 - Sin **Rolls** y sin efectos propios: el estado lo cambian sus eventos.
 
 Ejemplo ilustrativo (nombres inventados; propiedades según el diccionario, D-089):
@@ -208,7 +208,7 @@ Nombres provisionales.
 
 - **Consultas para condiciones** (D-083): `now`, `chronicon.status(x)`, `chronicon.occurred(x)`, `chronicon.active(x)`, `chronicon.outcome(scene)`, `chronicon.check(scene, name)` (D-151), `chronicon.attended(scene, character)`, `chronicon.when(x)`.
 - **Escritura usable como efecto**: solo `chronicon.cancel(x)` y `chronicon.abort(plot, reason)`.
-- **Operación** (Mythos y el DJ): `create_plot`, `create_scene`, `create_event`, `record_event`; `start_scene`, `end_scene(scene, outcome)`, `join_subscene(scene, character)`, `reabsorb(subscene)`; `advance_time(to)`, `start_session`, `end_session`.
+- **Operación** (Mythos y el DJ): `create_plot`, `create_scene`, `create_event`, `record_event`; `start_scene`, `end_scene(scene, outcome)`, `join_subscene(scene, character)`, `reabsorb(subscene)`; `advance_time(to)`, `start_session`, `end_session`; `record_move(scene, character, x, y)` (D-160).
 - **Lectura** (Mythos y la IA): `events_of(scene)`, `subscenes_of(scene)`, `scenes_of(plot)`, `plot_graph(plot)`; `timeline(entity | place | range)`; `what_next(context)`; `stalled_scenes()`, `conflicts(range)`.
 
 ## Otras responsabilidades

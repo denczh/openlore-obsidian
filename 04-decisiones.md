@@ -490,6 +490,7 @@ Reglas:
 *Traza (2026-11-16): el cambio local de `prevalence` se guarda en el registro de características del lugar y vale también para los lugares contenidos.*
 *Traza (2026-11-16): las transgresiones se calculan con `transgressions(scope)`; el DJ puede marcarlas como conocidas en la nota de campaña (D-086).*
 *Traza (2026-12-27): el sorteo de `prevalence` se hace antes de generar al individuo, para que se cumpla la frecuencia; Census propone y Mythos escribe las consecuencias (D-138); el registro de características pasa a llamarse población (D-134).*
+*Traza (2026-12-31): la escala `severity` es común con el vocabulario neutral de Codex (D-150).*
 
 ### D-044 · Epos: aplicación de jugador conectada a Mythos por P2P
 **Contexto.** D-037 define una aplicación de jugador independiente de Mythos, pero no dice cómo se juega con ella durante la sesión, cómo llegan las propuestas al DJ ni cómo se protegen los secretos.
@@ -840,7 +841,7 @@ Reglas:
 - El **evento** es una entidad de Chronicon: el registro atómico de un hecho, con una descripción como contenido principal.
   - Ocurre siempre dentro de una escena. Lo que sucede «fuera de escena» ocurre en una escena fuera de cámara (ilustrativo: el rey muere de una larga enfermedad).
   - **Programado**: viene del guion; ocurre si se da el resultado de su escena que lo incluye (D-079). **Registrado**: lo añade el DJ, también los triviales (ilustrativo: la llegada de los PJs a una ciudad).
-- **El estado del sistema solo cambia a través de eventos.** Escenas y eventos tienen como resultado un cambio de estado (nuevas `intel` en Vigil, relaciones de Nexus, etiquetas dinámicas, objetos que cambian de inventario…), pero los cambios de una escena son los de sus eventos. Chronicon registra el evento y cada servidor guarda el cambio con referencia a él (D-014, D-030, D-034). Excepción: los movimientos y el orden de actuación del tablero referencian la escena y el turno o, sin turnos, la escena y su secuencia, no un evento (D-067, D-106, D-146).
+- **El estado del sistema solo cambia a través de eventos.** Escenas y eventos tienen como resultado un cambio de estado (nuevas `intel` en Vigil, relaciones de Nexus, etiquetas dinámicas, objetos que cambian de inventario…), pero los cambios de una escena son los de sus eventos. Chronicon registra el evento y cada servidor guarda el cambio con referencia a él (D-014, D-030, D-034). Excepción: los movimientos de la escena, en Chronicon, y el orden de actuación, en Codex, referencian la escena y su secuencia, no un evento (D-067, D-106, D-146, D-160).
 - **Condiciones y efectos** de tramas, escenas y eventos se expresan sobre las etiquetas dinámicas (D-030) y el estado de los demás servidores (ilustrativo: la condición es la `tension` de un conflicto; el efecto, cambiarla). Es el mismo patrón que la máquina de estados de Inventarium (D-034). Los efectos de una prueba los declara la escena en su sección **Checks**, según el resultado común (D-151); con DJ humano, siempre los aprueba él (D-068, D-071).
 - Un evento puede activar **agendas eventuales** de Census (D-032), que compiten con la rutina según su prioridad (`insert`) o la sustituyen (`replace`) durante un tiempo (D-082, D-137).
 **Consecuencias.** Los historiales de los demás servidores siguen referenciando solo eventos. Los campos del evento los fija D-064, y los de la escena y las subescenas, D-079. El efecto sobre las agendas lo fija D-082 y el lenguaje común de condiciones y efectos, D-083.
@@ -856,6 +857,7 @@ Reglas:
 *Traza (2026-12-27): una agenda `insert` compite con la rutina según la prioridad de sus franjas (D-137).*
 *Traza (2026-12-29): la excepción del tablero incluye el orden de actuación (D-146).*
 *Traza (2026-12-30): los efectos de un resultado mecánico pasan a ser los de las pruebas de la escena (D-151).*
+*Traza (2026-12-31): la excepción son los movimientos, en la escena de Chronicon, y el orden de actuación, en Codex (D-160).*
 
 ### D-063 · Determinismo narrativo
 **Contexto.** El diseño de Chronicon es central para que una IA pueda actuar de DJ y narrar de forma autónoma. Las tramas tienen que estar bien definidas; los personajes deben actuar según su agenda (Census), pero adaptándola de forma coherente a la secuencia de eventos; y Vigil debe registrar lo que presencian y los secretos que van conociendo. La historia debe contarse de la forma más determinista posible, y el sistema debe cambiar de forma previsible según las acciones de los personajes.
@@ -923,7 +925,7 @@ Chronicon **no fuerza nada, sugiere**: el DJ, humano o IA, decide.
 - **Inventarium**: cada objeto de nivel 2 o 3 enlaza a su único inventario (`inventory`, D-034).
 - **Census**: cada agenda enlaza a su titular (`holder`, D-082, D-137).
 - **Gens**: cada insignia enlaza a su personaje (`holder`, D-125).
-- **Codex**: cada hoja mecánica enlaza a su titular (`holder`, D-154) y cada tablero, a su escena (`scene`, D-072).
+- **Codex**: cada hoja mecánica enlaza a su titular (`holder`, D-154) y cada nota de estado mecánico de la escena, a su escena (`scene`, D-160).
 - La propiedad se llama `container` cuando el contenedor es del mismo tipo; si no, lleva el nombre del contenedor (D-089).
 - La dirección inversa la muestran los *backlinks* y el grafo de Obsidian, y el servidor la calcula al consultar (ilustrativo: `events_of(scene)`, `plot_graph(plot)`), como las relaciones derivadas de Nexus (D-040).
 - Las **aristas del grafo de una trama** viven en las condiciones de cada nodo (ilustrativo: «puede ocurrir si la escena X terminó con el resultado Y»). La trama no guarda la lista de sus nodos: su grafo se calcula. No es causalidad (D-064): es una condición del guion.
@@ -938,6 +940,7 @@ Chronicon **no fuerza nada, sugiere**: el DJ, humano o IA, decide.
 *Traza (2026-12-24): se añaden las insignias de Gens, que enlazan a su personaje (D-125).*
 *Traza (2026-12-27): se añade el lugar que describe una población (D-134).*
 *Traza (2026-12-30): se añaden las hojas mecánicas y los tableros de Codex (D-154).*
+*Traza (2026-12-31): la nota de estado mecánico de la escena sustituye al tablero (D-160).*
 
 ### D-066 · Acción declarada: la IA traduce, Codex resuelve
 **Contexto.** Mythos puede usar IA para resolver las acciones de los jugadores, no solo para apoyar al DJ (D-006). La IA no puede ser fuente de verdad (D-004) y el azar del juego solo entra por Codex (D-063).
@@ -963,7 +966,7 @@ Chronicon **no fuerza nada, sugiere**: el DJ, humano o IA, decide.
 - Codex es **ejecutable**. Por cada sistema de juego tiene un **catálogo de tipos de acción**, cada uno con sus parámetros (declarados con JSON Schema, D-070), precondiciones, fórmula de tirada, fuentes de modificadores, efectos y los datos de otros servidores que necesita (D-142).
 - Herramientas (nombres provisionales): `describe`, `resolve`, `values`, `change`, `who_acts` y `apply` (D-144); el catálogo completo lo fija D-159. `resolve` valida la acción, propone la tirada y la resuelve; los dados vienen de fuera o los tira Codex, si se le pide.
 - **Validación por escena**: si la acción implica un personaje o un objeto que no pertenece a la escena, Codex responde con `problem`, que dice si el DJ puede seguir de todos modos (D-149). Un personaje pertenece a la escena si es participante (D-062); un objeto, si está en el inventario de un participante o del lugar de la escena, lo que se calcula con Inventarium y Nexus (D-034). Codex no los consulta: recibe esos datos en la llamada (D-142).
-- **Tablero virtual**: bajo demanda, Mythos muestra el lugar en un tablero con la posición de los personajes, sobre todo en batallas. El tablero es de Codex: sus reglas pueden ser comunes o propias de cada sistema, con distintas modalidades (ilustrativo: cuadrícula, hexágonos). Se construye a partir del plano del lugar en Pharos, que consulta Mythos (D-142). Las posiciones son estado mecánico de Codex. Su historial solo se añade y cada entrada referencia la escena y el turno, no un evento: es una excepción a D-062, porque un movimiento en el tablero es un detalle mecánico de la escena, no un hecho narrativo. Junto con los eventos de Chronicon, permite reproducir la escena paso a paso.
+- **Tablero virtual**: bajo demanda, la vista muestra el lugar con la posición de los personajes, sobre todo en batallas, a partir del plano de Pharos, que consulta Mythos (D-142). Es cosa de la vista, no de Codex (D-160). Los movimientos los guarda la escena de Chronicon; el orden de actuación y las posiciones propias de un juego, la nota de estado mecánico de la escena de Codex. Ninguno referencia un evento: es una excepción a D-062. Junto con los eventos, permiten reproducir la escena paso a paso.
 - Los modificadores de un objeto o de un personaje son estadísticas de Codex (D-011, D-154).
 - Codex guarda el **estado mecánico mutable** (ilustrativo: puntos de vida, recursos), con historial en el que solo se añade y referencia al evento que causó cada cambio (D-062).
 - Las reglas son deterministas; el azar queda registrado en el evento, en la sección **Rolls** (D-063, D-064).
@@ -976,6 +979,7 @@ Chronicon **no fuerza nada, sugiere**: el DJ, humano o IA, decide.
 *Traza (2026-12-06): en el MVP, el tablero es Foundry VTT: el puente lee los movimientos de los tokens y Mythos los registra como posiciones `x`, `y` en píxeles del plano; no hay turnos ni iniciativa formales y Codex no usa las posiciones para resolver (D-106).*
 *Traza (2026-12-29): nuevas herramientas y ciclo de resolución: `resolve` tira o acepta dados de fuera (D-144); Codex recibe en la llamada los datos de otros servidores (D-142); el orden de actuación lo fija D-146.*
 *Traza (2026-12-30): `problem` en lugar de una respuesta negativa (D-149); tablero sin plano (D-157); catálogo en D-159; las estadísticas ya no se vinculan por Nexus (D-154).*
+*Traza (2026-12-31): el tablero virtual es de la vista; los movimientos van en la escena de Chronicon y el orden y las posiciones propias, en la nota de estado mecánico de la escena (D-160).*
 
 ### D-068 · Resolución de acciones en sesión
 **Contexto.** D-066 y D-067 reparten el trabajo entre la IA y Codex, pero falta el flujo de la sesión y el control del DJ sobre él.
@@ -1100,7 +1104,7 @@ Las llamadas a Codex siguen el ciclo de D-144.
   - las estadísticas que se guardan (D-154), como propiedades planas del frontmatter (D-053), cuyos nombres y tipos declara el paquete como extensión del diccionario (D-089); lo que no sea plano (ilustrativo: una lista de capacidades con sus usos) va en el cuerpo;
   - en la sección **History** del cuerpo, el historial del estado mecánico mutable (puntos de vida, recursos, condiciones), en el que solo se añade y cada entrada referencia su evento (D-067);
   - el enlace a su titular (`holder`): una criatura de Census o un objeto de Inventarium (D-154). Las estadísticas dependen de las reglas del juego; por eso viven en Codex.
-- **Tablero**, una nota por escena (ilustrativo: `codex/boards/<escena>.md`): enlaza su escena (`scene`) y guarda en la sección **Moves** la tabla de movimientos con orden, turno, personaje y posición (`seq`, `turn`, `character`, `x`, `y`). La posición está en metros del plano del lugar (D-099, D-118); `turn` queda vacío si el juego no tiene orden de actuación. Si lo tiene, se guarda también en esta nota (D-146). Las posiciones propias de un juego van en la sección **Positions**, y la nota puede existir sin plano (D-157). Las entradas referencian la escena y el turno o el orden, no un evento (D-067).
+- **Estado mecánico de la escena**, una nota por escena (`codex/scenes/<escena>.md`), solo si el juego tiene orden de actuación o posiciones propias: enlaza su escena (`scene`) y guarda en **Order** el orden de actuación, con el formato que declara el paquete (D-146), y en **Positions** las posiciones propias del juego (D-157). Los movimientos en el plano los guarda la escena de Chronicon (D-160).
 
 **Consecuencias.** La hoja mecánica es la parte de Codex de la hoja de personaje que muestra Epos (D-044); en el MVP no se muestra en la vista, que solo recibe los contadores (D-143). Las notas siguen el formato común (D-053); los nombres de las propiedades dependen de cada paquete de reglas.
 *Traza (2026-11-09): se fijan los nombres de la nota de sistema, el enlace del tablero a su escena y las secciones History y Moves; las estadísticas son una extensión del diccionario (D-089).*
@@ -1111,6 +1115,7 @@ Las llamadas a Codex siguen el ciclo de D-144.
 *Traza (2026-12-22): la posición del tablero pasa a metros del plano; antes, píxeles (D-118).*
 *Traza (2026-12-29): la nota de tablero guarda el orden de actuación (D-146); la hoja no se copia en Foundry (D-143).*
 *Traza (2026-12-30): `rules_packages` (D-147); la hoja enlaza a su titular con `holder`, no por Nexus (D-154); Positions y tablero sin plano (D-157).*
+*Traza (2026-12-31): la nota de tablero se sustituye por la nota de estado mecánico de la escena; los movimientos pasan a la escena de Chronicon (D-160).*
 
 ### D-073 · Primeros sistemas: Daggerheart y Year Zero Engine
 **Contexto.** D-067 dejó abierto qué sistema soporta Codex primero. El sistema elegido condiciona el primer paquete de reglas y las primitivas del núcleo (D-071).
@@ -1299,7 +1304,7 @@ Las llamadas a Codex siguen el ciclo de D-144.
   - Operan sobre **consultas de solo lectura** que expone cada servidor (ilustrativo: `chronicon.outcome([[escena]]) == decree_refused`, `chronicon.occurred([[evento]])`, `nexus.label([[relación]], tension) >= hostile`, `vigil.knows([[personaje]], [[intel]])`, `inventarium.state([[cofre]]) == open`, `now >= 41000`).
   - Se combinan con `and`, `or` y `not`.
 - **Efectos**: no son expresiones, sino **llamadas declaradas a las herramientas de escritura** de cada servidor, con sus argumentos (ilustrativo: `nexus.set_label([[relación]], tension, hostile)`, `vigil.grant_knowledge([[intel]], scene.attended, witnessed)`, `inventarium.move([[copa]], [[inventario]])`, `census.activate_agenda([[asedio]], replace, until_event: [[fin_del_asedio]])`). El catálogo de efectos es el de las herramientas MCP de escritura. Mythos los aplica mediante un evento; la IA nunca escribe (D-062, D-078).
-- **Referencias de contexto** (ilustrativo: `scene.attended`, `event.when`, `now`, `member` en las invariantes de Cultus, D-043; `actor`, quien provoca una transición de Inventarium o, para el enrutador de Pharos, quien viaja, D-095, D-123), para que un efecto se refiera, por ejemplo, a los asistentes de la escena sin enumerarlos.
+- **Referencias de contexto** (ilustrativo: `scene.attended`, `event.when`, `now`, `member` en las invariantes de Cultus, D-043; `actor`, quien provoca una transición de Inventarium, quien viaja para el enrutador de Pharos o quien intenta una prueba de la escena, el `actor` de la acción, D-095, D-123, D-151), para que un efecto se refiera, por ejemplo, a los asistentes de la escena sin enumerarlos.
 - **En la nota** (D-053), cada condición o efecto ocupa una línea de su sección, con enlaces de Obsidian para el grafo y los *backlinks*. Una línea que el servidor no sabe leer se trata como una **nota para el DJ** y no se evalúa; la validación avisa, sin bloquear.
 **Consecuencias.** Precisa D-071: su lenguaje de expresiones deja de ser solo de Codex. Las máquinas de estados de Inventarium (D-034) y los modificadores de agenda (D-082) usan este lenguaje. El catálogo de Chronicon lo fija D-084; el de Vigil, D-088; el de Cultus, D-090, y el de Nexus, D-091. El de Pharos lo fija D-102; el de Inventarium, D-124; el de Gens, D-131; el de Census, D-141, y el de Codex, D-159. Queda abierta la comparación de etiquetas ordinales, que depende de la jerarquía de etiquetas (D-029, D-030). El `constrains` de Cultus, que necesitaba contar elementos, lo resuelve D-043 con `nexus.count`.
 *Traza (2026-11-08): el catálogo de Chronicon lo fija D-084.*
@@ -1313,6 +1318,7 @@ Las llamadas a Codex siguen el ciclo de D-144.
 *Traza (2026-12-25): el catálogo de Gens lo fija D-131.*
 *Traza (2026-12-27): el catálogo de Census lo fija D-141; en el ejemplo, `until` pasa a `until_event` (D-137).*
 *Traza (2026-12-30): el catálogo de Codex lo fija D-159.*
+*Traza (2026-12-31): `actor` es también quien intenta una prueba (D-151).*
 
 ### D-084 · Catálogo MCP de Chronicon
 **Contexto.** D-083 dejó abierto el catálogo de consultas y herramientas de cada servidor para el lenguaje común, empezando por Chronicon.
@@ -1330,7 +1336,8 @@ Las llamadas a Codex siguen el ciclo de D-144.
 - **Herramientas de operación**, para Mythos y el DJ, no usables como efectos:
   - crear y editar: `create_plot`, `create_scene`, `create_event`, `record_event` (un evento `registered` en la escena en curso, D-079);
   - jugar una escena: `start_scene`, `end_scene(scene, outcome)`, `join_subscene(scene, character)` y `reabsorb(subscene)` (D-079);
-  - tiempo y sesión: `advance_time(to)`, `start_session`, `end_session` (D-060).
+  - tiempo y sesión: `advance_time(to)`, `start_session`, `end_session` (D-060);
+  - movimientos: `record_move(scene, character, x, y)`, que añade una línea a **Moves** de la escena, sin evento (D-062, D-160).
 - **Consultas de lectura**, para Mythos y la IA, no usables en condiciones:
   - estructura: `events_of(scene)`, `subscenes_of(scene)`, `scenes_of(plot)`, `plot_graph(plot)` (D-065);
   - cronología: `timeline(entity | place | range)`;
@@ -1338,6 +1345,7 @@ Las llamadas a Codex siguen el ciclo de D-144.
   - avisos: `stalled_scenes()`, las escenas del guion que ya no pueden activarse (D-063), y `conflicts(range)`, los conflictos entre tramas y su resolución (D-081).
 **Consecuencias.** Las demás consultas que necesiten las escenas se añadirán cuando aparezcan. La IA solo recibe las consultas de solo lectura (D-078).
 *Traza (2026-12-30): se añade `chronicon.check` (D-151).*
+*Traza (2026-12-31): se añade `record_move` (D-160).*
 
 ### D-085 · Encuentros por agenda
 **Contexto.** D-012 asigna a Chronicon los encuentros aleatorios configurables, y la arquitectura dejaba abierto si implican que aparezcan PNJ de la nada. Con agendas y reubicación por la ruta de Pharos (D-082), muchos encuentros pueden deducirse sin azar.
@@ -1432,7 +1440,7 @@ Las llamadas a Codex siguen el ciclo de D-144.
   - `labels`: las etiquetas estáticas (D-030). Las dinámicas van en el cuerpo: su valor vigente, en la sección **Labels**; sus cambios, en **History**.
   - `kind`: subtipo dentro de una enumeración cerrada que fija Openlore (trama, relación de Nexus, agenda, personaje). `type` se reserva para el vocabulario libre de subtipo: el tipo de relación de Nexus (D-014), el tipo de lugar y de área de Pharos (D-093) y el tipo de insignia de Gens, cuyos valores fija Openlore en el MVP (D-036).
   - No hay propiedad de tipo de entidad: se deduce de la ruta de la nota.
-- **Subcarpetas.** Como el `id` es la ruta (D-053), mover una nota cambia su `id` y rompe los enlaces. Por eso las subcarpetas de un servidor solo se basan en el **tipo de entidad**, que no cambia, y nunca en propiedades editables (tipo de relación, clase, estado). Nexus: `nexus/relations/`, plana, con todas las relaciones, y `nexus/types/`, con las plantillas de tipo (D-040). Pharos: `pharos/places/`, `pharos/connections/` y `pharos/areas/` (D-093). Inventarium: `inventarium/inventories/`, con los inventarios y sus líneas de nivel 1, e `inventarium/objects/`, con los objetos de nivel 2 y 3. Census: `census/characteristics/`, `census/households/`, `census/populations/`, `census/roles/`, `census/creatures/` y `census/agendas/` (D-132). Vigil: sin subcarpetas, porque solo tiene un tipo de entidad. Gens: `gens/characters/` y `gens/badges/<personaje>/`; la carpeta por personaje es una excepción, segura porque una insignia nunca cambia de personaje (D-125). Codex: `codex/sheets/`, plana, y `codex/boards/`, con las notas de sistema y de reglas de la campaña en `codex/` (D-154). Semillas: `seminarium/<rama>/` y `seminarium/<rama>/<semilla>/`, porque sus códigos no cambian (D-110).
+- **Subcarpetas.** Como el `id` es la ruta (D-053), mover una nota cambia su `id` y rompe los enlaces. Por eso las subcarpetas de un servidor solo se basan en el **tipo de entidad**, que no cambia, y nunca en propiedades editables (tipo de relación, clase, estado). Nexus: `nexus/relations/`, plana, con todas las relaciones, y `nexus/types/`, con las plantillas de tipo (D-040). Pharos: `pharos/places/`, `pharos/connections/` y `pharos/areas/` (D-093). Inventarium: `inventarium/inventories/`, con los inventarios y sus líneas de nivel 1, e `inventarium/objects/`, con los objetos de nivel 2 y 3. Census: `census/characteristics/`, `census/households/`, `census/populations/`, `census/roles/`, `census/creatures/` y `census/agendas/` (D-132). Vigil: sin subcarpetas, porque solo tiene un tipo de entidad. Gens: `gens/characters/` y `gens/badges/<personaje>/`; la carpeta por personaje es una excepción, segura porque una insignia nunca cambia de personaje (D-125). Codex: `codex/sheets/`, plana, y `codex/scenes/`, con las notas de sistema y de reglas de la campaña en `codex/` (D-154). Semillas: `seminarium/<rama>/` y `seminarium/<rama>/<semilla>/`, porque sus códigos no cambian (D-110).
 - **Referencias**: `parent` es solo derivación (D-051). La referencia de pertenencia (D-065) se llama `container` cuando el contenedor es del mismo tipo (lugar, escena, trama); si no, lleva el nombre del contenedor: `scene`, `plot`, `inventory` y `holder`.
 - **Cuerpo**: el título (`#`) es el nombre real; la descripción es el texto entre el título y la primera sección. Las secciones son de nivel `##`, con encabezado fijo en inglés, en tipo oración (solo la primera letra en mayúscula), con letras ASCII y espacios. Las tablas usan como columnas nombres del diccionario. Las condiciones, los efectos y los resultados van en listas, una línea por elemento (D-083), igual que las pruebas (D-151), los perfiles (D-152) y el registro de Rolls (D-156). Toda nota con historial tiene una sola sección **History**: una tabla con `event` y `change`, cuyo momento es el del evento (D-088).
 - La tabla completa del núcleo, los valores de las enumeraciones y los encabezados de cada tipo de entidad están en `06-diccionario.md`, que forma parte del contrato de los servidores.
@@ -1447,6 +1455,7 @@ Las llamadas a Codex siguen el ciclo de D-144.
 *Traza (2026-12-25): `kind` vale también para el personaje de Gens (D-127).*
 *Traza (2026-12-27): se fijan las subcarpetas de Census, los roles como propiedad y las características en el cuerpo (D-132).*
 *Traza (2026-12-30): carpetas de Codex (D-154); los nombres de los paquetes se comparan al asociarlos (D-147); listas de Checks, Profile y Rolls.*
+*Traza (2026-12-31): `codex/boards/` pasa a `codex/scenes/` (D-160).*
 
 ### D-090 · Catálogo MCP de Cultus
 **Contexto.** D-083 dejó abierto el catálogo de consultas y herramientas de cada servidor; D-084 y D-088 fijaron los de Chronicon y Vigil. Las decisiones de Cultus mencionaban herramientas sueltas (D-043, D-048, D-049, D-051), y D-076 decía que el generador de nombres usa la IA internamente, aunque la IA vive en Mythos (D-066, D-077).
@@ -1727,14 +1736,15 @@ Las llamadas a Codex siguen el ciclo de D-144. La acción termina en un solo eve
 **Contexto.** D-067 hace del tablero algo de Codex, construido a partir del plano de Pharos y con turnos que propone Codex. En el MVP, el tablero es Foundry VTT (D-101) y el puente puede leerlo (D-104).
 **Decisión.**
 - Los tokens se mueven en Foundry, tanto los de los jugadores como los del DJ.
-- El puente lee los movimientos de los tokens cuyo actor tiene `id` de Openlore (D-104). Mythos los registra automáticamente en la sección **Moves** de la nota de tablero de la escena en curso (D-072), sin intervención del DJ, como los cambios de los contadores (D-103). Los tokens sin `id` se ignoran.
+- El puente lee los movimientos de los tokens cuyo actor tiene `id` de Openlore (D-104). Mythos los registra automáticamente en la sección **Moves** de la escena en curso de Chronicon (D-160), sin intervención del DJ, como los cambios de los contadores (D-103). Los tokens sin `id` se ignoran.
 - Una posición es `x`, `y` en metros del plano del lugar de la escena de juego (D-099). Traducirla desde y hacia la escena de Foundry es cosa de Opsis (D-118).
-- **Orden de actuación**: si el juego lo tiene, lo lleva Codex y lo gestiona el DJ desde Mythos, también en el MVP (D-146). Las entradas de Moves llevan su secuencia dentro de la escena (`seq`); `turn` queda vacío si no hay orden.
+- **Orden de actuación**: si el juego lo tiene, lo lleva Codex y lo gestiona el DJ desde Mythos, también en el MVP (D-146). Las entradas de Moves llevan su secuencia dentro de la escena (`seq`); el orden se guarda en la nota de estado mecánico de la escena de Codex (D-160).
 - Codex **nunca usa las posiciones del plano para resolver**. Puede usar las propias de un juego, si el paquete las declara (D-157). En el prototipo no las hay y el alcance lo decide el DJ.
 **Consecuencias.** D-067 y D-072 se aplican al MVP con estos cambios. Las modalidades del tablero quedan fuera del MVP.
 *Traza (2026-12-22): la posición pasa a metros del plano; la traducción a Foundry es de Opsis (D-118).*
 *Traza (2026-12-29): el orden de actuación entra en el MVP si el juego lo tiene (D-146); antes no había turnos ni iniciativa.*
 *Traza (2026-12-30): se distinguen las posiciones del plano de las propias de un juego (D-157).*
+*Traza (2026-12-31): los movimientos se registran en la escena de Chronicon, sin `turn` (D-160).*
 
 ### D-107 · Correspondencia entre Codex y los sistemas de Foundry VTT
 *Sustituida por D-114.*
@@ -1796,11 +1806,12 @@ Las llamadas a Codex siguen el ciclo de D-144. La acción termina en un solo eve
 - **Mezcla de niveles**: los hijos sin forma van en una bandeja al borde del plano, con sus conexiones en línea discontinua. En el grafo, los hijos con plano llevan una marca y se entra en su plano con doble clic. Unas migas de pan muestran la cadena de contenedores.
 - **Muros**: sus tramos, con sus aberturas (D-119).
 - **Conexiones**: con Path, su trazado. Sin él y con forma en los dos extremos, una recta discontinua entre sus centros. En otro caso, solo en el grafo.
-- **Personajes**, según el nivel: en Topological, una marca sobre el nodo de su lugar; en Schematic, en el punto de su ubicación (D-121) o, si no lo tiene, en la chincheta o en el centro de la forma del lugar, o en su `x`, `y` si la escena tiene tablero de Codex (D-106); en tránsito, sobre el trazado o la arista de la conexión, en la proporción del tiempo transcurrido sobre la duración de Travel. Los PJ, por su relación de ubicación (D-112); los PNJ, por su posición calculada (D-032), salvo que tengan una ubicación vigente (D-121).
+- **Personajes**, según el nivel: en Topological, una marca sobre el nodo de su lugar; en Schematic, en el punto de su ubicación (D-121) o, si no lo tiene, en la chincheta o en el centro de la forma del lugar, o en su última `x`, `y` de **Moves** si la escena los tiene (D-106, D-160); en tránsito, sobre el trazado o la arista de la conexión, en la proporción del tiempo transcurrido sobre la duración de Travel. Los PJ, por su relación de ubicación (D-112); los PNJ, por su posición calculada (D-032), salvo que tengan una ubicación vigente (D-121).
 - **Interacción**: clic en un elemento abre su nota en una pestaña nueva.
 **Consecuencias.** Corrige D-099 (colocación de planos) y D-102 (lectura de geometría). Si se abandona la vista, la colocación queda como dato sin uso hasta el visor propio de Mythos.
 *Traza (2026-12-22): la vista dibuja también los muros (D-119).*
 *Traza (2026-12-23): los personajes se dibujan en el punto de su ubicación, si lo tiene (D-121).*
+*Traza (2026-12-31): las posiciones durante la escena salen de Moves de la escena de Chronicon (D-160).*
 
 ### D-112 · Posición de los PJ: relación de ubicación en Nexus
 **Contexto.** La posición de un PNJ se calcula a partir de su agenda y no es canónica (D-032); la de un PJ no estaba modelada.
@@ -1808,12 +1819,13 @@ Las llamadas a Codex siguen el ciclo de D-144. La acción termina en un solo eve
 - Cada PJ tiene una relación estructural de Nexus de tipo `location` (nombre provisional), con las posiciones `occupant` (el personaje) y `reference` (el lugar u otra referencia, D-121).
 - Moverse es dar de baja el lugar y dar de alta el nuevo, mediante un evento (D-062). El historial de la relación es el recorrido del personaje.
 - En tránsito, el participante en `reference` es la conexión (D-094). La posición sobre ella se calcula con el momento de salida y la duración de Travel; no se guarda.
-- Dentro de una escena con tablero, la posición fina es la `x`, `y` del tablero de Codex (D-106). La relación da el lugar y la posición inicial y, al terminar la escena, se actualiza con la última (D-121).
+- Durante una escena, la posición fina es la última `x`, `y` de **Moves** de la escena (D-106, D-160). La relación da el lugar y la posición inicial y, al terminar la escena, se actualiza con la última (D-121).
 - Un grupo que viaja junto: una relación por PJ, movidas por el mismo evento.
 - `location` es una plantilla de tipo de serie que Mythos copia al crear la saga, como las de parentesco (D-092).
 - Un PNJ solo la tiene si el DJ fija su posición; si no, se calcula (D-032, D-121).
 **Consecuencias.** Precisa D-032. D-121 extiende la relación a objetos, inventarios y PNJ, y añade la posición precisa.
 *Traza (2026-12-23): la posición `place` pasa a llamarse `reference`; se resuelve el caso del PNJ cuya posición fija el DJ; la relación se actualiza al terminar una escena con tablero (D-121).*
+*Traza (2026-12-31): la posición fina durante la escena está en Moves de la escena de Chronicon (D-160).*
 
 ### D-113 · Opsis: sistema de juego propio para Foundry VTT
 **Contexto.** D-103, D-104 y D-107 suponen un sistema de Foundry VTT de terceros para cada juego (para Daggerheart, el de Foundryborne). Adaptarse a él obliga a separar los valores que calcula el sistema, desactivar sus automatismos y validar sus campos, y deja el puente con Mythos atado al modelo y al ritmo de otros.
@@ -1940,7 +1952,7 @@ Ilustrativo:
 - **Cadena**: el lugar se calcula siguiendo las referencias, sin ciclos. Lo ubicado respecto a algo se mueve con ello.
 - **Inventarios**: `inventory` sigue siendo obligatorio (D-034). El inventario se ubica con `location`; la del objeto es opcional y solo precisa. Sin ella, el objeto está donde su inventario. Al cambiar de inventario, el mismo evento cierra o cambia su ubicación. Si se contradicen, la validación avisa, sin bloquear.
 - **PNJ**: su posición se calcula por su agenda o, sin ella, por su residencia (D-032, D-136), salvo que tenga una ubicación vigente, que prevalece. Al cerrarla, vuelve el cálculo desde ese lugar.
-- **Tablero**: durante la escena manda el tablero (D-106). La ubicación da la posición inicial y, al terminar, un evento la actualiza con la última.
+- **Escena**: durante la escena mandan los movimientos de su sección **Moves** (D-106, D-160). La ubicación da la posición inicial y, al terminar, un evento la actualiza con la última.
 - **Reparto**: Nexus guarda; Pharos calcula el lugar y el punto en el plano. Lo ubicado respecto a un objeto toma el punto de ese objeto. Sin coordenadas, se usa el centro del lugar.
 - Catálogo, nombres provisionales: `nexus.locate(occupant, reference, spot?)`, como efecto, que mueve o crea la relación; `pharos.position(entity)` y `pharos.occupants(place)`, de lectura.
 
@@ -1953,6 +1965,7 @@ Ilustrativo, una antorcha cuya referencia es una sala:
 
 **Consecuencias.** Corrige D-032, D-091, D-093, D-099, D-102, D-111, D-112 y D-119, que añade `name` a los tramos. Dónde está algo no dice de quién es: la posesión es otra relación.
 *Traza (2026-12-27): un PNJ sin agenda ni ubicación está en su residencia (D-136).*
+*Traza (2026-12-31): durante la escena mandan los movimientos de la escena de Chronicon (D-160).*
 
 ### D-122 · Luz
 **Contexto.** D-099 dejó las luces solo en Foundry hasta modelar las fuentes de luz, y D-098 dejó `light` fuera del MVP.
@@ -2439,13 +2452,14 @@ Contuvo el asalto hasta que cruzó el último refugiado.
 **Contexto.** D-106 dejaba los turnos fuera del MVP, pero cada juego trae su orden, y algunos, sus propias posiciones.
 **Decisión.**
 - Cada paquete decide si hay orden de actuación. `who_acts` devuelve quién puede actuar o que no hay orden. El DJ lo gestiona desde Mythos y puede saltárselo.
-- El orden se guarda en la nota de tablero, sin evento. Su coste mecánico, si lo hay, sí va en un evento.
+- El orden se guarda en la sección **Order** de la nota de estado mecánico de la escena (D-160), sin evento. Su coste mecánico, si lo hay, sí va en un evento.
 - Si el orden necesita azar que no son dados (ilustrativo: cartas), lo resuelve Codex.
 - Mover un token no cambia el estado mecánico. Las posiciones propias de un juego (ilustrativo: zonas) son estado de Codex y las cambia el DJ (D-157).
 - La vista puede no representar nada de esto.
 
 **Consecuencias.** Corrige D-062, D-072 y D-106. Las posiciones propias de un juego no entran en el prototipo.
 *Traza (2026-12-30): las posiciones propias de un juego las fija D-157.*
+*Traza (2026-12-31): el orden va en la nota de estado mecánico de la escena (D-160).*
 
 
 ### D-147 · Capas y paquetes de reglas
@@ -2514,12 +2528,13 @@ Contuvo el asalto hasta que cruzó el último refugiado.
 - Una intención nombra lo que se busca, nunca la época ni la herramienta.
 - La traducción va de la intención al juego. La hoja no guarda valores de intenciones.
 - El paquete puede responder que su juego no lo tiene; entonces resuelve el DJ. Si caben varias traducciones, elige el DJ.
-- **Dificultad**: `easy`, `moderate`, `hard`, `very_hard`, `extreme`. **Gravedad**: `light`, `serious`, `severe`.
+- **Dificultad**: `easy`, `moderate`, `hard`, `very_hard`, `extreme`. **Gravedad** (`severity`): `mild`, `serious` y `severe`, de la escala común `severity`, que comparte con Cultus (D-043), sin `none`.
 - También son cerradas las listas de naturaleza del daño, alcance, objetivo, frecuencia e impedimentos.
 - Openlore puede añadir palabras en versiones posteriores sin romper los paquetes, porque caen en su familia.
 - Las listas están en `06-diccionario.md`.
 
 **Consecuencias.** Resuelve lo que dejaba abierto D-144. Queda pendiente contrastar las intenciones con más juegos.
+*Traza (2026-12-31): la gravedad usa la escala común `severity` (D-043); `light` pasa a `mild`, para no confundirlo con la etiqueta `light` (D-122).*
 
 
 ### D-151 · Pruebas de la escena y resultado común
@@ -2527,6 +2542,7 @@ Contuvo el asalto hasta que cruzó el último refugiado.
 **Decisión.**
 - Una **prueba** (`check`) es algo que se puede lograr en una escena. Va en la sección **Checks**, que sustituye a **Mechanical effects**: su nombre, libre; sus intenciones sugeridas; `against` (un oponente) o `difficulty`, y los efectos de `success`, `failure`, `benefit` y `cost`.
 - Las intenciones son sugerencias: el DJ puede asignar a la prueba cualquier acción, o darla por superada sin tirar.
+- En los efectos, `actor` es quien intenta la prueba; no incluye a los participantes que ayudan (D-083, D-144).
 - **Resultado común**: `success` o `failure`, con un **matiz** opcional e independiente, `benefit` o `cost`.
 - Lo que la trama necesita depende solo de `success` o `failure`, porque puede haber juegos que nunca den matices. La validación avisa si no es así.
 - El paso de la acción dice a qué prueba responde (`check`, D-070). El resultado lo guarda Chronicon en el evento (D-156). Otras escenas lo consultan con `chronicon.check(scene, name)`. Si se intenta varias veces, vale el último.
@@ -2537,10 +2553,11 @@ Contuvo el asalto hasta que cruzó el último refugiado.
 - detect_lie: read_person, intimidate | against: [[gens/characters/ladron]]
   - success: vigil.grant_knowledge([[vigil/coartada_falsa]], actor, deduced)
 - cross_the_river: move | difficulty: hard
-  - failure: codex.harm(actor, light)
+  - failure: codex.harm(actor, mild)
 ```
 
 **Consecuencias.** Corrige D-062, D-068, D-070, D-071, D-079, D-084 y D-144.
+*Traza (2026-12-31): la gravedad del ejemplo pasa a `mild` (D-150); en los efectos, `actor` es quien intenta la prueba (D-083).*
 
 
 ### D-152 · Perfil neutral de las entidades
@@ -2574,7 +2591,7 @@ Contuvo el asalto hasta que cruzó el último refugiado.
 **Contexto.** D-072 vinculaba la hoja con su entidad mediante Nexus. Codex no puede consultar Nexus (D-142), y esas relaciones harían que Nexus dependiera del juego.
 **Decisión.**
 - **Vínculo**: la hoja enlaza a su titular con `holder` (D-065): una criatura de Census o un objeto de Inventarium, nunca la nota de Gens. Al poner el foco, la hoja no cambia.
-- **Carpetas**: `codex/system.md`, `codex/house_rules.md`, `codex/sheets/`, plana, y `codex/boards/`. El tipo de hoja va en `sheet_type`, con los valores del paquete.
+- **Carpetas**: `codex/system.md`, `codex/house_rules.md`, `codex/sheets/`, plana, y `codex/scenes/`, con el estado mecánico de cada escena (D-160). El tipo de hoja va en `sheet_type`, con los valores del paquete.
 - **Valores**, que declara el paquete: `base` (cambia al mejorar), `current` (cambia en juego, con mínimo y máximo) y `derived` (se calcula y nunca se guarda).
 - **Modificadores**: a qué valor afectan, cuánto, de dónde vienen y cuándo. `values` devuelve el total y su desglose.
 - **Active effects** (`effect` · `event`): las condiciones mecánicas vigentes. Las que son consecuencia de un valor se calculan y no se guardan.
@@ -2585,6 +2602,7 @@ Contuvo el asalto hasta que cruzó el último refugiado.
 - **History**: el valor anterior y el nuevo de cada cambio, con su evento.
 
 **Consecuencias.** Corrige D-011, D-014, D-039, D-067, D-072, D-104 y D-115. Queda para después que Codex escriba una copia de consulta de las estadísticas, y las hojas de objetos.
+*Traza (2026-12-31): `codex/boards/` pasa a `codex/scenes/` (D-160).*
 
 
 ### D-155 · Mejorar la hoja, insignias y trasfondo
@@ -2611,19 +2629,21 @@ Contuvo el asalto hasta que cruzó el último refugiado.
   - `check`: la prueba y su `result`, con el matiz.
   - `override`: lo que fija el DJ a mano.
 - La redacta Codex, salvo `origin`, que añade Mythos. Chronicon solo entiende `check`.
+- Los personajes van con el `id` de su entrada de Census (`same_being`, D-128, D-149), en `step` y en `by`.
 - Una prueba superada sin tirar lleva solo `override` y `check`.
 
 ```markdown
 ## Rolls
 - rules: daggerheart@1.0.0
-- step 1: action_roll | actor: [[gens/characters/orrik_de_issardi]] | difficulty: 14
-  - roll: hope 9, fear 4 | by: [[gens/characters/orrik_de_issardi]] | origin: view
+- step 1: action_roll | actor: [[census/creatures/orrik_de_issardi]] | difficulty: 14
+  - roll: hope 9, fear 4 | by: [[census/creatures/orrik_de_issardi]] | origin: view
   - modifiers: instinct +1
   - game_result: 14, éxito con Esperanza
   - check: detect_lie | result: success
 ```
 
 **Consecuencias.** Corrige D-064, D-070, D-071 y D-089. Excepción a la regla de las tablas: es una lista con propiedades, como States o Transitions.
+*Traza (2026-12-31): en Rolls, los personajes van con el `id` de Census.*
 
 
 ### D-157 · Entorno y posiciones
@@ -2632,10 +2652,11 @@ Contuvo el asalto hasta que cruzó el último refugiado.
 - Un paquete solo lee **etiquetas reservadas** de Pharos: `light`, `condition` y `access`. Las demás son de cada saga.
 - Cada modificador del entorno declara la etiqueta, a qué intenciones afecta y qué hace. Se lee del lugar del actor o, si no se sabe, del de la escena. El DJ puede quitarlo.
 - **Posición en el plano** (`x`, `y`): Codex nunca la usa para resolver.
-- **Posición propia del juego** (ilustrativo: una zona): la declara el paquete, la cambia el DJ y Codex puede usarla. Va en la sección **Positions** de la nota de tablero.
-- **Sin plano**, la nota de tablero puede existir solo con el orden de actuación y las posiciones propias. La vista no muestra nada.
+- **Posición propia del juego** (ilustrativo: una zona): la declara el paquete, la cambia el DJ y Codex puede usarla. Va en la sección **Positions** de la nota de estado mecánico de la escena (D-160).
+- **Sin plano**, la escena no tiene movimientos, y la nota de estado mecánico de la escena puede existir con el orden de actuación y las posiciones propias. La vista no muestra nada.
 
 **Consecuencias.** Corrige D-071, D-072 y D-106. Fuera del prototipo: los modificadores del entorno, porque en el SRD de Daggerheart no se ha encontrado una regla general de luz, y las posiciones propias. Para después: que un lugar declare qué intenciones dificulta.
+*Traza (2026-12-31): Positions va en la nota de estado mecánico de la escena (D-160).*
 
 
 ### D-158 · Daggerheart en el prototipo y distribución de paquetes
@@ -2665,9 +2686,24 @@ Contuvo el asalto hasta que cruzó el último refugiado.
 - **Operación**, para Mythos y el DJ:
   - Resolver: `resolve`, `change`, `apply(event, changes)` y `roll(dice)`.
   - Hojas: `create_sheet` y `suggest_sheet(entity)`.
-  - Tablero: `record_move` y `set_order`.
+  - Orden de actuación: `set_order`. Los movimientos los registra Chronicon (`record_move`, D-160).
   - Paquetes: `install_package`, `set_packages` y `validate`.
 - **Lectura**, para Mythos y la IA: `describe`, `values(entity)`, `sheet(entity)`, `history(entity)`, `who_acts(scene)`, `translate(check)` (qué acciones sirven para una prueba) y `coverage()` (qué parte del vocabulario cubre la pila).
-- Toda escritura cita su evento, salvo el tablero (D-062). La IA solo recibe las de lectura (D-078).
+- Toda escritura cita su evento, salvo el orden de actuación (D-062). La IA solo recibe las de lectura (D-078).
 
 **Consecuencias.** Cierra el catálogo que dejaba abierto D-083 y, con él, el diseño de Codex para el MVP.
+*Traza (2026-12-31): `record_move` pasa a Chronicon (D-160).*
+
+
+### D-160 · Movimientos en la escena y estado mecánico de la escena
+**Contexto.** La nota de tablero de Codex (D-072) mezclaba las posiciones en el plano, que no dependen de las reglas y que Codex nunca usa (D-157), con el orden de actuación y las posiciones propias de un juego. El mapa es de Pharos.
+**Decisión.**
+- El mapa de una escena es el plano de su lugar en Pharos (D-099). Codex no crea ni transforma mapas.
+- **Movimientos**: los guarda la escena de Chronicon, en la sección **Moves** (`seq` · `character` · `x` · `y`, en metros del plano del lugar). Son la excepción de D-062: cada entrada referencia la escena y su secuencia, no un evento. Mythos los registra desde la vista (D-106) con `record_move`. Codex no los lee.
+- **Estado mecánico de la escena**: una nota de Codex por escena (`codex/scenes/<escena>.md`), con `scene`. Solo existe si el juego tiene orden de actuación o posiciones propias. Guarda:
+  - **Order**: el orden de actuación, con el formato que declara el paquete, sin evento (D-146);
+  - **Positions** (`character` · `game_position`): las posiciones propias del juego (D-157).
+- Al terminar la escena, un evento actualiza la ubicación con la última posición de **Moves** (D-121).
+- «Tablero virtual» queda como término de la vista, no como entidad de Codex.
+
+**Consecuencias.** Corrige D-062, D-065, D-067, D-072, D-084, D-106, D-112, D-121, D-146, D-154, D-157 y D-159. `record_move` pasa del catálogo de Codex al de Chronicon como herramienta de operación; Codex conserva `set_order`. Moves pierde `turn`: el turno es del juego y queda en Codex.
