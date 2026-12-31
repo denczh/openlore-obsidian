@@ -96,7 +96,7 @@ El rey agoniza sin haber proclamado heredero. La regente y el príncipe se dispu
 - **Mínimo**: `id` y nombre real; descripción (cuerpo); `status` (como el evento); `when` (normalmente `when_from`/`when_to`); `where` (uno o varios lugares); `plot` (una sola trama; sin ella, tronco principal).
 - **Opcionales**: `container`, `participants`, `attended`, `outcome`, `phase` (`setup`, `development`, `climax`, `resolution`), `session`.
 - **Cuerpo**: descripción y secciones **Participants** (`attendance`, `match`, `condition`, `if_missing`), **Conditions** (cuándo se activa; aquí están las aristas del grafo), **Outcomes** (resultados con nombre, los eventos programados que ocurren con cada uno y el resultado por defecto) y **Checks** (D-151) y **Moves** (`seq`, `character`, `x`, `y`, en metros del plano; D-160).
-- Sin **Rolls** y sin efectos propios: el estado lo cambian sus eventos.
+- Sin resultados de pruebas y sin efectos propios: el estado lo cambian sus eventos.
 
 Ejemplo ilustrativo (nombres inventados; propiedades según el diccionario, D-089):
 
@@ -156,7 +156,7 @@ El rey, ya enfermo, recibe en audiencia. La regente intenta que firme un decreto
 
 - **Mínimo**: `id` y nombre real; descripción (cuerpo); `status` (`planned` en el guion; `occurred` o `registered` en la crónica; `cancelled`); `scene` (obligatorio).
 - **Hereda de su escena** el momento, el lugar, la sesión y la trama. **Opcionales** para sobrescribirlos: `when` (dentro del intervalo de la escena) y `where` (dentro o fuera del espacio de la escena; ilustrativo: una habitación contigua).
-- **Cuerpo**: descripción y secciones **Declaration** (narración del jugador, D-068), **Circumstances** (D-068), **Effects** y **Rolls**, una lista que redacta Codex y de la que Chronicon solo entiende el resultado de las pruebas (D-156). En una acción resuelta en sesión, la descripción es la narración del resultado, si el DJ la ha registrado.
+- **Cuerpo**: descripción y secciones **Declaration** (narración del jugador, D-068), **Circumstances** (D-068), **Effects** y **Check results** (`check`, `result`, `nuance`): el resultado común de las pruebas. El registro mecánico de la resolución lo guarda Codex, enlazado al evento (D-165). En una acción resuelta en sesión, la descripción es la narración del resultado, si el DJ la ha registrado.
 - Sin condiciones propias, sin participantes ni tramas, sin campo de causas (si hace falta, en la descripción) y sin `status` de propuesta (la propuesta es la rama, D-059).
 
 Ejemplo ilustrativo:
@@ -188,7 +188,7 @@ El rey muere de su larga enfermedad.
 ## Condiciones, efectos y determinismo (D-062, D-063)
 
 - **Lenguaje común** (D-083): las condiciones son expresiones booleanas en el lenguaje de Codex extendido, sobre consultas de solo lectura de cada servidor (ilustrativo: `chronicon.outcome([[escena]]) == decree_refused`, `nexus.label([[relación]], tension) >= hostile`), combinadas con `and`, `or` y `not`. Los efectos son llamadas declaradas a las herramientas de escritura de cada servidor (ilustrativo: `vigil.grant_knowledge([[intel]], scene.attended, witnessed)`). Referencias de contexto: `scene.attended`, `event.when`, `now`. Una línea por condición o efecto; una línea ilegible es una nota para el DJ.
-- Condiciones evaluables, no prosa; efectos declarados en el guion o, en las acciones no previstas, decididos por el DJ, o por la IA en el juego desatendido (D-068); el azar del juego, solo con tiradas de Codex registradas en el evento (D-063).
+- Condiciones evaluables, no prosa; efectos declarados en el guion o, en las acciones no previstas, decididos por el DJ, o por la IA en el juego desatendido (D-068); el azar del juego, solo con tiradas de Codex registradas, enlazadas al evento (D-063).
 - Testigos: un efecto `grant_knowledge` declarado por el autor para los presentes; Vigil no deduce (D-052).
 - **Prioridad entre tramas** (D-081): hay conflicto cuando un personaje participa en dos escenas que se solapan y ambas pueden activarse (no las anidadas, ni la agenda de Census). Criterios en cascada:
   1. La escena en curso gana.

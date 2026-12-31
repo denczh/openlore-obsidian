@@ -14,7 +14,7 @@ Lista común a toda la bóveda de una saga: fija el nombre, el tipo y el formato
 - **Valores de enumeración**: inglés, minúsculas, `snake_case`; nunca `true`, `false`, `yes`, `no` ni `null` como texto.
 - Una propiedad opcional vacía se omite.
 - El tipo de entidad no es una propiedad: se deduce de la ruta.
-- **Subcarpetas**: solo por tipo de entidad, nunca por propiedades editables, porque el `id` es la ruta. Nexus: `nexus/relations/` y `nexus/types/`. Pharos: `pharos/places/`, `pharos/connections/` y `pharos/areas/`. Inventarium: `inventarium/inventories/` e `inventarium/objects/`. Census: `census/characteristics/`, `census/households/`, `census/populations/`, `census/roles/`, `census/creatures/` y `census/agendas/` (D-132). Vigil: ninguna. Gens: `gens/characters/` y `gens/badges/<personaje>/`, excepción por personaje (D-125). Codex: `codex/sheets/`, plana, y `codex/scenes/`, con las notas `system` y `house_rules` en `codex/` (D-154, D-160). Semillas: `seminarium/<rama>/` y `seminarium/<rama>/<semilla>/` (D-110).
+- **Subcarpetas**: solo por tipo de entidad, nunca por propiedades editables, porque el `id` es la ruta. Nexus: `nexus/relations/` y `nexus/types/`. Pharos: `pharos/places/`, `pharos/connections/` y `pharos/areas/`. Inventarium: `inventarium/inventories/` e `inventarium/objects/`. Census: `census/characteristics/`, `census/households/`, `census/populations/`, `census/roles/`, `census/creatures/` y `census/agendas/` (D-132). Vigil: ninguna. Gens: `gens/characters/` y `gens/badges/<personaje>/`, excepción por personaje (D-125). Codex: `codex/sheets/`, plana, `codex/scenes/` y `codex/rolls/`, con las notas `system` y `house_rules` en `codex/` (D-154, D-160). Semillas: `seminarium/<rama>/` y `seminarium/<rama>/<semilla>/` (D-110).
 
 ## Tipos y formatos
 
@@ -118,6 +118,7 @@ La criatura lleva, además, las comunes: `detail` y `label_detail`, obligatorias
 | `sheet_type` | texto | Tipo de hoja, de los que declara el paquete. Obligatoria. | Hoja mecánica | D-154 |
 | `entry` | texto | Ficha del catálogo del paquete de la que parte; opcional. | Hoja mecánica | D-154 |
 | `scene` | enlace | Escena cuyo estado mecánico guarda. | Estado mecánico de la escena | D-072, D-160 |
+| `event` | enlace | Evento de la resolución. Obligatoria. | Registro de la resolución | D-165 |
 | *(extensión)* | según el paquete | Estadísticas planas; en la nota de sistema, estado de la campaña. | Hoja mecánica, nota de sistema | D-072 |
 
 ### Chronicon
@@ -196,8 +197,9 @@ La criatura lleva, además, las comunes: `detail` y `label_detail`, obligatorias
 
 | Columna | Valores | Sección | Origen |
 |---|---|---|---|
-| `result` | `success`, `failure`, con un matiz opcional: `benefit`, `cost` | Checks, Rolls | D-151, D-156 |
-| `origin` | `view`, `manual`, `codex` | Rolls | D-156 |
+| `result` | `success`, `failure` | Check results | D-151, D-165 |
+| `nuance` | `benefit`, `cost`; opcional | Check results | D-151, D-165 |
+| `origin` | `view`, `manual`, `codex` | Rolls (registro de la resolución) | D-156, D-165 |
 | `attendance` | `required`, `optional` | Participants (escena) | D-079 |
 | `match` | `identity`, `role` | Participants (escena) | D-079 |
 | `if_missing` | `wait`, `substitute`, `branch` | Participants (escena) | D-079 |
@@ -246,7 +248,8 @@ La criatura lleva, además, las comunes: `detail` y `label_detail`, obligatorias
 | Lugar | **Plane** (`image`, `size` en metros: si es Schematic); **Shape** (`polygon`, `hole`, `point`, con coordenadas `x,y` en el plano de su contenedor; una línea por elemento); **Placement** (`anchor`, dos líneas: punto de su plano y punto correspondiente en el del contenedor; opcional); **Walls** (`wall`, `door`, `passage`: una línea por tramo, puntos `x,y` en metros del plano y propiedades `name`, `material`, `labels`, `thickness`, `height`, `blocks`, `one_side`, `connection`; si es Schematic); **Labels**; **History** | D-030, D-093, D-099, D-111, D-118, D-119 |
 | Conexión | **Travel** (`mode` · `duration` · `duration_back`; duración en vectums; `mode` es un vocabulario libre de la saga); **Path** (`line`, opcional); **Labels**; **History** | D-094, D-099 |
 | Área | **Labels**; **History** | D-093 |
-| Evento | **Declaration**, **Circumstances** (texto); **Effects** (lista); **Rolls** (lista: `rules`, `step`, `roll`, `choice`, `modifiers`, `game_result`, `check`, `override`) | D-064, D-145, D-156 |
+| Evento | **Declaration**, **Circumstances** (texto); **Effects** (lista); **Check results** (`check` · `result` · `nuance`) | D-064, D-165 |
+| Registro de la resolución (Codex) | **Rolls** (lista: `rules`, `step`, `roll`, `choice`, `modifiers`, `game_result`, `override`) | D-156, D-165 |
 | Escena | **Participants** (`participant` · `attendance` · `match` · `condition` · `if_missing`); **Conditions**, **Outcomes** (listas); **Checks** (lista: nombre, intenciones y `against` o `difficulty`; debajo, líneas `success`, `failure`, `benefit` y `cost` con sus efectos); **Moves** (`seq` · `character` · `x` · `y`, en metros del plano del lugar, D-160) | D-079, D-151, D-160 |
 | Trama | **Aborted** (texto) | D-080 |
 | Nota de saga | **Epoch** (texto): qué representa el vectum 0 | D-060, D-096 |

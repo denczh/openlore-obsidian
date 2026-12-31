@@ -53,6 +53,7 @@ Una misma saga se puede jugar con distintos juegos, cada campaña con el suyo: a
 | `codex/house_rules.md` | Reglas de la campaña. Fuera del prototipo |
 | `codex/sheets/` | Hojas mecánicas, sin subcarpetas |
 | `codex/scenes/` | Estado mecánico de cada escena: orden de actuación y posiciones propias, si el juego los tiene (D-160) |
+| `codex/rolls/` | Registro de cada resolución, con `event` y la lista **Rolls** (D-165) |
 
 - **Hoja**: enlaza a su titular con `holder`, una criatura de Census o un objeto de Inventarium. Lleva `sheet_type` y, si parte de una ficha del catálogo, `entry`.
 - **Valores**: `base`, `current` y `derived`; los últimos se calculan y no se guardan. `values` da el total y su desglose.
@@ -71,9 +72,9 @@ Una misma saga se puede jugar con distintos juegos, cada campaña con el suyo: a
 - La nota de estado mecánico de la escena guarda el orden (**Order**) y las posiciones propias de un juego (**Positions**), que Codex sí puede usar. No llevan evento (D-067). Puede existir sin plano.
 - Del entorno, un paquete solo lee las etiquetas reservadas de Pharos: `light`, `condition` y `access`.
 
-## Registro (D-145, D-156)
+## Registro (D-145, D-156, D-165)
 
-Codex redacta la sección **Rolls** del evento: una lista con el mismo formato para cualquier juego. Chronicon la guarda y solo entiende el resultado de las pruebas.
+Codex escribe una nota por resolución en `codex/rolls/`, enlazada a su evento, con la lista **Rolls**, igual para cualquier juego. El evento de Chronicon solo guarda el resultado común de las pruebas (**Check results**), así que ningún dato del juego llega a la saga.
 
 ## Prototipo: Daggerheart (D-158)
 
