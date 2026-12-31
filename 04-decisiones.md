@@ -296,6 +296,7 @@ Reglas:
 *Traza (2026-12-23): se fijan el formato de los estados y la etiqueta `state` (D-120), y la ubicación de inventarios y objetos (D-121).*
 *Traza (2026-12-24): las tiradas y la posesión en Nexus dejan de ser condiciones de una transición; sus efectos los aplica Mythos (D-123).*
 *Traza (2026-12-31): dueño y poseedor del inventario en `ownership`; cambiar de inventario no cambia la propiedad (D-161).*
+*Traza (2026-12-31): la posesión deja de ser un mecanismo propio de las condiciones, no una consulta prohibida; las de D-161 se pueden usar (D-123).*
 
 ### D-035 · Eje de Gens: Recognized, Distinguished, Immortal
 **Contexto.** D-029 dejó por definir el eje propio de Gens. Como servicio del modelo de negocio (visión, «Personajes inmortalizados»), se quiere dar perdurabilidad y propiedad a los personajes más allá de la campaña y de la cuenta del DJ.
@@ -2038,6 +2039,7 @@ Ilustrativo:
 ```
 
 **Consecuencias.** Corrige D-034 (ni las tiradas ni la posesión en Nexus son condiciones), D-083 y D-095 (`actor` en lugar de `traveller`; varias transiciones seguidas) y D-120. Queda para después del MVP que Mythos avise cuando se cumplen las condiciones de una transición.
+*Traza (2026-12-31): lo que deja de ser condición es la posesión como mecanismo propio de la máquina de estados; las consultas del lenguaje común, también `nexus.owns` y `nexus.possesses` (D-161), sí se pueden usar en las condiciones de una transición.*
 
 ### D-124 · Catálogo MCP de Inventarium
 **Contexto.** D-083 dejó abierto el catálogo de cada servidor, y D-120 adelantó dos herramientas de Inventarium.
