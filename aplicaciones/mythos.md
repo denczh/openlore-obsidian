@@ -9,6 +9,9 @@ Aplicación de escritorio que sirve de orquestador de todos los servidores al **
 - **No conoce ningún juego** (D-142): muestra lo que le da Codex, también el nombre del juego, sin interpretarlo ni decidir nada según ello. Reúne los datos que declara cada tipo de acción y se los pasa a Codex, que no consulta otros servidores.
 - **Paquetes de reglas** (D-147): asociar la pila a la campaña, avisar de los choques, de las instrucciones que no admite y del vocabulario de la saga que el paquete no cubre (D-153).
 - Traducir los `id` de Gens a los de Census antes de llamar a Codex, porque las hojas son de la criatura (D-149, D-154).
+- Adjuntar a Codex el `gear` de cada participante y, tras cada `nexus.locate` sobre un ser con hoja, pedir `check_gear`; aplicar con un evento la corrección que proponga si el DJ acepta (D-162, D-163).
+- Validar el porte físico, sin bloquear (ilustrativo: algo en `both_hands` y algo en `right_hand` del mismo ser) (D-162).
+- Crear la relación `ownership` al crear el inventario de un ser; al mover un objeto, mantener su dueño en el mismo evento, y avisar al mover líneas de nivel 1 a un inventario con otro dueño (D-161).
 - Asignar una acción a la prueba de la escena a la que responde, o darla por superada sin tirar, según decida el DJ (D-151).
 - Ofrecer la resta de las bajas de un conjunto en el mismo evento (D-153).
 - Cliente MCP de Pharos, Gens, Census, Inventarium, Codex, Chronicon, Nexus, Vigil y Cultus (D-010, D-014, D-022).

@@ -22,7 +22,7 @@
 | **Organización** | Relación n-aria de Nexus, desde un grupo pequeño (hermanos) hasta uno grande (un gremio, un reino); sus miembros se dan de alta y de baja (D-039). |
 | **Ciclo de vida de una relación** | Etiqueta dinámica reservada `lifecycle` de una relación de Nexus: `latent` (preparada en el guion), `ongoing` (vigente) y `ended` (terminada). Una relación no se borra: se cierra (D-040). |
 | **Relación derivada / tipo derivado** | Relación de Nexus que no se guarda: se calcula a partir de cadenas de relaciones guardadas (ilustrativo: primos). Su tipo se define en una plantilla con la sección Chains; un tipo es guardado o derivado, nunca ambos (D-040, D-092). |
-| **Relación estructural / narrativa** | Estructural: la crea el propio sistema (Census↔Gens, inventario↔dueño…) y puede no tener descripción. Narrativa: forma parte de la historia (D-039). |
+| **Relación estructural / narrativa** | Estructural: la crea el propio sistema (Census↔Gens, `ownership`, `location`…) y puede no tener descripción. Narrativa: forma parte de la historia (D-039). |
 | **Mythos** | Aplicación de escritorio que orquesta los servidores para el director de juego humano. Puede incluir IA, que vive en Mythos. Guarda toda la información de la campaña, también los secretos, y tiene un servidor que el DJ puede dejar encendido para el juego desatendido (D-006, D-044, D-066). |
 | **Director de juego (DJ)** | Persona que dirige la partida. Usuario principal de Mythos. |
 | **Hecho canónico** | Cualquier hecho establecido durante el juego (nombre, relación, promesa…) que se registra mediante una herramienta y pasa a ser verdad persistente. |
@@ -74,7 +74,10 @@
 | **Enrutador** | Consulta de Pharos que calcula la ruta más corta entre dos lugares para quien viaja, con los bloqueos temporales señalados, y una alternativa sin bloqueos; tiene en cuenta sus modos, las barreras y las conexiones ocultas que conoce. Subir por la jerarquía es implícito; bajar exige conexiones (D-095). |
 | **Plano** | Plano local de un lugar Schematic, en metros: fondo y tamaño en la sección Plane; sus hijos se sitúan en él con su sección Shape y sus muros, en Walls (D-099, D-119). |
 | **Muro** | Cualquier límite que impide el paso o la vista, en la sección Walls del plano de un lugar Schematic; con identidad o estado, se modela como conexión (D-119). |
-| **Ubicación** | Relación `location` de Nexus: dónde está un personaje, un objeto o un inventario respecto a un lugar, una conexión, un objeto o un personaje, con una posición precisa opcional en la sección Spot (D-112, D-121). |
+| **Ubicación** | Relación `location` de Nexus: dónde está un personaje, una criatura, un objeto o un inventario respecto a un lugar, una conexión, un objeto o un ser, con una posición precisa opcional en la sección Spot (D-112, D-121, D-162). |
+| **Propiedad / posesión** | Relación `ownership` de Nexus: de quién es (`owner`) y quién lo tiene sin ser el dueño (`possessor`) un inventario o un objeto. Cambiar de inventario cambia la posesión, nunca la propiedad (D-161). |
+| **Porte / uso** | Cómo lleva un ser un objeto: su ubicación respecto a él, con el modo del Spot; `held` y `worn` son en uso. Lo oculto es Vigil (D-162). |
+| **Gear** | Lo que un ser lleva encima, con modo, parte y si está en uso; Mythos lo adjunta a Codex (D-162, D-163). |
 | **Fuente de luz** | Objeto de nivel Interactive con algún estado que da luz, de intensidad `dim`, `moderate` o `bright` (D-122). |
 | **Luz ambiental** | Luz de un lugar que no viene de un objeto: etiqueta reservada `light` de Pharos, que pone el DJ (D-122). |
 | **Adjuntos** | Carpeta `attachments/` en la raíz de la bóveda, con las imágenes; la ruta refleja el `id` del dueño y el uso (D-100). |

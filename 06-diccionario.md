@@ -221,7 +221,8 @@ La criatura lleva, además, las comunes: `detail` y `label_detail`, obligatorias
 | `purpose` | `emergency`, `commitment`, `work`, `rest`, `family`, `community`, `leisure`, de mayor a menor prioridad; escala cerrada | Slots | D-137 |
 | `merge` | `insert`, `replace` | Activations | D-137 |
 | `state` (etiqueta reservada) | Nombre de uno de los estados de States (vocabulario libre) | Labels (objeto de nivel 3) | D-120 |
-| modo de la ubicación (inicio de la línea) | `in`, `on`, `attached`, `under` | Spot | D-121 |
+| modo de la ubicación (inicio de la línea) | `held`, `worn` (en uso), `attached`, `in`, `on`, `under` | Spot | D-121, D-162 |
+| `part` (vocabulario sugerido; las manos, fijas) | `right_hand`, `left_hand`, `both_hands`, `head`, `neck`, `torso`, `back`, `waist`, `arms`, `legs`, `feet`, `finger`; otras en texto libre | Spot | D-162 |
 
 ## Cuerpo de la nota
 
@@ -269,7 +270,7 @@ La criatura lleva, además, las comunes: `detail` y `label_detail`, obligatorias
 | Personaje | **Labels**; **History** | D-030, D-127 |
 | Insignia | **History** (una sola línea: el evento de concesión); la descripción es obligatoria | D-125 |
 | Objeto | **Profile**, en los de nivel 2 y 3 | D-152 |
-| Hoja mecánica | Secciones del paquete; **Equipment** (`item` · `entry`); **Active effects** (`effect` · `event`); **Changes** (`field` · `value`), en una hoja con `entry`; **History** | D-072, D-154 |
+| Hoja mecánica | Secciones del paquete; **Active effects** (`effect` · `event`); **Changes** (`field` · `value`), en una hoja con `entry`; **History**. Hoja mínima de objeto: `holder`, `entry` y, si hace falta, Changes e History | D-072, D-154, D-163 |
 | Reglas de la campaña | **Changes** (`field` · `value`); **Removed** | D-147 |
 | Estado mecánico de la escena | **Order** (formato del paquete), si el juego tiene orden de actuación; **Positions** (`character` · `game_position`), si tiene posiciones propias | D-072, D-146, D-157, D-160 |
 

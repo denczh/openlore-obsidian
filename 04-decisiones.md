@@ -131,10 +131,11 @@ Chronicon registra el evento; Nexus guarda el cambio de la relación con una ref
 ### D-020 · Todo objeto, incluido el mobiliario, es de Inventarium
 **Contexto.** Quedaba abierto si el mobiliario de un lugar era parte del lugar (Pharos) o un objeto (Inventarium).
 **Decisión.** El mobiliario y cualquier otro objeto son entidades de Inventarium. Pharos no tiene «objetos de lugar» propios.
-**Consecuencias.** Todo objeto está en un inventario, y el vínculo del inventario con su lugar o su dueño es una relación de Nexus (D-014, D-034). La ficha rápida de un lugar muestra sus objetos consultando Nexus e Inventarium; la lista de objetos de un inventario se calcula (D-065). Los objetos con estados, puertas y cierres incluidos, también son de Inventarium (nivel 3, D-034). Un **rasgo fijo** de un lugar (ilustrativo: una fuente, un altar tallado en la roca) es parte de la descripción del lugar hasta que necesita identidad (pasa a objeto de nivel 2) o estado (nivel 3), en el inventario del lugar (D-098).
+**Consecuencias.** Todo objeto está en un inventario, y el inventario se ubica en su lugar con `location` (D-121) y su dueño o poseedor consta en la relación `ownership` de Nexus (D-161). La ficha rápida de un lugar muestra sus objetos consultando Nexus e Inventarium; la lista de objetos de un inventario se calcula (D-065). Los objetos con estados, puertas y cierres incluidos, también son de Inventarium (nivel 3, D-034). Un **rasgo fijo** de un lugar (ilustrativo: una fuente, un altar tallado en la roca) es parte de la descripción del lugar hasta que necesita identidad (pasa a objeto de nivel 2) o estado (nivel 3), en el inventario del lugar (D-098).
 *Traza (2026-10-13): los objetos se organizan en inventarios y los objetos con estados, puertas incluidas, son de Inventarium (D-034).*
 *Traza (2026-10-20): la lista de objetos de un inventario se calcula (D-065).*
 *Traza (2026-12-05): se fija la frontera de los rasgos fijos (D-098).*
+*Traza (2026-12-31): el vínculo del inventario con su dueño es la relación `ownership` (D-161).*
 
 ### D-021 · Bestiarium pasa a llamarse Census
 **Decisión.** El servidor de criaturas se llama **Census**.
@@ -276,14 +277,14 @@ La cultura aparece en Census de dos formas: como característica de la població
 ### D-034 · Niveles de detalle de Inventarium
 **Contexto.** D-029 dejó por definir el eje propio de Inventarium. La mayoría de los objetos se enriquecen bien con etiquetas, pero hay dos casos que no: los objetos en cantidad y los objetos con estados.
 **Decisión.**
-- **1 · Inventory**: el objeto es solo una línea de un inventario (nombre y, si hace falta, cantidad), sin identidad propia, en la sección **Items** del inventario (D-089). Ejemplos ilustrativos de inventarios: el equipo de un personaje, la mercancía de una tienda, lo que hay en una habitación, los libros de una biblioteca. El inventario sí es una entidad de Inventarium; su vínculo con un dueño o un lugar es una relación de Nexus (D-014); dónde o con quién está lo dice su relación `location` (D-121).
+- **1 · Inventory**: el objeto es solo una línea de un inventario (nombre y, si hace falta, cantidad), sin identidad propia, en la sección **Items** del inventario (D-089). Ejemplos ilustrativos de inventarios: el equipo de un personaje, la mercancía de una tienda, lo que hay en una habitación, los libros de una biblioteca. El inventario sí es una entidad de Inventarium; su dueño o poseedor consta en la relación `ownership` de Nexus (D-161), y dónde o con quién está, en su relación `location` (D-121).
 - **2 · Singular**: el objeto tiene `id` (D-017) y puede tener descripción, etiquetas y relaciones propias. Singularizar un objeto lo decide siempre el DJ.
 - **3 · Interactive**: el objeto tiene estados, transiciones, condiciones y efectos. Todo lo que tiene estados es un objeto de Inventarium de nivel 3, incluidas puertas, cierres y mecanismos. Ejemplos ilustrativos: un cofre o una caja fuerte que se abre con llave o combinación; un mecanismo de puzle; una varita que da un poder u otro según las palabras pronunciadas.
 
 Reglas:
 - Todo objeto está siempre en un único inventario. Los objetos de nivel 1 son líneas del propio inventario. Los de nivel 2 y 3 enlazan desde su nota al inventario en el que están (`inventory`), y el inventario no los lista: su contenido completo se calcula (D-065). Ilustrativo: un arma legendaria clavada en una roca enlaza al inventario de ese lugar.
 - No todo lugar de Pharos tiene inventario: crear el inventario del mundo entero no es factible. Cuando el DJ pone el foco en un lugar sin inventario (por ejemplo, cuando los personajes llegan a un sitio nuevo), genera uno si lo considera oportuno, con objetos de nivel 2 y 3 si hacen falta (una puerta cerrada, una llave).
-- Cuando un objeto cambia de manos, siempre cambia de inventario. Una línea de nivel 1 se da de baja en un inventario y de alta en otro. Un objeto de nivel 2 o 3 cambia el enlace a su inventario. Además, el DJ puede singularizarlo: la línea de nivel 1 se da de baja y nace la nota del objeto, que enlaza al mismo inventario, en el mismo evento.
+- Cuando un objeto cambia de manos, siempre cambia de inventario; la propiedad no cambia por ello (D-161). Una línea de nivel 1 se da de baja en un inventario y de alta en otro. Un objeto de nivel 2 o 3 cambia el enlace a su inventario. Además, el DJ puede singularizarlo: la línea de nivel 1 se da de baja y nace la nota del objeto, que enlaza al mismo inventario, en el mismo evento.
 - Los cambios tienen historial con referencia al evento de Chronicon que los causó (D-030). El historial está donde está el dato: las altas y bajas de líneas de nivel 1, en el inventario; los cambios de inventario de un objeto de nivel 2 o 3, en el objeto. Qué ha entrado o salido de un inventario se calcula combinando ambos.
 - Nivel 3: el estado actual es la etiqueta dinámica reservada `state` (D-030), y sus estados van en la sección States (D-120). La máquina de estados es una regla del mundo, no una regla mecánica (D-024): Inventarium la guarda. Sus condiciones usan el lenguaje común; las tiradas no son condiciones, y una llave cuenta si se lleva encima, no por de quién es (D-123).
 - Un objeto puede subir de nivel durante el juego por un evento (D-029).
@@ -294,6 +295,7 @@ Reglas:
 *Traza (2026-11-09): el enlace al inventario va en `inventory` y las líneas de nivel 1, en la sección Items (D-089).*
 *Traza (2026-12-23): se fijan el formato de los estados y la etiqueta `state` (D-120), y la ubicación de inventarios y objetos (D-121).*
 *Traza (2026-12-24): las tiradas y la posesión en Nexus dejan de ser condiciones de una transición; sus efectos los aplica Mythos (D-123).*
+*Traza (2026-12-31): dueño y poseedor del inventario en `ownership`; cambiar de inventario no cambia la propiedad (D-161).*
 
 ### D-035 · Eje de Gens: Recognized, Distinguished, Immortal
 **Contexto.** D-029 dejó por definir el eje propio de Gens. Como servicio del modelo de negocio (visión, «Personajes inmortalizados»), se quiere dar perdurabilidad y propiedad a los personajes más allá de la campaña y de la cuenta del DJ.
@@ -395,7 +397,7 @@ Reglas:
 - Solo pueden participar en una relación las entidades con `id` (D-017).
 - Las relaciones **no tienen nivel de detalle**. Llevan etiquetas (D-030), y el nivel de una etiqueta es independiente del nivel de detalle de cualquier entidad.
 - Si una relación no es simétrica (ilustrativo: A ama a B y B solo lo tolera), se modela con una o dos relaciones dirigidas.
-- Hay dos clases de relación (`kind`): **estructurales** (`structural`), las que crea el propio sistema (Census↔Gens, D-025; inventario↔dueño, D-034; criatura↔residencia, D-136), y **narrativas** (`narrative`). Las estructurales pueden no tener descripción y se pueden filtrar en las consultas y en el grafo.
+- Hay dos clases de relación (`kind`): **estructurales** (`structural`), las que crea el propio sistema (Census↔Gens, D-025; propiedad y posesión de inventarios y objetos, `ownership`, D-161; criatura↔residencia, D-136), y **narrativas** (`narrative`). Las estructurales pueden no tener descripción y se pueden filtrar en las consultas y en el grafo.
 - Existen **relaciones secretas**, a las que los jugadores no tienen acceso.
 **Consecuencias.** Quedan resueltos el nombre del campo para las relaciones mutuas y las relaciones con más de dos extremos. El historial de una relación recoge también las altas y bajas de participantes (D-014). Qué es secreto y quién lo conoce lo modela Vigil (D-052); la protección técnica consiste en que lo secreto no sale de Mythos (D-044).
 *Traza (2026-10-16): el modelo de los secretos pasa a Vigil (D-052).*
@@ -405,6 +407,7 @@ Reglas:
 *Traza (2026-11-28): mínimo de un participante solo en las relaciones vigentes; se admiten las relaciones de un solo participante (D-061).*
 *Traza (2026-12-27): el lugar de una población deja de ser una relación (D-134); el ejemplo pasa a ser la residencia (D-136).*
 *Traza (2026-12-30): las estadísticas de Codex dejan de ser una relación estructural (D-154).*
+*Traza (2026-12-31): la relación inventario↔dueño es `ownership` (D-161).*
 
 ### D-040 · Funcionamiento de Nexus
 **Decisión.**
@@ -1480,11 +1483,12 @@ Las llamadas a Codex siguen el ciclo de D-144.
   - `nexus.related(a, b, type?)`: si existe una relación vigente entre `a` y `b`, de ese tipo o de cualquiera. Acepta tipos derivados (D-092).
   - `nexus.member(entity, relation, position?)`: si la entidad es participante actual de la relación, con esa posición o con cualquiera. Solo participación directa.
   - `nexus.count(entity, type, position)` (D-043).
+  - `nexus.owns(who, property)` y `nexus.possesses(who, property)`: si es dueño o poseedor efectivo de un objeto o un inventario (D-161).
 - **Herramientas de escritura usables como efectos**:
   - `nexus.set_label(relation, name, value)`.
   - `nexus.add_participant(relation, entity, position)` y `nexus.remove_participant(relation, entity)`: las altas y bajas (D-039).
   - `nexus.open(relation)` y `nexus.close(relation)`: pasan `lifecycle` a `ongoing` y a `ended`.
-  - Un efecto **no crea relaciones**, igual que no crea escenas ni información (D-084, D-088): las relaciones del guion se escriben de antemano en `nexus/` con `lifecycle: latent`, y un efecto las abre (ilustrativo: la alianza que se sella en el desenlace). Excepciones: `nexus.locate(occupant, reference, spot?)`, que mueve la ubicación de una entidad o la crea si no la tiene (D-121), y `nexus.lodge(residents, lodging)`, que hace lo mismo con la residencia de una o varias criaturas (D-136, D-141).
+  - Un efecto **no crea relaciones**, igual que no crea escenas ni información (D-084, D-088): las relaciones del guion se escriben de antemano en `nexus/` con `lifecycle: latent`, y un efecto las abre (ilustrativo: la alianza que se sella en el desenlace). Excepciones: `nexus.locate(occupant, reference, spot?)`, que mueve la ubicación de una entidad o la crea si no la tiene (D-121), `nexus.lodge(residents, lodging)`, que hace lo mismo con la residencia de una o varias criaturas (D-136, D-141), y `nexus.own(property, owners?, possessors?)`, que crea la relación `ownership` o cambia sus participantes (D-161).
 - **Herramientas de operación**, para Mythos y el DJ, no usables como efectos:
   - `create_relation(type, kind, participants, description?, labels?)`. Las relaciones estructurales también las crea Mythos con esta herramienta (ilustrativo: Census↔Gens al poner el foco, D-026), porque cada servidor solo escribe en su carpeta (D-016).
   - `edit_relation(relation, …)`: tipo, clase, descripción y etiquetas estáticas. Los participantes no se editan: se dan de alta o de baja.
@@ -1495,12 +1499,14 @@ Las llamadas a Codex siguen el ciclo de D-144.
   - `members(relation, at?, indirect?)` y `memberships(entity, indirect?)`: con `indirect`, también la pertenencia a través de organizaciones anidadas; la usa Vigil para lo que un personaje sabe por sus organizaciones (D-052).
   - `path_between(a, b, max_depth?)` y `neighborhood(entity, depth, kind?)`.
   - `history(relation)`.
+  - `belongings(who, as?)`: los inventarios y objetos de los que es dueño o poseedor efectivo (D-161).
   - Avisos narrativos (D-040), que Mythos presenta al DJ: `isolated(scope)`, personajes sin relaciones narrativas; `stale_labels(range)`, etiquetas dinámicas sin eventos, que se aplica a los conflictos (D-061); y `new_bonds(since)`, vínculos nuevos que son ocasión de ofrecer insignias (D-036).
 - **Toda escritura se aplica mediante un evento** (D-062), también la creación de una relación. El evento queda en la sección History y da el momento, heredado de su escena (D-064); `at` consulta esa cronología en vectums (D-060).
 **Consecuencias.** Se cierra el catálogo de Nexus que dejaba abierto D-083. La IA solo recibe las consultas de solo lectura (D-078). Las demás consultas se añadirán cuando hagan falta.
 *Traza (2026-11-28): `nexus.related` y `get_relations` cubren las relaciones derivadas (D-092).*
 *Traza (2026-12-23): se añade `nexus.locate`, el único efecto que puede crear una relación (D-121).*
 *Traza (2026-12-27): se añade `nexus.lodge` como segunda excepción (D-141).*
+*Traza (2026-12-31): se añaden `owns`, `possesses`, `belongings` y `nexus.own`, tercera excepción (D-161).*
 
 ### D-092 · Relaciones derivadas
 **Contexto.** D-040 decidió que las relaciones derivadas se calculan en la consulta y no se guardan, y D-091 las dejó sin herramienta hasta decidir dónde se definen sus reglas.
@@ -1941,9 +1947,9 @@ Ilustrativo:
 ### D-121 · Ubicación
 **Contexto.** D-112 ubica solo a los PJ, y solo en un lugar o una conexión. Los objetos no tienen posición y una ubicación no siempre se expresa con coordenadas de un plano.
 **Decisión.**
-- La relación estructural `location` de Nexus vale para PJ, PNJ, objetos con `id` e inventarios. Posiciones: `occupant`, lo que se ubica, y `reference`, aquello respecto a lo que se ubica: un lugar, una conexión, un objeto o un personaje.
+- La relación estructural `location` de Nexus vale para PJ, PNJ, objetos con `id` e inventarios. Posiciones: `occupant`, lo que se ubica, y `reference`, aquello respecto a lo que se ubica: un lugar, una conexión, un objeto, un personaje, una criatura o un conjunto (D-162).
 - La sección opcional **Spot**, de una línea, precisa la ubicación:
-  - Modo: `in`, `on`, `attached` o `under`.
+  - Modo: `held`, `worn`, `attached`, `in`, `on` o `under` (D-162).
   - `part`: texto libre.
   - `wall`: el `name` de un tramo de Walls. Se busca en el plano del lugar y, si no está, en el de su contenedor.
   - `x`, `y`, `z`: en metros; `z` es la altura.
@@ -1963,9 +1969,10 @@ Ilustrativo, una antorcha cuya referencia es una sala:
 - attached | wall: north | x: 1.5 | z: 2
 ```
 
-**Consecuencias.** Corrige D-032, D-091, D-093, D-099, D-102, D-111, D-112 y D-119, que añade `name` a los tramos. Dónde está algo no dice de quién es: la posesión es otra relación.
+**Consecuencias.** Corrige D-032, D-091, D-093, D-099, D-102, D-111, D-112 y D-119, que añade `name` a los tramos. Dónde está algo no dice de quién es: la propiedad y la posesión están en `ownership` (D-161); el porte y el uso, en el Spot (D-162).
 *Traza (2026-12-27): un PNJ sin agenda ni ubicación está en su residencia (D-136).*
 *Traza (2026-12-31): durante la escena mandan los movimientos de la escena de Chronicon (D-160).*
+*Traza (2026-12-31): modos `held` y `worn`, referencia a criaturas y conjuntos (D-162); la posesión, en `ownership` (D-161).*
 
 ### D-122 · Luz
 **Contexto.** D-099 dejó las luces solo en Foundry hasta modelar las fuentes de luz, y D-098 dejó `light` fuera del MVP.
@@ -2023,7 +2030,8 @@ Ilustrativo:
 - **Consultas para condiciones**, de solo lectura:
   - `inventarium.state(object)`.
   - `inventarium.label(object, name)` e `inventarium.labeled(object, label)`.
-  - `inventarium.has(character, object)`: si el personaje lleva el objeto, en un inventario suyo o ubicado en él, siguiendo la cadena de D-121. No mira de quién es. Solo reconoce objetos con `id`, no líneas de nivel 1.
+  - `inventarium.has(being, object)`: si el ser (personaje, criatura o conjunto) lleva el objeto, en un inventario del que es poseedor efectivo (D-161) o ubicado en él, siguiendo la cadena de D-121. No mira de quién es. Solo reconoce objetos con `id`, no líneas de nivel 1.
+  - `inventarium.uses(being, object)`: si lo tiene en uso, con ubicación directa `held` o `worn` (D-162).
 - **Herramientas de escritura usables como efectos**:
   - `trigger(object, transition)`: lanza la transición, con sus efectos.
   - `set_state(object, state)`: cambia solo el estado, sin condiciones ni efectos.
@@ -2035,10 +2043,12 @@ Ilustrativo:
   - `singularize(inventory, name)`: da de baja la línea y crea el objeto en el mismo inventario.
 - **Consultas de lectura**, para Mythos y la IA:
   - `contents(inventory)`: líneas y objetos, con su estado.
+  - `gear(being)`: lo que lleva encima, con su modo, su `part` y si está en uso (D-162).
   - `transitions_of(object, actor?)`: las transiciones posibles desde el estado actual y, con `actor`, qué condiciones cumple.
 - Toda escritura se aplica mediante un evento (D-062). La IA solo recibe las consultas de solo lectura (D-078).
 
 **Consecuencias.** Cierra el catálogo de Inventarium que dejaba abierto D-083. Corrige D-120, cuyas herramientas pasan a este catálogo.
+*Traza (2026-12-31): `has` acepta cualquier ser y mira el poseedor efectivo; se añaden `uses` y `gear` (D-162).*
 
 ### D-125 · Nota de la insignia
 **Contexto.** D-036 define las insignias y D-089 dejó pendiente su formato. Un personaje de larga duración puede tener cientos: una sección en su nota no es escalable.
@@ -2508,7 +2518,7 @@ Contuvo el asalto hasta que cruzó el último refugiado.
 **Contexto.** D-142 y D-144 dejaban abierto cómo declara un tipo de acción lo que necesita y cómo se amplía el contrato. `declared_adjustments` se solapaba con `choose`, y no había forma de decir que una acción no es válida (D-067).
 **Decisión.**
 - Un tipo de acción declara `params`, `roles` (con máximo y coste), `needs` (consultas con nombre), `stages` (etapas: preguntar, tirar, resolver) y `outcomes`.
-- Mythos adjunta siempre los participantes de la escena y los objetos que pertenecen a ella. Traduce los `id` de Gens a los de Census (`same_being`), porque las hojas son de la criatura (D-154).
+- Mythos adjunta siempre los participantes de la escena, los objetos que pertenecen a ella y el `gear` de cada participante (D-163). Traduce los `id` de Gens a los de Census (`same_being`), porque las hojas son de la criatura (D-154).
 - **Desaparece `declared_adjustments`**. Lo que se anuncia al declarar es un parámetro; lo que se decide después, un `choose`; los ajustes del DJ van en el `choose` de aceptar la tirada, con las opciones del paquete.
 - El DJ siempre puede fijar el resultado a mano.
 - `resolve` puede devolver **`problem`** en lugar de una instrucción: el motivo y si el DJ puede seguir de todos modos.
@@ -2518,7 +2528,7 @@ Contuvo el asalto hasta que cruzó el último refugiado.
 - `describe` devuelve la versión del contrato, el nombre del juego, los tipos de acción, los contadores, el estado de la campaña, si hay orden de actuación y el vocabulario que cubre. Mythos puede mostrar el nombre del juego, pero nunca decide nada según él.
 
 **Consecuencias.** Corrige D-070, D-116, D-142 y D-144.
-
+*Traza (2026-12-31): Mythos adjunta también el `gear` de cada participante (D-163).*
 
 ### D-150 · Vocabulario neutral
 **Contexto.** Una saga debe poder jugarse con distintas reglas (D-071), así que necesita palabras propias para lo que se intenta y para cómo es cada ser.
@@ -2597,13 +2607,13 @@ Contuvo el asalto hasta que cruzó el último refugiado.
 - **Active effects** (`effect` · `event`): las condiciones mecánicas vigentes. Las que son consecuencia de un valor se calculan y no se guardan.
 - **Contadores**: valores `current` que el paquete marca como visibles.
 - Al llegar a un límite, Codex avisa y propone la acción que toca. Nunca cambia `life` (D-130).
-- **Equipment** (`item` · `entry`): lo que se usa y su ficha del catálogo. La posesión sigue en Inventarium. Un objeto solo tiene hoja si sus estadísticas son únicas.
+- **Objetos**: lo que se usa lo dice Nexus (`held`, `worn`) y Mythos lo adjunta como `gear` (D-162, D-163). Un objeto con `id` que se usa mecánicamente tiene hoja mínima con `entry`; si sus estadísticas son únicas, hoja completa (D-163).
 - **Criaturas**: su hoja guarda la ficha de la que parte (`entry`), su estado y lo que cambia (**Changes**). El resto lo toma del paquete.
 - **History**: el valor anterior y el nuevo de cada cambio, con su evento.
 
-**Consecuencias.** Corrige D-011, D-014, D-039, D-067, D-072, D-104 y D-115. Queda para después que Codex escriba una copia de consulta de las estadísticas, y las hojas de objetos.
+**Consecuencias.** Corrige D-011, D-014, D-039, D-067, D-072, D-104 y D-115. Queda para después que Codex escriba una copia de consulta de las estadísticas, y las hojas completas de objetos.
 *Traza (2026-12-31): `codex/boards/` pasa a `codex/scenes/` (D-160).*
-
+*Traza (2026-12-31): desaparece Equipment; hoja mínima de objeto con `entry` (D-163).*
 
 ### D-155 · Mejorar la hoja, insignias y trasfondo
 **Contexto.** D-126 pide ofrecer una insignia al mejorar una habilidad, pero Mythos no sabe qué es una habilidad. D-127 pone el trasfondo en una hoja que la vista no muestra (D-143).
@@ -2688,12 +2698,12 @@ Contuvo el asalto hasta que cruzó el último refugiado.
   - Hojas: `create_sheet` y `suggest_sheet(entity)`.
   - Orden de actuación: `set_order`. Los movimientos los registra Chronicon (`record_move`, D-160).
   - Paquetes: `install_package`, `set_packages` y `validate`.
-- **Lectura**, para Mythos y la IA: `describe`, `values(entity)`, `sheet(entity)`, `history(entity)`, `who_acts(scene)`, `translate(check)` (qué acciones sirven para una prueba) y `coverage()` (qué parte del vocabulario cubre la pila).
+- **Lectura**, para Mythos y la IA: `describe`, `values(entity)`, `sheet(entity)`, `history(entity)`, `who_acts(scene)`, `translate(check)` (qué acciones sirven para una prueba), `check_gear(entity, gear)` (D-163) y `coverage()` (qué parte del vocabulario cubre la pila).
 - Toda escritura cita su evento, salvo el orden de actuación (D-062). La IA solo recibe las de lectura (D-078).
 
 **Consecuencias.** Cierra el catálogo que dejaba abierto D-083 y, con él, el diseño de Codex para el MVP.
 *Traza (2026-12-31): `record_move` pasa a Chronicon (D-160).*
-
+*Traza (2026-12-31): se añade `check_gear` (D-163).*
 
 ### D-160 · Movimientos en la escena y estado mecánico de la escena
 **Contexto.** La nota de tablero de Codex (D-072) mezclaba las posiciones en el plano, que no dependen de las reglas y que Codex nunca usa (D-157), con el orden de actuación y las posiciones propias de un juego. El mapa es de Pharos.
@@ -2707,3 +2717,58 @@ Contuvo el asalto hasta que cruzó el último refugiado.
 - «Tablero virtual» queda como término de la vista, no como entidad de Codex.
 
 **Consecuencias.** Corrige D-062, D-065, D-067, D-072, D-084, D-106, D-112, D-121, D-146, D-154, D-157 y D-159. `record_move` pasa del catálogo de Codex al de Chronicon como herramienta de operación; Codex conserva `set_order`. Moves pierde `turn`: el turno es del juego y queda en Codex.
+
+### D-161 · Propiedad y posesión
+**Contexto.** D-020, D-034 y D-039 citaban una relación inventario↔dueño que nunca se definió, y D-121 dejó la posesión como «otra relación». Hacía falta separar de quién es un objeto, quién lo tiene, dónde está, cómo se lleva y si se usa, sin que el mundo físico dependa de un juego (D-011, D-142).
+**Decisión.**
+- **Cinco conceptos, cada uno en un solo sitio**: la propiedad (de quién es) y la posesión (quién lo tiene) están en la relación `ownership`; la ubicación (dónde está), en `location` (D-121); el porte (cómo se lleva) y el uso (si se usa), en el Spot de `location` (D-162).
+- **Relación `ownership`** (nombre provisional): estructural, plantilla de serie (D-092). Posiciones:
+  - `property`: exactamente uno, un inventario o un objeto con `id`.
+  - `owner`: cero o más.
+  - `possessor`: quien lo tiene sin ser el dueño, cero o más.
+  - Vigente, tiene al menos un `owner` o un `possessor`. Varios `owner` son una copropiedad.
+- **Participantes**: una criatura de Census o su personaje de Gens (las consultas siguen `same_being`), un conjunto o una organización de Nexus (D-039). Nunca un lugar ni un objeto.
+- **Dónde va**: normalmente en el inventario, y así cubre sus líneas de nivel 1. Un objeto con `id` lleva relación propia solo si no coincide con la de su inventario; la validación avisa si la repite.
+- **Dueño efectivo**: el de la relación propia del objeto; si no, el de su inventario; si el inventario no tiene relación y está dentro de un objeto (D-162), el de ese objeto, y así sucesivamente.
+- **Poseedor efectivo**: el `possessor` del objeto; si no, el poseedor efectivo de su inventario. Para un inventario, sin `possessor`, es su `owner`. Sin relación en ningún punto de la cadena, nadie. Que un objeto tenga dueño no significa que lo tenga él.
+- Sin relación no se presume ningún dueño: la propiedad solo se registra cuando importa.
+- **Creación**: Mythos la crea al crear el inventario de un ser, con ese ser como `owner`, y cuando el DJ registra un dueño distinto. Los inventarios de lugares no la llevan salvo que el DJ la ponga.
+- **Cambiar de inventario cambia la posesión, nunca la propiedad.** Al mover un objeto con `id`, Mythos mantiene su dueño efectivo en el mismo evento: crea o mantiene la relación propia si el dueño del destino es otro y la cierra si coincide. Cambiar de dueño es siempre un acto explícito.
+- **Líneas de nivel 1**: si se mueven a un inventario con otro dueño, Mythos avisa y ofrece singularizarlas o llevarlas a un inventario aparte; si el DJ no hace nada, pasan a ser del dueño del destino.
+- **Casos**, ilustrativos, cada uno en un solo evento, con historial en el objeto (D-034) y en la relación (D-039):
+  - Robo y préstamo: se mueve el objeto y se mantiene el dueño.
+  - Regalo y venta: se mueve y cambia el dueño; el pago es otro movimiento en el mismo evento.
+  - Pérdida y abandono: al inventario del lugar, con dueño y sin poseedor; renunciar es dar de baja al `owner`.
+  - Hallazgo: el dueño, si lo había, se mantiene.
+  - Herencia: el DJ cambia el `owner` sin mover nada; hasta entonces figura el fallecido (D-130).
+  - Mercancía: inventario de la tienda con el tendero como `owner`; un objeto en depósito lleva relación propia.
+  - Confiscación: el dueño pasa a ser la organización.
+- **Catálogo de Nexus**, nombres provisionales: condiciones `nexus.owns(who, property)` y `nexus.possesses(who, property)`; efecto `nexus.own(property, owners?, possessors?)`, que crea la relación o cambia sus participantes; lectura `belongings(who, as?)`.
+**Consecuencias.** Corrige D-020, D-034, D-039, D-091 y D-121: la relación inventario↔dueño es `ownership`, y `nexus.own` es la tercera excepción a que un efecto no crea relaciones. Precisa D-124. Entra en el prototipo.
+
+### D-162 · Porte, uso y contenedores
+**Contexto.** Llevar un objeto encima admite muchas formas (en la mano, al cuello, envainado, en una mochila, oculto) y D-121 ya expresaba una parte con el Spot. Una etiqueta `readiness` de Inventarium, propuesta en otra sesión y nunca registrada, queda sustituida por esta decisión.
+**Decisión.**
+- **El porte es la ubicación respecto al portador**: `location` con el portador en `reference` y el Spot. Empuñar, envainar, ponerse o quitarse algo es un `nexus.locate` con su evento. No hay etiqueta de porte.
+- **Modos del Spot**, lista cerrada: `held` (empuñado o sostenido), `worn` (puesto), `attached` (sujeto o colgado, sin usarse), `in`, `on` y `under` (D-121).
+- **Uso**: se deduce del modo. `held` y `worn` son en uso; cualquier otro, encima sin usar. La activación de un poder es el `state` del objeto (D-120).
+- **`part`**: texto libre, con un vocabulario sugerido: `right_hand`, `left_hand`, `both_hands`, `head`, `neck`, `torso`, `back`, `waist`, `arms`, `legs`, `feet`, `finger`. Las manos se escriben siempre así, y los paquetes solo basan reglas en ese vocabulario; una parte que no conocen es un `problem` (D-149).
+- **`reference`** admite también una criatura de Census y un conjunto.
+- Solo un objeto con `id` tiene porte o está en uso. Una línea de nivel 1 está encima de su portador sin más precisión; para usarla, se singulariza.
+- **Coherencia**, sin bloquear: avisa y decide el DJ.
+  - Las comprobaciones físicas las hace la validación de Mythos (ilustrativo: algo en `both_hands` y algo en `right_hand` del mismo ser).
+  - Las de reglas las hace Codex con `check_gear` (D-163), tras cada `nexus.locate` sobre un ser con hoja y al resolver una acción. Devuelve `problem` con la corrección propuesta, que Mythos aplica con un evento si el DJ acepta.
+- **Contenedores**: lo que hay dentro de un contenedor es un inventario ubicado `in` él, que se crea cuando hace falta; sus objetos no necesitan ubicación propia. Ubicar un objeto `in` otro queda para precisar algo que no es un contenedor con inventario; la validación avisa si contradice el inventario del contenedor. El inventario de un contenedor hereda dueño y poseedor del contenedor (D-161): si se roba la mochila, se mueve solo ella.
+- **Oculto**: la forma física, en la ubicación; que no se sepa, en Vigil, con una `intel` restringida con `conceals`, conocida por el portador (D-052). Se descubre con `vigil.grant_knowledge` según el resultado de la prueba (D-105). No hay modo ni etiqueta de ocultación.
+- **Catálogo de Inventarium**, nombres provisionales: `inventarium.has(being, object)` acepta cualquier ser y mira los inventarios de los que es poseedor efectivo; condición nueva `inventarium.uses(being, object)`, solo con ubicación directa `held` o `worn`; lectura nueva `gear(being)`: lo que lleva encima, con modo, `part` y si está en uso.
+**Consecuencias.** Corrige D-121 (modos y referencias) y D-124. Entra en el prototipo.
+
+### D-163 · Objetos en uso en Codex
+**Contexto.** La hoja mecánica tenía **Equipment** (`item` · `entry`) con lo que se usa (D-154). Con D-162, ese dato está en Nexus.
+**Decisión.**
+- Mythos adjunta en cada llamada a Codex el `gear` de cada participante, con los `id` traducidos a Census (`same_being`), como los participantes y los objetos de la escena (D-149). Codex no consulta Nexus.
+- Desaparece **Equipment** de la hoja.
+- **Hoja mínima de objeto**: un objeto con `id` que se usa mecánicamente tiene hoja en `codex/sheets/` con `holder` y `entry`, y **Changes** e **History** si se aparta de la ficha. La propone `suggest_sheet` a partir del nombre y el Profile (D-152) y la acepta el DJ. Viaja con el objeto. Si sus estadísticas son únicas, hoja completa, sin `entry`.
+- Los modificadores que vienen de objetos en uso son `derived`: se calculan a partir del `gear` y de la ficha de cada objeto, y nunca se guardan. Las condiciones duraderas siguen en **Active effects**.
+- Catálogo de Codex: nueva lectura `check_gear(entity, gear)`, que devuelve `problem` con la corrección propuesta.
+**Consecuencias.** Corrige D-154 (Equipment; cualquier objeto que se usa mecánicamente puede tener hoja; la hoja mínima de objeto entra ya y la completa sigue para después) y D-159; precisa D-149. Queda abierto cómo pide Codex gastar munición y consumibles de nivel 1. Entra en el prototipo.

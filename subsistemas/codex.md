@@ -56,7 +56,9 @@ Una misma saga se puede jugar con distintos juegos, cada campaña con el suyo: a
 
 - **Hoja**: enlaza a su titular con `holder`, una criatura de Census o un objeto de Inventarium. Lleva `sheet_type` y, si parte de una ficha del catálogo, `entry`.
 - **Valores**: `base`, `current` y `derived`; los últimos se calculan y no se guardan. `values` da el total y su desglose.
-- **Secciones**: las que declara el paquete, **Equipment**, **Active effects**, **Changes** e **History**. Los ganchos, las motivaciones y el trasfondo son texto que lee el DJ (D-127, D-155).
+- **Secciones**: las que declara el paquete, **Active effects**, **Changes** e **History**. No hay Equipment (D-163). Los ganchos, las motivaciones y el trasfondo son texto que lee el DJ (D-127, D-155).
+- **Objetos en uso** (D-163): Mythos adjunta el `gear` de cada participante (modo, `part` y si está en uso, D-162). Los modificadores de los objetos en uso son `derived`. `check_gear(entity, gear)` comprueba las reglas del juego (dos manos, armas a la vez) y devuelve `problem` con la corrección propuesta.
+- **Hoja mínima de objeto** (D-163): un objeto con `id` que se usa mecánicamente tiene hoja con `holder` y `entry`, y Changes si se aparta de la ficha; la propone `suggest_sheet` desde el Profile. Si sus estadísticas son únicas, hoja completa.
 - **Contadores**: valores `current` que el paquete marca como visibles (D-143).
 - **Mejorar** la hoja es una acción sin tirada. Codex indica qué intenciones han mejorado, para las insignias (D-126, D-155).
 - Codex avisa al llegar a un límite, pero nunca decide una muerte (D-130).
@@ -101,8 +103,9 @@ Nombres provisionales.
 ## Preguntas abiertas
 
 - Contrastar la lista de intenciones con más juegos (D-150).
+- Cómo pide Codex gastar munición y consumibles que son líneas de nivel 1 (D-163).
 - Leer entero el SRD de Daggerheart al escribir su paquete (D-158).
 - Consulta a un abogado antes de publicar paquetes (D-158).
-- Después del prototipo: Year Zero Engine, paquetes de saga, reglas de la campaña, posiciones propias, modificadores del entorno, hojas de objetos, asistentes de creación y de subida de nivel, y copia de consulta de las estadísticas.
+- Después del prototipo: Year Zero Engine, paquetes de saga, reglas de la campaña, posiciones propias, modificadores del entorno, hojas completas de objetos, asistentes de creación y de subida de nivel, y copia de consulta de las estadísticas.
 - Tablero: modalidades (cuadrícula, hexágonos…) y si sus reglas son comunes o de cada sistema (D-067). Fuera del MVP.
 - Un mismo personaje en dos campañas con paquetes de reglas distintos. Aplazado (D-117).
