@@ -47,7 +47,7 @@ El nivel se asigna objeto por objeto y puede subir durante el juego por un event
 
 ## Perfil neutral (D-152)
 
-- Sección opcional **Profile** en los objetos de nivel 2 y 3: para qué sirve, calidad, peso, a qué intenciones ayuda, alcance y poderes, con el vocabulario neutral y sin estadísticas. Fuera del prototipo.
+- Sección opcional **Profile** en los objetos de nivel 2 y 3: para qué sirve, calidad, peso, tamaño, a qué intenciones ayuda, alcance y poderes, con el vocabulario neutral y sin estadísticas. Fuera del prototipo.
 
 ## Ubicación (D-121)
 

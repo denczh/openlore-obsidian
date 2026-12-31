@@ -280,51 +280,51 @@ La criatura lleva, además, las comunes: `detail` y `label_detail`, obligatorias
 
 ## Vocabulario neutral (D-150)
 
-Lista cerrada, común a todas las sagas, que cada paquete base traduce a su juego. El paquete tiene que traducir las familias; las intenciones, solo si su juego las distingue. Una escena puede usar una familia o una intención.
+Lista cerrada, común a todas las sagas, que cada paquete base traduce a su juego. El paquete tiene que traducir las familias, aunque sea para responder que su juego no la tiene; las intenciones, solo si su juego las distingue. Una escena puede usar una familia o una intención.
 
 ### Intenciones
 
 | Familia | Intenciones |
 |---|---|
-| `move` | `chase`, `climb`, `leap`, `swim`, `balance`, `fly`, `drive`, `escape` |
-| `force` | `lift`, `break`, `hold` |
-| `fight` | `strike`, `shoot`, `throw`, `grapple`, `defend`, `protect`, `bombard` |
-| `stealth` | `sneak`, `hide`, `shadow`, `steal`, `disguise`, `stash` |
-| `notice` | `spot`, `search`, `track`, `read_person`, `detect` |
-| `reason` | `recall`, `analyze`, `investigate`, `decipher`, `appraise`, `navigate`, `plan` |
-| `influence` | `persuade`, `deceive`, `charm`, `intimidate`, `bargain`, `command`, `inspire`, `perform`, `interrogate`, `socialize`, `calm` |
-| `make` | `craft`, `repair`, `operate`, `breach`, `disable`, `concoct` |
-| `care` | `heal`, `stabilize`, `comfort`, `tame` |
-| `endure` | `withstand`, `resist_poison`, `resist_fear`, `resist_influence`, `weather`, `forage` |
-| `channel` | `invoke`, `ward`, `dispel`, `commune`, `summon`, `transform`, `foresee` |
+| `move` | `chase`, `climb`, `leap`, `swim`, `balance`, `fly`, `steer`, `escape` |
+| `force` | `lift`, `break` |
+| `fight` | `attack`, `grapple`, `defend`, `protect` |
+| `stealth` | `sneak`, `hide`, `shadow`, `steal`, `stash` |
+| `notice` | `spot`, `search`, `track`, `read_person`, `forage` |
+| `reason` | `recall`, `investigate`, `decipher`, `appraise`, `navigate`, `plan` |
+| `influence` | `persuade`, `deceive`, `disguise`, `charm`, `intimidate`, `bargain`, `command`, `perform`, `interrogate`, `socialize`, `tame` |
+| `make` | `craft`, `repair`, `operate`, `bypass`, `concoct` |
+| `care` | `heal`, `stabilize`, `comfort` |
+| `endure` | `withstand`, `resist_fear`, `resist_influence`, `weather` |
+| `channel` | `invoke`, `ward`, `dispel`, `commune`, `summon`, `transform` |
 
-Precisiones: `chase` es perseguir o huir; `fly` incluye la ingravidez; `drive`, cualquier montura o vehículo; `escape`, soltarse; `protect`, a otro; `bombard`, armas pesadas o de un vehículo; `shadow`, seguir a alguien; `stash`, ocultar algo; `detect`, con instrumentos o sentidos especiales; `socialize`, contactos y rumores; `operate`, cualquier aparato; `breach`, una cerradura o un sistema informático; `disable`, una trampa o un sabotaje; `concoct`, química, alquimia o cocina; `tame`, animales; `withstand`, dolor y cansancio; `weather`, un entorno hostil.
+Precisiones: `chase` es perseguir o huir; `fly` incluye la ingravidez; `steer`, gobernar cualquier montura o vehículo; `escape`, soltarse; `break`, romper o inutilizar, también un sabotaje; `attack` y `defend` admiten alcance, `attack(far)`; `protect`, a otro; `shadow`, seguir a alguien; `stash`, ocultar algo; `spot`, percibir con cualquier sentido o instrumento; `forage`, encontrar comida, agua o refugio; `investigate`, sacar conclusiones de pruebas o fuentes; `command`, dirigir o alentar a otros; `socialize`, contactos y rumores; `tame`, calmar, adiestrar o dirigir animales; `operate`, conseguir que algo haga su función; `bypass`, anular o sortear una protección (cerradura, trampa, alarma, sistema informático); `concoct`, química, alquimia o cocina; `comfort`, aliviar el miedo o la angustia; `withstand`, dolor, cansancio, veneno y enfermedad; `weather`, un entorno hostil; `invoke`, producir un efecto sobrenatural; `commune`, obtener información por medios sobrenaturales, también presagios.
 
 ### Otras listas
 
 | Lista | Valores |
 |---|---|
-| `difficulty` | `easy`, `moderate`, `hard`, `very_hard`, `extreme` |
+| `difficulty` | `easy`, `moderate`, `hard`, `extreme` |
 | `severity` | `mild`, `serious`, `severe`, de la escala común `severity` (ver «Valores de enumeración en el cuerpo») |
 | `threat` | `harmless`, `ordinary`, `capable`, `dangerous`, `deadly`, `legendary` |
-| `tactic` | `soldier`, `brute`, `lurker`, `shooter`, `leader`, `support`, `schemer`, `solitary` |
-| `scale` | `tiny`, `small`, `medium`, `large`, `huge`, `colossal` |
-| `senses` | `darkness`, `scent`, `vibration`, `heat`, `supernatural` |
-| `use` | `weapon`, `protection`, `tool`, `vehicle`, `remedy`, `toxin`, `focus` |
-| `quality` | `poor`, `common`, `fine`, `exceptional`, `legendary` |
-| `burden` | `light`, `medium`, `heavy` |
-| `nature` | `physical` (`cut`, `pierce`, `crush`), `energy` (`fire`, `cold`, `electricity`, `acid`, `radiation`, `sound`), `toxic` (`poison`, `disease`), `mental` (`fear`, `psychic`), `supernatural` (`sacred`, `profane`, `arcane`) |
+| `tactic` | `close_in`, `keep_distance`, `ambush`, `command`, `support`, `manipulate`; uno o dos, el primero es el principal |
+| `scale` | `tiny`, `small`, `medium`, `large`, `huge`, `colossal`; seres y objetos. Ilustrativo: rata, gato, persona, caballo, elefante, ballena; llave, cofre pequeño, puerta, carro, camión, barco |
+| `senses` | `darkness`, `scent`, `sound`, `vibration`, `heat`, `supernatural` |
+| `use` | `weapon`, `protection`, `tool`, `vehicle`, `remedy`, `toxin` |
+| `quality` | `poor`, `ordinary`, `fine`, `exceptional` |
+| `burden` | `low`, `medium`, `high` |
+| `nature` | `physical` (`cut`, `pierce`, `crush`), `energy` (`fire`, `cold`, `electricity`, `acid`, `radiation`, `sound`), `toxic` (`poison`, `disease`), `mental` (`fear`, `psychic`), `supernatural` (`sacred`, `profane`) |
 | `reach` | `touch`, `near`, `far` |
-| Objetivo de un poder | `self`, `one`, `several`, `area` |
-| Frecuencia de un poder | `always`, `limited`, `rare` |
+| `affects` | `self`, `one`, `several`, `area` (objetivo de un poder) |
+| `frequency` | `always` (sin límite), `limited`, `rare` (frecuencia de un poder) |
 | Impedimentos | `restrained`, `prone`, `blinded`, `deafened`, `stunned`, `unconscious`, `exhausted`, `weakened`, `frightened`, `controlled`, `exposed` |
 
 ### Sección Profile (D-152)
 
 Una línea por campo; todos son opcionales.
 
-- **Seres**: `threat` (respecto a una persona corriente de ese mundo), `tactic`, `scale`, `modes` (modos de viaje de la saga, D-094), `senses`, `strong` y `weak` (intenciones o familias), `resists`, `immune` y `vulnerable` (`nature`), y `power`, que se puede repetir: nombre, intención, alcance, objetivo, naturaleza y frecuencia.
-- **Objetos**: `use`, `quality`, `burden`, `aids` (intenciones a las que ayuda), `reach`, `nature` y `power`.
+- **Seres**: `threat` (respecto a una persona corriente de ese mundo), `tactic`, `scale`, `modes` (modos de viaje de la saga, D-094), `senses`, `strong` y `weak` (intenciones o familias), `resists`, `immune` y `vulnerable` (`nature`), y `power`, que se puede repetir: `name`, `intention`, `reach`, `affects`, `nature` y `frequency`.
+- **Objetos**: `use`, `quality`, `burden`, `scale`, `aids` (intenciones a las que ayuda), `reach`, `nature` y `power`.
 
 ## Adjuntos (D-100)
 
@@ -332,5 +332,5 @@ Carpeta común `attachments/` en la raíz; la ruta refleja el `id` del dueño y 
 
 ## Pendiente
 
-- Contrastar las intenciones con más juegos (D-150).
+- Contrastar el vocabulario con GURPS y completar Pathfinder 2e (D-150).
 - Tipo de `labels` si la jerarquía de etiquetas hace de ellas entidades.

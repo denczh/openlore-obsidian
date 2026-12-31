@@ -2557,17 +2557,20 @@ Contuvo el asalto hasta que cruzó el último refugiado.
 **Contexto.** Una saga debe poder jugarse con distintas reglas (D-071), así que necesita palabras propias para lo que se intenta y para cómo es cada ser.
 **Decisión.**
 - Openlore fija un **vocabulario cerrado**, común a todas las sagas, que cada paquete base traduce a su juego. Una saga no añade palabras.
-- **Intenciones**, en dos niveles: 11 **familias**, que todo paquete base tiene que traducir, y sus intenciones, que solo traduce si su juego las distingue. Si no, valen como su familia.
+- **Intenciones**, en dos niveles: 11 **familias**, que todo paquete base tiene que traducir, y sus intenciones, que solo traduce si su juego las distingue. Si no, valen como su familia. Responder que el juego no tiene una familia es una traducción válida (ilustrativo: `channel` en un juego sin magia); entonces resuelve el DJ.
 - Una intención nombra lo que se busca, nunca la época ni la herramienta.
+- **Criterio de las listas**: un valor entra si lo pueden traducir varios juegos y la lista no es copia de la de uno solo. Una intención se separa de sus vecinas si al menos dos juegos la resuelven de forma distinta. Va en la familia con la que la resolvería un juego que no la distingue. Entre dos vocabularios que cumplan, el más pequeño.
+- **Alcance**: `attack` y `defend` admiten un alcance opcional, `attack(far)`. Sin él, valen para cualquiera. Si el juego distingue además el arma, decide el objeto en uso (`gear`, D-163).
 - La traducción va de la intención al juego. La hoja no guarda valores de intenciones.
-- El paquete puede responder que su juego no lo tiene; entonces resuelve el DJ. Si caben varias traducciones, elige el DJ.
-- **Dificultad**: `easy`, `moderate`, `hard`, `very_hard`, `extreme`. **Gravedad** (`severity`): `mild`, `serious` y `severe`, de la escala común `severity`, que comparte con Cultus (D-043), sin `none`.
+- Si caben varias traducciones, elige el DJ.
+- **Dificultad**: `easy`, `moderate`, `hard`, `extreme`. **Gravedad** (`severity`): `mild`, `serious` y `severe`, de la escala común `severity`, que comparte con Cultus (D-043), sin `none`.
 - También son cerradas las listas de naturaleza del daño, alcance, objetivo, frecuencia e impedimentos.
 - Openlore puede añadir palabras en versiones posteriores sin romper los paquetes, porque caen en su familia.
 - Las listas están en `06-diccionario.md`.
 
-**Consecuencias.** Resuelve lo que dejaba abierto D-144. Queda pendiente contrastar las intenciones con más juegos.
+**Consecuencias.** Resuelve lo que dejaba abierto D-144. Contrastado con D&D 5e, Year Zero Engine, Basic Roleplaying, Thousand Suns, Mothership, City of Mist, Trophy Dark, Daggerheart, Blades in the Dark y Fate Core; con Pathfinder 2e, solo en parte. Falta GURPS.
 *Traza (2026-12-31): la gravedad usa la escala común `severity` (D-043); `light` pasa a `mild`, para no confundirlo con la etiqueta `light` (D-122).*
+*Traza (2026-12-31): contraste con once juegos. Las intenciones pasan de 70 a 59; `attack` sustituye a `strike`, `shoot`, `throw` y `bombard`; `difficulty` pierde `very_hard`; se fijan el criterio de las listas y el alcance opcional; no tener una familia es una traducción válida.*
 
 
 ### D-151 · Pruebas de la escena y resultado común
@@ -2599,14 +2602,16 @@ Contuvo el asalto hasta que cruzó el último refugiado.
 **Decisión.**
 - Sección opcional **Profile**, con el vocabulario de D-150, en los roles y las criaturas de Census y en los objetos de Inventarium.
   - **Seres**: `threat`, `tactic`, `scale`, `modes`, `senses`, `strong`, `weak`, `resists`, `immune`, `vulnerable` y `power`.
-  - **Objetos**: `use`, `quality`, `burden`, `aids`, `reach`, `nature` y `power`.
-- Describe al ser, no al juego. `threat` se mide respecto a una persona corriente de ese mundo.
+  - **Objetos**: `use`, `quality`, `burden`, `scale`, `aids`, `reach`, `nature` y `power`.
+- Describe al ser, no al juego. `threat` se mide respecto a una persona corriente de ese mundo. `tactic` dice cómo se comporta en un conflicto y admite dos valores, el primero como principal. Que un ser sea un reto para todo un grupo depende de la campaña: no va en el perfil, y lo elige el DJ al aceptar la hoja.
+- Un arma pesada que lleva una persona se reconoce por `burden`; una pieza de artillería, por `scale`.
 - Va normalmente en el rol, y se hereda (D-051). Una criatura puede cambiar lo suyo. Un personaje usa el de su entrada de Census: Gens no cambia.
 - Un peligro es un objeto con estados o una prueba de la escena. No hay una entidad nueva.
 - **Conversión**: Codex propone una hoja y el DJ la acepta. Por orden: el perfil del paquete de saga, una ficha parecida del catálogo o una hoja generada.
 - **Efectos neutrales** sobre el estado mecánico: `codex.harm`, `codex.recover` y `codex.hinder`, que cada paquete traduce.
 
 **Consecuencias.** Precisa D-011: el mundo físico sigue sin reglas ni estadísticas. En el prototipo, solo `threat`, `tactic`, `scale`, `strong` y `weak`, y los efectos `harm` y `recover`.
+*Traza (2026-12-31): `scale` también en los objetos; `tactic` pasa de arquetipos a comportamientos y admite dos valores (D-150).*
 
 
 ### D-153 · Portabilidad, conjuntos y cambio de juego

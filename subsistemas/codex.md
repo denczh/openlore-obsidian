@@ -39,7 +39,7 @@ Una misma saga se puede jugar con distintos juegos, cada campaña con el suyo: a
 
 ## Vocabulario neutral y saga (D-150 a D-153)
 
-- La saga describe lo que se intenta (**intenciones**) y cómo es cada ser (**Profile**) con palabras cerradas que cada paquete base traduce. Las listas están en `06-diccionario.md`.
+- La saga describe lo que se intenta (**intenciones**) y cómo es cada ser (**Profile**) con palabras cerradas que cada paquete base traduce. `attack` y `defend` admiten un alcance opcional. Las listas están en `06-diccionario.md`.
 - Las **pruebas** de una escena (**Checks**, en Chronicon) usan esas intenciones y el resultado común: `success` o `failure`, con un matiz opcional.
 - A partir de un perfil, Codex propone una hoja y el DJ la acepta.
 - El guion nunca consulta valores de Codex. Puede usar los efectos neutrales `harm`, `recover` y, después del prototipo, `hinder`.
@@ -82,6 +82,7 @@ Codex escribe una nota por resolución en `codex/rolls/`, enlazada a su evento, 
 - **Tipos de acción**: `action_roll`, `reaction_roll`, `attack`, `adversary_attack` y `take_damage`.
 - **Contadores**: Esperanza, estrés, puntos de golpe y ranuras de armadura de cada PJ; Miedo de la campaña. Los de los adversarios, solo en el panel del DJ.
 - **Hojas**: el DJ las crea a mano en Obsidian y Codex las valida; se mejoran con `change` (D-155).
+- **Tipo de adversario**: `suggest_sheet` lo propone a partir de `tactic`, `strong` y `quantity`; Solo lo elige el DJ (D-152).
 - **A mano**: conjuros y cartas de dominio, tiradas en grupo y en pareja, descansos, movimientos de muerte y subida de nivel guiada.
 - El paquete es privado y no se distribuye. El primero que se distribuye será el del **Year Zero Engine** (D-073, D-158).
 
@@ -104,7 +105,7 @@ Nombres provisionales.
 
 ## Preguntas abiertas
 
-- Contrastar la lista de intenciones con más juegos (D-150).
+- Contrastar el vocabulario con GURPS y completar Pathfinder 2e (D-150).
 - Leer entero el SRD de Daggerheart al escribir su paquete (D-158).
 - Consulta a un abogado antes de publicar paquetes (D-158).
 - Escribir el paquete de saga de Zetyar con sus reglas implementadas (D-166, D-167).
