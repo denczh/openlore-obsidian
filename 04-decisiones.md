@@ -1080,6 +1080,7 @@ Las llamadas a Codex siguen el ciclo de D-144.
 *Traza (2026-12-29): se quita `system`, porque las reglas de la campaña solo las dice la nota de sistema (D-072); se añade `participants` (D-144).*
 *Traza (2026-12-30): se quita `declared_adjustments` (D-149); cada paso puede indicar la prueba a la que responde (D-151); el ejemplo deja de usar atributos de un juego.*
 *Traza (2026-12-31): el registro de la resolución está en Codex (D-165).*
+*Traza (2026-12-31): el DJ puede ser `actor` de una acción del DJ, sin `id` (D-167).*
 
 ### D-071 · Catálogo declarativo en paquetes de reglas
 **Contexto.** D-067 dejó abierto el formato de las fórmulas y los efectos del catálogo de Codex; D-070 fijó que los parámetros se declaran con JSON Schema.
@@ -1124,6 +1125,7 @@ Las llamadas a Codex siguen el ciclo de D-144.
 *Traza (2026-12-29): la nota de tablero guarda el orden de actuación (D-146); la hoja no se copia en Foundry (D-143).*
 *Traza (2026-12-30): `rules_packages` (D-147); la hoja enlaza a su titular con `holder`, no por Nexus (D-154); Positions y tablero sin plano (D-157).*
 *Traza (2026-12-31): la nota de tablero se sustituye por la nota de estado mecánico de la escena; los movimientos pasan a la escena de Chronicon (D-160).*
+*Traza (2026-12-31): la nota de sistema guarda también las pistas de la campaña y la sección Marks (D-167).*
 
 ### D-073 · Primeros sistemas: Daggerheart y Year Zero Engine
 **Contexto.** D-067 dejó abierto qué sistema soporta Codex primero. El sistema elegido condiciona el primer paquete de reglas y las primitivas del núcleo (D-071).
@@ -1466,6 +1468,7 @@ Las llamadas a Codex siguen el ciclo de D-144.
 *Traza (2026-12-30): carpetas de Codex (D-154); los nombres de los paquetes se comparan al asociarlos (D-147); listas de Checks, Profile y Rolls.*
 *Traza (2026-12-31): `codex/boards/` pasa a `codex/scenes/` (D-160).*
 *Traza (2026-12-31): el registro de la resolución está en Codex (D-165).*
+*Traza (2026-12-31): desaparece la nota de reglas de la campaña; se añaden Marks y Tracks (D-166, D-167).*
 
 ### D-090 · Catálogo MCP de Cultus
 **Contexto.** D-083 dejó abierto el catálogo de consultas y herramientas de cada servidor; D-084 y D-088 fijaron los de Chronicon y Vigil. Las decisiones de Cultus mencionaban herramientas sueltas (D-043, D-048, D-049, D-051), y D-076 decía que el generador de nombres usa la IA internamente, aunque la IA vive en Mythos (D-066, D-077).
@@ -1908,10 +1911,11 @@ Las llamadas a Codex siguen el ciclo de D-144. La acción termina en un solo eve
 ### D-117 · Codex en el prototipo: aplazamientos
 **Contexto.** Codex tiene preguntas abiertas que no hacen falta resolver para el prototipo (D-071, D-072).
 **Decisión.**
-- Las **reglas propias de una campaña** sobre un paquete quedan fuera del prototipo: el DJ las incluye a mano.
+- Las **reglas propias de una campaña** son paquetes de extensión (D-166) y entran en el prototipo.
 - **Un personaje en dos campañas** con paquetes de reglas distintos: aplazado.
-**Consecuencias.** Cómo se añaden las reglas de una campaña lo fija D-147, fuera del prototipo. Sigue abierto el personaje en dos campañas.
+**Consecuencias.** Cómo se añaden las reglas de una campaña lo fija D-166. Sigue abierto el personaje en dos campañas.
 *Traza (2026-12-30): el diseño de las reglas de una campaña lo fija D-147.*
+*Traza (2026-12-31): las reglas propias de una campaña entran en el prototipo como paquetes de extensión (D-166).*
 
 ### D-118 · Openlore no depende de Foundry VTT; magnitudes en unidades del SI
 **Contexto.** Al diseñar Opsis (D-113, D-114) y los muros, varias decisiones habían tomado formas de Foundry VTT como modelo de Openlore (posiciones en píxeles, importación del JSON de una escena).
@@ -2455,6 +2459,7 @@ Contuvo el asalto hasta que cruzó el último refugiado.
 
 **Consecuencias.** Corrige D-067, D-068, D-070, D-073 y D-105. Forzar una tirada y la ayuda dejan de necesitar un flujo propio. La IA puede consultar `describe`, `values` y `who_acts`, pero no llama a `resolve` ni escribe (D-078). El prototipo no necesita comprobar las instrucciones, porque solo hay un paquete. El matiz del resultado común y cómo nombra una escena una prueba sin conocer el juego los fijan D-150 y D-151.
 *Traza (2026-12-30): se añaden la herramienta `roll(dice)`, con la que tira Codex, y la respuesta `problem`, que no es una instrucción (D-149); y el matiz del resultado común (D-151).*
+*Traza (2026-12-31): `done` puede incluir efectos en el mundo propuestos, que aplica Mythos si el DJ acepta (D-167).*
 
 ### D-145 · Escritura, cancelación e interrupción
 **Contexto.** Faltaba fijar quién escribe el resultado de una resolución y qué pasa si se corta.
@@ -2490,8 +2495,9 @@ Contuvo el asalto hasta que cruzó el último refugiado.
 - **Pila.** Las reglas de una campaña son una pila ordenada:
   1. **Paquete base**: un juego, con la traducción del vocabulario neutral (D-150). Uno solo, el primero.
   2. **Paquetes de saga**, opcionales: reglas propias de una saga para un juego y perfiles de sus entidades.
-  3. **Reglas de la campaña**, opcionales: los ajustes del DJ, en la nota `codex/house_rules.md`, con las secciones **Changes** (`field` · `value`) y **Removed**. Lo que no quepa en una nota, como un tipo de acción nuevo, va en un paquete propio.
-- Un paquete de saga añade, quita o sustituye un elemento entero por su clave. Una nota de campaña cambia valores sueltos.
+  3. **Paquetes de campaña**, opcionales: los ajustes del DJ para su campaña.
+  Los paquetes de saga y de campaña son paquetes de extensión, con el mismo formato (D-166).
+- Un paquete de extensión añade, quita o sustituye un elemento entero por su clave, o cambia valores sueltos (D-166).
 - La nota de sistema guarda la pila en `rules_packages`, una lista de `id@versión`.
 - **Paquete**: una carpeta con `package.yaml` y otros archivos YAML, que Codex une.
   - Obligatorio: `id`, `version`, `name`, `engine` (versiones del motor que admite), `uses` (instrucciones y campos que necesita) y `license`.
@@ -2505,7 +2511,8 @@ Contuvo el asalto hasta que cruzó el último refugiado.
 - **Validación opcional**, para desarrollar paquetes: casos de prueba, tiradas sin resultado posible, elementos sin usar y vocabulario sin traducir.
 - El `codex/` de una campaña no viaja con las contribuciones ni con el paquete de distribución de la saga. Los paquetes de saga se distribuyen aparte.
 
-**Consecuencias.** Corrige D-071, D-072 y D-089: los nombres se comparan al asociar la pila, no al instalar. El prototipo tiene un solo paquete y no implementa las otras capas.
+**Consecuencias.** Corrige D-071, D-072 y D-089: los nombres se comparan al asociar la pila, no al instalar. El prototipo implementa la pila completa (D-166).
+*Traza (2026-12-31): las reglas de la campaña pasan a ser paquetes de extensión con `scope: campaign`; desaparece `codex/house_rules.md`; el prototipo implementa la pila completa (D-166).*
 
 
 ### D-148 · Dados y primitivas
@@ -2541,6 +2548,7 @@ Contuvo el asalto hasta que cruzó el último refugiado.
 
 **Consecuencias.** Corrige D-070, D-116, D-142 y D-144.
 *Traza (2026-12-31): Mythos adjunta también el `gear` de cada participante (D-163).*
+*Traza (2026-12-31): un paquete declara también pistas, umbrales, reacciones, acciones del DJ, marcas y usos limitados (D-167).*
 
 ### D-150 · Vocabulario neutral
 **Contexto.** Una saga debe poder jugarse con distintas reglas (D-071), así que necesita palabras propias para lo que se intenta y para cómo es cada ser.
@@ -2614,7 +2622,7 @@ Contuvo el asalto hasta que cruzó el último refugiado.
 **Contexto.** D-072 vinculaba la hoja con su entidad mediante Nexus. Codex no puede consultar Nexus (D-142), y esas relaciones harían que Nexus dependiera del juego.
 **Decisión.**
 - **Vínculo**: la hoja enlaza a su titular con `holder` (D-065): una criatura de Census o un objeto de Inventarium, nunca la nota de Gens. Al poner el foco, la hoja no cambia.
-- **Carpetas**: `codex/system.md`, `codex/house_rules.md`, `codex/sheets/`, plana, y `codex/scenes/`, con el estado mecánico de cada escena (D-160). El tipo de hoja va en `sheet_type`, con los valores del paquete.
+- **Carpetas**: `codex/system.md`, `codex/sheets/`, plana, y `codex/scenes/`, con el estado mecánico de cada escena (D-160). El tipo de hoja va en `sheet_type`, con los valores del paquete.
 - **Valores**, que declara el paquete: `base` (cambia al mejorar), `current` (cambia en juego, con mínimo y máximo) y `derived` (se calcula y nunca se guarda).
 - **Modificadores**: a qué valor afectan, cuánto, de dónde vienen y cuándo. `values` devuelve el total y su desglose.
 - **Active effects** (`effect` · `event`): las condiciones mecánicas vigentes. Las que son consecuencia de un valor se calculan y no se guardan.
@@ -2627,6 +2635,7 @@ Contuvo el asalto hasta que cruzó el último refugiado.
 **Consecuencias.** Corrige D-011, D-014, D-039, D-067, D-072, D-104 y D-115. Queda para después que Codex escriba una copia de consulta de las estadísticas, y las hojas completas de objetos.
 *Traza (2026-12-31): `codex/boards/` pasa a `codex/scenes/` (D-160).*
 *Traza (2026-12-31): desaparece Equipment; hoja mínima de objeto con `entry` (D-163).*
+*Traza (2026-12-31): desaparece `codex/house_rules.md` (D-166).*
 
 ### D-155 · Mejorar la hoja, insignias y trasfondo
 **Contexto.** D-126 pide ofrecer una insignia al mejorar una habilidad, pero Mythos no sabe qué es una habilidad. D-127 pone el trasfondo en una hoja que la vista no muestra (D-143).
@@ -2687,7 +2696,7 @@ Contuvo el asalto hasta que cruzó el último refugiado.
 - **Tipos de acción**: `action_roll`, `reaction_roll`, `attack`, `adversary_attack` y `take_damage`.
 - **Contadores**: de cada PJ, Esperanza, estrés, puntos de golpe y ranuras de armadura; de la campaña, Miedo. Los de los adversarios (puntos de golpe y estrés) solo se ven en el panel del DJ.
 - **Sin orden de actuación**: Codex avisa cuando le toca intervenir al DJ.
-- **A mano**: conjuros y cartas de dominio, tiradas en grupo y en pareja, descansos, cuentas atrás, movimientos de muerte y subida de nivel guiada.
+- **A mano**: conjuros y cartas de dominio, tiradas en grupo y en pareja, descansos, movimientos de muerte y subida de nivel guiada.
 - **Distribución**: ningún paquete forma parte de Openlore; cada uno va aparte, con su licencia y su atribución.
   - **Daggerheart**: solo en el prototipo privado. No se distribuye ni entra en un repositorio que se vaya a abrir.
   - **Year Zero Engine**: el primero que se distribuye, al terminar Openlore. Se asume el riesgo de su licencia.
@@ -2698,6 +2707,7 @@ Contuvo el asalto hasta que cruzó el último refugiado.
 - **Para un abogado, antes de publicar**: si un paquete para Codex es un formato permitido; si dejar a otra persona el paquete privado es compartirlo; cómo conviven los ingresos de D-058 con paquetes no comerciales; y si un personaje en NFT puede llevar datos de un juego.
 
 **Consecuencias.** Precisa D-073. Cierra los contadores que dejaban abiertos D-114 y D-143.
+*Traza (2026-12-31): las cuentas atrás entran en el prototipo, como pistas (D-167); se juega con el paquete de saga de Zetyar (D-166).*
 
 
 ### D-159 · Catálogo MCP de Codex
@@ -2723,13 +2733,15 @@ Contuvo el asalto hasta que cruzó el último refugiado.
 **Decisión.**
 - El mapa de una escena es el plano de su lugar en Pharos (D-099). Codex no crea ni transforma mapas.
 - **Movimientos**: los guarda la escena de Chronicon, en la sección **Moves** (`seq` · `character` · `x` · `y`, en metros del plano del lugar). Son la excepción de D-062: cada entrada referencia la escena y su secuencia, no un evento. Mythos los registra desde la vista (D-106) con `record_move`. Codex no los lee.
-- **Estado mecánico de la escena**: una nota de Codex por escena (`codex/scenes/<escena>.md`), con `scene`. Solo existe si el juego tiene orden de actuación o posiciones propias. Guarda:
+- **Estado mecánico de la escena**: una nota de Codex por escena (`codex/scenes/<escena>.md`), con `scene`. Solo existe si el juego tiene orden de actuación, posiciones propias o pistas de escena (D-167). Guarda:
   - **Order**: el orden de actuación, con el formato que declara el paquete, sin evento (D-146);
-  - **Positions** (`character` · `game_position`): las posiciones propias del juego (D-157).
+  - **Positions** (`character` · `game_position`): las posiciones propias del juego (D-157);
+  - **Tracks** (`track` · `value`): las pistas de la escena (D-167).
 - Al terminar la escena, un evento actualiza la ubicación con la última posición de **Moves** (D-121).
 - «Tablero virtual» queda como término de la vista, no como entidad de Codex.
 
 **Consecuencias.** Corrige D-062, D-065, D-067, D-072, D-084, D-106, D-112, D-121, D-146, D-154, D-157 y D-159. `record_move` pasa del catálogo de Codex al de Chronicon como herramienta de operación; Codex conserva `set_order`. Moves pierde `turn`: el turno es del juego y queda en Codex.
+*Traza (2026-12-31): la nota de estado mecánico de la escena guarda también las pistas de escena (D-167).*
 
 ### D-161 · Propiedad y posesión
 **Contexto.** D-020, D-034 y D-039 citaban una relación inventario↔dueño que nunca se definió, y D-121 dejó la posesión como «otra relación». Hacía falta separar de quién es un objeto, quién lo tiene, dónde está, cómo se lleva y si se usa, sin que el mundo físico dependa de un juego (D-011, D-142).
@@ -2813,3 +2825,34 @@ Contuvo el asalto hasta que cruzó el último refugiado.
 - Como `codex/` no viaja con las contribuciones (D-147), ningún dato del juego llega a la saga. La resolución sigue siendo reproducible dentro de la campaña, y el registro de la sesión (D-068) se compone con el evento y su registro.
 
 **Consecuencias.** Corrige D-063, D-064, D-067, D-070, D-071, D-079, D-089, D-105, D-116, D-145, D-151, D-156 y D-159. El matiz del resultado común pasa a su propia columna, `nuance`.
+
+
+### D-166 · Paquetes de extensión y reglas de la campaña
+**Contexto.** D-147 ponía las reglas de la campaña en una nota (`codex/house_rules.md`) y lo que no cupiera, en un paquete fuera de la bóveda. Los marcos de campaña (ilustrativo: Zetyar, para Daggerheart) añaden reglas propias de un mundo para un juego, y son reglas como las de cualquier paquete.
+**Decisión.**
+- La pila tiene un **paquete base** y, detrás, **paquetes de extensión**, todos con el mismo formato, instalación y validación (D-147).
+- Cada extensión declara `extends` (el paquete que amplía y sus versiones) y su ámbito, `scope`:
+  - `saga`: las reglas de un mundo para un juego (ilustrativo: un marco de campaña);
+  - `campaign`: los ajustes del DJ para su campaña.
+- El orden en `rules_packages` es siempre: base, paquetes de saga, paquetes de campaña.
+- Todos se instalan en la carpeta del usuario, con versión exacta. **Desaparece `codex/house_rules.md`.**
+- Una extensión añade, quita o sustituye un elemento entero por su clave, o cambia valores sueltos, nombrándolos con la ruta del elemento.
+- Quien abra la campaña necesita sus paquetes instalados; si falta uno, la campaña se lee pero no se resuelven acciones (D-147).
+- **Prototipo**: la pila completa, porque la partida de prueba usa un paquete de saga.
+
+**Consecuencias.** Corrige D-072, D-089, D-117, D-147 y D-154.
+
+### D-167 · Ampliaciones del motor de Codex
+**Contexto.** Las reglas de un marco de campaña (ilustrativo: Convoyes, La Deuda de Sangre y El Precio de Zetyar) piden mecanismos que el motor no tenía. Todos son genéricos y no llevan el nombre de ningún juego.
+**Decisión.**
+- **Pistas** (`tracks`): un valor con límites, un valor inicial (que puede ser una expresión, por ejemplo una tabla), una dirección y lo que pasa al llegar al final (efectos o el fin de la escena). Son de la campaña, como estado de la campaña en `codex/system.md`, o de una escena, en la sección **Tracks** de su nota de estado mecánico (D-160). Una cuenta atrás es una pista. Una pista puede ser un contador visible en la vista (D-143).
+- **Umbrales** (`thresholds`) sobre cualquier valor guardado: al alcanzarse, aplican sus efectos una sola vez, y quedan anotados en History. Si el valor vuelve atrás, los efectos permanecen, salvo que el paquete diga lo contrario.
+- **Reacciones** (`triggers`): efectos que se disparan tras cada resolución, al abrir o cerrar una escena, o al cerrar la sesión. Llevan condiciones en el lenguaje de Codex, que pueden incluir lo que el DJ declaró al abrir la escena (ilustrativo: qué tiradas cuentan).
+- **Acciones del DJ**: tipos de acción cuyo `actor` es el DJ, sin `id`, con coste en el estado de la campaña.
+- **Marcas**: un estado mecánico pequeño sobre una entidad sin hoja, en la sección **Marks** de `codex/system.md` (`entity` · `mark` · `event`). Una entidad con hoja la lleva en sus efectos activos.
+- **Usos limitados** (`uses`): por escena, por sesión real (D-086) o por campaña. Mythos pasa la escena y la sesión en curso en la llamada (D-142), y Codex los cuenta a partir de sus registros (D-165), sin guardarlos aparte.
+- **Efectos en el mundo propuestos**: `done` puede incluir efectos en el lenguaje común (D-083). Codex nunca los escribe, y el guion sigue sin leer Codex (D-153).
+- **Aprobación del DJ**: todo lo que disparan las reglas (pistas, umbrales, reacciones, marcas, usos y efectos en el mundo) llega a Mythos como propuesta. El DJ lo aprueba, lo modifica o lo descarta, y lo aceptado se aplica en un evento (D-145); lo modificado queda en el registro como `override` (D-156). Además, el DJ puede cambiar en cualquier momento el valor de una pista o de un contador (`change`, D-144) y decidir si se ve en la vista. La vista solo muestra lo aprobado (D-143).
+- **Prototipo**: todo entra, para jugar Zetyar con sus reglas. El paquete base de Daggerheart incluye sus cuentas atrás.
+
+**Consecuencias.** Corrige D-070, D-072, D-144, D-149, D-158 y D-160. Las reglas de Zetyar se escriben como paquete de saga junto con el paquete base de Daggerheart, a partir de la maqueta del marco y del SRD, nunca de memoria.

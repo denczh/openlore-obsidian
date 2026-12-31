@@ -102,10 +102,13 @@
 | **Acción estructurada** | Traducción de una acción declarada: un mensaje JSON con el actor, los demás participantes, la escena y uno o varios pasos, cada uno con un tipo de acción del catálogo de Codex y sus parámetros. La produce la IA de Mythos o, en modo manual, el DJ en Mythos (D-066, D-070). |
 | **Paso** | Parte de una acción estructurada: un tipo de acción con sus parámetros. Entre dos pasos hay un punto de interrupción (D-070). |
 | **Hoja mecánica** | Nota de Codex con las estadísticas y el historial del estado mecánico de un personaje, una criatura o un objeto en una campaña. Enlaza a su titular, una criatura de Census o un objeto de Inventarium, con `holder` (D-072, D-154). |
-| **Paquete de reglas** | Carpeta de datos en YAML, fuera de la bóveda, que Codex instala y cada campaña referencia con su versión fijada. Es base o de saga (D-071, D-147). |
+| **Paquete de reglas** | Carpeta de datos en YAML, fuera de la bóveda, que Codex instala y cada campaña referencia con su versión fijada. Es base o de extensión, de saga o de campaña (D-071, D-147, D-166). |
 | **Pila de paquetes** | Lista ordenada de los paquetes de una campaña, con sus versiones (`rules_packages`). Encima van las reglas de la campaña (D-147). |
 | **Paquete base** | Paquete de un juego, con la traducción del vocabulario neutral. Hay uno solo por campaña (D-147). |
-| **Paquete de saga** | Reglas propias de una saga para un juego concreto. Se puede quitar sin romper la saga (D-147, D-153). |
+| **Paquete de saga** | Paquete de extensión con las reglas propias de una saga para un juego concreto (ilustrativo: un marco de campaña). Se puede quitar sin romper la saga (D-147, D-153, D-166). |
+| **Paquete de campaña** | Paquete de extensión con los ajustes del DJ para su campaña; va el último en la pila (D-166). |
+| **Pista** | Valor de Codex con límites, valor inicial, dirección y efecto al llegar al final; de la campaña o de una escena. Una cuenta atrás es una pista (D-167). |
+| **Marca** | Estado mecánico pequeño sobre una entidad sin hoja, en la nota de sistema (D-167). |
 | **Vocabulario neutral** | Palabras cerradas, fijadas por Openlore, con las que una saga describe lo que se intenta y cómo es cada ser sin conocer el juego. Cada paquete base las traduce (D-150). |
 | **Intención / familia** | Intención: lo que se busca con una acción (ilustrativo: `persuade`). Familia: grupo de intenciones que todo paquete base tiene que traducir (ilustrativo: `influence`) (D-150). |
 | **Prueba** | Algo que se puede lograr en una escena, con sus efectos según el resultado. Va en la sección **Checks**. No confundir con el reto opcional (D-151). |

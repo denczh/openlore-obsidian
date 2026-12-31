@@ -14,7 +14,7 @@ Lista común a toda la bóveda de una saga: fija el nombre, el tipo y el formato
 - **Valores de enumeración**: inglés, minúsculas, `snake_case`; nunca `true`, `false`, `yes`, `no` ni `null` como texto.
 - Una propiedad opcional vacía se omite.
 - El tipo de entidad no es una propiedad: se deduce de la ruta.
-- **Subcarpetas**: solo por tipo de entidad, nunca por propiedades editables, porque el `id` es la ruta. Nexus: `nexus/relations/` y `nexus/types/`. Pharos: `pharos/places/`, `pharos/connections/` y `pharos/areas/`. Inventarium: `inventarium/inventories/` e `inventarium/objects/`. Census: `census/characteristics/`, `census/households/`, `census/populations/`, `census/roles/`, `census/creatures/` y `census/agendas/` (D-132). Vigil: ninguna. Gens: `gens/characters/` y `gens/badges/<personaje>/`, excepción por personaje (D-125). Codex: `codex/sheets/`, plana, `codex/scenes/` y `codex/rolls/`, con las notas `system` y `house_rules` en `codex/` (D-154, D-160). Semillas: `seminarium/<rama>/` y `seminarium/<rama>/<semilla>/` (D-110).
+- **Subcarpetas**: solo por tipo de entidad, nunca por propiedades editables, porque el `id` es la ruta. Nexus: `nexus/relations/` y `nexus/types/`. Pharos: `pharos/places/`, `pharos/connections/` y `pharos/areas/`. Inventarium: `inventarium/inventories/` e `inventarium/objects/`. Census: `census/characteristics/`, `census/households/`, `census/populations/`, `census/roles/`, `census/creatures/` y `census/agendas/` (D-132). Vigil: ninguna. Gens: `gens/characters/` y `gens/badges/<personaje>/`, excepción por personaje (D-125). Codex: `codex/sheets/`, plana, `codex/scenes/` y `codex/rolls/`, con la nota `system` en `codex/` (D-154, D-160, D-166). Semillas: `seminarium/<rama>/` y `seminarium/<rama>/<semilla>/` (D-110).
 
 ## Tipos y formatos
 
@@ -274,8 +274,8 @@ La criatura lleva, además, las comunes: `detail` y `label_detail`, obligatorias
 | Insignia | **History** (una sola línea: el evento de concesión); la descripción es obligatoria | D-125 |
 | Objeto | **Profile**, en los de nivel 2 y 3 | D-152 |
 | Hoja mecánica | Secciones del paquete; **Active effects** (`effect` · `event`); **Changes** (`field` · `value`), en una hoja con `entry`; **History**. Hoja mínima de objeto: `holder`, `entry` y, si hace falta, Changes e History | D-072, D-154, D-163 |
-| Reglas de la campaña | **Changes** (`field` · `value`); **Removed** | D-147 |
-| Estado mecánico de la escena | **Order** (formato del paquete), si el juego tiene orden de actuación; **Positions** (`character` · `game_position`), si tiene posiciones propias | D-072, D-146, D-157, D-160 |
+| Nota de sistema (Codex) | Secciones del paquete; **Marks** (`entity` · `mark` · `event`); **History** | D-072, D-167 |
+| Estado mecánico de la escena | **Order** (formato del paquete), si el juego tiene orden de actuación; **Positions** (`character` · `game_position`), si tiene posiciones propias; **Tracks** (`track` · `value`), si tiene pistas de escena | D-072, D-146, D-157, D-160, D-167 |
 
 
 ## Vocabulario neutral (D-150)

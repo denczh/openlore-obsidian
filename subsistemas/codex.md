@@ -16,7 +16,8 @@ Una misma saga se puede jugar con distintos juegos, cada campaña con el suyo: a
 
 ## Capas y paquetes (D-147)
 
-- **Pila** de una campaña: un paquete base (el juego), paquetes de saga opcionales y las reglas de la campaña, opcionales. Está en `rules_packages`, en la nota de sistema.
+- **Pila** de una campaña: un paquete base (el juego) y, detrás, paquetes de extensión opcionales: de saga (ilustrativo: un marco de campaña) y de campaña (los ajustes del DJ). Todos en la carpeta del usuario, con versión exacta; está en `rules_packages`, en la nota de sistema (D-147, D-166).
+- **Ampliaciones del motor** (D-167): pistas (una cuenta atrás es una pista), umbrales, reacciones, acciones del DJ, marcas y usos limitados, y efectos en el mundo propuestos. Todo lo que disparan las reglas llega a Mythos como propuesta, y el DJ lo aprueba, lo modifica o lo descarta.
 - **Paquete**: carpeta de YAML con `package.yaml`, instalada en la carpeta del usuario, con varias versiones a la vez. La campaña fija versiones exactas.
 - **Validación**: siempre al instalar y al asociar la pila; opcional, con casos de prueba, para desarrollar paquetes.
 - Si falta un paquete, la campaña se lee, pero no se resuelven acciones.
@@ -49,8 +50,7 @@ Una misma saga se puede jugar con distintos juegos, cada campaña con el suyo: a
 
 | Ruta | Qué es |
 |---|---|
-| `codex/system.md` | Pila de paquetes y estado mecánico de la campaña (ilustrativo: el Miedo de Daggerheart), con **History** |
-| `codex/house_rules.md` | Reglas de la campaña. Fuera del prototipo |
+| `codex/system.md` | Pila de paquetes y estado mecánico de la campaña (ilustrativo: el Miedo de Daggerheart), con sus pistas, **Marks** e **History** (D-167) |
 | `codex/sheets/` | Hojas mecánicas, sin subcarpetas |
 | `codex/scenes/` | Estado mecánico de cada escena: orden de actuación y posiciones propias, si el juego los tiene (D-160) |
 | `codex/rolls/` | Registro de cada resolución, con `event` y la lista **Rolls** (D-165) |
@@ -81,7 +81,7 @@ Codex escribe una nota por resolución en `codex/rolls/`, enlazada a su evento, 
 - **Tipos de acción**: `action_roll`, `reaction_roll`, `attack`, `adversary_attack` y `take_damage`.
 - **Contadores**: Esperanza, estrés, puntos de golpe y ranuras de armadura de cada PJ; Miedo de la campaña. Los de los adversarios, solo en el panel del DJ.
 - **Hojas**: el DJ las crea a mano en Obsidian y Codex las valida; se mejoran con `change` (D-155).
-- **A mano**: conjuros y cartas de dominio, tiradas en grupo y en pareja, descansos, cuentas atrás, movimientos de muerte y subida de nivel guiada.
+- **A mano**: conjuros y cartas de dominio, tiradas en grupo y en pareja, descansos, movimientos de muerte y subida de nivel guiada.
 - El paquete es privado y no se distribuye. El primero que se distribuye será el del **Year Zero Engine** (D-073, D-158).
 
 ## Catálogo MCP (D-159)
@@ -107,6 +107,7 @@ Nombres provisionales.
 - Cómo pide Codex gastar munición y consumibles que son líneas de nivel 1 (D-163).
 - Leer entero el SRD de Daggerheart al escribir su paquete (D-158).
 - Consulta a un abogado antes de publicar paquetes (D-158).
-- Después del prototipo: Year Zero Engine, paquetes de saga, reglas de la campaña, posiciones propias, modificadores del entorno, hojas completas de objetos, asistentes de creación y de subida de nivel, y copia de consulta de las estadísticas.
+- Escribir el paquete de saga de Zetyar con sus reglas implementadas (D-166, D-167).
+- Después del prototipo: Year Zero Engine, posiciones propias, modificadores del entorno, hojas completas de objetos, asistentes de creación y de subida de nivel, y copia de consulta de las estadísticas.
 - Tablero: modalidades (cuadrícula, hexágonos…) y si sus reglas son comunes o de cada sistema (D-067). Fuera del MVP.
 - Un mismo personaje en dos campañas con paquetes de reglas distintos. Aplazado (D-117).
