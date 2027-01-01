@@ -10,9 +10,13 @@ Formato: **D-XXX · Título** — contexto, decisión, consecuencias. Este docum
 **Decisión.** El proyecto se llama Openlore. EVUM queda descartado como nombre.
 *Traza (2026-10-17): el proyecto pasa a llamarse Openlore; antes se llamaba Everlore.*
 
-### D-002 · Software gratuito y open source; negocio en los derechos de las sagas
-**Decisión.** El software es gratuito y open source. Descargar y jugar una saga también es gratis. El negocio está en la contribución a las sagas, que se cobra como servicio, y en la licencia de los derechos de las sagas a terceros (D-054 a D-058).
+### D-002 · Software abierto; negocio en Mythos Premium
+**Decisión.** El núcleo, los módulos y el plugin de Mythos para Obsidian son gratuitos y open source. Descargar, crear, jugar y ampliar una saga es gratis. El negocio es **Mythos Premium**, una aplicación de escritorio de pago, cerrada, con una experiencia de usuario superior y más funcionalidades.
+- La lógica de Mythos es abierta: solo se cierra Mythos Premium, que es otra interfaz sobre el mismo núcleo.
+- Lo que es gratis no pasa a ser de pago, y una saga abierta en Premium se abre siempre en la versión gratuita.
+- Las licencias del código las fija el ADR 0008; la de las sagas, D-169.
 *Traza (2026-10-17): se abandona la venta de sagas empaquetadas en un marketplace; el negocio pasa a la contribución y a la licencia de derechos (D-058). Antes el título era «negocio en las sagas».*
+*Traza (2027-01-01): el negocio pasa de los derechos de las sagas a Mythos Premium. Antes el título era «Software gratuito y open source; negocio en los derechos de las sagas».*
 
 ### D-003 · Un módulo independiente por subsistema
 **Decisión.** Cada subsistema es un módulo independiente, con su propio código, su carpeta, su API publicada de consulta y creación y su especificación. Todos corren en **un solo proceso**, con **un solo servidor MCP**, que agrupa las herramientas por módulo (ADR 0002). Un módulo nunca mira dentro de otro: le pregunta por medio de su API (ADR 0003). La lista de módulos está en D-010, ampliada por D-014 y D-022.
@@ -30,9 +34,10 @@ Formato: **D-XXX · Título** — contexto, decisión, consecuencias. Este docum
 *Traza (2026-10-12): sustituida por D-016 (una bóveda por saga). Lo que dejaba abierto se resolvió en D-018.*
 
 ### D-006 · Mythos: aplicación de escritorio para el DJ humano
-**Decisión.** Mythos es una aplicación de escritorio que orquesta todos los módulos para el director de juego humano. Puede incluir IA, pero no depende de ella. La IA vive en Mythos (D-066). Toda la información de la campaña, incluidos los secretos, está en Mythos (D-044). Mythos tiene un servidor que el DJ puede dejar encendido para que los jugadores jueguen entre sesiones de forma desatendida (D-045).
+**Decisión.** Mythos es una aplicación de escritorio que orquesta todos los módulos para el director de juego humano. Puede incluir IA, pero no depende de ella. La IA vive en Mythos (D-066). Toda la información de la campaña, incluidos los secretos, está en Mythos (D-044). Mythos tiene un servidor que el DJ puede dejar encendido para que los jugadores jueguen entre sesiones de forma desatendida (D-045). Tiene dos formas, que son interfaces del mismo núcleo: el plugin de Obsidian, gratuito, y **Mythos Premium**, la aplicación de escritorio de pago (D-002).
 *Traza (2026-10-28): la IA vive en Mythos (D-066); los secretos no salen de Mythos (D-044); Mythos tiene un servidor que el DJ deja encendido para el juego desatendido (D-045).*
 *Traza (2026-12-06): en el MVP, Mythos es un plugin de Obsidian de escritorio; después del MVP sigue siendo una aplicación de escritorio (D-109).*
+*Traza (2027-01-01): Mythos Premium es la aplicación de escritorio de pago; el plugin sigue siendo gratuito (D-002).*
 
 ### D-007 · Codex es únicamente reglas mecánicas
 **Decisión.** Codex se ocupa solo de las reglas mecánicas de cada juego de rol: tiradas, estadísticas y su aplicación (D-011, D-024). Foundry VTT no forma parte de Codex: es el visor y tablero de Mythos en el MVP (D-099, D-101).
@@ -40,9 +45,10 @@ Formato: **D-XXX · Título** — contexto, decisión, consecuencias. Este docum
 *Traza (2026-12-06): el adaptador de Foundry VTT deja de ser una posibilidad aparte, no decidida: Foundry es el VTT del MVP, visor y tablero de Mythos, y no forma parte de Codex (D-101).*
 
 ### D-008 · Blockchain fuera del MVP
-**Decisión.** Blockchain no entra en el MVP. Todo lo relativo a blockchain queda fuera, incluido el nivel Immortal de Gens (D-035). Fuera del MVP, es la base prevista de la arquitectura de derechos de las sagas (D-057) y de la propiedad de los personajes inmortalizados.
+**Decisión.** Blockchain no entra en el MVP. Todo lo relativo a blockchain queda fuera, incluido el nivel Immortal de Gens (D-035). Después del MVP, solo se usa para la propiedad de los personajes inmortalizados, como servicio opcional.
 *Traza (2026-10-13): se explicita que todo lo relativo a blockchain, incluido el nivel Immortal de Gens (D-035), queda fuera del MVP.*
 *Traza (2026-10-17): blockchain deja de ser solo una línea de exploración: es la base prevista de la arquitectura de derechos (D-057). Sigue fuera del MVP.*
+*Traza (2027-01-01): blockchain deja de ser la base de los derechos de las sagas, que llevan una licencia (D-169).*
 
 ### D-009 · Pharos se diseña desde cero
 **Decisión.** Se descarta el diseño previo de Pharos. El diseño empieza de nuevo a partir de la ficha `subsistemas/pharos.md`.
@@ -116,13 +122,14 @@ Chronicon registra el evento; Nexus guarda el cambio de la relación con una ref
 ### D-018 · La bóveda es el almacenamiento canónico
 **Contexto.** D-005 dejó abierto si la bóveda es el almacenamiento canónico o una vista.
 **Decisión.** La bóveda es el almacenamiento canónico: es la infraestructura. Cada módulo la consulta y actualiza como una base de datos.
-**Consecuencias.** No hay un almacén paralelo que sincronizar. Lo que se edite a mano en la bóveda es tan canónico como lo que escriba un módulo. Lo que se lleva a blockchain (D-035) no es un almacén paralelo: es un registro de hechos e insignias en el que solo se añade. Como las insignias registran momentos de la historia del personaje (D-036), ninguna queda invalidada por cambios posteriores en la bóveda. Los cambios que surgen del juego individual entre sesiones son propuestas y solo pasan a ser canónicos cuando el DJ los acepta (D-037). Tampoco es un almacén paralelo el registro de autoría, derivación y licencias de las contribuciones (D-057): en la cadena va el registro, el contenido sigue en la bóveda. Foundry VTT no guarda nada propio: los muros están en Pharos (D-119) y las fuentes de luz, en Inventarium (D-122).
+**Consecuencias.** No hay un almacén paralelo que sincronizar. Lo que se edite a mano en la bóveda es tan canónico como lo que escriba un módulo. Lo que se lleva a blockchain (D-035) no es un almacén paralelo: es un registro de hechos e insignias en el que solo se añade. Como las insignias registran momentos de la historia del personaje (D-036), ninguna queda invalidada por cambios posteriores en la bóveda. Los cambios que surgen del juego individual entre sesiones son propuestas y solo pasan a ser canónicos cuando el DJ los acepta (D-037). Foundry VTT no guarda nada propio: los muros están en Pharos (D-119) y las fuentes de luz, en Inventarium (D-122).
 *Traza (2026-10-13): se añade la relación entre la bóveda y lo que se lleva a blockchain (D-035).*
 *Traza (2026-10-14): los cambios del juego individual entre sesiones solo son canónicos cuando el DJ los acepta (D-037).*
 *Traza (2026-10-17): el registro de autoría, derivación y licencias tampoco es un almacén paralelo (D-057).*
 *Traza (2026-12-05): excepción temporal del MVP para lo dibujado en Foundry que Pharos no necesita (D-099).*
 *Traza (2026-12-22): la excepción temporal queda solo para las luces; los muros pasan a Pharos (D-119).*
 *Traza (2026-12-23): desaparece la excepción temporal: las fuentes de luz son objetos de Inventarium (D-122).*
+*Traza (2027-01-01): se quita el registro de autoría y derechos en la cadena (D-169).*
 
 ### D-019 · Imágenes bajo demanda como servicio común
 **Decisión.** La generación de imágenes bajo demanda (lugares, criaturas, personajes…) mediante API de IA es un servicio común, no una capacidad de cada módulo.
@@ -305,17 +312,18 @@ Reglas:
 **Decisión.**
 - **1 · Recognized**: el personaje recibe un nombre. Los PJs y los PNJs de Census que reciben el foco (D-025, D-026) tienen nombre en Gens y se hace seguimiento de su historia: son susceptibles de recibir insignias.
 - **2 · Distinguished**: el personaje recibe insignias por su historia y sus logros (D-036). Las de la familia Arc no cuentan (D-129).
-- **3 · Immortal**: el personaje y sus insignias se llevan a blockchain. El personaje es el NFT principal y sus insignias, *soulbound tokens* (SBT, intransferibles) vinculados a él. Es un servicio bajo demanda. Se puede inmortalizar un PJ, ligado a su jugador, o un PNJ, a iniciativa del DJ.
+- **3 · Immortal**: el personaje y sus insignias se llevan a blockchain. El personaje es el NFT principal y sus insignias, *soulbound tokens* (SBT, intransferibles) vinculados a él. Es un servicio opcional y bajo demanda, posterior al lanzamiento de Mythos Premium y fuera de su mensaje principal (D-002). Se puede inmortalizar un PJ, ligado a su jugador, o un PNJ, a iniciativa del DJ.
 - El nivel 3 es una excepción a D-029: no mide detalle, sino perdurabilidad y propiedad. Sí respeta que no se pueden saltar niveles: para inmortalizar un personaje, este tiene que haber pasado antes por los niveles 1 y 2 de Gens.
 - A la cadena se llevan **hechos e insignias** (D-036).
 - Pharos no se lleva a la cadena. Lo que perdura es el relato: los lugares existen porque los personajes hablaron de ellos y contaron historias sobre ellos.
 - Como las insignias registran momentos de la historia del personaje, ninguna queda invalidada por cambios posteriores en la bóveda (D-018).
 - Como todo lo relativo a blockchain, queda fuera del MVP (D-008).
-**Consecuencias.** Toda entrada de Gens empieza en nivel Recognized. Queda abierto qué hechos se llevan a la cadena. Los personajes inmortalizados quedan vinculados a su saga: forman su salón de la fama y son la única vía por la que los jugadores participan de los derechos de la saga (D-057).
+**Consecuencias.** Toda entrada de Gens empieza en nivel Recognized. Queda abierto qué hechos se llevan a la cadena. Los personajes inmortalizados quedan vinculados a su saga: forman su **salón de la fama**, que les da prestigio, sin participación en derechos.
 *Traza (2026-10-14): también se pueden inmortalizar PNJs; el personaje es el NFT principal y sus insignias, SBT vinculados a él; la definición de insignia pasa a D-036.*
 *Traza (2026-10-14): se recogen los niveles 1 y 2, Recognized y Distinguished.*
 *Traza (2026-10-17): se resuelve cómo conviven los personajes inmortalizados con las sagas: vinculados a ellas, salón de la fama y participación en sus derechos (D-057). Desaparece la referencia al marketplace (D-002).*
 *Traza (2026-12-25): las insignias de la familia Arc no elevan el nivel (D-129).*
+*Traza (2027-01-01): servicio opcional y posterior; el salón de la fama da prestigio, no derechos (D-002, D-169).*
 
 ### D-036 · Insignias
 **Contexto.** D-035 dejó la insignia por definir.
@@ -716,27 +724,30 @@ Reglas:
 *Traza (2026-12-27): nombres descriptivos para las criaturas sin nombre propio (D-132).*
 
 ### D-054 · Sagas colaborativas y jerárquicas
-**Contexto.** El modelo de negocio se centra en la creación de mundos complejos (D-002). Openlore quiere que sus sagas estén abiertas a la colaboración y a la extensión, para crear riqueza narrativa sin fin.
+**Contexto.** Openlore se centra en la creación de mundos complejos y quiere que sus sagas estén abiertas a la colaboración y a la extensión, para crear riqueza narrativa sin fin.
 **Decisión.**
 - Toda saga tiene un **creador de la saga**, que define el mundo o los mundos de la saga de forma jerárquica, por zonas (ilustrativo: planetas, continentes, regiones, ciudades), y una **trama central** con ramificaciones que siguen el mismo principio jerárquico.
 - El **marco** (tono, temas, sensaciones) no es de la saga sino de cada **campaña**: una misma saga puede acoger una campaña de misterio, otra de terror y otra de ciencia ficción (D-059). Se guarda en la nota de campaña (D-086).
 - Otros creadores amplían la saga con **contribuciones** (D-055).
 - Las tramas pueden cruzar todo el mapa disponible, sea cual sea el detalle de cada zona.
 - Todo el diseño de Openlore se orienta a la colaboración y a la extensión de los mundos.
-**Consecuencias.** La autoría de una saga es colectiva: hay que registrarla y repartir sus derechos (D-057). Hace falta curar qué forma parte de la saga (D-056).
+**Consecuencias.** La autoría de una saga es colectiva y se reconoce citándola, sin reparto de derechos (D-169). Hace falta curar qué forma parte de la saga (D-056).
 *Traza (2026-12-05): el marco deja de ser de la saga y pasa a cada campaña (D-086); el creador de la saga define el mundo y la trama central. Antes, el creador definía el marco de la saga.*
+*Traza (2027-01-01): la autoría se cita, sin reparto de derechos (D-169).*
 
 ### D-055 · Encargo de zona y contribución transversal
 **Contexto.** Una zona sin desarrollar puede tener muy poco detalle (ilustrativo: una ciudad que es un punto en el mapa y una descripción). Desarrollar una zona no atañe solo a Pharos: implica también a Cultus, Census, Chronicon, Vigil y otros módulos.
 **Decisión.**
 - Toda zona tiene unos **parámetros generales**, su **encargo** (nombre provisional), que sirven a la vez al DJ que juega en esa zona con poco detalle y al creador que decide desarrollarla a partir de ellos.
 - La **unidad de contribución** es un **paquete transversal** a todos los módulos, normalmente con foco en una zona: el desarrollo jugable de esa zona (lugares, población, culturas, tramas, información…). No es una nota suelta ni el contenido de un solo módulo.
+- Contribuir es gratis. Quien contribuye acepta la licencia de la saga (D-169).
 - Una contribución desarrolla el encargo de su zona sin contradecirlo.
 - La autoría sigue la **derivación** (la contribución deriva del encargo de su zona y de la saga), no la contención espacial de Pharos (D-028).
 - Una **zona** es un área de Pharos con encargo, no necesariamente política; el encargo va en la nota del área (D-093).
 **Consecuencias.** El encargo corresponde al nivel bajo de detalle de las entidades de la zona en cada módulo (D-029); la contribución lo sube. Quedan abiertos qué campos tiene el encargo, cómo se delimita y empaqueta una contribución dentro de la bóveda de la saga (D-016) y qué ocurre cuando dos creadores quieren desarrollar la misma zona.
 *Traza (2026-11-29): una zona es un área de Pharos con encargo; el encargo va en la nota del área (D-093).*
 *Traza (2026-12-05): la contribución deriva del encargo y de la saga; el marco ya no es de la saga (D-054).*
+*Traza (2027-01-01): contribuir es gratis y se hace bajo la licencia de la saga (D-169).*
 
 ### D-056 · Canon y derivados libres
 **Contexto.** Abrir las sagas a la colaboración (D-054) no puede comprometer su coherencia ni su calidad.
@@ -744,31 +755,22 @@ Reglas:
 - Cualquiera puede derivar de una saga: es un **derivado libre**.
 - El **canon** es una capa de curación sobre los derivados: una contribución pasa a ser canónica cuando la acepta el autor de aquello de lo que deriva, igual que el DJ acepta las propuestas del juego individual (D-037).
 - Que algo exista como derivado no lo hace canónico.
-**Consecuencias.** Elegir qué entra en el canon decide también quién participa de los derechos de la saga (D-057). Quedan abiertos quién cura el canon en cada nivel de la jerarquía y si los derivados libres participan de una licencia de la saga.
+**Consecuencias.** El canon es solo curación: no decide derechos (D-169). Queda abierto quién cura el canon en cada nivel de la jerarquía.
+*Traza (2027-01-01): entrar en el canon ya no da derechos (D-169).*
 
 ### D-057 · Arquitectura de derechos por derivación
-**Contexto.** Los derechos de autor de una saga deben repartirse entre todos los que la han hecho posible (D-054).
-**Decisión.**
-- Los derechos se reparten de forma jerárquica siguiendo el grafo de derivación entre la saga, los encargos y las contribuciones (D-055).
-- Participan el creador de la saga, los contribuidores y los jugadores cuyos personajes se han inmortalizado (D-035). Los jugadores participan **únicamente** a través de esos personajes.
-- Los personajes inmortalizados quedan vinculados a la saga y forman su **salón de la fama**, que les da prestigio.
-- La autoría, la derivación y las licencias se registran con blockchain y web3, que también reparten los ingresos. **Story Protocol** es el candidato, no decidido.
-- En la cadena va el registro, no el contenido: el contenido sigue en la bóveda (D-018).
-- Como todo lo relativo a blockchain, queda fuera del MVP (D-008).
-**Consecuencias.** Para licenciar una saga sin negociar con cada contribuidor, cada uno tiene que conceder de antemano, al contribuir o al inmortalizar un personaje, el derecho a licenciar bajo condiciones fijadas, como el acuerdo de contribución de los proyectos open source; requiere asesoramiento legal. Quedan abiertos: la política de reparto (un porcentaje fijo para cada ancestro o solo para el padre directo); cómo se pondera cada parte cuando se licencia solo una parte de la saga; si un personaje inmortalizado paga hacia la saga cuando se licencia por separado; qué pasa con los derechos cuando el NFT de un personaje cambia de manos; si habrá criptomoneda propia (probablemente no); y qué módulo o aplicación lleva la autoría y la derivación, que no encaja claramente en ninguno.
+*Sustituida por D-169.*
+**Decisión original.** Los derechos de una saga se repartían siguiendo el grafo de derivación entre el creador de la saga, los contribuidores y los jugadores con personajes inmortalizados, con un registro en blockchain (candidato: Story Protocol).
 *Traza (2026-12-05): el grafo de derivación parte de la saga, no del marco, que es de cada campaña (D-054).*
+*Traza (2027-01-01): sustituida por D-169: las sagas llevan una licencia abierta y la autoría se cita, sin reparto de derechos.*
 
 ### D-058 · Jugar gratis, contribuir pagando; ingresos por licencia de derechos
-**Contexto.** D-002 vendía sagas empaquetadas en un marketplace. Pero la saga es un repositorio de archivos en formato abierto (D-053): una vez descargada se puede copiar, así que su valor no puede depender de que los archivos sean secretos.
-**Decisión.**
-- Descargar una saga en Mythos y jugarla es **gratis**.
-- **Contribuir** a una saga se cobra como servicio. Da derecho a royalties (D-057) y pone una barrera de entrada a las contribuciones de baja calidad: quien contribuye lo hace por el disfrute del proceso creativo y por el orgullo de formar parte de la historia.
-- El negocio principal es **licenciar los derechos de las sagas** a terceros para libros, videojuegos, cine o series, pagando a todos los implicados (D-057).
-- Cuanto más se juega una saga y más lore se le añade, más interesante resulta para quien quiera explotarla. Es un incentivo para cuidar la calidad de las historias.
-**Consecuencias.** La protección de las sagas es jurídica, no técnica: cada saga necesita una licencia de uso (propuesto: libre para jugar, sin explotación comercial). Las cuotas de contribución sostienen la plataforma mientras una saga no se licencia. La editorial Openlore deja de ser el negocio: puede existir como un licenciatario más. Quedan abiertos el importe de la cuota de contribución y cómo entra en el canon el lore que nace jugando gratis.
+*Sustituida por D-002 y D-169.*
+**Decisión original.** Descargar y jugar una saga era gratis, contribuir se cobraba como servicio y el negocio principal era licenciar los derechos de las sagas a terceros.
+*Traza (2027-01-01): sustituida: el negocio es Mythos Premium (D-002) y contribuir es gratis, bajo la licencia de la saga (D-169).*
 
 ### D-059 · Saga y campaña: la campaña es una rama de la saga
-**Contexto.** Una saga se descarga y la juegan muchos grupos (D-058), y cada grupo vive su propia historia. Durante una campaña se pone el foco en PNJs de Census, que pasan a Gens; ocurren eventos; nacen tramas y subtramas, e incluso aparecen lugares nuevos en Pharos. Openlore no quiere un juego dirigista: los jugadores eligen cómo es su campaña, sin tirones hacia una secuencia lineal de eventos y lugares.
+**Contexto.** Una saga se descarga y la juegan muchos grupos (D-002), y cada grupo vive su propia historia. Durante una campaña se pone el foco en PNJs de Census, que pasan a Gens; ocurren eventos; nacen tramas y subtramas, e incluso aparecen lugares nuevos en Pharos. Openlore no quiere un juego dirigista: los jugadores eligen cómo es su campaña, sin tirones hacia una secuencia lineal de eventos y lugares.
 **Decisión.**
 - La **saga** es la rama principal o canónica: su mundo, su estado inicial, sus tramas y su historia previa, sujetos al canon (D-056).
 - La **campaña** es la partida de un grupo con su DJ y es una **rama** de la saga, al estilo de Git. En ella se pueden crear o cambiar entidades de cualquier módulo.
@@ -779,7 +781,7 @@ Reglas:
 - Cuando un elemento del guion ocurre, pasa a la crónica, y puede cambiar al ocurrir; si no ocurre, se cancela. Los historiales de los demás módulos solo referencian eventos de la crónica.
 - Guion y crónica existen en todas las ramas: la saga guarda en la crónica su historia previa, y una campaña escribe guion nuevo cuando surgen tramas.
 - El reloj de juego es de la campaña (D-060).
-**Consecuencias.** Precisa D-016: la bóveda de una campaña es una rama de la bóveda de su saga, con la misma estructura de carpetas. Las ramas de los jugadores en el juego individual (D-037, D-045) son ramas de la campaña. Lo que nace en una campaña puede volver a la saga como contribución y entrar en el canon (D-056, D-058). El mecanismo de las ramas lo fija D-087: Mythos las gestiona con Git como motor interno, la campaña puede recibir las novedades de su saga y lo que nace en ella vuelve como contribución.
+**Consecuencias.** Precisa D-016: la bóveda de una campaña es una rama de la bóveda de su saga, con la misma estructura de carpetas. Las ramas de los jugadores en el juego individual (D-037, D-045) son ramas de la campaña. Lo que nace en una campaña puede volver a la saga como contribución y entrar en el canon (D-055, D-056). El mecanismo de las ramas lo fija D-087: Mythos las gestiona con Git como motor interno, la campaña puede recibir las novedades de su saga y lo que nace en ella vuelve como contribución.
 *Traza (2026-11-08): el mecanismo de las ramas lo fija D-087.*
 
 ### D-060 · Modelo de tiempo de juego: el vectum
@@ -1617,12 +1619,13 @@ Las llamadas a Codex siguen el ciclo de D-144.
 **Contexto.** Faltaba dónde guardar los metadatos de una saga (D-089) y el modo de viaje por defecto del enrutador (D-095). Los metadatos de la saga no son de ningún módulo (D-016).
 **Decisión.**
 - **Nota de saga**: una sola, en la **raíz de la bóveda** (ilustrativo: `saga.md`), escrita por **Mythos**. Es una excepción a D-016.
-  - Contiene solo lo que es de la saga entera: `id`, nombre real (título y `aliases`), la versión del formato de la bóveda (`format_version`) y, en la sección **Epoch**, qué representa el vectum 0 (D-060).
+  - Contiene solo lo que es de la saga entera: `id`, nombre real (título y `aliases`), la versión del formato de la bóveda (`format_version`), la licencia de la saga (`license`, D-169) y, en la sección **Epoch**, qué representa el vectum 0 (D-060).
   - El marco no va en ella: es de cada campaña (D-054, D-086). El paquete de reglas tampoco: es de cada campaña (D-071, D-072).
   - **No se cambia en las campañas**: solo la edita el creador en la rama de la saga; si una campaña la modifica, la validación avisa (D-053, D-087).
 - **Ajustes por módulo**: cada módulo que los necesite tiene una nota de ajustes en su carpeta (ilustrativo: `pharos/settings.md`), como la nota de sistema de Codex (D-072). La escribe su módulo, y una campaña puede cambiarla en su rama.
 - **Pharos**: su nota de ajustes guarda los modos por defecto (`default_modes`) que usa el enrutador cuando quien llama no indica modos (D-095).
 **Consecuencias.** Se cierran el pendiente de la nota de saga de D-089 y el modo por defecto de D-095. Lo que vaya surgiendo a nivel de saga se reparte con el mismo criterio: en la nota de saga, solo lo que es de la saga; lo demás, en los ajustes de cada módulo.
+*Traza (2027-01-01): se añade `license` (D-169).*
 
 ### D-097 · El nivel Cartographic de Pharos queda fuera del MVP
 **Decisión.** El nivel Cartographic (D-029) no se desarrolla en el MVP. Quedan aplazados con él las coordenadas y los polígonos a escala, la contención deducida de la geometría (D-028) y las redes de calles frente a «sin conexión no hay movimiento» (D-094, D-095).
@@ -1790,11 +1793,11 @@ Las llamadas a Codex siguen el ciclo de D-144. La acción termina en un solo eve
 **Decisión.**
 - Mythos sigue siendo una aplicación de escritorio (D-006). **En el MVP es un plugin de Obsidian de escritorio** que trabaja sobre la bóveda de la campaña abierta.
 - El MVP es un **prototipo que no se distribuye**: ni la tienda de plugins ni el reparto de los módulos y demás binarios condicionan el diseño.
-- **Sin terminal interactiva**: el plugin es solo interfaz. Lanza un único proceso, `openlore`, con los módulos y la lógica de Mythos, que se encarga también de la transcripción local y de Git, y muestra lo necesario en vistas de Obsidian (ADR 0002, ADR 0005).
+- **Sin terminal interactiva**: el plugin es solo interfaz. Lanza un único proceso, `openlore-host`, con los módulos y la lógica de Mythos, que se encarga también de la transcripción local y de Git, y muestra lo necesario en vistas de Obsidian (ADR 0002, ADR 0005).
 - **Interfaz**: el panel de control, la hoja del director y el diario son vistas de Obsidian; las acciones de Mythos son comandos de la paleta.
-- **IA**: en el MVP, la API de Claude, llamada desde `openlore` con la clave del DJ. El diseño sigue sin atarse a un proveedor (D-077).
-- **Secretos**: la clave de la API y el token del bot de Telegram van en la API de secretos de Obsidian, no en la configuración del plugin, que se los entrega a `openlore` después de arrancarlo.
-- **Puente**: el servidor WebSocket del puente vive en `openlore` (D-104); el lado de Foundry es parte de Opsis (D-114).
+- **IA**: en el MVP, la API de Claude, llamada desde `openlore-host` con la clave del DJ. El diseño sigue sin atarse a un proveedor (D-077).
+- **Secretos**: la clave de la API y el token del bot de Telegram van en la API de secretos de Obsidian, no en la configuración del plugin, que se los entrega a `openlore-host` después de arrancarlo.
+- **Puente**: el servidor WebSocket del puente vive en `openlore-host` (D-104); el lado de Foundry es parte de Opsis (D-114).
 - **Jugadores**: su configuración es un archivo de Mythos en la carpeta del usuario, fuera de la bóveda (D-108).
 **Consecuencias.** La pregunta del stack de escritorio de Mythos sigue abierta para después del MVP. La configuración del plugin está en `.obsidian/`, dentro de la bóveda: la carpeta del plugin queda fuera de Git, pero no todo `.obsidian/`, donde Mythos escribe `types.json` (D-089). Riesgos asumidos en el prototipo: todo funciona solo con Obsidian abierto; la API de secretos es reciente; una nota puede cambiar mientras el DJ la edita, y entonces el núcleo rechaza la escritura y la recalcula sobre el texto nuevo (ADR 0004); Git cambia archivos con la bóveda abierta.
 *Traza (2026-12-20): el lado de Foundry del puente es parte de Opsis (D-114).*
@@ -2719,10 +2722,11 @@ Contuvo el asalto hasta que cruzó el último refugiado.
 - **Licencias consultadas** (2026-12-29 y 30):
   - Daggerheart, DPCGL 2.0: permite el juego privado. Solo admite compartir en formatos concretos y en VTT aprobados, sin cobrar. Un paquete de datos no está claramente autorizado.
   - Year Zero Engine, FTL 1.0: permite usar el SRD como parte de un juego propio, también para vender. Exige declarar que no hay patrocinio e incluir la licencia. Excluye los NFT. No cubre Tales from the Loop.
-- **Para un abogado, antes de publicar**: si un paquete para Codex es un formato permitido; si dejar a otra persona el paquete privado es compartirlo; cómo conviven los ingresos de D-058 con paquetes no comerciales; y si un personaje en NFT puede llevar datos de un juego.
+- **Para un abogado, antes de publicar**: si un paquete para Codex es un formato permitido; si dejar a otra persona el paquete privado es compartirlo; cómo convive Mythos Premium, que es de pago (D-002), con paquetes no comerciales; y si un personaje en NFT puede llevar datos de un juego.
 
 **Consecuencias.** Precisa D-073. Cierra los contadores que dejaban abiertos D-114 y D-143.
 *Traza (2026-12-31): las cuentas atrás entran en el prototipo, como pistas (D-167); se juega con el paquete de saga de Zetyar (D-166).*
+*Traza (2027-01-01): la consulta sobre ingresos pasa a ser sobre Mythos Premium (D-002).*
 
 
 ### D-159 · Catálogo MCP de Codex
@@ -2885,3 +2889,16 @@ Contuvo el asalto hasta que cruzó el último refugiado.
 - **Prototipo**: entra, con los consumibles del paquete de Daggerheart; qué consume munición se comprueba en su SRD al escribir el paquete.
 
 **Consecuencias.** Corrige D-149, D-162 y D-163. La asociación por nombre exige nombres de línea estables.
+
+### D-169 · Licencia de las sagas
+**Contexto.** El reparto de derechos y el cobro por contribuir (D-057, D-058) iban contra el espíritu abierto de Openlore, que necesita difusión. Aun así, una saga publicada debe estar protegida.
+**Decisión.**
+- Cada creador elige la licencia de su saga:
+  - **CC BY-SA 4.0**, por defecto: se permite todo, también vender, citando a los autores y con la misma licencia.
+  - **CC BY 4.0**: se permite todo, citando a los autores.
+  - **CC BY-NC-SA 4.0**: solo uso no comercial. No es una licencia abierta.
+- Va en `license`, en la nota de saga (D-096). Una saga sin publicar no la necesita.
+- Contribuir es aceptar esa licencia (D-055). Openlore no adquiere derechos sobre las sagas.
+- La autoría se cita a partir del historial de la saga.
+- Explotar una saga fuera de su licencia exige el acuerdo de todos sus autores y no pasa por Openlore.
+**Consecuencias.** Sustituye a D-057 y D-058. La licencia no se puede retirar de lo ya publicado. Una saga solo puede incluir contenido de terceros compatible con su licencia. Abierto: cómo se presenta la lista de autores y cómo cambia de licencia una saga con varios autores.

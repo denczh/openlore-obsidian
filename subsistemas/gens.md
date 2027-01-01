@@ -20,7 +20,7 @@ En la nota, el nivel va en `detail` (`recognized`, `distinguished`, `immortal`; 
 
 - **1 · Recognized**: el personaje recibe un nombre. Los PJs y los PNJs de Census que reciben el foco tienen nombre en Gens y se hace seguimiento de su historia: son susceptibles de recibir insignias.
 - **2 · Distinguished**: recibe insignias por su historia y sus logros (D-036). Las de la familia Arc no cuentan (D-129).
-- **3 · Immortal**: el personaje (NFT principal) y sus insignias (SBT vinculados a él) se llevan a blockchain, como servicio bajo demanda. Puede ser un PJ, ligado a su jugador, o un PNJ, a iniciativa del DJ. Excepción a D-029: no mide detalle, sino perdurabilidad y propiedad. Como en todos los ejes, exige haber pasado por los niveles 1 y 2. A la cadena van hechos e insignias, no la geografía de Pharos. Las insignias registran momentos, así que ninguna queda invalidada por cambios posteriores en la bóveda. El personaje inmortalizado queda vinculado a su saga, en su salón de la fama, y da a su jugador participación en los derechos de la saga (D-057). Fuera del MVP (D-008).
+- **3 · Immortal**: el personaje (NFT principal) y sus insignias (SBT vinculados a él) se llevan a blockchain, como servicio opcional bajo demanda. Puede ser un PJ, ligado a su jugador, o un PNJ, a iniciativa del DJ. Excepción a D-029: no mide detalle, sino perdurabilidad y propiedad. Como en todos los ejes, exige haber pasado por los niveles 1 y 2. A la cadena van hechos e insignias, no la geografía de Pharos. Las insignias registran momentos, así que ninguna queda invalidada por cambios posteriores en la bóveda. El personaje inmortalizado queda vinculado a su saga, en su salón de la fama. Fuera del MVP (D-008).
 
 ## Nota del personaje (D-127)
 
@@ -136,6 +136,4 @@ Abren y cierran cada etapa del personaje. Sin `grade`, no consumen ni se consume
 
 - Después del MVP: tipos de insignia creados por el DJ, insignias para personajes niños y Scars (D-036).
 - Qué hechos se llevan a la cadena (D-035).
-- Si un personaje inmortalizado paga hacia la saga cuando se licencia por separado (D-057).
-- Qué pasa con los derechos cuando el NFT de un personaje cambia de manos (D-057).
 - Después del MVP, con el nivel Immortal (fuera del MVP por completo, D-035): dónde se registra qué jugador lleva un PJ; hoy solo está en la configuración local de Mythos (D-108).

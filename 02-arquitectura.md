@@ -78,12 +78,12 @@ Una pieza del sistema será un módulo de mapas detallados que permita renderiza
 - Punto de vista del observador fácil de definir.
 - Vista típica guardable como favorito: planta cenital para combates.
 
-## Colaboración y derechos
+## Colaboración y licencias
 
 - **Sagas colaborativas y jerárquicas** (D-054): el creador de la saga define el mundo, organizado por zonas, y la trama central, que se ramifica; el marco es de cada campaña.
 - **Encargo y contribución** (D-055): cada zona tiene un encargo (parámetros generales); la unidad de contribución es un paquete transversal a todos los módulos, normalmente con foco en una zona.
 - **Canon** (D-056): cualquiera puede derivar; el canon es lo que acepta el autor de aquello de lo que se deriva.
-- **Derechos por derivación** (D-057): la autoría sigue el grafo de derivación, no la contención espacial de Pharos. En la cadena va el registro de autoría, derivación y licencias; el contenido sigue en la bóveda (D-018). Abierto: qué módulo o aplicación lleva la autoría y la derivación.
+- **Licencia** (D-169): cada saga lleva la que elige su creador, CC BY-SA 4.0 por defecto, en su nota de saga. La autoría se cita a partir del historial, sin reparto de derechos.
 
 ## Obsidian
 
@@ -99,7 +99,7 @@ Una pieza del sistema será un módulo de mapas detallados que permita renderiza
 
 - **Foundry VTT** es el VTT del MVP (D-101): visor y tablero de Mythos y visor de la geometría Schematic de Pharos, que Mythos sube y actualiza bajo demanda (D-099). No forma parte de Codex (D-007). Se usa con **Opsis**, sistema de juego propio: Foundry es una vista de Openlore, sin mecánicas propias (D-113, D-114).
 - **Jugadores** (D-103): entran en Foundry con su navegador, que es la vista de jugadores y sustituye a la pantalla compartida; la voz va por StreamYard; lo restringido que conoce cada PJ y su resumen de sesión les llegan por un bot de Telegram que maneja Mythos.
-- **Mythos como plugin de Obsidian** (D-109): en el MVP, Mythos es un plugin de escritorio sobre la bóveda de la campaña; es solo interfaz y lanza un único proceso, `openlore`, con los módulos y la lógica de Mythos (ADR 0002, ADR 0005); guarda los secretos en la API de secretos de Obsidian. Después del MVP será una aplicación de escritorio.
+- **Mythos como plugin de Obsidian** (D-109): en el MVP, Mythos es un plugin de escritorio sobre la bóveda de la campaña; es solo interfaz y lanza un único proceso, `openlore-host`, con los módulos y la lógica de Mythos (ADR 0002, ADR 0005); guarda los secretos en la API de secretos de Obsidian. Después del MVP será una aplicación de escritorio.
 - **Puente** (D-104): Foundry se aloja en la nube y solo se usa en sesión, con Mythos conectado; el puente es parte de Opsis, actúa en el navegador del DJ y habla con Mythos por WebSocket local (D-114). Mythos envía los contadores de cada personaje, no su hoja, y el estado de la campaña (D-143); añade PNJ y criaturas cuando interesa y sube imágenes y geometría bajo demanda; registra automáticamente los cambios en los contadores que Opsis habilita a los jugadores, avisando al DJ (D-115).
 - **Resolución de acciones** (D-105, D-116): el DJ transcribe la declaración; Mythos ordena la tirada, que el jugador lanza en Foundry con un botón, y Codex resuelve. No hay tiradas libres.
 - **Fronteras** (D-142 a D-149): solo Codex conoce los juegos y solo Opsis conoce Foundry. Mythos reúne los datos, ejecuta las instrucciones de Codex sin interpretarlas y ordena las escrituras, un evento por acción.
@@ -107,7 +107,7 @@ Una pieza del sistema será un módulo de mapas detallados que permita renderiza
 
 ## Fuera de alcance por ahora
 
-- **Blockchain**: no entra en el MVP, incluido el nivel Immortal de Gens (D-008, D-035). Es la base prevista de la arquitectura de derechos de las sagas (D-057); Story Protocol es el candidato.
+- **Blockchain**: no entra en el MVP, incluido el nivel Immortal de Gens (D-008, D-035). Después, solo para los personajes inmortalizados, como servicio opcional.
 - **Epos y lo que depende de él** (D-101): ver «Alcance del MVP».
 
 ## Preguntas y respuestas

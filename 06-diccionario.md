@@ -1,6 +1,6 @@
 # Openlore — Diccionario de propiedades
 
-*Actualizado: 2026-12-31. Lo fija D-089; 04-decisiones.md prevalece sobre este documento.*
+*Actualizado: 2027-01-01. Lo fija D-089; 04-decisiones.md prevalece sobre este documento.*
 
 Lista común a toda la bóveda de una saga: fija el nombre, el tipo y el formato de cada propiedad del frontmatter, sea cual sea el módulo (D-053), y los encabezados fijos del cuerpo de cada tipo de nota. Mythos escribe el diccionario efectivo (núcleo y extensiones) en `.obsidian/types.json` de cada bóveda.
 
@@ -51,6 +51,7 @@ Lista común a toda la bóveda de una saga: fija el nombre, el tipo y el formato
 | Propiedad | Tipo | Valores o formato | Entidad | Origen |
 |---|---|---|---|---|
 | `format_version` | texto | Versión del formato de la bóveda. | Nota de saga | D-096 |
+| `license` | texto | `cc_by_sa_4_0` (por defecto), `cc_by_4_0`, `cc_by_nc_sa_4_0`. Obligatoria si la saga se publica. | Nota de saga | D-096, D-169 |
 
 ### Semillas (`seminarium/`)
 

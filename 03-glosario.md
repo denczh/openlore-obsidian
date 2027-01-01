@@ -28,6 +28,7 @@
 | **Plantilla de sistema / editable** | De sistema: plantilla de serie que leen los módulos (`location`, `residence`, `workplace`, `culture_membership`, `religion_membership`, `same_being`, `ownership`, `area_extent`), con nombre y posiciones fijos. Editable: la saga la cambia o la quita, como las de parentesco (D-092, D-164). |
 | **Relación estructural / narrativa** | Estructural: la crea el propio sistema (Census↔Gens, `ownership`, `location`…) y puede no tener descripción. Narrativa: forma parte de la historia (D-039). |
 | **Mythos** | Aplicación de escritorio que orquesta los módulos para el director de juego humano. Puede incluir IA, que vive en Mythos. Guarda toda la información de la campaña, también los secretos, y tiene un servidor que el DJ puede dejar encendido para el juego desatendido (D-006, D-044, D-066). |
+| **Mythos Premium** | Aplicación de escritorio de pago, cerrada, con una experiencia superior y más funcionalidades. Es otra interfaz sobre el mismo núcleo abierto (D-002, ADR 0008). |
 | **Director de juego (DJ)** | Persona que dirige la partida. Usuario principal de Mythos. |
 | **Hecho canónico** | Cualquier hecho establecido durante el juego (nombre, relación, promesa…) que se registra mediante una herramienta y pasa a ser verdad persistente. |
 | **Mundo declarativo** | Mundo definido de antemano mediante datos y reglas, con dinámicas propias, sobre el que emerge la historia. |
@@ -45,7 +46,7 @@
 | **Nota de sesión / diario del director** | Nota de Chronicon por cada sesión real: fecha real, intervalo de vectums, resumen para el DJ y el diario del director, sus notas libres sobre la sesión (D-086). |
 | **Hoja del director** | Sugerencias de Chronicon que presenta Mythos: qué viene a continuación, quién y dónde (`what_next`, D-063). |
 | **Vectum** | Unidad del tiempo de juego: un día tiene 1000 vectums. El tiempo es un entero sobre un único eje por saga, con el 0 fijado por su creador; cada campaña registra su inicio en ese eje (D-060). |
-| **Saga** | Paquete distribuible de mundo, personajes e historias (un repositorio de archivos). Se descarga y se juega gratis; sus derechos pueden licenciarse a terceros (D-002, D-058). |
+| **Saga** | Paquete distribuible de mundo, personajes e historias (un repositorio de archivos). Se descarga y se juega gratis; lleva la licencia que elige su creador (D-002, D-169). |
 | **Campaña** | Partida de un grupo con su DJ: una rama de su saga, al estilo de Git, que puede divergir de ella tanto como dicten los jugadores (D-059). |
 | **Creador de la saga** | Quien define el mundo de una saga y su estructura jerárquica de zonas y tramas (D-054). |
 | **Marco** | Tono, temas y sensaciones de una campaña, en la sección Frame de su nota (D-054, D-086). Una misma saga admite campañas con marcos distintos. |
@@ -55,9 +56,9 @@
 | **Código de rama / de semilla** | Identificador corto de dos y tres caracteres: primero dígitos, luego pares o tríos de letras latinas minúsculas y después de los alfabetos siguientes por orden Unicode. La saga es la rama `00` (D-110). |
 | **Encargo** | Parámetros generales de una zona (nombre provisional): sirven al DJ que la juega con poco detalle y al creador que la desarrolla. Va en la nota del área (D-055, D-093). |
 | **Zona** | Área de Pharos con encargo, no necesariamente política (D-055, D-093). |
-| **Contribución** | Unidad de contribución a una saga: paquete transversal a todos los módulos, normalmente con foco en una zona, que desarrolla su encargo. Se cobra como servicio y da derecho a royalties (D-055, D-058). |
+| **Contribución** | Unidad de contribución a una saga: paquete transversal a todos los módulos, normalmente con foco en una zona, que desarrolla su encargo. Es gratis y acepta la licencia de la saga (D-055, D-169). |
 | **Canon / derivado libre** | Derivado libre: lo que cualquiera construye sobre una saga. Canon: lo que acepta el autor de aquello de lo que deriva (D-056). |
-| **Salón de la fama** | Conjunto de personajes inmortalizados vinculados a una saga; les da prestigio y participación en los derechos de la saga (D-057). |
+| **Salón de la fama** | Conjunto de personajes inmortalizados vinculados a una saga; les da prestigio (D-035). |
 | **Nota** | Archivo `.md` compatible con Obsidian que representa una entidad: frontmatter de propiedades planas y cuerpo en markdown. Su nombre de archivo es legible y en ASCII; su ruta en la bóveda es el `id`; el nombre real es el título y va en `aliases` (D-053). |
 | **Diccionario de propiedades** | Lista común a toda la saga que fija el nombre, el tipo y el formato de cada propiedad del frontmatter, sea cual sea el módulo, y los encabezados fijos del cuerpo. Tiene un núcleo, que fija Openlore, y extensiones, que declaran los paquetes de reglas; Mythos lo escribe en `.obsidian/types.json`. Está en `06-diccionario.md` (D-053, D-089). |
 | **Bóveda** | Bóveda Obsidian de una saga, con una carpeta por módulo (D-016); repositorio de archivos de texto. |
@@ -68,7 +69,7 @@
 | **Rasgo** | Valor del catálogo común de la saga del que toman sus valores los campos descriptivos de una cultura. Varias culturas pueden compartirlo (D-046). |
 | **Léxico** | Palabras de un idioma establecidas en juego, con su significado. Solo se añade; da coherencia a los nombres generados (D-049). |
 | **Dialecto** | Idioma derivado de otro: hereda su léxico y sus variables (D-049, D-051). |
-| **Derivación** | Relación por la que una cultura, un idioma, una religión o un rol de Census hereda de otro de su mismo tipo (`parent`) y sustituye, añade o quita (sección Removed) lo que lo distingue. No es evolución en el tiempo (D-047, D-051). No confundir con el *derivado libre* de los derechos (D-056). |
+| **Derivación** | Relación por la que una cultura, un idioma, una religión o un rol de Census hereda de otro de su mismo tipo (`parent`) y sustituye, añade o quita (sección Removed) lo que lo distingue. No es evolución en el tiempo (D-047, D-051). No confundir con el *derivado libre* de una saga (D-056). |
 | **Foco** | Acción del DJ (humano o IA) por la que un PNJ de Census pasa a ser personaje con seguimiento: recibe un nombre que propone Cultus, entrada en Gens, a la que pasan sus etiquetas, y relación Census↔Gens (`same_being`) en Nexus (D-025, D-026, D-128, D-139). También se pone el foco en un lugar, por ejemplo para generarle un inventario (D-034). |
 | **Entidad principal** | La entidad de cada módulo que tiene nivel de detalle: el lugar en Pharos, la criatura en Census, el objeto en Inventarium (D-029). |
 | **Nivel de detalle** | Grado de desarrollo de una entidad principal; se asigna entidad por entidad, no por módulo ni para todo el sistema. Cada módulo del mundo físico tiene un eje propio y todos comparten el eje de etiquetas; cada nivel se construye sobre el anterior (D-029). Excepción: el nivel 3 de Gens no mide detalle (D-035). |
@@ -88,7 +89,7 @@
 | **Área** | Entidad de Pharos: conjunto con nombre de lugares, conexiones u otras áreas fuera de la jerarquía (ilustrativo: un reino, una costa, una ruta comercial). Lo que abarca es una relación de Nexus y cambia con los eventos (D-093). |
 | **Basic / Behavioral / Agentive** | Niveles de detalle de una criatura de Census: solo características; con roles; con roles y agenda base, de modo que se puede calcular dónde está (D-029, D-031, D-135). |
 | **Recognized / Distinguished / Immortal** | Niveles de Gens: con nombre y seguimiento; con insignias; llevado a blockchain (D-035). |
-| **Immortal** | Nivel 3 de Gens: el personaje (NFT principal) y sus insignias (SBT vinculados a él) se llevan a blockchain. Puede ser un PJ o un PNJ. Servicio bajo demanda, fuera del MVP (D-035). Queda vinculado a su saga, en su salón de la fama (D-057). |
+| **Immortal** | Nivel 3 de Gens: el personaje (NFT principal) y sus insignias (SBT vinculados a él) se llevan a blockchain. Puede ser un PJ o un PNJ. Servicio bajo demanda, fuera del MVP (D-035). Queda vinculado a su saga, en su salón de la fama. |
 | **Insignia** | Nota de Gens que describe una experiencia de un personaje (batalla, lugar visitado, relación…) en un momento concreto. Tiene tipo y nivel (`grade`, de 1 a 3) y no cambia. Es de la familia Prowess, Standing o Arc, que no tiene nivel; opcional (D-036, D-125, D-129). |
 | **Recorrido vital** | Las insignias de un personaje ordenadas por su momento: cuentan quién fue. Se calcula, no se guarda (D-127). |
 | **Prowess** | Familia de insignias de logro: Experience, Achievement, Merit, Champion. Reflejan la solidez interior del personaje (D-036). |

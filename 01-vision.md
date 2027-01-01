@@ -19,7 +19,7 @@ Poner en valor el trabajo narrativo del juego de rol tradicional. Openlore es un
 Además:
 
 - Dar a los personajes una dimensión de trasfondo que produzca enganche y conexión.
-- **Sagas como origen de propiedad intelectual**: mundos e historias nacidos de la colaboración y del juego, cuyos derechos pueden licenciarse para libros, videojuegos, cine o series (D-058).
+- **Sagas abiertas, con autoría reconocida**: mundos e historias nacidos de la colaboración y del juego, que cualquiera puede jugar, ampliar y difundir citando a sus autores (D-169).
 
 ## Para quién: estilos de juego y niveles de detalle
 
@@ -41,27 +41,27 @@ El mundo está ávido de fantasía e historias. Openlore pone en el centro la **
 
 El **creador de la saga** define el mundo o los mundos de la saga de forma jerárquica, por zonas, y una trama central con ramificaciones. El **marco** (tono, temas, sensaciones) es de cada campaña: una misma saga puede acoger campañas de misterio, de terror o de ciencia ficción (D-054). Cada zona tiene unos parámetros generales, su **encargo**, que sirven tanto al DJ que juega allí con poco detalle como al creador que decide desarrollarla (D-055). Otros creadores amplían la saga con **contribuciones**: paquetes que desarrollan una zona en todos los módulos. Cualquiera puede derivar de una saga, pero solo lo que se acepta forma parte del **canon** (D-056).
 
-Los derechos de autor de la saga se reparten de forma jerárquica entre todos los que la han hecho posible, siguiendo qué se construyó sobre qué (D-057).
+Cada saga lleva una licencia que elige su creador, abierta por defecto, y su autoría se cita (D-169).
 
 ## Modelo de negocio
 
-- El software Openlore es gratuito y open source.
-- **Descargar y jugar una saga es gratis** (D-058).
-- **Contribuir a una saga se cobra como servicio**. Da derecho a royalties y pone una barrera de entrada a las historias de baja calidad: quien contribuye lo hace porque disfruta del proceso creativo y porque formar parte de la historia es un orgullo.
-- El negocio principal es **licenciar los derechos de las sagas** a terceros (libros, videojuegos, cine, series), pagando a todos los implicados: creador de la saga, contribuidores y jugadores con personajes inmortalizados (D-057). Cuanto más se juega una saga y más lore se le añade, más interesante resulta; es un incentivo para cuidar la calidad de las historias.
-- Servicio bajo demanda para **inmortalizar personajes** en blockchain (ver la sección siguiente).
-- Blockchain, y con ella la arquitectura de derechos, queda fuera del MVP (D-008). Story Protocol es el candidato para registrar autoría y licencias y repartir ingresos.
+- **Openlore es gratuito y open source**, también el plugin de Mythos para Obsidian (D-002).
+- **Descargar, crear, jugar y ampliar una saga es gratis**.
+- El negocio es **Mythos Premium**, una aplicación de escritorio de pago con una experiencia de usuario superior y más funcionalidades. Cuanto más popular sea Openlore, más sentido tiene. Lo que es gratis no pasa a ser de pago.
+- Las sagas no son el negocio: llevan una licencia que las protege, y Openlore no adquiere derechos sobre ellas (D-169).
+- Más adelante, servicio opcional para **inmortalizar personajes** en blockchain (ver la sección siguiente).
+- Blockchain queda fuera del MVP (D-008).
 
 ## Personajes inmortalizados
 
-El personaje jugador es lo que más vincula a un jugador con una campaña, y también lo primero que se pierde cuando la campaña termina. Openlore ofrecerá, como servicio bajo demanda, **inmortalizar personajes en blockchain**: el personaje se acuña como NFT y sus insignias, como *soulbound tokens* (intransferibles) vinculados a él. Cada insignia cuenta un momento que el jugador considera digno de formar parte de la historia de su personaje: una hazaña, un lugar visitado, un evento vivido. Es el nivel 3 de Gens, Immortal (D-035). El DJ también puede inmortalizar a un PNJ.
+El personaje jugador es lo que más vincula a un jugador con una campaña, y también lo primero que se pierde cuando la campaña termina. Openlore ofrecerá, más adelante y como servicio opcional, **inmortalizar personajes en blockchain**: el personaje se acuña como NFT y sus insignias, como *soulbound tokens* (intransferibles) vinculados a él. Cada insignia cuenta un momento que el jugador considera digno de formar parte de la historia de su personaje: una hazaña, un lugar visitado, un evento vivido. Es el nivel 3 de Gens, Immortal (D-035). El DJ también puede inmortalizar a un PNJ.
 
 Lo que se inmortaliza no es el mundo, sino el relato. No hace falta llevar a la cadena la geografía de Pharos, lo que además sería costosísimo: basta con que los personajes cuenten historias en esos lugares. Los lugares existen porque hubo personajes que hablaron de ellos, les dieron nombre y contaron algo que ocurrió allí. Poco importa dónde estaba exactamente Cimeria; lo que perdura es que existió Conan el cimerio y las historias que se cuentan de él.
 
-Los personajes inmortalizados quedan vinculados a su saga y forman su **salón de la fama**. Además de prestigio, dan a sus jugadores participación en los derechos de la saga: es la única vía por la que un jugador participa de ellos (D-057).
+Los personajes inmortalizados quedan vinculados a su saga y forman su **salón de la fama**, que les da prestigio.
 
 Así, los tres pilares del propósito se cumplen sobre el activo que más le importa al jugador: su personaje perdura más allá de la campaña y de la cuenta del director de juego, su trayectoria queda trazada y le pertenece.
 
 ## Nombre
 
-**Openlore** (antes Everlore, D-001). Se barajó una criptomoneda propia (Télur); probablemente no la habrá, pero está abierto (D-057). Dominio: `openlore.com`. Abierto: posibles conflictos con otros productos del mismo nombre (el análisis del juego de mesa homónimo se refería al nombre anterior).
+**Openlore** (antes Everlore, D-001). Se barajó una criptomoneda propia (Télur); probablemente no la habrá, pero está abierto. Dominio: por decidir; `openlore.com` no es del proyecto. Abierto: posibles conflictos con otros productos del mismo nombre (el análisis del juego de mesa homónimo se refería al nombre anterior).
