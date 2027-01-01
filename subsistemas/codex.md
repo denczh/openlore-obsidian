@@ -11,7 +11,7 @@ Una misma saga se puede jugar con distintos juegos, cada campaña con el suyo: a
 ## Fronteras (D-142)
 
 - **Único que conoce los juegos**: no sabe qué vista hay ni usa IA.
-- Lee su carpeta y sus paquetes. Los datos de otros servidores los recibe en la llamada, según lo que declara cada tipo de acción.
+- Lee su carpeta y sus paquetes. Los datos de otros módulos los recibe en la llamada, según lo que declara cada tipo de acción.
 - `resolve` y `change` solo proponen; Codex escribe con `apply`, por orden de Mythos y citando el evento (D-145).
 
 ## Capas y paquetes (D-147)
@@ -24,7 +24,7 @@ Una misma saga se puede jugar con distintos juegos, cada campaña con el suyo: a
 
 ## Dados y lenguaje (D-071, D-148)
 
-- Lenguaje de expresiones limitado y sin bucles, que se extiende a las condiciones de todos los servidores (D-083).
+- Lenguaje de expresiones limitado y sin bucles, que se extiende a las condiciones de todos los módulos (D-083).
 - Grupos de dados con nombre y primitivas genéricas: `sum`, `highest`, `lowest`, `count` y `max_possible`. Ninguna lleva el nombre de un juego.
 - Solo hace falta código para un azar que no sean dados, una operación nueva o una interacción que no quepa en las instrucciones.
 

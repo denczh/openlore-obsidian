@@ -39,7 +39,7 @@ Además, el jugador puede seguir desarrollando su personaje **sin esperar a la s
 
 El mundo está ávido de fantasía e historias. Openlore pone en el centro la **creación de mundos complejos** y la abre a la colaboración, para crear riqueza narrativa sin fin (D-054).
 
-El **creador de la saga** define el mundo o los mundos de la saga de forma jerárquica, por zonas, y una trama central con ramificaciones. El **marco** (tono, temas, sensaciones) es de cada campaña: una misma saga puede acoger campañas de misterio, de terror o de ciencia ficción (D-054). Cada zona tiene unos parámetros generales, su **encargo**, que sirven tanto al DJ que juega allí con poco detalle como al creador que decide desarrollarla (D-055). Otros creadores amplían la saga con **contribuciones**: paquetes que desarrollan una zona en todos los servidores. Cualquiera puede derivar de una saga, pero solo lo que se acepta forma parte del **canon** (D-056).
+El **creador de la saga** define el mundo o los mundos de la saga de forma jerárquica, por zonas, y una trama central con ramificaciones. El **marco** (tono, temas, sensaciones) es de cada campaña: una misma saga puede acoger campañas de misterio, de terror o de ciencia ficción (D-054). Cada zona tiene unos parámetros generales, su **encargo**, que sirven tanto al DJ que juega allí con poco detalle como al creador que decide desarrollarla (D-055). Otros creadores amplían la saga con **contribuciones**: paquetes que desarrollan una zona en todos los módulos. Cualquiera puede derivar de una saga, pero solo lo que se acepta forma parte del **canon** (D-056).
 
 Los derechos de autor de la saga se reparten de forma jerárquica entre todos los que la han hecho posible, siguiendo qué se construyó sobre qué (D-057).
 

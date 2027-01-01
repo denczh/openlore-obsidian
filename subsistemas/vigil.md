@@ -8,7 +8,7 @@ Qué información conocen los personajes y cómo la adquirieron; qué es de domi
 
 ## Qué guarda (D-052)
 
-Vigil **no guarda hechos canónicos**: guarda **información** (`intel`) tal como se conoce en el mundo, y quién la conoce. Los hechos viven en su servidor: eventos en Chronicon (programados de antemano o añadidos por el DJ), relaciones en Nexus, lugares en Pharos… Si no hay entrada en otro servidor, el enunciado de la `intel` tiene que bastar.
+Vigil **no guarda hechos canónicos**: guarda **información** (`intel`) tal como se conoce en el mundo, y quién la conoce. Los hechos viven en su módulo: eventos en Chronicon (programados de antemano o añadidos por el DJ), relaciones en Nexus, lugares en Pharos… Si no hay entrada en otro módulo, el enunciado de la `intel` tiene que bastar.
 
 Una nota por `intel` en `vigil/`, sin subcarpetas (D-089), con el formato común (D-053). Campos (modelo lógico):
 

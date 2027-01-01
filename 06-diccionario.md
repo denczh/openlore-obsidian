@@ -2,7 +2,7 @@
 
 *Actualizado: 2026-12-31. Lo fija D-089; 04-decisiones.md prevalece sobre este documento.*
 
-Lista común a toda la bóveda de una saga: fija el nombre, el tipo y el formato de cada propiedad del frontmatter, sea cual sea el servidor (D-053), y los encabezados fijos del cuerpo de cada tipo de nota. Mythos escribe el diccionario efectivo (núcleo y extensiones) en `.obsidian/types.json` de cada bóveda.
+Lista común a toda la bóveda de una saga: fija el nombre, el tipo y el formato de cada propiedad del frontmatter, sea cual sea el módulo (D-053), y los encabezados fijos del cuerpo de cada tipo de nota. Mythos escribe el diccionario efectivo (núcleo y extensiones) en `.obsidian/types.json` de cada bóveda.
 
 ## Reglas (D-089)
 
@@ -44,7 +44,7 @@ Lista común a toda la bóveda de una saga: fija el nombre, el tipo y el formato
 | `parent` | enlace | Entidad del mismo tipo de la que deriva. | Cultura, idioma, religión, rol | D-051 |
 | `container` | enlace | Contenedor del mismo tipo. | Lugar, escena, trama | D-065 |
 
-## Propiedades por servidor
+## Propiedades por módulo
 
 ### Nota de saga (Mythos)
 

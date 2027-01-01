@@ -32,7 +32,7 @@ Las culturas del mundo y lo que las define. Capa abstracta (D-023).
   - `id`
   - `statement`: el enunciado, que es la descripción de la nota.
   - `constrains`: lo que restringe, en la sección **Constrains**: condiciones del lenguaje común (D-083), una por línea, que deben cumplirse todas. La referencia `member` es cada miembro del ámbito, con el `id` de su entrada en Census (D-026). Ilustrativo: `nexus.count(member, type: marriage, position: spouse) <= 1`.
-  - Una línea que el servidor no sabe leer es una nota para el DJ: se admiten **invariantes solo narrativas**, que no se comprueban.
+  - Una línea que el módulo no sabe leer es una nota para el DJ: se admiten **invariantes solo narrativas**, que no se comprueban.
 - **La adopción** (en la sección **Invariants** de la nota de la cultura, D-053, D-089), con los parámetros propios de cada cultura:
   - `invariant`: la norma que adopta.
   - `source`: costumbre (`custom`), ley (`law`) o religión (`religion`). Si es religión, la columna opcional **`religion`** enlaza la religión concreta (D-050): la norma solo se aplica a los miembros de la cultura que también pertenecen a esa religión (relación de Nexus). Si se omite, la norma religiosa se aplica a todos los miembros.
@@ -116,7 +116,7 @@ Nombres provisionales.
 - **Efecto**: `cultus.add_word(language, word, meaning)`, mediante un evento que queda en la columna `event` de Lexicon.
 - **Operación** (Mythos y el DJ): `create_*` y `edit_*` de culturas, idiomas, religiones, invariantes y rasgos; `suggest_traits(field, text)`.
 - **Lectura y generación** (Mythos y la IA): `resolve(id)`, `place_culture(place)`, `generate_names(language, name_kind, sex, religion, count)`, `generate_text(language, length)`, `check_invariants(entity)`, `transgressions(scope)`.
-- **Generación con IA**: Cultus prepara el contexto y pide la respuesta al modelo de Mythos mediante el *sampling* de MCP; sin IA, usa su generador sencillo.
+- **Generación con IA**: Cultus prepara el contexto y devuelve una petición de generación; Mythos la ejecuta con su IA y Cultus valida la respuesta (ADR 0007); sin IA, usa su generador sencillo.
 
 ## Responsabilidades
 

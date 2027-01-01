@@ -3,28 +3,31 @@
 | Término | Definición |
 |---|---|
 | **Openlore** | El proyecto y el sistema en su conjunto. |
-| **Pharos** | Servidor MCP de localizaciones: lugares, mapas, conexiones y rutas. Mundo físico. |
-| **Gens** | Servidor MCP de personajes: personajes con nombre de una saga a los que se hace seguimiento, PJs y PNJs de cualquier especie. Guarda su identidad y su recorrido vital, descrito en insignias, sin depender de las reglas del juego (D-025, D-127). Mundo físico. |
-| **Census** | Servidor MCP de población y criaturas: características, hogares, poblaciones, roles, criaturas y agendas (D-031, D-132). Antes llamado Bestiarium (D-021). Mundo físico. |
-| **Cultus** | Servidor MCP de culturas: idiomas, religiones, nombres, invariantes, otros rasgos culturales y las reglas sencillas que rigen idiomas y religiones (D-022, D-023, D-048). Da tonos, no profundidad. Abstracto. |
-| **Inventarium** | Servidor MCP de objetos: sus características. Dónde está cada uno y quién lo posee son relaciones de Nexus (D-014). Mundo físico. |
-| **Codex** | Servidor MCP de reglas mecánicas de cada juego de rol: estadísticas, tiradas y su aplicación (D-024). Abstracto. |
-| **Chronicon** | Servidor MCP de tramas, escenas y eventos: guion y crónica, tiempo de juego, encuentros, diario del director y hoja del director (D-059 a D-063). Abstracto. Antes llamado Nexus (D-013). |
-| **Nexus** | Servidor MCP de relaciones entre entidades: tipo libre, participantes con posición, descripción del origen y estado como etiquetas dinámicas con historial (D-014, D-030, D-039). Abstracto. |
-| **Vigil** | Servidor MCP de conocimiento: qué información conoce cada personaje, qué es público en cada lugar y qué está restringido en la vista de jugadores. No guarda hechos canónicos (D-052). Abstracto. |
+| **Módulo** | Cada una de las nueve partes de Openlore que modelan el mundo, con su carpeta en la bóveda, su API publicada y su especificación. Corren en un solo proceso (D-003, D-010). No confundir con el módulo puente de Opsis. |
+| **Servidor MCP** | El único punto de entrada de Openlore para la IA y los clientes externos, de solo lectura, con las herramientas agrupadas por módulo (D-003, ADR 0002). |
+| **Núcleo** | Parte de Openlore que lee y escribe las notas de la bóveda y aplica los cambios de un evento, todos o ninguno (ADR 0004). |
+| **Pharos** | Módulo de localizaciones: lugares, mapas, conexiones y rutas. Mundo físico. |
+| **Gens** | Módulo de personajes: personajes con nombre de una saga a los que se hace seguimiento, PJs y PNJs de cualquier especie. Guarda su identidad y su recorrido vital, descrito en insignias, sin depender de las reglas del juego (D-025, D-127). Mundo físico. |
+| **Census** | Módulo de población y criaturas: características, hogares, poblaciones, roles, criaturas y agendas (D-031, D-132). Antes llamado Bestiarium (D-021). Mundo físico. |
+| **Cultus** | Módulo de culturas: idiomas, religiones, nombres, invariantes, otros rasgos culturales y las reglas sencillas que rigen idiomas y religiones (D-022, D-023, D-048). Da tonos, no profundidad. Abstracto. |
+| **Inventarium** | Módulo de objetos: sus características. Dónde está cada uno y quién lo posee son relaciones de Nexus (D-014). Mundo físico. |
+| **Codex** | Módulo de reglas mecánicas de cada juego de rol: estadísticas, tiradas y su aplicación (D-024). Abstracto. |
+| **Chronicon** | Módulo de tramas, escenas y eventos: guion y crónica, tiempo de juego, encuentros, diario del director y hoja del director (D-059 a D-063). Abstracto. Antes llamado Nexus (D-013). |
+| **Nexus** | Módulo de relaciones entre entidades: tipo libre, participantes con posición, descripción del origen y estado como etiquetas dinámicas con historial (D-014, D-030, D-039). Abstracto. |
+| **Vigil** | Módulo de conocimiento: qué información conoce cada personaje, qué es público en cada lugar y qué está restringido en la vista de jugadores. No guarda hechos canónicos (D-052). Abstracto. |
 | **Intel** | Entidad de Vigil: información tal como se conoce en el mundo (puede ser falsa), con quién la conoce y cómo la adquirió, y si es pública en algún lugar o está restringida (D-052). |
 | **Vista de jugadores** | Lo que ven los jugadores: en la pantalla compartida del DJ, todo salvo lo restringido en Vigil; en el cuaderno de cada Epos, lo que conoce su PJ (D-044, D-052, D-075). |
 | **Cuaderno del personaje** | Sección de la hoja de personaje en Epos con las `intel` que conoce el PJ, sin su exactitud; se actualiza cuando el DJ registra conocimiento y se puede consultar sin conexión (D-075). En el MVP lo sustituyen los mensajes de Telegram (D-103). |
-| **Mundo físico** | Capa de servidores que modela el mundo material: Pharos, Gens, Census, Inventarium. Agnóstica de reglas (D-011). |
-| **Abstracto** | Capa de servidores que modela lo no material: Codex, Chronicon, Nexus, Vigil, Cultus (D-011, D-023). |
+| **Mundo físico** | Capa de módulos que modela el mundo material: Pharos, Gens, Census, Inventarium. Agnóstica de reglas (D-011). |
+| **Abstracto** | Capa de módulos que modela lo no material: Codex, Chronicon, Nexus, Vigil, Cultus (D-011, D-023). |
 | **Relación** | Entidad de Nexus que vincula a uno o más participantes (al menos uno mientras está vigente), cada uno con su posición, con tipo libre, descripción de su origen y estado como etiquetas dinámicas con historial. Una relación puede participar en otra (D-014, D-030, D-039). |
 | **Posición** | Papel de un participante dentro de una relación de Nexus (ilustrativo: `spouse`, `vassal`, `member`). No confundir con el rol de Census (D-039). |
 | **Organización** | Relación n-aria de Nexus, desde un grupo pequeño (hermanos) hasta uno grande (un gremio, un reino); sus miembros se dan de alta y de baja (D-039). |
 | **Ciclo de vida de una relación** | Etiqueta dinámica reservada `lifecycle` de una relación de Nexus: `latent` (preparada en el guion), `ongoing` (vigente) y `ended` (terminada). Una relación no se borra: se cierra (D-040). |
 | **Relación derivada / tipo derivado** | Relación de Nexus que no se guarda: se calcula a partir de cadenas de relaciones guardadas (ilustrativo: primos). Su tipo se define en una plantilla con la sección Chains; un tipo es guardado o derivado, nunca ambos (D-040, D-092). |
-| **Plantilla de sistema / editable** | De sistema: plantilla de serie que leen los servidores (`location`, `residence`, `workplace`, `culture_membership`, `religion_membership`, `same_being`, `ownership`, `area_extent`), con nombre y posiciones fijos. Editable: la saga la cambia o la quita, como las de parentesco (D-092, D-164). |
+| **Plantilla de sistema / editable** | De sistema: plantilla de serie que leen los módulos (`location`, `residence`, `workplace`, `culture_membership`, `religion_membership`, `same_being`, `ownership`, `area_extent`), con nombre y posiciones fijos. Editable: la saga la cambia o la quita, como las de parentesco (D-092, D-164). |
 | **Relación estructural / narrativa** | Estructural: la crea el propio sistema (Census↔Gens, `ownership`, `location`…) y puede no tener descripción. Narrativa: forma parte de la historia (D-039). |
-| **Mythos** | Aplicación de escritorio que orquesta los servidores para el director de juego humano. Puede incluir IA, que vive en Mythos. Guarda toda la información de la campaña, también los secretos, y tiene un servidor que el DJ puede dejar encendido para el juego desatendido (D-006, D-044, D-066). |
+| **Mythos** | Aplicación de escritorio que orquesta los módulos para el director de juego humano. Puede incluir IA, que vive en Mythos. Guarda toda la información de la campaña, también los secretos, y tiene un servidor que el DJ puede dejar encendido para el juego desatendido (D-006, D-044, D-066). |
 | **Director de juego (DJ)** | Persona que dirige la partida. Usuario principal de Mythos. |
 | **Hecho canónico** | Cualquier hecho establecido durante el juego (nombre, relación, promesa…) que se registra mediante una herramienta y pasa a ser verdad persistente. |
 | **Mundo declarativo** | Mundo definido de antemano mediante datos y reglas, con dinámicas propias, sobre el que emerge la historia. |
@@ -37,7 +40,7 @@
 | **Conflicto** | Relación de Nexus entre las partes enfrentadas de una trama; su estado son sus etiquetas dinámicas. Contra una fuerza sin entidad o contra uno mismo, tiene un solo participante (D-061, D-039). |
 | **Reparto** | Entidades implicadas en una trama, enlazadas desde ella (D-061). |
 | **Guion / crónica** | Guion: lo que puede ocurrir, no canónico. Crónica: lo que ha ocurrido, canónica y solo se añade (D-059). |
-| **Condición / efecto** | Condición: expresión booleana del lenguaje común sobre consultas de solo lectura de los servidores. Efecto: llamada declarada a una herramienta de escritura de un servidor (D-083). |
+| **Condición / efecto** | Condición: expresión booleana del lenguaje común sobre consultas de solo lectura de los módulos. Efecto: llamada declarada a una herramienta de escritura de un módulo (D-083). |
 | **Nota de campaña** | Nota de Chronicon, una por rama de campaña, con su inicio en vectums (`start`), su «ahora» (`now`) y la escena en curso (D-086). |
 | **Nota de sesión / diario del director** | Nota de Chronicon por cada sesión real: fecha real, intervalo de vectums, resumen para el DJ y el diario del director, sus notas libres sobre la sesión (D-086). |
 | **Hoja del director** | Sugerencias de Chronicon que presenta Mythos: qué viene a continuación, quién y dónde (`what_next`, D-063). |
@@ -47,18 +50,18 @@
 | **Creador de la saga** | Quien define el mundo de una saga y su estructura jerárquica de zonas y tramas (D-054). |
 | **Marco** | Tono, temas y sensaciones de una campaña, en la sección Frame de su nota (D-054, D-086). Una misma saga admite campañas con marcos distintos. |
 | **Nota de saga** | Nota en la raíz de la bóveda, escrita por Mythos, con los metadatos de la saga; no se cambia en las campañas (D-096). |
-| **Semilla** | Idea en bruto del DJ, en `seminarium/`, que se desarrolla en su zona de preparación y cristaliza en entidades de los servidores, o se descarta. No viaja con las contribuciones (D-110). |
+| **Semilla** | Idea en bruto del DJ, en `seminarium/`, que se desarrolla en su zona de preparación y cristaliza en entidades de los módulos, o se descarta. No viaja con las contribuciones (D-110). |
 | **Zona de preparación** | Carpeta de una semilla que replica la bóveda, con las entidades nuevas y las copias de las existentes en desarrollo, fuera del juego. Al cristalizar, las copias se fusionan con su original y las nuevas pasan a su destino (D-110). |
 | **Código de rama / de semilla** | Identificador corto de dos y tres caracteres: primero dígitos, luego pares o tríos de letras latinas minúsculas y después de los alfabetos siguientes por orden Unicode. La saga es la rama `00` (D-110). |
 | **Encargo** | Parámetros generales de una zona (nombre provisional): sirven al DJ que la juega con poco detalle y al creador que la desarrolla. Va en la nota del área (D-055, D-093). |
 | **Zona** | Área de Pharos con encargo, no necesariamente política (D-055, D-093). |
-| **Contribución** | Unidad de contribución a una saga: paquete transversal a todos los servidores, normalmente con foco en una zona, que desarrolla su encargo. Se cobra como servicio y da derecho a royalties (D-055, D-058). |
+| **Contribución** | Unidad de contribución a una saga: paquete transversal a todos los módulos, normalmente con foco en una zona, que desarrolla su encargo. Se cobra como servicio y da derecho a royalties (D-055, D-058). |
 | **Canon / derivado libre** | Derivado libre: lo que cualquiera construye sobre una saga. Canon: lo que acepta el autor de aquello de lo que deriva (D-056). |
 | **Salón de la fama** | Conjunto de personajes inmortalizados vinculados a una saga; les da prestigio y participación en los derechos de la saga (D-057). |
 | **Nota** | Archivo `.md` compatible con Obsidian que representa una entidad: frontmatter de propiedades planas y cuerpo en markdown. Su nombre de archivo es legible y en ASCII; su ruta en la bóveda es el `id`; el nombre real es el título y va en `aliases` (D-053). |
-| **Diccionario de propiedades** | Lista común a toda la saga que fija el nombre, el tipo y el formato de cada propiedad del frontmatter, sea cual sea el servidor, y los encabezados fijos del cuerpo. Tiene un núcleo, que fija Openlore, y extensiones, que declaran los paquetes de reglas; Mythos lo escribe en `.obsidian/types.json`. Está en `06-diccionario.md` (D-053, D-089). |
-| **Bóveda** | Bóveda Obsidian de una saga, con una carpeta por servidor (D-016); repositorio de archivos de texto. |
-| **MCP** | Model Context Protocol: protocolo por el que los servidores exponen herramientas y recursos a un cliente. |
+| **Diccionario de propiedades** | Lista común a toda la saga que fija el nombre, el tipo y el formato de cada propiedad del frontmatter, sea cual sea el módulo, y los encabezados fijos del cuerpo. Tiene un núcleo, que fija Openlore, y extensiones, que declaran los paquetes de reglas; Mythos lo escribe en `.obsidian/types.json`. Está en `06-diccionario.md` (D-053, D-089). |
+| **Bóveda** | Bóveda Obsidian de una saga, con una carpeta por módulo (D-016); repositorio de archivos de texto. |
+| **MCP** | Model Context Protocol: protocolo por el que un servidor expone herramientas y recursos a un cliente. |
 | **Invariante** | Norma que impone una cultura; puede transgredirse con la frecuencia que indica la cultura y con consecuencias. Vive en Cultus y se aplica sobre todo al crear individuos en Census (D-027, D-043). |
 | **Transgresión** | Incumplimiento de una invariante por un miembro del ámbito de la norma que no está exento. Se calcula, no se guarda; el DJ puede marcarla como conocida en la campaña (D-043). |
 | **Excepción legítima** | Miembro al que su rol exime de una invariante (`exemptions`). No es una transgresión (D-043). |
@@ -67,8 +70,8 @@
 | **Dialecto** | Idioma derivado de otro: hereda su léxico y sus variables (D-049, D-051). |
 | **Derivación** | Relación por la que una cultura, un idioma, una religión o un rol de Census hereda de otro de su mismo tipo (`parent`) y sustituye, añade o quita (sección Removed) lo que lo distingue. No es evolución en el tiempo (D-047, D-051). No confundir con el *derivado libre* de los derechos (D-056). |
 | **Foco** | Acción del DJ (humano o IA) por la que un PNJ de Census pasa a ser personaje con seguimiento: recibe un nombre que propone Cultus, entrada en Gens, a la que pasan sus etiquetas, y relación Census↔Gens (`same_being`) en Nexus (D-025, D-026, D-128, D-139). También se pone el foco en un lugar, por ejemplo para generarle un inventario (D-034). |
-| **Entidad principal** | La entidad de cada servidor que tiene nivel de detalle: el lugar en Pharos, la criatura en Census, el objeto en Inventarium (D-029). |
-| **Nivel de detalle** | Grado de desarrollo de una entidad principal; se asigna entidad por entidad, no por servidor ni para todo el sistema. Cada servidor del mundo físico tiene un eje propio y todos comparten el eje de etiquetas; cada nivel se construye sobre el anterior (D-029). Excepción: el nivel 3 de Gens no mide detalle (D-035). |
+| **Entidad principal** | La entidad de cada módulo que tiene nivel de detalle: el lugar en Pharos, la criatura en Census, el objeto en Inventarium (D-029). |
+| **Nivel de detalle** | Grado de desarrollo de una entidad principal; se asigna entidad por entidad, no por módulo ni para todo el sistema. Cada módulo del mundo físico tiene un eje propio y todos comparten el eje de etiquetas; cada nivel se construye sobre el anterior (D-029). Excepción: el nivel 3 de Gens no mide detalle (D-035). |
 | **Topological / Schematic / Cartographic** | Niveles de detalle de Pharos: conexiones y pertenencia sin mapa; mapa con posiciones relativas; coordenadas y polígonos a escala (D-029). |
 | **Lugar** | Entidad principal de Pharos: espacio físico de cualquier escala dentro de la jerarquía geográfica (`container`), que no cambia (D-028, D-093). |
 | **Conexión** | Entidad de Pharos: paso entre dos lugares, con sentido, barreras de Inventarium y tiempo de viaje por modo. Sin conexión no hay movimiento (D-094). |

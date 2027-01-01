@@ -1,10 +1,10 @@
 # Nexus — Relaciones entre entidades
 
-*Estado: modelo de relación y funcionamiento definidos (D-014, D-039, D-040); formato de nota (D-089); catálogo MCP (D-091); propiedad, posesión y porte (D-161, D-162); **cerrado para el MVP** (D-164). Nexus era antes el nombre del servidor de tramas, hoy Chronicon (D-013).*
+*Estado: modelo de relación y funcionamiento definidos (D-014, D-039, D-040); formato de nota (D-089); catálogo MCP (D-091); propiedad, posesión y porte (D-161, D-162); **cerrado para el MVP** (D-164). Nexus era antes el nombre del módulo de tramas, hoy Chronicon (D-013).*
 
 ## Propósito
 
-Guardar **todas las relaciones** entre entidades de Openlore, sean del servidor que sean: posesión, ubicación de objetos, relaciones personales, organizaciones, criatura↔lugar… Capa abstracta.
+Guardar **todas las relaciones** entre entidades de Openlore, sean del módulo que sean: posesión, ubicación de objetos, relaciones personales, organizaciones, criatura↔lugar… Capa abstracta.
 
 ## Modelo de relación (D-014, D-039)
 
@@ -42,7 +42,7 @@ Las relaciones llevan etiquetas del eje común Identity, Impressionist, Realist 
 ## Funcionamiento (D-040)
 
 - **Vigencia**: una relación no se borra al terminar; se cierra. Su ciclo de vida es la etiqueta dinámica reservada `lifecycle`: `latent` (preparada en el guion), `ongoing` (vigente) y `ended` (terminada), con su historial. Solo las `ongoing` cuentan como vigentes.
-- **Plantillas de sistema** (D-164): `location`, `residence`, `workplace`, `culture_membership`, `religion_membership`, `same_being`, `ownership` y `area_extent`, con nombre y posiciones fijos porque los leen los servidores; la saga solo añade etiquetas sugeridas y sinónimos. Las de parentesco son editables (D-092).
+- **Plantillas de sistema** (D-164): `location`, `residence`, `workplace`, `culture_membership`, `religion_membership`, `same_being`, `ownership` y `area_extent`, con nombre y posiciones fijos porque los leen los módulos; la saga solo añade etiquetas sugeridas y sinónimos. Las de parentesco son editables (D-092).
 - **Áreas** (D-093, D-164): `area_extent`, con un `area` y sus `component` (lugares, conexiones o subáreas), una vigente por área, sin ciclos y sin etiquetas propias. Pharos calcula la pertenencia.
 - **Plantillas de tipo opcionales** (`nexus/types/`): posiciones (`positions`), sinónimos (en `aliases`) y etiquetas sugeridas (`suggested_labels`) de un tipo. Una herramienta sugiere los tipos ya usados antes de crear uno nuevo.
 - **Una nota por relación** en `nexus/relations/` (D-089), con los participantes enlazados en el frontmatter para el grafo de Obsidian. El historial va en el cuerpo de la nota y solo se añade (D-053).

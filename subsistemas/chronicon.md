@@ -14,7 +14,7 @@ El guion del director de cine: ordena la línea temporal para que el DJ no tenga
 
 - **Guion**: lo que puede ocurrir (tramas, escenas y eventos programados). No es canónico.
 - **Crónica**: lo que ha ocurrido. Canónica; solo se añade.
-- Cuando un elemento del guion ocurre, pasa a la crónica (puede cambiar al ocurrir); si no ocurre, se cancela. Los historiales de los demás servidores solo referencian eventos de la crónica.
+- Cuando un elemento del guion ocurre, pasa a la crónica (puede cambiar al ocurrir); si no ocurre, se cancela. Los historiales de los demás módulos solo referencian eventos de la crónica.
 - La **saga** es la rama canónica: mundo, estado inicial, tramas e historia previa. La **campaña** es una rama de la saga, al estilo de Git, que puede divergir tanto como dicten los jugadores. Guion y crónica existen en todas las ramas.
 
 ## Tiempo de juego (D-060)
@@ -34,7 +34,7 @@ El guion del director de cine: ordena la línea temporal para que el DJ no tenga
 - Entidad jerárquica: la trama central de la saga (D-054) se ramifica en subtramas. Tantas en paralelo como se quiera, cada una con su conflicto. Los retos opcionales (D-045) y los planes de los antagonistas son tramas. Los hilos abiertos son las tramas sin resolver.
 - Ciclo de vida: `latent` → `active` → `resolved`, o abortada. Se calcula a partir de sus escenas; solo abortarla lo decide y guarda el DJ (D-080).
 - **Tronco principal** (`kind: trunk`): la trama raíz de la saga, sin madre ni conflicto; la trama central cuelga de él y la campaña lo hereda (D-080).
-- **Reparto**: personajes, lugares, objetos, relaciones e `intel` implicados, enlazados; las entidades siguen en su servidor.
+- **Reparto**: personajes, lugares, objetos, relaciones e `intel` implicados, enlazados; las entidades siguen en su módulo.
 - **Grafo**: nodos (escenas, que contienen los eventos), aristas (transiciones con condiciones) y bifurcaciones según las acciones de los personajes. Las aristas viven en las condiciones de cada nodo; la trama no guarda la lista de sus nodos y su grafo se calcula (D-065). Fases:
   - **Planteamiento**: una o varias escenas con `phase: setup`; sus condiciones activan la trama y sus eventos llevan los efectos que desequilibran el sistema.
   - **Desarrollo**: escenas y eventos condicionados por las acciones de los PJs.
@@ -147,7 +147,7 @@ El rey, ya enfermo, recibe en audiencia. La regente intenta que firme un decreto
 
 - Registro atómico de un hecho; su contenido principal es la descripción. Ocurre siempre dentro de una escena; lo que sucede «fuera de escena» va en una escena fuera de cámara.
 - **Programado** (`planned`; ocurre si se da el resultado de su escena que lo incluye) o **registrado** (lo añade el DJ, también los triviales).
-- **El estado del sistema solo cambia a través de eventos.** Chronicon registra el evento; cada servidor guarda el cambio con referencia a él: Nexus las relaciones (D-014), el servidor de la entidad las etiquetas dinámicas (D-030), Inventarium los cambios de inventario (D-034). Excepción: los movimientos y el orden de actuación del tablero referencian la escena y el turno, no un evento (D-067, D-146).
+- **El estado del sistema solo cambia a través de eventos.** Chronicon registra el evento; cada módulo guarda el cambio con referencia a él: Nexus las relaciones (D-014), el módulo de la entidad las etiquetas dinámicas (D-030), Inventarium los cambios de inventario (D-034). Excepción: los movimientos y el orden de actuación del tablero referencian la escena y el turno, no un evento (D-067, D-146).
 - Puede activar **agendas eventuales** de Census, con `insert`, que compite con la rutina según la prioridad de sus franjas, o `replace`, que la sustituye, hasta un vectum o hasta otro evento; el titular de la agenda es el objetivo (D-082, D-137).
 - Afecta a varias tramas, que se calculan: la de su escena, las de las escenas que la contienen y las de las escenas que lo usan en sus condiciones.
 - Quién conoce un evento lo registra Vigil (D-052).
@@ -187,7 +187,7 @@ El rey muere de su larga enfermedad.
 
 ## Condiciones, efectos y determinismo (D-062, D-063)
 
-- **Lenguaje común** (D-083): las condiciones son expresiones booleanas en el lenguaje de Codex extendido, sobre consultas de solo lectura de cada servidor (ilustrativo: `chronicon.outcome([[escena]]) == decree_refused`, `nexus.label([[relación]], tension) >= hostile`), combinadas con `and`, `or` y `not`. Los efectos son llamadas declaradas a las herramientas de escritura de cada servidor (ilustrativo: `vigil.grant_knowledge([[intel]], scene.attended, witnessed)`). Referencias de contexto: `scene.attended`, `event.when`, `now`. Una línea por condición o efecto; una línea ilegible es una nota para el DJ.
+- **Lenguaje común** (D-083): las condiciones son expresiones booleanas en el lenguaje de Codex extendido, sobre consultas de solo lectura de cada módulo (ilustrativo: `chronicon.outcome([[escena]]) == decree_refused`, `nexus.label([[relación]], tension) >= hostile`), combinadas con `and`, `or` y `not`. Los efectos son llamadas declaradas a las herramientas de escritura de cada módulo (ilustrativo: `vigil.grant_knowledge([[intel]], scene.attended, witnessed)`). Referencias de contexto: `scene.attended`, `event.when`, `now`. Una línea por condición o efecto; una línea ilegible es una nota para el DJ.
 - Condiciones evaluables, no prosa; efectos declarados en el guion o, en las acciones no previstas, decididos por el DJ, o por la IA en el juego desatendido (D-068); el azar del juego, solo con tiradas de Codex registradas, enlazadas al evento (D-063).
 - Testigos: un efecto `grant_knowledge` declarado por el autor para los presentes; Vigil no deduce (D-052).
 - **Prioridad entre tramas** (D-081): hay conflicto cuando un personaje participa en dos escenas que se solapan y ambas pueden activarse (no las anidadas, ni la agenda de Census). Criterios en cascada:
@@ -219,7 +219,7 @@ Nombres provisionales.
 
 ## Qué NO hace
 
-- Guardar los cambios de estado de otros servidores: solo los referencian (D-014, D-030, D-034).
+- Guardar los cambios de estado de otros módulos: solo los referencian (D-014, D-030, D-034).
 - Quién conoce qué → **Vigil** (D-052).
 - Rutinas de los PNJs → **Census** (D-032); Chronicon solo declara qué agendas eventuales activan los eventos (D-082).
 - Calendarios y festividades de las culturas, como rasgos descriptivos → **Cultus** (D-042).

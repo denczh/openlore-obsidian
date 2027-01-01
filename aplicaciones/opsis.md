@@ -4,7 +4,7 @@
 
 ## Propósito
 
-Sistema de juego propio de Openlore para **Foundry VTT**, hecho desde cero, que sustituye a los sistemas de terceros (D-113). Hace de Foundry una **vista de Openlore**: Openlore es el sistema y la fuente de verdad, Mythos dirige todo lo que pasa en Foundry y Opsis representa las entidades como puede; lo que no se puede representar se queda en Mythos (D-113, D-114). Es **genérico**: un solo sistema de Foundry que sirve de puente entre varios sistemas de juego y Openlore, con datos de varios servidores, no solo de Codex.
+Sistema de juego propio de Openlore para **Foundry VTT**, hecho desde cero, que sustituye a los sistemas de terceros (D-113). Hace de Foundry una **vista de Openlore**: Openlore es el sistema y la fuente de verdad, Mythos dirige todo lo que pasa en Foundry y Opsis representa las entidades como puede; lo que no se puede representar se queda en Mythos (D-113, D-114). Es **genérico**: un solo sistema de Foundry que sirve de puente entre varios sistemas de juego y Openlore, con datos de varios módulos, no solo de Codex.
 
 Es una **pieza propia**, como Mythos y Epos, y cliente de Mythos; no forma parte de Mythos ni de Codex (D-007, D-114).
 

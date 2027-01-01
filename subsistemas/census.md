@@ -29,7 +29,7 @@ Las carpetas son planas. Census no tiene nota de ajustes.
 - **Fuera de la nota**: residencia, ubicación, cultura y religión (Nexus) y agenda (su propia nota). La posición y la población se calculan.
 - **Especie y tipo**: la especie es la característica `species`; un tipo de criatura con rasgos o rutina comunes es un rol.
 - **Animales y monstruos** son criaturas como las demás, con las características que tengan sentido. Sin cultura, no se les aplican invariantes ni Cultus propone su nombre.
-- **Nombre**: descriptivo hasta recibir el foco (ilustrativo: «Herrera del puerto 2»); ningún servidor deduce nada de él. Al recibir el foco, ni el nombre ni el `id` de esta nota cambian: el nombre propio vive en Gens.
+- **Nombre**: descriptivo hasta recibir el foco (ilustrativo: «Herrera del puerto 2»); ningún módulo deduce nada de él. Al recibir el foco, ni el nombre ni el `id` de esta nota cambian: el nombre propio vive en Gens.
 - **Conjunto** (`quantity`): comparte características, roles, agenda, residencia y ubicación, y está en un solo sitio. Separar a uno crea su nota y resta 1; es obligatorio para ponerle el foco o para que le pase algo solo a él. Las bajas restan; en un combate, Codex dice cuántas y Mythos ofrece la resta (D-153). Si cada miembro tiene su nota, el grupo es una organización de Nexus (D-039).
 
 ## Niveles de detalle (D-029, D-135)

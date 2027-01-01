@@ -4,7 +4,7 @@
 
 ## Propósito
 
-Describir **dónde ocurren las cosas**: el universo físico, el detalle de los lugares, cómo se conectan y cómo se viaja entre ellos. Capa de mundo físico, agnóstico de reglas (D-011). Es la primera pieza del sistema porque el resto de servidores se ancla en el espacio.
+Describir **dónde ocurren las cosas**: el universo físico, el detalle de los lugares, cómo se conectan y cómo se viaja entre ellos. Capa de mundo físico, agnóstico de reglas (D-011). Es la primera pieza del sistema porque el resto de módulos se ancla en el espacio.
 
 ## Responsabilidades
 
