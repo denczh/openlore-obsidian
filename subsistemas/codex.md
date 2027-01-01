@@ -105,7 +105,6 @@ Nombres provisionales.
 
 ## Preguntas abiertas
 
-- Contrastar el vocabulario con GURPS y completar Pathfinder 2e (D-150).
 - Leer entero el SRD de Daggerheart al escribir su paquete (D-158).
 - Consulta a un abogado antes de publicar paquetes (D-158).
 - Escribir el paquete de saga de Zetyar con sus reglas implementadas (D-166, D-167).

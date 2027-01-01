@@ -2568,9 +2568,10 @@ Contuvo el asalto hasta que cruzó el último refugiado.
 - Openlore puede añadir palabras en versiones posteriores sin romper los paquetes, porque caen en su familia.
 - Las listas están en `06-diccionario.md`.
 
-**Consecuencias.** Resuelve lo que dejaba abierto D-144. Contrastado con D&D 5e, Year Zero Engine, Basic Roleplaying, Thousand Suns, Mothership, City of Mist, Trophy Dark, Daggerheart, Blades in the Dark y Fate Core; con Pathfinder 2e, solo en parte. Falta GURPS.
+**Consecuencias.** Resuelve lo que dejaba abierto D-144. Contrastado con D&D 5e, Year Zero Engine, Basic Roleplaying, Thousand Suns, Mothership, City of Mist, Trophy Dark, Daggerheart, Blades in the Dark y Fate Core; con Pathfinder 2e, solo en parte. El contraste queda cerrado: no se amplía con GURPS ni con el resto de Pathfinder 2e.
 *Traza (2026-12-31): la gravedad usa la escala común `severity` (D-043); `light` pasa a `mild`, para no confundirlo con la etiqueta `light` (D-122).*
 *Traza (2026-12-31): contraste con once juegos. Las intenciones pasan de 70 a 59; `attack` sustituye a `strike`, `shoot`, `throw` y `bombard`; `difficulty` pierde `very_hard`; se fijan el criterio de las listas y el alcance opcional; no tener una familia es una traducción válida.*
+*Traza (2026-12-31): se cierra el contraste; GURPS y el resto de Pathfinder 2e se descartan.*
 
 
 ### D-151 · Pruebas de la escena y resultado común

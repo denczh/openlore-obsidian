@@ -332,5 +332,4 @@ Carpeta común `attachments/` en la raíz; la ruta refleja el `id` del dueño y 
 
 ## Pendiente
 
-- Contrastar el vocabulario con GURPS y completar Pathfinder 2e (D-150).
 - Tipo de `labels` si la jerarquía de etiquetas hace de ellas entidades.

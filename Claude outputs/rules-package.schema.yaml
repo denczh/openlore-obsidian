@@ -1,0 +1,148 @@
+# BORRADOR (parte 1). Esquema general de un paquete de reglas de Codex.
+# Valida el paquete ya unido (todos sus YAML) y, en una pila, el resultado de aplicar las extensiones.
+$schema: "https://json-schema.org/draft/2020-12/schema"
+title: Codex rules package
+type: object
+required: [package]
+additionalProperties: false
+
+properties:
+  package: { $ref: "#/$defs/manifest" }
+  # Secciones: siempre mapas de clave a elemento. Cada una se detalla en su parte.
+  sheet_types: { $ref: "#/$defs/elements" }      # parte 2
+  campaign_state: { $ref: "#/$defs/elements" }   # parte 2
+  counters: { $ref: "#/$defs/elements" }         # parte 2
+  conditions: { $ref: "#/$defs/elements" }       # parte 2
+  modifiers: { $ref: "#/$defs/elements" }        # parte 2
+  dice: { $ref: "#/$defs/elements" }             # parte 3
+  tables: { $ref: "#/$defs/elements" }           # parte 3
+  action_types:                                  # esqueleto aqui; detalle en la parte 3
+    type: object
+    propertyNames: { $ref: "#/$defs/key" }
+    additionalProperties: { $ref: "#/$defs/action_type" }
+  turn_order: { type: object }                   # solo si el juego tiene orden de actuacion
+  vocabulary: { type: object }                   # parte 4
+  tracks: { $ref: "#/$defs/elements" }           # parte 5
+  thresholds: { $ref: "#/$defs/elements" }       # parte 5
+  triggers: { $ref: "#/$defs/elements" }         # parte 5
+  catalog:                                       # parte 5: catalog.<clase>.<ficha>
+    type: object
+    propertyNames: { $ref: "#/$defs/key" }
+    additionalProperties: { $ref: "#/$defs/elements" }
+  conversion: { type: object }                   # parte 6
+  texts:                                         # texts.<idioma>.<ruta del elemento>
+    type: object
+    propertyNames: { pattern: "^[a-z]{2}$" }
+    additionalProperties:
+      type: object
+      additionalProperties: { type: string }
+  tests: { $ref: "#/$defs/elements" }            # parte 7
+  changes:                                       # solo en extensiones
+    type: array
+    items: { $ref: "#/$defs/change" }
+
+allOf:
+  - if: { properties: { package: { properties: { scope: { const: base } } } } }
+    then:
+      required: [sheet_types, action_types, vocabulary]
+      properties: { changes: false, package: { properties: { extends: false } } }
+    else:
+      properties: { package: { required: [extends] } }
+
+$defs:
+  key: { type: string, pattern: "^[a-z][a-z0-9_]*$" }
+  path: { type: string, pattern: "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)+$" }
+  version: { type: string, pattern: "^\\d+\\.\\d+\\.\\d+$" }
+  range: { type: string, pattern: "^\\^\\d+\\.\\d+(\\.\\d+)?$" }
+  expr:
+    description: Numero o expresion del lenguaje comun (D-071, D-148). La sintaxis la comprueba Codex, no el esquema.
+    type: [number, string, boolean]
+  source:
+    type: object
+    required: [ref, page]
+    additionalProperties: false
+    properties:
+      ref: { $ref: "#/$defs/key" }
+      page: { type: integer }
+      section: { type: string }
+      note: { type: string }
+  element:
+    type: object
+    properties: { source: { $ref: "#/$defs/source" } }
+  elements:
+    type: object
+    propertyNames: { $ref: "#/$defs/key" }
+    additionalProperties: { $ref: "#/$defs/element" }
+  manifest:
+    type: object
+    required: [format, id, version, name, scope, engine, uses, license, language]
+    additionalProperties: false
+    properties:
+      format: { const: 1 }
+      id: { $ref: "#/$defs/key" }
+      version: { $ref: "#/$defs/version" }
+      name: { type: string }
+      scope: { enum: [base, saga, campaign] }
+      extends:
+        type: object
+        required: [id, version]
+        additionalProperties: false
+        properties: { id: { $ref: "#/$defs/key" }, version: { $ref: "#/$defs/range" } }
+      engine: { $ref: "#/$defs/range" }
+      uses: { type: array, items: { $ref: "#/$defs/key" }, uniqueItems: true }
+      license: { type: string }
+      distribution: { enum: [private, public] }
+      language: { type: string, pattern: "^[a-z]{2}$" }
+      sources:
+        type: object
+        propertyNames: { $ref: "#/$defs/key" }
+        additionalProperties: { type: string }
+  action_type:
+    type: object
+    required: [actor, stages]
+    additionalProperties: false
+    properties:
+      source: { $ref: "#/$defs/source" }
+      actor: { enum: [being, gm] }
+      params: { type: object }                   # JSON Schema (D-070)
+      roles: { $ref: "#/$defs/elements" }
+      needs: { type: object, additionalProperties: { type: string } }
+      stages:
+        type: array
+        minItems: 1
+        items:
+          type: object
+          required: [key]
+          additionalProperties: false
+          properties:
+            key: { $ref: "#/$defs/key" }
+            when: { $ref: "#/$defs/expr" }
+            repeat: { $ref: "#/$defs/expr" }
+            choose: { type: object }
+            roll: { type: object }
+            resolve: { type: object, additionalProperties: { $ref: "#/$defs/expr" } }
+          oneOf: [{ required: [choose] }, { required: [roll] }, { required: [resolve] }]
+      outcomes:
+        type: array
+        items:
+          type: object
+          required: [key, when, common]
+          additionalProperties: false
+          properties:
+            key: { $ref: "#/$defs/key" }
+            when: { $ref: "#/$defs/expr" }
+            common:
+              type: object
+              required: [result]
+              additionalProperties: false
+              properties:
+                result: { enum: [success, failure] }
+                nuance: { enum: [benefit, cost] }
+            effects: { type: array, items: { type: object } }
+  change:
+    type: object
+    oneOf:
+      - { required: [replace, with], additionalProperties: false, properties: { replace: { $ref: "#/$defs/path" }, with: {}, source: { $ref: "#/$defs/source" } } }
+      - { required: [remove], additionalProperties: false, properties: { remove: { $ref: "#/$defs/path" } } }
+      - { required: [set, to], additionalProperties: false, properties: { set: { $ref: "#/$defs/path" }, to: {}, source: { $ref: "#/$defs/source" } } }
+      - { required: [insert, value], additionalProperties: false, properties: { insert: { $ref: "#/$defs/path" }, value: { type: object, required: [key] }, before: { $ref: "#/$defs/key" }, after: { $ref: "#/$defs/key" }, source: { $ref: "#/$defs/source" } } }
